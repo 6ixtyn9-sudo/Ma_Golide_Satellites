@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-11-28
 ========================================================================
-Generated at: 2026-11-28 21:46 SAST
+Generated at: 2026-11-28 22:46 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -23,19 +23,18 @@ WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] Long Island Nets vs Maine Celtics · KO 2026-11-29 00:00 SAST
       MONEYLINE H1 -> AWAY · p=64.1% (raw 64.1%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T20:46:39Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
       evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
       thin team evidence · effective games home=7.1/8.0 away=6.3/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [provider:history_model/team_history_empirical] Long Island Nets vs Maine Celtics · KO 2026-11-29 00:00 SAST
       MONEYLINE full_game -> AWAY · p=60.5% (raw 60.9%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T20:46:39Z
       calibration=provisional n=14 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
   [team_history_empirical/team_history_empirical] Cleveland Charge vs Iowa Wolves · KO 2026-11-29 02:00 SAST
       MONEYLINE H1 -> AWAY · p=59.8% (raw 59.8%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -50,7 +49,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=71.5h (b2b=false) · away_rest=167.0h (b2b=false) · diff=-95.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [provider:history_model/team_history_empirical] Salt Lake City Stars vs Stockton Kings · KO 2026-11-29 01:00 SAST
       MONEYLINE full_game -> HOME · p=57.2% (raw 57.6%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -58,7 +57,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=116.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=+0.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Noblesville Boom · KO 2026-11-29 02:00 SAST
       MONEYLINE H1 -> AWAY · p=53.3% (raw 53.3%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -94,7 +93,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=23.0h (b2b=true) · away_rest=23.0h (b2b=true) · diff=+0.0h · any_b2b=true
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [provider:history_model/team_history_empirical] Grand Rapids Gold vs Noblesville Boom · KO 2026-11-29 02:00 SAST
       MONEYLINE full_game -> AWAY · p=51.8% (raw 52.2%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -102,7 +101,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=148.0h (b2b=false) · away_rest=167.0h (b2b=false) · diff=-19.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [provider:history_model/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
       MONEYLINE full_game -> AWAY · p=51.8% (raw 52.2%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -110,7 +109,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [team_history_empirical/team_history_empirical] Greensboro Swarm vs College Park Skyhawks · KO 2026-11-29 01:00 SAST
       MONEYLINE H1 -> HOME · p=51.1% (raw 51.1%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -125,7 +124,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2026-11-28T19:46:31Z
+      archived_revisions=5 · latest_evidence_utc=2026-11-28T20:46:37Z
   [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
       HIGHEST QUARTER full_game -> Q2 · p=37.4% (raw 37.4%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -142,7 +141,7 @@ WATCHLIST — NO MATCHED ODDS
       thin team evidence · effective games home=7.1/8.0 away=7.1/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Long Island Nets vs Maine Celtics · KO 2026-11-29 00:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=35.9% (raw 35.9%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T20:46:39Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
       evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
@@ -210,7 +209,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=21 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=0
-Logical picks shown: 24 · superseded observations: 21 · book/model rows collapsed: 8
-Total archived pick evidence rows: 53
+Logical picks shown: 24 · superseded observations: 24 · book/model rows collapsed: 8
+Total archived pick evidence rows: 56
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
