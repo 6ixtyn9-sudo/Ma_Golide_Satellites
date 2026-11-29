@@ -2774,6 +2774,161 @@ def test_away_back_to_back_veto_and_micro_shock_edge_cap():
     assert summary["candidate_band_details"][flagged_home.forecast_id]["edge_implausible"] is True
     assert summary["candidate_band_details"][home_same_game.forecast_id]["edge_implausible"] is False
 
+    # Neutral-site symmetry (P2-D5): nominal "away" on a true neutral site is not asymmetrically vetoed.
+    neutral_away_b2b = _roi_forecast(
+        "g-neutral-b2b", 0.56, 1.91, None, selection="away", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    neutral_away_b2b.venue_rest_evidence = {
+        "away_back_to_back": True,
+        "home_back_to_back": False,
+        "neutral_site": True,
+    }
+    qual_n, sum_n = filter_paper_candidate_picks(
+        [neutral_away_b2b],
+        [],
+        as_of_utc=as_of,
+        require_positive_expected_value=True,
+        exclude_away_back_to_back=True,
+        admit_cold_start_bands=True,
+    )
+    assert [row.game_id for row in qual_n] == ["g-neutral-b2b"]
+    assert sum_n["excluded_away_back_to_back_count"] == 0
+
+
+def test_devig_book_probability_and_mismatched_quote_fallback():
+    """Directly exercises 2-way and 3-way multiplicative devigging and verifies
+    that a stale/mismatched selected price falls back to 1/price instead of
+    devigging against a different book vintage (accas + operator parity)."""
+    from forecasting.accas import _implied_book_probability
+    from forecasting.operator import _leg_book_implied_probability
+
+    # 1. 2-way symmetric devig: {home: 1.91, away: 1.91} -> 0.50 (not 1/1.91 = 0.5236).
+    f_2way = _roi_forecast("g-2w", 0.55, 1.91, "win", selection="home")
+    assert f_2way.book is not None
+    f_2way.book = replace(f_2way.book, prices={"home": 1.91, "away": 1.91})
+    assert _implied_book_probability(f_2way) == pytest.approx(0.5, abs=1e-9)
+
+    # 2. 2-way asymmetric devig: {home: 1.80, away: 2.10}.
+    f_asym = _roi_forecast("g-asym", 0.58, 1.80, "win", selection="home")
+    assert f_asym.book is not None
+    f_asym.book = replace(f_asym.book, prices={"home": 1.80, "away": 2.10})
+    expected_asym = (1.0 / 1.80) / (1.0 / 1.80 + 1.0 / 2.10)
+    assert _implied_book_probability(f_asym) == pytest.approx(expected_asym, abs=1e-9)
+
+    # 3. 3-way devig: {home: 2.00, draw: 3.50, away: 3.50}.
+    f_3way = _roi_forecast("g-3w", 0.50, 2.00, "win", selection="home")
+    assert f_3way.book is not None
+    f_3way.book = replace(f_3way.book, prices={"home": 2.00, "draw": 3.50, "away": 3.50})
+    expected_3way = (1.0 / 2.00) / (1.0 / 2.00 + 1.0 / 3.50 + 1.0 / 3.50)
+    assert _implied_book_probability(f_3way) == pytest.approx(expected_3way, abs=1e-9)
+
+    # 4. Operator helper parity on BOTH full ("prices") and compacted ("side_prices") schemas.
+    leg_full = {
+        "selection": "home",
+        "selected_decimal_price": 1.80,
+        "book": {"prices": {"home": 1.80, "away": 2.10}},
+    }
+    leg_compact = {
+        "selection": "home",
+        "book": {
+            "selected_decimal_price": 1.80,
+            "side_prices": {"home": 1.80, "away": 2.10},
+        },
+    }
+    assert _leg_book_implied_probability(leg_full) == pytest.approx(expected_asym, abs=1e-9)
+    assert _leg_book_implied_probability(leg_compact) == pytest.approx(expected_asym, abs=1e-9)
+
+    # 5. Stale/mismatched quote fallback (P2-D3): selected_price=1.50 against {home: 1.80, away: 2.05}
+    # must fall back to 1/1.50 rather than dividing 1/1.50 by (1/1.80 + 1/2.05).
+    leg_stale = {
+        "selection": "home",
+        "selected_decimal_price": 1.50,
+        "book": {"side_prices": {"home": 1.80, "away": 2.05}},
+    }
+    assert _leg_book_implied_probability(leg_stale) == pytest.approx(1.0 / 1.50, abs=1e-9)
+
+
+def test_paired_book_brier_alt_dedup_prefers_latest_observed_and_isolates_calibration_versions():
+    """Verifies P2-D2 (alt-line dedup prefers main_line=True then latest observed_utc
+    deterministically regardless of input order) and P2-D4 (pre-upgrade bad picks
+    under an old calibration_version do not poison a newly fingerprinted cohort)."""
+    as_of = "2026-11-28T19:30:00Z"
+
+    # P2-D2: Two non-main alt lines on the same game with different observed_utc and prices.
+    early = _roi_forecast("g-alt", 0.60, 2.10, "win", scheduled_utc="2026-11-20T20:00:00Z")
+    assert early.book is not None
+    early.book = replace(
+        early.book, main_line=False, observed_utc="2026-11-20T10:00:00Z", prices={"home": 2.10, "away": 1.75}
+    )
+    late = _roi_forecast("g-alt", 0.60, 1.80, "win", scheduled_utc="2026-11-20T20:00:00Z")
+    assert late.book is not None
+    late.book = replace(
+        late.book, main_line=False, observed_utc="2026-11-20T18:00:00Z", prices={"home": 1.80, "away": 2.10}
+    )
+    cand = _roi_forecast("g-c", 0.58, 1.91, None, scheduled_utc="2026-11-28T20:00:00Z")
+
+    _, sum_el = filter_paper_candidate_picks([cand], [early, late], as_of_utc=as_of)
+    _, sum_le = filter_paper_candidate_picks([cand], [late, early], as_of_utc=as_of)
+    expected_late_book_p = (1.0 / 1.80) / (1.0 / 1.80 + 1.0 / 2.10)
+    expected_late_brier = round((expected_late_book_p - 1.0) ** 2, 6)
+    assert sum_el["segment_book_brier"] == sum_le["segment_book_brier"]
+    key = next(iter(sum_el["segment_book_brier"]))
+    assert sum_el["segment_book_brier"][key]["n"] == 1
+    assert sum_el["segment_book_brier"][key]["book_brier"] == pytest.approx(expected_late_brier, abs=1e-6)
+
+    # P2-D4: 30 bad settled picks under old fingerprint must block old-fingerprint candidate
+    # but MUST NOT poison a newly fingerprinted cohort (6a5ed3fd2045).
+    old_ver = "team_history_empirical-cb419eb48826"
+    new_ver = "team_history_empirical-6a5ed3fd2045"
+    history = []
+    for idx in range(30):
+        outcome = "win" if idx < 18 else "loss"
+        row = _roi_forecast(
+            f"g-old-{idx}",
+            0.88,
+            1.67,
+            outcome,
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{(idx % 20) + 1:02d}T20:00:00Z",
+        )
+        row.calibration_version = old_ver
+        history.append(row)
+    # Give both candidates a positive matching ROI band history so only the book-Brier gate separates them.
+    for idx in range(5):
+        band_win = _roi_forecast(
+            f"g-win-{idx}",
+            0.56,
+            1.91,
+            "win",
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{21 + idx:02d}T20:00:00Z",
+        )
+        band_win.calibration_version = old_ver
+        history.append(band_win)
+
+    cand_old = _roi_forecast(
+        "g-live-old", 0.56, 1.91, None, source="team_history_empirical", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    cand_old.calibration_version = old_ver
+    cand_new = _roi_forecast(
+        "g-live-new", 0.56, 1.91, None, source="team_history_empirical", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    cand_new.calibration_version = new_ver
+
+    qual, summary = filter_paper_candidate_picks(
+        [cand_old, cand_new],
+        history,
+        as_of_utc=as_of,
+        minimum_historical_picks_for_band=1,
+        require_positive_expected_value=True,
+        require_model_beats_book_brier=True,
+        min_book_brier_samples=30,
+    )
+    assert [row.game_id for row in qual] == ["g-live-new"]
+    assert summary["excluded_worse_than_book_brier_count"] == 1
+    assert f"NBA:moneyline:full_game:team_history_empirical:{old_ver}" in summary["segment_book_brier"]
+
+
 
 
 

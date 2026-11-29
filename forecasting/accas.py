@@ -453,32 +453,47 @@ def _implied_book_probability(forecast: Forecast) -> Optional[float]:
         book.prices if book is not None and isinstance(getattr(book, "prices", None), dict) else None
     )
     if side_prices:
-        valid_invs = []
-        for raw_price in side_prices.values():
-            if (
-                raw_price is None
-                or isinstance(raw_price, bool)
-                or not isinstance(raw_price, (int, float))
-                or not math.isfinite(float(raw_price))
-                or float(raw_price) <= 1.0
-            ):
-                continue
-            valid_invs.append(1.0 / float(raw_price))
-        if len(valid_invs) >= 2:
-            total_inv = sum(valid_invs)
-            if total_inv > 0.0:
-                devigged = selected_inv / total_inv
-                if 0.0 < devigged < 1.0:
-                    return devigged
+        # Only devig when the selected quote belongs to this book's side_prices
+        # vintage; never devig a stale quote against a different book margin.
+        matched = side_prices.get(forecast.selection)
+        if (
+            matched is not None
+            and not isinstance(matched, bool)
+            and isinstance(matched, (int, float))
+            and math.isfinite(float(matched))
+            and float(matched) > 1.0
+            and abs(float(matched) - float(price)) <= 1e-6
+        ):
+            valid_invs = []
+            for raw_price in side_prices.values():
+                if (
+                    raw_price is None
+                    or isinstance(raw_price, bool)
+                    or not isinstance(raw_price, (int, float))
+                    or not math.isfinite(float(raw_price))
+                    or float(raw_price) <= 1.0
+                ):
+                    continue
+                valid_invs.append(1.0 / float(raw_price))
+            if len(valid_invs) >= 2:
+                total_inv = sum(valid_invs)
+                if total_inv > 0.0:
+                    devigged = selected_inv / total_inv
+                    if 0.0 < devigged < 1.0:
+                        return devigged
     return selected_inv
 
 
 def _is_away_back_to_back_selection(forecast: Forecast) -> bool:
-    """True when selecting the away side while the away team is on a back-to-back."""
+    """True when selecting the road away side on a back-to-back (non-neutral)."""
     if forecast.selection != "away" or forecast.market not in {"moneyline", "spread"}:
         return False
     evidence = forecast.venue_rest_evidence
-    return isinstance(evidence, dict) and evidence.get("away_back_to_back") is True
+    return (
+        isinstance(evidence, dict)
+        and evidence.get("away_back_to_back") is True
+        and evidence.get("neutral_site") is not True
+    )
 
 
 def filter_paper_candidate_picks(
@@ -680,7 +695,7 @@ def filter_paper_candidate_picks(
     segment_brier_sums: Dict[Tuple[str, str, str, str], float] = {}
     segment_brier_counts: Dict[Tuple[str, str, str, str], int] = {}
     paired_by_segment_wager: Dict[
-        Tuple[str, str, str, str, str, str], Tuple[float, float, float]
+        Tuple[str, str, str, str, str, str, str], Tuple[float, float, Tuple[int, float]]
     ] = {}
     for forecast in historical_forecasts:
         outcome = forecast.outcome
@@ -727,16 +742,28 @@ def filter_paper_candidate_picks(
             segment_brier_counts[seg_key] = segment_brier_counts.get(seg_key, 0) + 1
             book_prob = _implied_book_probability(forecast)
             if book_prob is not None:
-                # Deduplicate alternate lines per (segment, game, selection) so
-                # paired Model-vs-Book Brier counts each game-side once per surface.
-                seg_wager_key = (*seg_key, forecast.game_id, forecast.selection)
-                if seg_wager_key not in paired_by_segment_wager or (
-                    forecast.book is not None and forecast.book.main_line is True
-                ):
+                # Key paired Model-vs-Book Brier by (league, market, period,
+                # source, calibration_version) so content-addressed model
+                # upgrades do not inherit stale verdicts from retired surfaces,
+                # and deduplicate alternate lines preferring main_line=True then
+                # latest observed_utc deterministically.
+                cal_ver = forecast.calibration_version or ""
+                paired_seg_key = (*seg_key, cal_ver)
+                seg_wager_key = (*paired_seg_key, forecast.game_id, forecast.selection)
+                is_main = 1 if (forecast.book is not None and forecast.book.main_line is True) else 0
+                obs_ts = float("-inf")
+                if forecast.book is not None and forecast.book.observed_utc:
+                    try:
+                        obs_ts = parse_utc(forecast.book.observed_utc).timestamp()
+                    except (TypeError, ValueError):
+                        obs_ts = float("-inf")
+                priority = (is_main, obs_ts)
+                prev_entry = paired_by_segment_wager.get(seg_wager_key)
+                if prev_entry is None or priority > prev_entry[2]:
                     paired_by_segment_wager[seg_wager_key] = (
                         (float(probability) - y) ** 2,
                         (book_prob - y) ** 2,
-                        1.0,
+                        priority,
                     )
 
     empirical_segment_brier: Dict[Tuple[str, str, str, str], float] = {
@@ -744,21 +771,21 @@ def filter_paper_candidate_picks(
         for seg_key, count in segment_brier_counts.items()
         if count >= 5
     }
-    paired_segment_sums: Dict[Tuple[str, str, str, str], List[float]] = {}
-    for seg_wager_key, (mod_sq, book_sq, one) in paired_by_segment_wager.items():
-        seg_key = seg_wager_key[:4]
-        acc = paired_segment_sums.setdefault(seg_key, [0.0, 0.0, 0.0])
+    paired_segment_sums: Dict[Tuple[str, str, str, str, str], List[float]] = {}
+    for seg_wager_key, (mod_sq, book_sq, _priority) in paired_by_segment_wager.items():
+        paired_seg_key = seg_wager_key[:5]
+        acc = paired_segment_sums.setdefault(paired_seg_key, [0.0, 0.0, 0.0])
         acc[0] += mod_sq
         acc[1] += book_sq
-        acc[2] += one
-    segment_book_brier: Dict[Tuple[str, str, str, str], Dict[str, Any]] = {}
-    for seg_key, (mod_sum, book_sum, n_f) in paired_segment_sums.items():
+        acc[2] += 1.0
+    segment_book_brier: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
+    for paired_seg_key, (mod_sum, book_sum, n_f) in paired_segment_sums.items():
         n = int(n_f)
         if n <= 0:
             continue
         mod_b = mod_sum / n
         book_b = book_sum / n
-        segment_book_brier[seg_key] = {
+        segment_book_brier[paired_seg_key] = {
             "n": n,
             "model_brier": round(mod_b, 6),
             "book_brier": round(book_b, 6),
@@ -769,8 +796,14 @@ def filter_paper_candidate_picks(
     if require_model_beats_book_brier:
         book_beating_candidates = []
         for row in candidates:
-            seg_key = (row.league, row.market, row.period, row.source)
-            comparison = segment_book_brier.get(seg_key)
+            paired_seg_key = (
+                row.league,
+                row.market,
+                row.period,
+                row.source,
+                row.calibration_version or "",
+            )
+            comparison = segment_book_brier.get(paired_seg_key)
             if (
                 comparison is not None
                 and comparison["n"] >= min_book_brier_samples
@@ -988,8 +1021,8 @@ def filter_paper_candidate_picks(
         "min_book_brier_samples": min_book_brier_samples,
         "excluded_worse_than_book_brier_count": excluded_worse_than_book_brier,
         "segment_book_brier": {
-            f"{lg}:{mkt}:{per}:{src}": stats
-            for (lg, mkt, per, src), stats in sorted(segment_book_brier.items())
+            (f"{lg}:{mkt}:{per}:{src}:{cal_ver}" if cal_ver else f"{lg}:{mkt}:{per}:{src}"): stats
+            for (lg, mkt, per, src, cal_ver), stats in sorted(segment_book_brier.items())
         },
         "exclude_away_back_to_back": exclude_away_back_to_back,
         "excluded_away_back_to_back_count": excluded_away_back_to_back,

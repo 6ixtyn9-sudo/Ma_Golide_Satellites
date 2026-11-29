@@ -3292,24 +3292,34 @@ def _leg_book_implied_probability(leg: Dict[str, Any]) -> Optional[float]:
     selected_inv = 1.0 / float(raw_price)
     if isinstance(book, dict):
         side_prices = book.get("prices") if isinstance(book.get("prices"), dict) else book.get("side_prices")
-        if isinstance(side_prices, dict):
-            valid_invs = []
-            for candidate in side_prices.values():
-                if (
-                    candidate is None
-                    or isinstance(candidate, bool)
-                    or not isinstance(candidate, (int, float))
-                    or not math.isfinite(float(candidate))
-                    or float(candidate) <= 1.0
-                ):
-                    continue
-                valid_invs.append(1.0 / float(candidate))
-            if len(valid_invs) >= 2:
-                total_inv = sum(valid_invs)
-                if total_inv > 0.0:
-                    devigged = selected_inv / total_inv
-                    if 0.0 < devigged < 1.0:
-                        return devigged
+        selection = leg.get("selection")
+        if isinstance(side_prices, dict) and isinstance(selection, str):
+            matched = side_prices.get(selection)
+            if (
+                matched is not None
+                and not isinstance(matched, bool)
+                and isinstance(matched, (int, float))
+                and math.isfinite(float(matched))
+                and float(matched) > 1.0
+                and abs(float(matched) - float(raw_price)) <= 1e-6
+            ):
+                valid_invs = []
+                for candidate in side_prices.values():
+                    if (
+                        candidate is None
+                        or isinstance(candidate, bool)
+                        or not isinstance(candidate, (int, float))
+                        or not math.isfinite(float(candidate))
+                        or float(candidate) <= 1.0
+                    ):
+                        continue
+                    valid_invs.append(1.0 / float(candidate))
+                if len(valid_invs) >= 2:
+                    total_inv = sum(valid_invs)
+                    if total_inv > 0.0:
+                        devigged = selected_inv / total_inv
+                        if 0.0 < devigged < 1.0:
+                            return devigged
     return selected_inv
 
 
