@@ -1,21 +1,28 @@
 {
-  "awaiting_game_legs": 6,
-  "awaiting_game_legs_open": 6,
+  "awaiting_game_legs": 4,
+  "awaiting_game_legs_open": 4,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
     {
-      "awaiting_game_legs": 6,
-      "bank_units": 100.0,
+      "awaiting_game_legs": 4,
+      "bank_units": 99.0,
+      "candidate_pool_outcomes": {
+        "170d91a1bcf1dda44311": "loss",
+        "19bec0ed6d9d8aed93c6": "loss",
+        "4d24d17a9dcb719e561e": "win",
+        "639e5a7454a9450b8b2d": "win",
+        "ccdd1ae87b1e548ff4ce": "loss"
+      },
       "date": "2026-11-29",
       "decision_id": "46302625010_ncaa_m_1_attempt_1",
       "frozen_at": "2026-11-29T19:48:11Z",
       "league": "NCAA_M",
-      "losses": 0,
-      "pending_accas": 3,
-      "pending_positions": 3,
+      "losses": 1,
+      "pending_accas": 2,
+      "pending_positions": 2,
       "pending_singles": 0,
-      "pending_units": 3.0,
+      "pending_units": 2.0,
       "positions": [
         {
           "awaiting_game_legs": 2,
@@ -80,18 +87,18 @@
           "unresolved_legs": 2
         },
         {
-          "awaiting_game_legs": 2,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "DraftKings"
           ],
           "combined_decimal_odds": 3.7645,
           "effective_decimal_odds": 3.764529235117471,
           "estimated_joint_win_probability": 0.32666441,
-          "grade_status": "pending",
+          "grade_status": "loss",
           "leg_count": 2,
           "leg_outcomes": [
-            null,
-            null
+            "loss",
+            "win"
           ],
           "legs": [
             {
@@ -100,13 +107,13 @@
               "book_provider": "espn",
               "forecast_id": "ccdd1ae87b1e548ff4ce",
               "game_id": "401920722",
-              "grade_status": "pending",
+              "grade_status": "loss",
               "home": "Wyoming Cowboys",
               "line": -12.5,
               "market": "spread",
+              "outcome": "loss",
               "period": "full_game",
               "pick_id": "ccdd1ae87b1e548ff4ce",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T20:00:00Z",
               "selected_decimal_price": 1.9803921568627452,
               "selection": "away"
@@ -117,19 +124,20 @@
               "book_provider": "espn",
               "forecast_id": "4d24d17a9dcb719e561e",
               "game_id": "401925821",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Charlotte 49ers",
               "line": -11.5,
               "market": "spread",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "4d24d17a9dcb719e561e",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T20:00:00Z",
               "selected_decimal_price": 1.900900900900901,
               "selection": "away"
             }
           ],
           "paper_only": true,
+          "profit_units": -1.0,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 2,
@@ -139,7 +147,7 @@
           "stake_units": 1.0,
           "ticket_id": "98ee8c612615f42dfe3f",
           "ticket_type": "acca",
-          "unresolved_legs": 2
+          "unresolved_legs": 0
         },
         {
           "awaiting_game_legs": 2,
@@ -204,43 +212,43 @@
           "unresolved_legs": 2
         }
       ],
-      "profit_units": null,
+      "profit_units": -1.0,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-11-29_decision.json",
       "result_unresolvable_legs": 0,
-      "returned_units": null,
-      "settled_accas": 0,
-      "settled_positions": 0,
+      "returned_units": 0.0,
+      "settled_accas": 1,
+      "settled_positions": 1,
       "settled_singles": 0,
-      "staked_units": 0,
-      "unresolved_result_legs": 6,
+      "staked_units": 1.0,
+      "unresolved_result_legs": 4,
       "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
-  "hit_rate": null,
+  "hit_rate": 0.0,
   "league": "NCAA_M",
-  "losses": 0,
-  "paper_bank_units": 100.0,
-  "paper_committed_units": 3.0,
+  "losses": 1,
+  "paper_bank_units": 99.0,
+  "paper_committed_units": 2.0,
   "paper_free_units": 97.0,
   "paper_only": true,
-  "pending_accas": 3,
-  "pending_positions": 3,
+  "pending_accas": 2,
+  "pending_positions": 2,
   "pending_singles": 0,
-  "profit_units": 0,
+  "profit_units": -1.0,
   "pushes": 0,
   "result_unresolvable_legs": 0,
-  "roi": null,
+  "roi": -1.0,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": null,
-  "selected_leg_brier_delta": null,
-  "selected_leg_brier_score": null,
-  "settled_accas": 0,
-  "settled_positions": 0,
+  "selected_leg_book_brier_score": 0.2398391972405688,
+  "selected_leg_brier_delta": 0.005392089448431253,
+  "selected_leg_brier_score": 0.24523128668900004,
+  "settled_accas": 1,
+  "settled_positions": 1,
   "settled_singles": 0,
-  "settled_stake_units": 0,
+  "settled_stake_units": 1.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 6,
+  "unresolved_result_legs": 4,
   "wins": 0
 }

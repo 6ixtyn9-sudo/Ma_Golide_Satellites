@@ -1,21 +1,24 @@
 {
-  "awaiting_game_legs": 2,
-  "awaiting_game_legs_open": 2,
+  "awaiting_game_legs": 1,
+  "awaiting_game_legs_open": 1,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
     {
-      "awaiting_game_legs": 2,
-      "bank_units": 100.0,
+      "awaiting_game_legs": 1,
+      "bank_units": 100.9090909090909,
+      "candidate_pool_outcomes": {
+        "01e09460cb0ec2d591d9": "win"
+      },
       "date": "2026-11-29",
       "decision_id": "46302625010_ncaa_w_1_attempt_1",
       "frozen_at": "2026-11-29T19:48:08Z",
       "league": "NCAA_W",
       "losses": 0,
       "pending_accas": 0,
-      "pending_positions": 2,
-      "pending_singles": 2,
-      "pending_units": 2.0,
+      "pending_positions": 1,
+      "pending_singles": 1,
+      "pending_units": 1.0,
       "positions": [
         {
           "awaiting_game_legs": 1,
@@ -63,7 +66,7 @@
           "unresolved_legs": 1
         },
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "DraftKings"
           ],
@@ -71,10 +74,10 @@
           "effective_decimal_odds": 1.9090909090909092,
           "estimated_joint_win_probability": 0.92886,
           "estimated_win_probability": 0.92886,
-          "grade_status": "pending",
+          "grade_status": "win",
           "leg_count": 1,
           "leg_outcomes": [
-            null
+            "win"
           ],
           "legs": [
             {
@@ -83,19 +86,20 @@
               "book_provider": "espn",
               "forecast_id": "01e09460cb0ec2d591d9",
               "game_id": "401918846",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Southeast Missouri State Redhawks",
               "line": 53.5,
               "market": "spread",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "01e09460cb0ec2d591d9",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T20:00:00Z",
               "selected_decimal_price": 1.9090909090909092,
               "selection": "away"
             }
           ],
           "paper_only": true,
+          "profit_units": 0.9090909090909092,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 2,
@@ -105,46 +109,46 @@
           "stake_units": 1.0,
           "ticket_id": "d605971b56bb4f6d72e8",
           "ticket_type": "single",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
-      "profit_units": null,
+      "profit_units": 0.9090909090909092,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-11-29_decision.json",
       "result_unresolvable_legs": 0,
-      "returned_units": null,
+      "returned_units": 1.9090909090909092,
       "settled_accas": 0,
-      "settled_positions": 0,
-      "settled_singles": 0,
-      "staked_units": 0,
-      "unresolved_result_legs": 2,
-      "wins": 0
+      "settled_positions": 1,
+      "settled_singles": 1,
+      "staked_units": 1.0,
+      "unresolved_result_legs": 1,
+      "wins": 1
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
-  "hit_rate": null,
+  "hit_rate": 1.0,
   "league": "NCAA_W",
   "losses": 0,
-  "paper_bank_units": 100.0,
-  "paper_committed_units": 2.0,
-  "paper_free_units": 98.0,
+  "paper_bank_units": 100.9090909090909,
+  "paper_committed_units": 1.0,
+  "paper_free_units": 99.9090909090909,
   "paper_only": true,
   "pending_accas": 0,
-  "pending_positions": 2,
-  "pending_singles": 2,
-  "profit_units": 0,
+  "pending_positions": 1,
+  "pending_singles": 1,
+  "profit_units": 0.9090909090909092,
   "pushes": 0,
   "result_unresolvable_legs": 0,
-  "roi": null,
+  "roi": 0.9090909090909092,
   "schema_version": "magolide.operator",
   "selected_leg_book_brier_score": null,
   "selected_leg_brier_delta": null,
   "selected_leg_brier_score": null,
   "settled_accas": 0,
-  "settled_positions": 0,
-  "settled_singles": 0,
-  "settled_stake_units": 0,
+  "settled_positions": 1,
+  "settled_singles": 1,
+  "settled_stake_units": 1.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 2,
-  "wins": 0
+  "unresolved_result_legs": 1,
+  "wins": 1
 }
