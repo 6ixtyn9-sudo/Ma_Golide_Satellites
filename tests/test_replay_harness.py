@@ -651,11 +651,14 @@ def test_replay_parity_and_ab_across_legacy_blend_and_kelly_option_1a(tmp_path: 
     pool_rows = [
         _make_forecast(league=League.NCAA_M, game_id="m1", home="Duke", away="UNC", scheduled_utc=sched, prob=0.78, price=1.40),
         _make_forecast(league=League.NCAA_M, game_id="m2", home="Kansas", away="Baylor", scheduled_utc=sched, prob=0.72, price=1.50),
-        _make_forecast(league=League.NCAA_M, game_id="m3", home="UConn", away="Creighton", scheduled_utc=sched, prob=0.61, price=1.95),  # +19.0% EV -> flagged!
+        _make_forecast(league=League.NCAA_M, game_id="m3", home="UConn", away="Creighton", scheduled_utc=sched, prob=0.58, price=1.95),  # +13.1% EV -> flagged (>10%)!
         _make_forecast(league=League.NCAA_M, game_id="m4", home="Gonzaga", away="SMC", scheduled_utc=sched, prob=0.56, price=1.92),
-        _make_forecast(league=League.NCAA_M, game_id="m5", home="Houston", away="Texas", scheduled_utc=sched, prob=0.80, price=1.95),  # +56.0% EV -> hard-capped!
+        _make_forecast(league=League.NCAA_M, game_id="m5", home="Houston", away="Texas", scheduled_utc=sched, prob=0.61, price=1.95),  # +19.0% EV -> hard-capped (>15%)!
     ]
-    # 1. Freeze a NEW Option 1+A Kelly receipt on 2026-11-28.
+    # 1. Freeze a NEW Kelly receipt on 2026-11-28 (no 3.30 floor, 15% cap, 10% flag).
+    assert PAPER_MIN_COMBINED_ODDS is None
+    assert MAX_CLAIMED_EDGE == 0.15
+    assert EDGE_FLAG_THRESHOLD == 0.10
     kelly_accas = build_accas(
         pool_rows,
         legs=PAPER_MAX_ACCA_LEGS,
@@ -675,7 +678,31 @@ def test_replay_parity_and_ab_across_legacy_blend_and_kelly_option_1a(tmp_path: 
     assert kelly_accas[0]["leg_count"] == 3
     assert kelly_accas[0]["ranking_metric"] == RANKING_METRIC_KELLY
     assert kelly_accas[0]["edge_implausible"] is True
-    assert all(leg["game_id"] != "m5" for leg in kelly_accas[0]["legs"])
+    assert all(
+        leg["game_id"] != "m5"
+        for t in kelly_accas
+        for leg in t["legs"]
+    )
+    # Confirm C5 (no 3.30 forced floor): two sharp low-odds legs (1.40 x 1.50 = 2.10)
+    # form a valid 2-leg Kelly acca without stretching for a 3rd longshot.
+    sharp_two_leg = build_accas(
+        pool_rows[:2],
+        legs=PAPER_MAX_ACCA_LEGS,
+        min_legs=PAPER_MIN_ACCA_LEGS,
+        max_legs=PAPER_MAX_ACCA_LEGS,
+        limit=PAPER_ACCA_LIMIT,
+        require_disjoint_legs=True,
+        forbid_conflicting_game_sides=True,
+        forbid_alt_line_reuse=True,
+        min_combined_odds=PAPER_MIN_COMBINED_ODDS,
+        max_combined_odds=PAPER_MAX_COMBINED_ODDS,
+        ranking_metric=RANKING_METRIC_KELLY,
+        max_claimed_edge=MAX_CLAIMED_EDGE,
+        edge_flag_threshold=EDGE_FLAG_THRESHOLD,
+    )
+    assert len(sharp_two_leg) == 1
+    assert sharp_two_leg[0]["leg_count"] == 2
+    assert sharp_two_leg[0]["combined_decimal_odds"] == pytest.approx(2.10, abs=1e-4)
 
     sel_policy = _selection_policy_snapshot(
         {
@@ -718,12 +745,42 @@ def test_replay_parity_and_ab_across_legacy_blend_and_kelly_option_1a(tmp_path: 
     (league_dir / "auto_tickets_2026-11-28_decision.json").write_text(
         json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
     )
-    # Render card and confirm [EDGE>15% AUDIT] appears on the +19% EV leg
+    # Render card and confirm [EDGE>10% AUDIT] appears on the +13.1% EV leg
     # even after Git-durable receipt compaction!
     graded = _grade_receipt(receipt, {})
     perf = _performance([receipt], {})
     card_text = _render_ticket_card(graded, perf, timezone_name="Africa/Johannesburg")
-    assert "[EDGE>15% AUDIT]" in card_text
+    assert "[EDGE>10% AUDIT]" in card_text
+
+    # Also verify M4: settled receipt computes paired Model-vs-Book Brier and
+    # renders "LEGS     Brier ... vs book ... (...)" in performance text.
+    from forecasting.operator import _render_performance
+
+    settled_games = {
+        row.game_id: _final_game(
+            league=League.NCAA_M,
+            game_id=row.game_id,
+            home=row.home_name,
+            away=row.away_name,
+            scheduled_utc=row.scheduled_utc,
+            home_score=80 if idx % 2 == 0 else 65,
+            away_score=70,
+        )
+        for idx, row in enumerate(pool_rows[:4])
+    }
+    settled_perf = _performance([receipt], settled_games)
+    assert settled_perf["selected_leg_brier_score"] is not None
+    assert settled_perf["selected_leg_book_brier_score"] is not None
+    assert settled_perf["selected_leg_brier_delta"] == pytest.approx(
+        settled_perf["selected_leg_brier_score"] - settled_perf["selected_leg_book_brier_score"],
+        abs=1e-9,
+    )
+    perf_text = _render_performance(settled_perf, timezone_name="Africa/Johannesburg")
+    assert (
+        f"LEGS     Brier {settled_perf['selected_leg_brier_score']:.4f} "
+        f"vs book {settled_perf['selected_leg_book_brier_score']:.4f} "
+        f"({settled_perf['selected_leg_brier_delta']:+.4f})"
+    ) in perf_text
 
     # 2. Freeze a LEGACY blend receipt on 2026-11-27 (without ranking_metric / min_legs / min_combined_odds).
     legacy_accas = build_accas(

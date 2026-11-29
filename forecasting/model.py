@@ -35,6 +35,7 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "recalibrate_expectations": False,
     "posted_line_model_weight": None,
     "anchor_dispersion_rescale": False,
+    "venue_split_ratings": False,
 }
 
 # Full-game market closing-line residual RMSE priors (margin, total) used when
@@ -45,6 +46,7 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
 # noisier model M into the market line L reduces residual variance toward
 # sigma_market without ever dropping below irreducible game variance sigma_market.
 ANCHOR_MARKET_SIGMA_PRIORS: Dict[League, Tuple[float, float]] = {
+    League.NBA: (11.8, 14.5),
     League.NCAA_M: (10.7, 12.5),
     League.NCAA_W: (11.5, 13.0),
 }
@@ -86,6 +88,11 @@ class ForecastConfig:
     # rescale the empirical residuals to match the orthogonal anchored variance
     # instead of pricing alternate lines with the wider raw-rating dispersion.
     anchor_dispersion_rescale: bool = False
+    # Hierarchical team-specific home/away split ratings shrunk toward each
+    # team's overall rating shifted by the league home advantage. Resolves
+    # A-hosts-B vs B-hosts-A asymmetry without double-counting HCA or blowing
+    # up early-season teams (0 venue games reduces identically to macro HCA).
+    venue_split_ratings: bool = False
 
     def __post_init__(self) -> None:
         if self.min_history_games < 1 or self.min_residual_games < 1:
@@ -114,15 +121,23 @@ class ForecastConfig:
 # picks won 55% / 49%). Other leagues keep the original behaviour until
 # they are backtested and their paper pipelines are open to change.
 LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
+    League.NBA: {
+        "recalibrate_expectations": True,
+        "posted_line_model_weight": 0.2,
+        "anchor_dispersion_rescale": True,
+        "venue_split_ratings": True,
+    },
     League.NCAA_W: {
         "recalibrate_expectations": True,
         "posted_line_model_weight": 0.2,
         "anchor_dispersion_rescale": True,
+        "venue_split_ratings": True,
     },
     League.NCAA_M: {
         "recalibrate_expectations": True,
         "posted_line_model_weight": 0.2,
         "anchor_dispersion_rescale": True,
+        "venue_split_ratings": True,
     },
     # FIBA ELW starts on the transparent empirical/default surface.  It does
     # not inherit men's EuroLeague backtests, model weights, or price lane.
@@ -226,13 +241,30 @@ class _PeriodHistoryIndex:
         team_for: Dict[str, List[float]] = {}
         team_against: Dict[str, List[float]] = {}
         team_weights: Dict[str, List[float]] = {}
+        home_games: Dict[str, List[int]] = {}
+        home_for: Dict[str, List[float]] = {}
+        home_against: Dict[str, List[float]] = {}
+        home_weights: Dict[str, List[float]] = {}
+        away_games: Dict[str, List[int]] = {}
+        away_for: Dict[str, List[float]] = {}
+        away_against: Dict[str, List[float]] = {}
+        away_weights: Dict[str, List[float]] = {}
         decay = 0.5 ** (1.0 / half_life)
 
-        def add_team(team: str, game_index: int, points_for: float, points_against: float) -> None:
-            indices = team_games.setdefault(team, [])
-            for_values = team_for.setdefault(team, [0.0])
-            against_values = team_against.setdefault(team, [0.0])
-            weights = team_weights.setdefault(team, [0.0])
+        def add_series(
+            games_map: Dict[str, List[int]],
+            for_map: Dict[str, List[float]],
+            against_map: Dict[str, List[float]],
+            weights_map: Dict[str, List[float]],
+            team: str,
+            game_index: int,
+            points_for: float,
+            points_against: float,
+        ) -> None:
+            indices = games_map.setdefault(team, [])
+            for_values = for_map.setdefault(team, [0.0])
+            against_values = against_map.setdefault(team, [0.0])
+            weights = weights_map.setdefault(team, [0.0])
             indices.append(game_index)
             for_values.append(decay * for_values[-1] + points_for)
             against_values.append(decay * against_values[-1] + points_against)
@@ -269,9 +301,26 @@ class _PeriodHistoryIndex:
             away_team = (
                 away_keys[index] if away_keys is not None else canonical_team_key(game.away_name)
             )
-            add_team(home_team, index, home, away)
+            add_series(team_games, team_for, team_against, team_weights, home_team, index, home, away)
             if away_team != home_team:
-                add_team(away_team, index, away, home)
+                add_series(
+                    team_games, team_for, team_against, team_weights, away_team, index, away, home
+                )
+            if not is_neutral:
+                add_series(
+                    home_games, home_for, home_against, home_weights, home_team, index, home, away
+                )
+                if away_team != home_team:
+                    add_series(
+                        away_games,
+                        away_for,
+                        away_against,
+                        away_weights,
+                        away_team,
+                        index,
+                        away,
+                        home,
+                    )
 
         self.scores = tuple(scores_list)
         self.half_life = half_life
@@ -290,6 +339,24 @@ class _PeriodHistoryIndex:
             )
             for team in team_games
         }
+        self.home_teams = {
+            team: _TeamPrefix(
+                tuple(home_games[team]),
+                tuple(home_for[team]),
+                tuple(home_against[team]),
+                tuple(home_weights[team]),
+            )
+            for team in home_games
+        }
+        self.away_teams = {
+            team: _TeamPrefix(
+                tuple(away_games[team]),
+                tuple(away_for[team]),
+                tuple(away_against[team]),
+                tuple(away_weights[team]),
+            )
+            for team in away_games
+        }
         self.period = period
 
     def league_rates(self, start: int, end: int) -> Optional[tuple[float, float]]:
@@ -306,10 +373,13 @@ class _PeriodHistoryIndex:
     def _team_state(values: Tuple[float, ...], lo: int, hi: int, decay: float) -> float:
         return values[hi] - values[lo] * (decay ** (hi - lo))
 
-    def team_rates_by_key(
-        self, team_key: str, start: int, end: int, half_life: float
+    def _rates_from_prefix(
+        self,
+        evidence: Optional[_TeamPrefix],
+        start: int,
+        end: int,
+        half_life: float,
     ) -> Optional[_TeamRates]:
-        evidence = self.teams.get(team_key)
         if evidence is None:
             return None
         lo = bisect_left(evidence.game_indices, start)
@@ -323,6 +393,17 @@ class _PeriodHistoryIndex:
         points_for = self._team_state(evidence.points_for, lo, hi, decay)
         points_against = self._team_state(evidence.points_against, lo, hi, decay)
         return _TeamRates(points_for / weight, points_against / weight, weight)
+
+    def team_rates_by_key(
+        self, team_key: str, start: int, end: int, half_life: float
+    ) -> Optional[_TeamRates]:
+        return self._rates_from_prefix(self.teams.get(team_key), start, end, half_life)
+
+    def team_venue_rates_by_key(
+        self, team_key: str, *, is_home: bool, start: int, end: int, half_life: float
+    ) -> Optional[_TeamRates]:
+        table = self.home_teams if is_home else self.away_teams
+        return self._rates_from_prefix(table.get(team_key), start, end, half_life)
 
     def team_rates(
         self, team_name: str, start: int, end: int, half_life: float
@@ -603,6 +684,42 @@ class HistoryModel:
             weight_sum,
         )
 
+    def _team_venue_rates(
+        self,
+        team_name: str,
+        history: Sequence[Game],
+        period: Period,
+        *,
+        is_home: bool,
+    ) -> Optional[_TeamRates]:
+        team = self._team_key(team_name)
+        team_games: list[tuple[float, float]] = []
+        for game in reversed(history):
+            if _game_neutral_site(game) is True:
+                continue
+            scores = _period_scores(game, period)
+            if scores is None:
+                continue
+            home_key = self._team_key(game.home_name)
+            away_key = self._team_key(game.away_name)
+            if is_home and home_key == team:
+                team_games.append((scores[0], scores[1]))
+            elif not is_home and away_key == team and away_key != home_key:
+                team_games.append((scores[1], scores[0]))
+        weighted_for = weighted_against = weight_sum = 0.0
+        for age, (points_for, points_against) in enumerate(team_games):
+            weight = 0.5 ** (age / self.config.recent_half_life_games)
+            weighted_for += weight * points_for
+            weighted_against += weight * points_against
+            weight_sum += weight
+        if weight_sum == 0:
+            return None
+        return _TeamRates(
+            weighted_for / weight_sum,
+            weighted_against / weight_sum,
+            weight_sum,
+        )
+
     def _baseline_config_signature(self) -> Tuple[Any, ...]:
         cfg = self.config
         return (
@@ -610,7 +727,59 @@ class HistoryModel:
             cfg.team_prior_games,
             cfg.recent_half_life_games,
             cfg.result_available_after_hours,
+            cfg.venue_split_ratings,
         )
+
+    @staticmethod
+    def _combine_venue_expected_scores(
+        *,
+        home_for: float,
+        home_against: float,
+        away_for: float,
+        away_against: float,
+        home_advantage: float,
+        is_neutral: bool,
+        venue_split_ratings: bool,
+        home_venue_rates: Optional[_TeamRates],
+        away_venue_rates: Optional[_TeamRates],
+        prior: float,
+    ) -> Tuple[float, float]:
+        if is_neutral:
+            return (home_for + away_against) / 2.0, (away_for + home_against) / 2.0
+        if not venue_split_ratings:
+            return (
+                (home_for + away_against) / 2.0 + home_advantage / 2.0,
+                (away_for + home_against) / 2.0 - home_advantage / 2.0,
+            )
+        # Hierarchical shrinkage: each team's venue-specific scoring rates
+        # shrink toward its own overall shrunk rating shifted by half the
+        # league home advantage. With zero venue games, this reduces exactly to
+        # the macro HCA formula with zero cold-start blowup.
+        home_for_prior = home_for + home_advantage / 2.0
+        home_against_prior = home_against - home_advantage / 2.0
+        if home_venue_rates is not None:
+            w = home_venue_rates.effective_games
+            eff_home_for = (w * home_venue_rates.points_for + prior * home_for_prior) / (w + prior)
+            eff_home_against = (
+                w * home_venue_rates.points_against + prior * home_against_prior
+            ) / (w + prior)
+        else:
+            eff_home_for = home_for_prior
+            eff_home_against = home_against_prior
+
+        away_for_prior = away_for - home_advantage / 2.0
+        away_against_prior = away_against + home_advantage / 2.0
+        if away_venue_rates is not None:
+            w = away_venue_rates.effective_games
+            eff_away_for = (w * away_venue_rates.points_for + prior * away_for_prior) / (w + prior)
+            eff_away_against = (
+                w * away_venue_rates.points_against + prior * away_against_prior
+            ) / (w + prior)
+        else:
+            eff_away_for = away_for_prior
+            eff_away_against = away_against_prior
+
+        return (eff_home_for + eff_away_against) / 2.0, (eff_away_for + eff_home_against) / 2.0
 
     def _indexed_baseline_keys(
         self,
@@ -652,9 +821,33 @@ class HistoryModel:
             denom = away_eff + prior
             away_for = (away_eff * away_rates.points_for + prior * mean) / denom
             away_against = (away_eff * away_rates.points_against + prior * mean) / denom
-        applied_home_advantage = 0.0 if is_neutral else home_advantage
-        expected_home = (home_for + away_against) / 2 + applied_home_advantage / 2
-        expected_away = (away_for + home_against) / 2 - applied_home_advantage / 2
+
+        home_venue_rates = (
+            stats.team_venue_rates_by_key(
+                home_key, is_home=True, start=start, end=end, half_life=half_life
+            )
+            if self.config.venue_split_ratings and not is_neutral
+            else None
+        )
+        away_venue_rates = (
+            stats.team_venue_rates_by_key(
+                away_key, is_home=False, start=start, end=end, half_life=half_life
+            )
+            if self.config.venue_split_ratings and not is_neutral
+            else None
+        )
+        expected_home, expected_away = self._combine_venue_expected_scores(
+            home_for=home_for,
+            home_against=home_against,
+            away_for=away_for,
+            away_against=away_against,
+            home_advantage=home_advantage,
+            is_neutral=is_neutral,
+            venue_split_ratings=self.config.venue_split_ratings,
+            home_venue_rates=home_venue_rates,
+            away_venue_rates=away_venue_rates,
+            prior=prior,
+        )
         return Baseline(
             expected_home,
             expected_away,
@@ -703,13 +896,29 @@ class HistoryModel:
 
         home_rates = self._team_rates(game.home_name, history, period)
         away_rates = self._team_rates(game.away_name, history, period)
-        applied_home_advantage = 0.0 if _game_neutral_site(game) is True else home_advantage
-        expected_home = (
-            shrunk(home_rates, "points_for") + shrunk(away_rates, "points_against")
-        ) / 2 + applied_home_advantage / 2
-        expected_away = (
-            shrunk(away_rates, "points_for") + shrunk(home_rates, "points_against")
-        ) / 2 - applied_home_advantage / 2
+        is_neutral = _game_neutral_site(game) is True
+        home_venue_rates = (
+            self._team_venue_rates(game.home_name, history, period, is_home=True)
+            if self.config.venue_split_ratings and not is_neutral
+            else None
+        )
+        away_venue_rates = (
+            self._team_venue_rates(game.away_name, history, period, is_home=False)
+            if self.config.venue_split_ratings and not is_neutral
+            else None
+        )
+        expected_home, expected_away = self._combine_venue_expected_scores(
+            home_for=shrunk(home_rates, "points_for"),
+            home_against=shrunk(home_rates, "points_against"),
+            away_for=shrunk(away_rates, "points_for"),
+            away_against=shrunk(away_rates, "points_against"),
+            home_advantage=home_advantage,
+            is_neutral=is_neutral,
+            venue_split_ratings=self.config.venue_split_ratings,
+            home_venue_rates=home_venue_rates,
+            away_venue_rates=away_venue_rates,
+            prior=prior,
+        )
         return Baseline(
             expected_home,
             expected_away,

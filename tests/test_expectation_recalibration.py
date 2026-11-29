@@ -169,33 +169,36 @@ def test_default_config_keeps_its_calibration_identity():
     legacy.pop("recalibrate_expectations")
     legacy.pop("posted_line_model_weight")
     legacy.pop("anchor_dispersion_rescale")
+    legacy.pop("venue_split_ratings")
     expected = config_fingerprint({"model_version": id_spelling(MODEL_VERSION), **legacy})
     assert HistoryModel(ForecastConfig()).calibration_version == f"{MODEL_VERSION}-{expected}"
     assert (
-        HistoryModel(league_forecast_config(League.NBA)).calibration_version
+        HistoryModel(league_forecast_config(League.EUROLEAGUE)).calibration_version
         == HistoryModel(ForecastConfig()).calibration_version
     )
-    assert (
-        HistoryModel(league_forecast_config(League.NCAA_W)).calibration_version
-        != HistoryModel(ForecastConfig()).calibration_version
-    )
+    for league in (League.NBA, League.NCAA_M, League.NCAA_W):
+        assert (
+            HistoryModel(league_forecast_config(league)).calibration_version
+            != HistoryModel(ForecastConfig()).calibration_version
+        )
 
 
-def test_league_defaults_apply_only_to_backtested_college_leagues():
+def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
     assert set(LEAGUE_FORECAST_OVERRIDES) == {
+        League.NBA,
         League.NCAA_W,
         League.NCAA_M,
         League.EUROLEAGUE_W,
     }
-    for league in (League.NCAA_W, League.NCAA_M):
+    for league in (League.NBA, League.NCAA_W, League.NCAA_M):
         config = league_forecast_config(league)
         assert config.recalibrate_expectations is True
         assert config.posted_line_model_weight == 0.2
         assert config.anchor_dispersion_rescale is True
+        assert config.venue_split_ratings is True
         service = MarketForecastService(InMemoryStore(), league)
         assert service.forecast_config == config
     for league in (
-        League.NBA,
         League.WNBA,
         League.EUROLEAGUE,
         League.EUROLEAGUE_W,
@@ -210,6 +213,7 @@ def test_league_defaults_apply_only_to_backtested_college_leagues():
         min_history_games=5,
         recalibrate_expectations=True,
         anchor_dispersion_rescale=True,
+        venue_split_ratings=True,
     )
 
 
@@ -404,5 +408,159 @@ def test_anchor_dispersion_rescale_tightens_noisy_college_alt_line_tails():
     assert scaled_rows[5.5] > unscaled_rows[5.5]
     # Calibration version changes for scaled vs unscaled so cohorts stay separated.
     assert scaled_model.calibration_version != unscaled_model.calibration_version
+
+
+def test_venue_split_ratings_captures_home_road_asymmetry_and_matches_indexed_path():
+    """Venue-split ratings separate home-fortress vs road-weak teams, match
+    bit-for-bit across list and indexed _HistoryView paths, stay neutral on
+    neutral sites, and fall back identically to overall ratings on cold start."""
+    from forecasting.model import ANCHOR_MARKET_SIGMA_PRIORS, _HistoryView
+
+    assert League.NBA in ANCHOR_MARKET_SIGMA_PRIORS
+    nba_margin_sd, nba_total_sd = ANCHOR_MARKET_SIGMA_PRIORS[League.NBA]
+    assert 10.0 <= nba_margin_sd <= 14.0
+    assert 12.0 <= nba_total_sd <= 18.0
+
+    def _mk_final(
+        gid: str, dt: str, home: str, away: str, h_pts: int, a_pts: int
+    ) -> Game:
+        return Game(
+            game_id=gid,
+            league=League.NBA,
+            season="2025-26",
+            scheduled_utc=dt,
+            home_team_id=home,
+            away_team_id=away,
+            home_name=home,
+            away_name=away,
+            status=GameStatus.FINAL,
+            actual=ActualResult(
+                period_kind=PeriodKind.QUARTERS,
+                home_quarters=[h_pts / 4.0] * 4,
+                away_quarters=[a_pts / 4.0] * 4,
+                home_final=h_pts,
+                away_final=a_pts,
+            ),
+        )
+
+    # Realistic NBA-like league with normal +4 HCA background games (102-98),
+    # plus "Fortress" (+20 at home 110-90, -20 on the road 90-110 -> 100/100 overall)
+    # and "Normal" (+4 at home 102-98, -4 on the road 98-102 -> 100/100 overall).
+    history_games = []
+    base = datetime(2026, 1, 1, 19, 0, tzinfo=timezone.utc)
+    for idx in range(6):
+        dt_h = (base + timedelta(days=idx * 2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        dt_a = (base + timedelta(days=idx * 2 + 1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # Fortress at home: 110-90; on the road: 90-110
+        history_games.append(_mk_final(f"fh-{idx}", dt_h, "Fortress", f"OppA{idx}", 110, 90))
+        history_games.append(_mk_final(f"fa-{idx}", dt_a, f"OppB{idx}", "Fortress", 110, 90))
+        # Normal at home: 102-98; on the road: 98-102
+        history_games.append(_mk_final(f"nh-{idx}", dt_h, "Normal", f"OppC{idx}", 102, 98))
+        history_games.append(_mk_final(f"na-{idx}", dt_a, f"OppD{idx}", "Normal", 102, 98))
+        # Background normal league games (+4 HCA) so league HCA stays realistic (~+5-6)
+        history_games.append(_mk_final(f"bg1-{idx}", dt_h, f"BgH{idx}", f"BgA{idx}", 102, 98))
+        history_games.append(_mk_final(f"bg2-{idx}", dt_a, f"BgA{idx}", f"BgH{idx}", 102, 98))
+
+    target_dt = (base + timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fortress_home = Game(
+        game_id="target-fh",
+        league=League.NBA,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="Fortress",
+        away_team_id="Normal",
+        home_name="Fortress",
+        away_name="Normal",
+        status=GameStatus.SCHEDULED,
+    )
+    fortress_away = Game(
+        game_id="target-fa",
+        league=League.NBA,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="Normal",
+        away_team_id="Fortress",
+        home_name="Normal",
+        away_name="Fortress",
+        status=GameStatus.SCHEDULED,
+    )
+    neutral_game = Game(
+        game_id="target-neutral",
+        league=League.NBA,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="Fortress",
+        away_team_id="Normal",
+        home_name="Fortress",
+        away_name="Normal",
+        status=GameStatus.SCHEDULED,
+        evidence={"espn": {"scoreboard": {"neutral_site": True}}},
+    )
+
+    flat_model = HistoryModel(ForecastConfig(venue_split_ratings=False))
+    split_model = HistoryModel(ForecastConfig(venue_split_ratings=True))
+    view = split_model.available_history(
+        history_games, scheduled_utc=target_dt, as_of_utc=target_dt
+    )
+    assert isinstance(view, _HistoryView)
+
+    # 1. Indexed vs unindexed numerical parity (within 1e-12 IEEE-754 sum order) under venue_split_ratings=True.
+    b_fh_list = split_model.baseline(fortress_home, history_games, Period.FULL_GAME)
+    b_fh_view = split_model.baseline(fortress_home, view, Period.FULL_GAME)
+    assert b_fh_list is not None and b_fh_view is not None
+    assert b_fh_list.home == pytest.approx(b_fh_view.home, abs=1e-12)
+    assert b_fh_list.away == pytest.approx(b_fh_view.away, abs=1e-12)
+    assert b_fh_list.games == b_fh_view.games
+    assert b_fh_list.home_team_effective_games == pytest.approx(
+        b_fh_view.home_team_effective_games, abs=1e-12
+    )
+    assert b_fh_list.away_team_effective_games == pytest.approx(
+        b_fh_view.away_team_effective_games, abs=1e-12
+    )
+
+    b_fa_list = split_model.baseline(fortress_away, history_games, Period.FULL_GAME)
+    b_fa_view = split_model.baseline(fortress_away, view, Period.FULL_GAME)
+    assert b_fa_list is not None and b_fa_view is not None
+    assert b_fa_list.home == pytest.approx(b_fa_view.home, abs=1e-12)
+    assert b_fa_list.away == pytest.approx(b_fa_view.away, abs=1e-12)
+    assert b_fa_list.games == b_fa_view.games
+
+    # 2. Flat model barely separates Fortress hosting Balanced vs Balanced hosting Fortress
+    # (only tiny recency tilt between identical 100/100 overall ratings), whereas the
+    # venue-split model strongly rewards Fortress at home AND penalizes Fortress on the road!
+    flat_fh = flat_model.baseline(fortress_home, history_games, Period.FULL_GAME)
+    flat_fa = flat_model.baseline(fortress_away, history_games, Period.FULL_GAME)
+    assert flat_fh is not None and flat_fa is not None
+    assert abs(flat_fh.margin - flat_fa.margin) < 0.5
+
+    # 3. Venue-split model adds clear empirical-Bayes venue signal on BOTH
+    # Fortress-at-home and Normal-hosting-Fortress (because Fortress is +20 at
+    # home and -20 on the road, shrunk conservatively toward team_prior_games).
+    assert b_fh_list.margin > flat_fh.margin + 1.0
+    assert b_fa_list.margin > flat_fa.margin + 1.0
+
+    # 4. Neutral site disables venue splits (matches flat neutral baseline exactly).
+    split_neutral = split_model.baseline(neutral_game, view, Period.FULL_GAME)
+    flat_neutral = flat_model.baseline(neutral_game, view, Period.FULL_GAME)
+    assert split_neutral is not None and flat_neutral is not None
+    assert split_neutral.margin == pytest.approx(flat_neutral.margin, abs=1e-9)
+    assert split_neutral.total == pytest.approx(flat_neutral.total, abs=1e-9)
+
+    # 5. Cold start (unseen teams with 0 venue games) reduces identically to flat baseline.
+    cold_game = Game(
+        game_id="target-cold",
+        league=League.NBA,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="NewTeamA",
+        away_team_id="NewTeamB",
+        home_name="NewTeamA",
+        away_name="NewTeamB",
+        status=GameStatus.SCHEDULED,
+    )
+    assert split_model.baseline(cold_game, view, Period.FULL_GAME) == flat_model.baseline(
+        cold_game, view, Period.FULL_GAME
+    )
+
 
 

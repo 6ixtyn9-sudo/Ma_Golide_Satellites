@@ -59,6 +59,7 @@ from ingestion.models import (
 )
 
 from .accas import (
+    EDGE_FLAG_THRESHOLD,
     MAX_TICKET_LEG_DECIMAL,
     MIN_TICKET_LEG_DECIMAL,
     RANKING_METRIC_BLEND,
@@ -3274,6 +3275,44 @@ def _grade_receipt(receipt: Dict[str, Any], games: Dict[str, Game]) -> Dict[str,
     return graded
 
 
+def _leg_book_implied_probability(leg: Dict[str, Any]) -> Optional[float]:
+    """Return devigged book implied probability for a ticket leg, or 1/price."""
+    book = leg.get("book")
+    raw_price = leg.get("selected_decimal_price")
+    if raw_price is None and isinstance(book, dict):
+        raw_price = book.get("selected_decimal_price")
+    if (
+        raw_price is None
+        or isinstance(raw_price, bool)
+        or not isinstance(raw_price, (int, float))
+        or not math.isfinite(float(raw_price))
+        or float(raw_price) <= 1.0
+    ):
+        return None
+    selected_inv = 1.0 / float(raw_price)
+    if isinstance(book, dict):
+        side_prices = book.get("prices") if isinstance(book.get("prices"), dict) else book.get("side_prices")
+        if isinstance(side_prices, dict):
+            valid_invs = []
+            for candidate in side_prices.values():
+                if (
+                    candidate is None
+                    or isinstance(candidate, bool)
+                    or not isinstance(candidate, (int, float))
+                    or not math.isfinite(float(candidate))
+                    or float(candidate) <= 1.0
+                ):
+                    continue
+                valid_invs.append(1.0 / float(candidate))
+            if len(valid_invs) >= 2:
+                total_inv = sum(valid_invs)
+                if total_inv > 0.0:
+                    devigged = selected_inv / total_inv
+                    if 0.0 < devigged < 1.0:
+                        return devigged
+    return selected_inv
+
+
 def _performance(receipts: List[Dict[str, Any]], games: Dict[str, Game]) -> Dict[str, Any]:
     history = [_grade_receipt(receipt, games) for receipt in receipts]
     positions = [
@@ -3295,6 +3334,8 @@ def _performance(receipts: List[Dict[str, Any]], games: Dict[str, Game]) -> Dict
     pushes = sum(position["grade_status"] == "push" for position in settled)
     unresolved_legs = sum(position["unresolved_legs"] for position in positions)
     brier = []
+    paired_model_brier = []
+    paired_book_brier = []
     seen_legs = set()
     for receipt in history:
         for _, position in _receipt_positions(receipt):
@@ -3312,7 +3353,13 @@ def _performance(receipts: List[Dict[str, Any]], games: Dict[str, Game]) -> Dict
                 probability = leg.get("calibrated_probability")
                 if probability is None:
                     probability = leg["raw_probability"]
-                brier.append((probability - float(leg["outcome"] == "win")) ** 2)
+                actual = float(leg["outcome"] == "win")
+                model_sq = (probability - actual) ** 2
+                brier.append(model_sq)
+                book_prob = _leg_book_implied_probability(leg)
+                if book_prob is not None:
+                    paired_model_brier.append(model_sq)
+                    paired_book_brier.append((book_prob - actual) ** 2)
     days = []
     equity = BASE_PAPER_UNITS
     for receipt in sorted(history, key=lambda row: row["date"]):
@@ -3396,6 +3443,14 @@ def _performance(receipts: List[Dict[str, Any]], games: Dict[str, Game]) -> Dict
         "profit_units": profit,
         "roi": profit / staked if staked else None,
         "selected_leg_brier_score": sum(brier) / len(brier) if brier else None,
+        "selected_leg_book_brier_score": (
+            sum(paired_book_brier) / len(paired_book_brier) if paired_book_brier else None
+        ),
+        "selected_leg_brier_delta": (
+            (sum(paired_model_brier) - sum(paired_book_brier)) / len(paired_book_brier)
+            if paired_book_brier
+            else None
+        ),
         "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
         "drawdown_basis": "not_a_settlement_time_equity_curve",
         "history": days,
@@ -4899,7 +4954,18 @@ def _render_ticket_card(
             leg_edge_flag = bool(leg.get("edge_implausible")) or bool(
                 isinstance(details, dict) and details.get("edge_implausible")
             )
-            edge_badge = " · [EDGE>15% AUDIT]" if leg_edge_flag else ""
+            policy_edge_flag = (receipt.get("selection_policy") or {}).get(
+                "edge_flag_threshold"
+            )
+            edge_flag_pct = round(
+                float(
+                    policy_edge_flag
+                    if policy_edge_flag is not None
+                    else EDGE_FLAG_THRESHOLD
+                )
+                * 100
+            )
+            edge_badge = f" · [EDGE>{edge_flag_pct}% AUDIT]" if leg_edge_flag else ""
             lines.extend(
                 [
                     f"   {leg['home']} vs {leg['away']} · "
@@ -5479,9 +5545,17 @@ def _render_performance(report: Dict[str, Any], timezone_name: str) -> str:
             f"{report.get('awaiting_game_legs_open', report['awaiting_game_legs'])} "
             f"awaiting legs in open tickets · "
             f"{report['result_unresolvable_legs']} result unresolvable",
-            f"LEGS     Brier {report['selected_leg_brier_score']:.4f}"
-            if report["selected_leg_brier_score"] is not None
-            else "LEGS     Brier n/a",
+            (
+                f"LEGS     Brier {report['selected_leg_brier_score']:.4f} "
+                f"vs book {report['selected_leg_book_brier_score']:.4f} "
+                f"({report['selected_leg_brier_delta']:+.4f})"
+                if report.get("selected_leg_brier_score") is not None
+                and report.get("selected_leg_book_brier_score") is not None
+                and report.get("selected_leg_brier_delta") is not None
+                else f"LEGS     Brier {report['selected_leg_brier_score']:.4f}"
+                if report["selected_leg_brier_score"] is not None
+                else "LEGS     Brier n/a"
+            ),
             "",
             f"BET-DAYS, oldest first ({len(report['history'])})",
         ]
