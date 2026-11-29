@@ -60,11 +60,12 @@ DECISION_LEAD_MINUTES = 120
 LEGACY_DECISION_LEAD_MINUTES = (60,)
 # Keep these publication times aligned with forecasting.operator. Most leagues
 # publish at midday Johannesburg time; NCAA women's basketball publishes at
-# 16:00 SAST (09:00 AM ET) because US bookmakers open NCAA_W lines after 14:00
-# SAST. Earlier fixtures always use the tip-minus-120-minute safety cutoff.
+# 21:00 SAST (14:00 ET) because US bookmakers routinely open NCAA_W spreads and
+# totals late morning to early afternoon ET. Earlier fixtures always use the
+# tip-minus-120-minute safety cutoff.
 TICKET_PUBLICATION_TIMEZONE = "Africa/Johannesburg"
 TICKET_PUBLICATION_LOCAL_TIME = time(hour=12)
-NCAA_W_TICKET_PUBLICATION_LOCAL_TIME = time(hour=16)
+NCAA_W_TICKET_PUBLICATION_LOCAL_TIME = time(hour=21)
 HTTP_TIMEOUT_SECONDS = 15
 MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 COVERAGE_GAP_MARKER_SCHEMA = "magolide.coverage_gap_marker"
