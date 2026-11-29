@@ -7,7 +7,7 @@ import hashlib
 import heapq
 import math
 from datetime import timedelta
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from ingestion.identity import parse_utc
 
@@ -40,18 +40,19 @@ MAX_TICKET_LEG_DECIMAL = float(BET_CONFIG_DEFAULTS["maxTicketLegOdds"])
 #: probabilities are close, which is what a bill of bets actually wants.
 TICKET_RANKING_PRICE_WEIGHT = float(BET_CONFIG_DEFAULTS["ticketRankingPriceWeight"])
 
-#: Unified paper-ticket construction defaults (Option 1 + Option A):
-#: - Variable 2–3 legs, limit 3, combined odds [3.30, 5.00] so any 1W-2L day
-#:   nets >= +0.30u (strictly green, avoiding the breakeven/red 1W trap).
+#: Unified paper-ticket construction defaults:
+#: - Variable 2–3 legs, limit 3, upper combined-odds ceiling 5.00 with no
+#:   forced minimum combined-odds floor (removing the 3.30 floor stops the
+#:   builder from stretching into overclaimed longshots just to clear a floor).
 #: - Exact Kelly log-growth ranking g*(p, O) with stake-normalization term.
-#: - Non-blocking audit flag at EV > 15% and hard sanity cap at EV > 40%.
+#: - Audit flag at EV > 10% and hard micro-shock cap at EV > 15%.
 PAPER_MIN_ACCA_LEGS = 2
 PAPER_MAX_ACCA_LEGS = 3
 PAPER_ACCA_LIMIT = 3
-PAPER_MIN_COMBINED_ODDS = 3.30
+PAPER_MIN_COMBINED_ODDS: Optional[float] = None
 PAPER_MAX_COMBINED_ODDS = 5.00
-EDGE_FLAG_THRESHOLD = 0.15
-MAX_CLAIMED_EDGE = 0.40
+EDGE_FLAG_THRESHOLD = 0.10
+MAX_CLAIMED_EDGE = 0.15
 RANKING_METRIC_BLEND = "probability_price_blend"
 RANKING_METRIC_KELLY = "kelly_log_growth"
 VALID_RANKING_METRICS = frozenset({RANKING_METRIC_BLEND, RANKING_METRIC_KELLY})
@@ -96,10 +97,10 @@ def _ticket_ranking_score(
 
     ``price_weight=0.0`` reproduces the old pure-probability ranking;
     ``price_weight=0.5`` is the log of ``p * price`` (expected value per unit);
-    ``price_weight=1.0`` chases price alone. The default sits at 0.35 because
-    the model's edge over the market is small, so a full EV ranking would mostly
-    rank noise, while ignoring price entirely produced tickets that could not
-    pay for their own risk.
+    ``price_weight=1.0`` chases price alone. The default sits at 0.15 (from
+    ``ticketRankingPriceWeight``) because the model's edge over the market is
+    small, so a full EV ranking would mostly rank noise, while ignoring price
+    entirely produced tickets that could not pay for their own risk.
 
     The score is additive across legs, which is what keeps the k-best
     enumeration in :func:`build_accas` valid.
@@ -432,6 +433,54 @@ def _same_historical_scope(forecast: Forecast) -> bool:
     return True
 
 
+def _implied_book_probability(forecast: Forecast) -> Optional[float]:
+    """Return devigged book probability when full side prices exist, else 1/price."""
+    try:
+        price = forecast.decimal_price
+    except (OverflowError, TypeError, ValueError):
+        return None
+    if (
+        price is None
+        or isinstance(price, bool)
+        or not isinstance(price, (int, float))
+        or not math.isfinite(float(price))
+        or float(price) <= 1.0
+    ):
+        return None
+    selected_inv = 1.0 / float(price)
+    book = forecast.book
+    side_prices = (
+        book.prices if book is not None and isinstance(getattr(book, "prices", None), dict) else None
+    )
+    if side_prices:
+        valid_invs = []
+        for raw_price in side_prices.values():
+            if (
+                raw_price is None
+                or isinstance(raw_price, bool)
+                or not isinstance(raw_price, (int, float))
+                or not math.isfinite(float(raw_price))
+                or float(raw_price) <= 1.0
+            ):
+                continue
+            valid_invs.append(1.0 / float(raw_price))
+        if len(valid_invs) >= 2:
+            total_inv = sum(valid_invs)
+            if total_inv > 0.0:
+                devigged = selected_inv / total_inv
+                if 0.0 < devigged < 1.0:
+                    return devigged
+    return selected_inv
+
+
+def _is_away_back_to_back_selection(forecast: Forecast) -> bool:
+    """True when selecting the away side while the away team is on a back-to-back."""
+    if forecast.selection != "away" or forecast.market not in {"moneyline", "spread"}:
+        return False
+    evidence = forecast.venue_rest_evidence
+    return isinstance(evidence, dict) and evidence.get("away_back_to_back") is True
+
+
 def filter_paper_candidate_picks(
     forecasts: Iterable[Forecast],
     historical_forecasts: Iterable[Forecast] = (),
@@ -447,6 +496,9 @@ def filter_paper_candidate_picks(
     require_named_book_quote: bool = False,
     require_calibrated_segment: bool = False,
     maximum_segment_brier_score: float | None = None,
+    require_model_beats_book_brier: bool = False,
+    min_book_brier_samples: int = 30,
+    exclude_away_back_to_back: bool = False,
     max_claimed_edge: float | None = None,
     edge_flag_threshold: float | None = None,
     admit_cold_start_bands: bool = True,
@@ -515,6 +567,16 @@ def filter_paper_candidate_picks(
         raise ValueError("require_named_book_quote must be a boolean")
     if not isinstance(require_calibrated_segment, bool):
         raise ValueError("require_calibrated_segment must be a boolean")
+    if not isinstance(require_model_beats_book_brier, bool):
+        raise ValueError("require_model_beats_book_brier must be a boolean")
+    if (
+        isinstance(min_book_brier_samples, bool)
+        or not isinstance(min_book_brier_samples, int)
+        or min_book_brier_samples < 1
+    ):
+        raise ValueError("min_book_brier_samples must be a positive integer")
+    if not isinstance(exclude_away_back_to_back, bool):
+        raise ValueError("exclude_away_back_to_back must be a boolean")
     if maximum_segment_brier_score is not None and (
         isinstance(maximum_segment_brier_score, bool)
         or not isinstance(maximum_segment_brier_score, (int, float))
@@ -606,10 +668,20 @@ def filter_paper_candidate_picks(
         ]
         excluded_implausible_edge = len(candidates) - len(plausible_only)
         candidates = plausible_only
+    excluded_away_back_to_back = 0
+    if exclude_away_back_to_back:
+        rest_eligible = [
+            row for row in candidates if not _is_away_back_to_back_selection(row)
+        ]
+        excluded_away_back_to_back = len(candidates) - len(rest_eligible)
+        candidates = rest_eligible
 
     valid_history: List[Forecast] = []
     segment_brier_sums: Dict[Tuple[str, str, str, str], float] = {}
     segment_brier_counts: Dict[Tuple[str, str, str, str], int] = {}
+    paired_by_segment_wager: Dict[
+        Tuple[str, str, str, str, str, str], Tuple[float, float, float]
+    ] = {}
     for forecast in historical_forecasts:
         outcome = forecast.outcome
         probability = forecast.calibrated_probability
@@ -653,12 +725,61 @@ def filter_paper_candidate_picks(
                 float(probability) - y
             ) ** 2
             segment_brier_counts[seg_key] = segment_brier_counts.get(seg_key, 0) + 1
+            book_prob = _implied_book_probability(forecast)
+            if book_prob is not None:
+                # Deduplicate alternate lines per (segment, game, selection) so
+                # paired Model-vs-Book Brier counts each game-side once per surface.
+                seg_wager_key = (*seg_key, forecast.game_id, forecast.selection)
+                if seg_wager_key not in paired_by_segment_wager or (
+                    forecast.book is not None and forecast.book.main_line is True
+                ):
+                    paired_by_segment_wager[seg_wager_key] = (
+                        (float(probability) - y) ** 2,
+                        (book_prob - y) ** 2,
+                        1.0,
+                    )
 
     empirical_segment_brier: Dict[Tuple[str, str, str, str], float] = {
         seg_key: segment_brier_sums[seg_key] / count
         for seg_key, count in segment_brier_counts.items()
         if count >= 5
     }
+    paired_segment_sums: Dict[Tuple[str, str, str, str], List[float]] = {}
+    for seg_wager_key, (mod_sq, book_sq, one) in paired_by_segment_wager.items():
+        seg_key = seg_wager_key[:4]
+        acc = paired_segment_sums.setdefault(seg_key, [0.0, 0.0, 0.0])
+        acc[0] += mod_sq
+        acc[1] += book_sq
+        acc[2] += one
+    segment_book_brier: Dict[Tuple[str, str, str, str], Dict[str, Any]] = {}
+    for seg_key, (mod_sum, book_sum, n_f) in paired_segment_sums.items():
+        n = int(n_f)
+        if n <= 0:
+            continue
+        mod_b = mod_sum / n
+        book_b = book_sum / n
+        segment_book_brier[seg_key] = {
+            "n": n,
+            "model_brier": round(mod_b, 6),
+            "book_brier": round(book_b, 6),
+            "brier_delta": round(mod_b - book_b, 6),
+            "beats_book": mod_b < book_b,
+        }
+    excluded_worse_than_book_brier = 0
+    if require_model_beats_book_brier:
+        book_beating_candidates = []
+        for row in candidates:
+            seg_key = (row.league, row.market, row.period, row.source)
+            comparison = segment_book_brier.get(seg_key)
+            if (
+                comparison is not None
+                and comparison["n"] >= min_book_brier_samples
+                and not comparison["beats_book"]
+            ):
+                excluded_worse_than_book_brier += 1
+                continue
+            book_beating_candidates.append(row)
+        candidates = book_beating_candidates
 
     historical_by_wager: Dict[Tuple[str, str, str, str, str], Forecast] = {}
     for forecast in valid_history:
@@ -863,6 +984,15 @@ def filter_paper_candidate_picks(
             else None
         ),
         "excluded_segment_brier_count": excluded_segment_brier,
+        "require_model_beats_book_brier": require_model_beats_book_brier,
+        "min_book_brier_samples": min_book_brier_samples,
+        "excluded_worse_than_book_brier_count": excluded_worse_than_book_brier,
+        "segment_book_brier": {
+            f"{lg}:{mkt}:{per}:{src}": stats
+            for (lg, mkt, per, src), stats in sorted(segment_book_brier.items())
+        },
+        "exclude_away_back_to_back": exclude_away_back_to_back,
+        "excluded_away_back_to_back_count": excluded_away_back_to_back,
         "max_claimed_edge": (
             float(max_claimed_edge) if max_claimed_edge is not None else None
         ),
@@ -910,6 +1040,10 @@ def filter_paper_candidate_picks(
             if not candidate_pool
             else "no_point_in_time_priced_candidates"
             if not scoped_candidates
+            else "no_book_beating_segment_candidates"
+            if not candidates and excluded_worse_than_book_brier > 0
+            else "no_rest_eligible_candidates"
+            if not candidates and excluded_away_back_to_back > 0
             else "no_plausible_edge_candidates"
             if not candidates and excluded_implausible_edge > 0
             else "no_positive_expected_value_candidates"

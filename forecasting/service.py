@@ -1113,6 +1113,9 @@ class MarketForecastService:
                 "require_named_book_quote": True,
                 "require_calibrated_segment": league_has_calibrated_candidates,
                 "maximum_segment_brier_score": 0.25,
+                "require_model_beats_book_brier": True,
+                "min_book_brier_samples": 30,
+                "exclude_away_back_to_back": True,
                 "max_claimed_edge": effective_max_claimed_edge,
                 "edge_flag_threshold": effective_edge_flag_threshold,
             }
@@ -1489,11 +1492,20 @@ class MarketForecastService:
                             paper_lane_options.get("require_calibrated_segment")
                         ),
                         "maximum_segment_brier_score": 0.25,
+                        "requires_model_beats_book_brier": True,
+                        "min_book_brier_samples": 30,
+                        "excludes_away_back_to_back": True,
                         "excluded_uncalibrated_segment_candidates": int(
                             paper_pick_filter.get("excluded_uncalibrated_segment_count") or 0
                         ),
                         "excluded_segment_brier_candidates": int(
                             paper_pick_filter.get("excluded_segment_brier_count") or 0
+                        ),
+                        "excluded_worse_than_book_brier_candidates": int(
+                            paper_pick_filter.get("excluded_worse_than_book_brier_count") or 0
+                        ),
+                        "excluded_away_back_to_back_candidates": int(
+                            paper_pick_filter.get("excluded_away_back_to_back_count") or 0
                         ),
                         "requires_positive_calibrated_expected_value": True,
                         "max_claimed_edge": effective_max_claimed_edge,

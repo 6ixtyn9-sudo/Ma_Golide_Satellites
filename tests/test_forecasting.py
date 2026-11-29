@@ -2192,12 +2192,15 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
     assert nba_lane["requires_positive_calibrated_expected_value"] is True
     assert nba_lane["forbids_conflicting_game_sides_across_accas"] is True
     assert nba_lane["forbids_alt_line_reuse_across_accas"] is True
-    assert nba_lane["max_claimed_edge"] == 0.40
-    assert nba_lane["edge_flag_threshold"] == 0.15
+    assert nba_lane["requires_model_beats_book_brier"] is True
+    assert nba_lane["min_book_brier_samples"] == 30
+    assert nba_lane["excludes_away_back_to_back"] is True
+    assert nba_lane["max_claimed_edge"] == 0.15
+    assert nba_lane["edge_flag_threshold"] == 0.10
     assert nba_report["accas"]["paper_ticket_policy"]["ranking_metric"] == "kelly_log_growth"
     assert nba_report["accas"]["paper_ticket_policy"]["min_legs"] == 2
     assert nba_report["accas"]["paper_ticket_policy"]["max_legs"] == 3
-    assert nba_report["accas"]["paper_ticket_policy"]["min_combined_odds"] == 3.30
+    assert nba_report["accas"]["paper_ticket_policy"]["min_combined_odds"] is None
     assert nba_report["accas"]["paper_ticket_policy"]["max_combined_odds"] == 5.00
 
     for league, policy_slug, lane_name in (
@@ -2212,18 +2215,21 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
         lane = report["accas"]["paper_lane"]
         assert lane["name"] == lane_name
         assert lane["maximum_segment_brier_score"] == 0.25
+        assert lane["requires_model_beats_book_brier"] is True
+        assert lane["min_book_brier_samples"] == 30
+        assert lane["excludes_away_back_to_back"] is True
         assert lane["minimum_prior_settled_picks_in_matching_roi_band"] == 5
         assert lane["requires_positive_calibrated_expected_value"] is True
         assert lane["forbids_conflicting_game_sides_across_accas"] is True
         assert lane["forbids_alt_line_reuse_across_accas"] is True
-        assert lane["max_claimed_edge"] == 0.40
-        assert lane["edge_flag_threshold"] == 0.15
+        assert lane["max_claimed_edge"] == 0.15
+        assert lane["edge_flag_threshold"] == 0.10
         assert (
             report["accas"]["paper_ticket_leg_reuse_policy"]
             == "no_reused_wager_selections_or_opposing_game_sides"
         )
         assert report["accas"]["paper_ticket_policy"]["ranking_metric"] == "kelly_log_growth"
-        assert report["accas"]["paper_ticket_policy"]["min_combined_odds"] == 3.30
+        assert report["accas"]["paper_ticket_policy"]["min_combined_odds"] is None
         assert report["accas"]["paper_ticket_policy"]["max_combined_odds"] == 5.00
 
     standard_report = MarketForecastService(populated_store(), League.EUROCUP).build_report(
@@ -2608,6 +2614,166 @@ def test_kelly_segment_tree_matches_brute_force_on_multimarket_boards():
                 got_d[0]["ranking_score"],
                 got_d[0]["estimated_joint_win_probability"],
             ) == brute[0]
+
+
+def test_book_relative_brier_gate_blocks_worse_than_book_segments_and_deduplicates_alts():
+    """Segments with >= min_book_brier_samples settled picks whose model Brier
+    is worse than or equal to devigged book Brier are blocked even when their
+    absolute Brier is < 0.25, while book-beating and cold segments pass."""
+    as_of = "2026-11-28T19:30:00Z"
+
+    # Candidate from noisy segment (team_history_empirical) vs sharper segment (provider:espn).
+    cand_bad = _roi_forecast(
+        "g-live-1", 0.56, 1.91, None, source="team_history_empirical", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    cand_bad.eligibility = {"acca_eligible": True, "reasons": []}
+    cand_bad.calibration = {"status": "calibrated", "n": 40, "sufficient_for_accas": True, "brier_score": 0.21}
+
+    cand_good = _roi_forecast(
+        "g-live-2", 0.56, 1.91, None, source="provider:espn", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    cand_good.eligibility = {"acca_eligible": True, "reasons": []}
+    cand_good.calibration = {"status": "calibrated", "n": 40, "sufficient_for_accas": True, "brier_score": 0.18}
+
+    history = []
+    # 30 settled games: outcomes win 18/30 (60%).
+    # Book offers ~1.67 (implied ~0.60, Brier ~0.2400).
+    # team_history_empirical predicts extreme 0.85 on wins AND 0.85 on losses -> Brier 0.3025 > book!
+    # provider:espn predicts sharp 0.72 on wins, 0.38 on losses -> Brier 0.1052 < book!
+    for idx in range(30):
+        outcome = "win" if idx < 18 else "loss"
+        sched = f"2026-11-{(idx % 20) + 1:02d}T20:00:00Z"
+        bad_row = _roi_forecast(
+            f"g-hist-{idx}",
+            0.85,
+            1.67,
+            outcome,
+            source="team_history_empirical",
+            scheduled_utc=sched,
+        )
+        good_row = _roi_forecast(
+            f"g-hist-{idx}",
+            0.72 if outcome == "win" else 0.38,
+            1.67,
+            outcome,
+            source="provider:espn",
+            scheduled_utc=sched,
+        )
+        # Also attach a positive ROI band row so both segments would otherwise pass ROI gating.
+        history.extend([bad_row, good_row])
+
+    # Add 5 extra wins in the exact 0.50-0.60 / 1.80-2.00 candidate band for BOTH sources
+    # on distinct games (still leaves team_history_empirical worse than book overall!).
+    # Also attach 2 alternate lines on g-band-bad-0 to confirm alternate-line dedup in paired Brier.
+    for idx in range(5):
+        sched = f"2026-11-{20 + (idx % 5):02d}T20:00:00Z"
+        history.append(
+            _roi_forecast(
+                f"g-band-bad-{idx}", 0.56, 1.91, "win", source="team_history_empirical", scheduled_utc=sched
+            )
+        )
+        history.append(
+            _roi_forecast(
+                f"g-band-good-{idx}", 0.56, 1.91, "win", source="provider:espn", scheduled_utc=sched
+            )
+        )
+    for alt_idx in range(2):
+        alt_row = _roi_forecast(
+            "g-band-bad-0", 0.56, 1.91, "win", source="team_history_empirical", scheduled_utc="2026-11-20T20:00:00Z"
+        )
+        assert alt_row.book is not None
+        alt_row.book = replace(alt_row.book, main_line=False)
+        history.append(alt_row)
+
+    qualifying, summary = filter_paper_candidate_picks(
+        [cand_bad, cand_good],
+        history,
+        as_of_utc=as_of,
+        minimum_historical_picks_for_band=1,
+        require_positive_expected_value=True,
+        require_model_beats_book_brier=True,
+        min_book_brier_samples=30,
+    )
+    assert [row.game_id for row in qualifying] == ["g-live-2"]
+    assert summary["excluded_worse_than_book_brier_count"] == 1
+    assert summary["segment_book_brier"]["NBA:moneyline:full_game:team_history_empirical"]["n"] == 35
+    assert summary["segment_book_brier"]["NBA:moneyline:full_game:team_history_empirical"]["beats_book"] is False
+    assert summary["segment_book_brier"]["NBA:moneyline:full_game:provider:espn"]["n"] == 35
+    assert summary["segment_book_brier"]["NBA:moneyline:full_game:provider:espn"]["beats_book"] is True
+
+    # If min_book_brier_samples is raised above the segment's sample size (e.g. 50),
+    # the cold-start exemption avoids blocking before enough evidence accrues.
+    qualifying_cold, summary_cold = filter_paper_candidate_picks(
+        [cand_bad],
+        history,
+        as_of_utc=as_of,
+        minimum_historical_picks_for_band=1,
+        require_positive_expected_value=True,
+        require_model_beats_book_brier=True,
+        min_book_brier_samples=50,
+    )
+    assert [row.game_id for row in qualifying_cold] == ["g-live-1"]
+    assert summary_cold["excluded_worse_than_book_brier_count"] == 0
+
+    # When all candidates are blocked by worse-than-book Brier, status reports it clearly.
+    qualifying_none, summary_none = filter_paper_candidate_picks(
+        [cand_bad],
+        history,
+        as_of_utc=as_of,
+        minimum_historical_picks_for_band=1,
+        require_positive_expected_value=True,
+        require_model_beats_book_brier=True,
+        min_book_brier_samples=30,
+    )
+    assert qualifying_none == []
+    assert summary_none["status"] == "no_book_beating_segment_candidates"
+
+
+def test_away_back_to_back_veto_and_micro_shock_edge_cap():
+    """exclude_away_back_to_back vetoes away side markets (ML/spread) when
+    away_back_to_back=True while sparing home picks, totals, and rested away
+    picks; MAX_CLAIMED_EDGE=0.15 hard-caps >15% EV while EDGE_FLAG_THRESHOLD=0.10
+    flags 10-15% EV legs."""
+    from forecasting.accas import EDGE_FLAG_THRESHOLD, MAX_CLAIMED_EDGE
+
+    assert MAX_CLAIMED_EDGE == 0.15
+    assert EDGE_FLAG_THRESHOLD == 0.10
+
+    as_of = "2026-11-28T19:30:00Z"
+    away_b2b = _roi_forecast("g-b2b-away", 0.56, 1.91, None, selection="away", scheduled_utc="2026-11-28T20:00:00Z")
+    away_b2b.venue_rest_evidence = {"away_back_to_back": True, "home_back_to_back": False}
+
+    home_same_game = _roi_forecast("g-b2b-home", 0.56, 1.91, None, selection="home", scheduled_utc="2026-11-28T20:00:00Z")
+    home_same_game.venue_rest_evidence = {"away_back_to_back": True, "home_back_to_back": False}
+
+    total_same_game = _roi_forecast(
+        "g-b2b-tot", 0.56, 1.91, None, market="total", selection="under", line=220.5, scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    total_same_game.venue_rest_evidence = {"away_back_to_back": True, "home_back_to_back": False}
+
+    rested_away = _roi_forecast("g-rested-away", 0.56, 1.91, None, selection="away", scheduled_utc="2026-11-28T20:00:00Z")
+    rested_away.venue_rest_evidence = {"away_back_to_back": False, "home_back_to_back": False}
+
+    shock_home = _roi_forecast("g-shock", 0.65, 1.91, None, selection="home", scheduled_utc="2026-11-28T20:00:00Z")  # +24.15% EV > 15%
+    flagged_home = _roi_forecast("g-flag", 0.59, 1.91, None, selection="home", scheduled_utc="2026-11-28T20:00:00Z")  # +12.69% EV in (10%, 15%]
+
+    qualifying, summary = filter_paper_candidate_picks(
+        [away_b2b, home_same_game, total_same_game, rested_away, shock_home, flagged_home],
+        [],
+        as_of_utc=as_of,
+        require_positive_expected_value=True,
+        max_claimed_edge=MAX_CLAIMED_EDGE,
+        edge_flag_threshold=EDGE_FLAG_THRESHOLD,
+        exclude_away_back_to_back=True,
+        admit_cold_start_bands=True,
+    )
+    ids = {row.game_id for row in qualifying}
+    assert ids == {"g-b2b-home", "g-b2b-tot", "g-rested-away", "g-flag"}
+    assert summary["excluded_away_back_to_back_count"] == 1
+    assert summary["excluded_implausible_edge_count"] == 1
+    assert summary["candidate_band_details"][flagged_home.forecast_id]["edge_implausible"] is True
+    assert summary["candidate_band_details"][home_same_game.forecast_id]["edge_implausible"] is False
+
 
 
 
