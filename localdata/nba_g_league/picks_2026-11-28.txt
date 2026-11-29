@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-11-28
 ========================================================================
-Generated at: 2026-11-29 04:46 SAST
+Generated at: 2026-11-29 05:46 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -20,6 +20,18 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
   (none)
 
 WATCHLIST — NO MATCHED ODDS
+========================================================================
+  (none)
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  (none)
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
   [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
       MONEYLINE H1 -> AWAY · p=52.7% (raw 52.7%) @n/a no matched book
@@ -43,33 +55,6 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:46:50Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
-
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  (none)
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [team_history_empirical/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
-      MONEYLINE H1 -> AWAY · p=52.7% (raw 52.7%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:36Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
-  [provider:history_model/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
-      MONEYLINE full_game -> AWAY · p=52.0% (raw 51.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:36Z
-      calibration=provisional n=15 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=36.6% (raw 36.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:36Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -123,6 +108,17 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=provisional n=14 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=23.0h (b2b=true) · away_rest=23.0h (b2b=true) · diff=+0.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
+      MONEYLINE H1 -> AWAY · p=52.7% (raw 52.7%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
+  [provider:history_model/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
+      MONEYLINE full_game -> AWAY · p=52.0% (raw 51.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
+      calibration=provisional n=15 · reasons=no_exact_bookmaker_market · prediction=history_model
+      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Grand Rapids Gold vs Noblesville Boom · KO 2026-11-29 02:00 SAST
       MONEYLINE full_game -> AWAY · p=51.8% (raw 52.2%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:46:47Z
@@ -144,6 +140,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T17:46:43Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.0h (b2b=false) · away_rest=210.0h (b2b=false) · diff=-120.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
+      HIGHEST QUARTER full_game -> Q4 · p=36.6% (raw 36.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Noblesville Boom · KO 2026-11-29 02:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=35.9% (raw 35.9%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:46:47Z
@@ -170,9 +171,9 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=23.0h (b2b=true) · away_rest=23.0h (b2b=true) · diff=+0.0h · any_b2b=true
 
-Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=4 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=18
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=4 SETTLED=21
 Logical picks shown: 25 · superseded observations: 0 · book/model rows collapsed: 9
 Total archived pick evidence rows: 34
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.

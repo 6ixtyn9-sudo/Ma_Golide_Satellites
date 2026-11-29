@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_M 2026-11-28
 ========================================================================
-Generated at: 2026-11-29 04:48 SAST
+Generated at: 2026-11-29 05:48 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -9,11 +9,46 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
+  (none)
+
+CAUTION PICKS
+========================================================================
+  (none)
+
+PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
+========================================================================
+  (none)
+
+WATCHLIST — NO MATCHED ODDS
+========================================================================
+  (none)
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  (none)
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
   [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
       SPREAD full_game +4.5 -> AWAY · p=74.7% (raw 77.0%) @1.901 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
       calibration=calibrated n=401 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      MONEYLINE full_game -> HOME · p=70.1% (raw 76.0%) @1.741 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=733 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      MONEYLINE H1 -> HOME · p=64.8% (raw 72.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
   [provider:espn/team_history_empirical] Louisville Cardinals vs Creighton Bluejays · KO 2026-11-29 05:30 SAST
       MONEYLINE full_game -> HOME · p=53.1% (raw 57.1%) @1.488 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
@@ -40,45 +75,6 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=401 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
       PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=308 · recency ROI +5.1% / adjusted +5.0%
-
-CAUTION PICKS
-========================================================================
-  (none)
-
-PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
-========================================================================
-  (none)
-
-WATCHLIST — NO MATCHED ODDS
-========================================================================
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      MONEYLINE H1 -> HOME · p=64.8% (raw 72.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      MONEYLINE H1 -> AWAY · p=45.9% (raw 53.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=725 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      MONEYLINE H1 -> HOME · p=45.1% (raw 52.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=701 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      MONEYLINE full_game -> HOME · p=70.1% (raw 76.0%) @1.741 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=733 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
       TOTAL full_game 153.5 -> OVER · p=49.8% (raw 54.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
@@ -115,80 +111,16 @@ SKIPPED — INELIGIBLE
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
       calibration=calibrated n=389 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> HOME · p=77.8% (raw 83.0%) @1.010 Stake.com
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=714 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: Stake.com · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      SPREAD full_game +30.5 -> AWAY · p=67.5% (raw 69.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=382 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-      ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=57 · recency ROI -11.5% / adjusted -10.5%
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      MONEYLINE H1 -> HOME · p=63.9% (raw 71.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=715 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      SPREAD full_game +29.5 -> AWAY · p=61.5% (raw 63.0%) @1.917 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=382 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-      ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=57 · recency ROI -11.5% / adjusted -10.5%
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      SPREAD full_game +7.5 -> AWAY · p=58.5% (raw 60.0%) @1.926 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=382 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=292 · recency ROI +5.8% / adjusted +5.7%
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      SPREAD full_game +6.5 -> AWAY · p=53.5% (raw 55.0%) @1.885 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=382 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=292 · recency ROI +5.8% / adjusted +5.7%
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      TOTAL full_game 148.5 -> OVER · p=51.4% (raw 56.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=380 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      MONEYLINE H1 -> HOME · p=49.9% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=715 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      TOTAL full_game 143.5 -> UNDER · p=48.4% (raw 53.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> HOME · p=47.8% (raw 53.0%) @1.360 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=714 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      TOTAL full_game 149.5 -> UNDER · p=46.8% (raw 51.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=367 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> AWAY · p=46.4% (raw 51.0%) @3.250 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=689 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
-      TOTAL full_game 149.5 -> OVER · p=46.4% (raw 51.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:49:02Z
-      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      MONEYLINE H1 -> AWAY · p=45.9% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=725 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      MONEYLINE H1 -> HOME · p=45.1% (raw 52.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=701 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -417,6 +349,12 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=693 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=23.3h (b2b=true) · away_rest=26.5h (b2b=false) · diff=-3.2h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> HOME · p=77.8% (raw 83.0%) @1.010 Stake.com
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=714 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: Stake.com · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Sam Houston Bearkats vs Paul Quinn Tigers · KO 2026-11-28 22:30 SAST
       MONEYLINE full_game -> HOME · p=76.5% (raw 81.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
@@ -702,6 +640,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T15:54:29Z
       calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=89.0h (b2b=false) · away_rest=89.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      SPREAD full_game +30.5 -> AWAY · p=67.5% (raw 69.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=382 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+      ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=57 · recency ROI -11.5% / adjusted -10.5%
   [team_history_empirical/team_history_empirical] Cornell Big Red vs St. Lawrence Saints · KO 2026-11-29 02:00 SAST
       MONEYLINE full_game -> HOME · p=67.1% (raw 72.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
@@ -809,6 +753,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
       calibration=calibrated n=681 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=27.0h (b2b=false) · diff=-3.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      MONEYLINE H1 -> HOME · p=63.9% (raw 71.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=715 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Gardner-Webb Runnin' Bulldogs vs North Carolina Central Eagles · KO 2026-11-28 20:00 SAST
       MONEYLINE H1 -> HOME · p=63.8% (raw 71.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
@@ -899,6 +848,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
       calibration=calibrated n=353 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=65.5h (b2b=false) · away_rest=18.5h (b2b=true) · diff=+47.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      SPREAD full_game +29.5 -> AWAY · p=61.5% (raw 63.0%) @1.917 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=382 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+      ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=57 · recency ROI -11.5% / adjusted -10.5%
   [team_history_empirical/team_history_empirical] Harvard Crimson vs Fordham Rams · KO 2026-11-28 21:00 SAST
       SPREAD full_game +2.5 -> HOME · p=61.4% (raw 65.0%) @2.000 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T17:49:13Z
@@ -1099,6 +1054,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
       calibration=calibrated n=353 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=65.5h (b2b=false) · away_rest=18.5h (b2b=true) · diff=+47.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      SPREAD full_game +7.5 -> AWAY · p=58.5% (raw 60.0%) @1.926 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=382 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
+      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=292 · recency ROI +5.8% / adjusted +5.7%
   [provider:espn/team_history_empirical] South Dakota State Jackrabbits vs South Alabama Jaguars · KO 2026-11-29 01:00 SAST
       MONEYLINE full_game -> HOME · p=58.4% (raw 62.5%) @1.820 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:49:33Z
@@ -1541,6 +1502,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
       calibration=calibrated n=353 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=21.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=-3.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      SPREAD full_game +6.5 -> AWAY · p=53.5% (raw 55.0%) @1.885 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=382 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
+      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=292 · recency ROI +5.8% / adjusted +5.7%
   [team_history_empirical/team_history_empirical] Marshall Thundering Herd vs East Texas A&M Lions · KO 2026-11-28 21:00 SAST
       SPREAD full_game -7.5 -> HOME · p=53.4% (raw 57.0%) @1.952 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T17:49:13Z
@@ -1721,6 +1688,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
       calibration=calibrated n=344 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=68.0h (b2b=false) · diff=+54.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      TOTAL full_game 148.5 -> OVER · p=51.4% (raw 56.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=380 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
   [provider:espn/team_history_empirical] Air Force Falcons vs Brown Bears · KO 2026-11-28 22:00 SAST
       MONEYLINE full_game -> AWAY · p=51.4% (raw 55.4%) @2.300 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
@@ -1947,6 +1919,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T20:48:44Z
       calibration=calibrated n=357 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=144.5h (b2b=false) · diff=-29.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      MONEYLINE H1 -> HOME · p=49.9% (raw 57.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=715 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Army Black Knights vs Rider Broncs · KO 2026-11-29 02:00 SAST
       SPREAD full_game -9.5 -> HOME · p=49.9% (raw 52.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
@@ -2127,6 +2104,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T17:49:13Z
       calibration=calibrated n=344 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=90.5h (b2b=false) · diff=-20.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      TOTAL full_game 143.5 -> UNDER · p=48.4% (raw 53.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] South Dakota State Jackrabbits vs South Alabama Jaguars · KO 2026-11-29 01:00 SAST
       MONEYLINE full_game -> AWAY · p=48.3% (raw 53.0%) @2.020 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:49:33Z
@@ -2267,6 +2249,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:49:33Z
       calibration=calibrated n=351 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=-24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> HOME · p=47.8% (raw 53.0%) @1.360 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=714 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] American University Eagles vs UMass Lowell River Hawks · KO 2026-11-28 23:00 SAST
       TOTAL full_game 140.5 -> OVER · p=47.7% (raw 52.0%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -2392,6 +2380,21 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
       calibration=calibrated n=367 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=24.0h (b2b=true) · away_rest=168.0h (b2b=false) · diff=-144.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      TOTAL full_game 149.5 -> UNDER · p=46.8% (raw 51.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=367 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Minnesota Golden Gophers vs California Golden Bears · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> AWAY · p=46.4% (raw 51.0%) @3.250 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=689 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
+      TOTAL full_game 149.5 -> OVER · p=46.4% (raw 51.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
+      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] St. Thomas Tommies vs Princeton Tigers · KO 2026-11-28 19:00 SAST
       MONEYLINE H1 -> HOME · p=45.8% (raw 53.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T15:54:29Z
@@ -2443,9 +2446,9 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=664 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=79.0h (b2b=false) · diff=+40.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=6 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=3 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=8
-ROI-qualified individual paper singles: 1
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=13 SETTLED=427
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+ROI-qualified individual paper singles: 0
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=17 SETTLED=440
 Logical picks shown: 457 · superseded observations: 0 · book/model rows collapsed: 63
 Total archived pick evidence rows: 520
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
