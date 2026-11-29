@@ -1,0 +1,150 @@
+{
+  "awaiting_game_legs": 2,
+  "awaiting_game_legs_open": 2,
+  "base_paper_units": 100.0,
+  "drawdown_basis": "not_a_settlement_time_equity_curve",
+  "history": [
+    {
+      "awaiting_game_legs": 2,
+      "bank_units": 100.0,
+      "date": "2026-11-29",
+      "decision_id": "46302625010_ncaa_w_1_attempt_1",
+      "frozen_at": "2026-11-29T19:48:08Z",
+      "league": "NCAA_W",
+      "losses": 0,
+      "pending_accas": 0,
+      "pending_positions": 2,
+      "pending_singles": 2,
+      "pending_units": 2.0,
+      "positions": [
+        {
+          "awaiting_game_legs": 1,
+          "bookmakers": [
+            "DraftKings"
+          ],
+          "combined_decimal_odds": 1.9090909090909092,
+          "effective_decimal_odds": 1.9090909090909092,
+          "estimated_joint_win_probability": 0.541279,
+          "estimated_win_probability": 0.541279,
+          "grade_status": "pending",
+          "leg_count": 1,
+          "leg_outcomes": [
+            null
+          ],
+          "legs": [
+            {
+              "away": "Virginia Cavaliers",
+              "book": "DraftKings",
+              "book_provider": "espn",
+              "forecast_id": "a2c9b5a0e0dd9cb0c42d",
+              "game_id": "401918255",
+              "grade_status": "pending",
+              "home": "SMU Mustangs",
+              "line": 135.5,
+              "market": "total",
+              "period": "full_game",
+              "pick_id": "a2c9b5a0e0dd9cb0c42d",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2026-11-29T23:00:00Z",
+              "selected_decimal_price": 1.9090909090909092,
+              "selection": "under"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 1,
+          "push_legs": 0,
+          "ranking_status": "paper_only_roi_qualified_single",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "6781a7934ba545e1ae74",
+          "ticket_type": "single",
+          "unresolved_legs": 1
+        },
+        {
+          "awaiting_game_legs": 1,
+          "bookmakers": [
+            "DraftKings"
+          ],
+          "combined_decimal_odds": 1.9090909090909092,
+          "effective_decimal_odds": 1.9090909090909092,
+          "estimated_joint_win_probability": 0.92886,
+          "estimated_win_probability": 0.92886,
+          "grade_status": "pending",
+          "leg_count": 1,
+          "leg_outcomes": [
+            null
+          ],
+          "legs": [
+            {
+              "away": "Texas Longhorns",
+              "book": "DraftKings",
+              "book_provider": "espn",
+              "forecast_id": "01e09460cb0ec2d591d9",
+              "game_id": "401918846",
+              "grade_status": "pending",
+              "home": "Southeast Missouri State Redhawks",
+              "line": 53.5,
+              "market": "spread",
+              "period": "full_game",
+              "pick_id": "01e09460cb0ec2d591d9",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2026-11-29T20:00:00Z",
+              "selected_decimal_price": 1.9090909090909092,
+              "selection": "away"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 2,
+          "push_legs": 0,
+          "ranking_status": "paper_only_derived_spread_history_qualified",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "d605971b56bb4f6d72e8",
+          "ticket_type": "single",
+          "unresolved_legs": 1
+        }
+      ],
+      "profit_units": null,
+      "pushes": 0,
+      "receipt_path": "auto_tickets_2026-11-29_decision.json",
+      "result_unresolvable_legs": 0,
+      "returned_units": null,
+      "settled_accas": 0,
+      "settled_positions": 0,
+      "settled_singles": 0,
+      "staked_units": 0,
+      "unresolved_result_legs": 2,
+      "wins": 0
+    }
+  ],
+  "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
+  "hit_rate": null,
+  "league": "NCAA_W",
+  "losses": 0,
+  "paper_bank_units": 100.0,
+  "paper_committed_units": 2.0,
+  "paper_free_units": 98.0,
+  "paper_only": true,
+  "pending_accas": 0,
+  "pending_positions": 2,
+  "pending_singles": 2,
+  "profit_units": 0,
+  "pushes": 0,
+  "result_unresolvable_legs": 0,
+  "roi": null,
+  "schema_version": "magolide.operator",
+  "selected_leg_book_brier_score": null,
+  "selected_leg_brier_delta": null,
+  "selected_leg_brier_score": null,
+  "settled_accas": 0,
+  "settled_positions": 0,
+  "settled_singles": 0,
+  "settled_stake_units": 0,
+  "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
+  "unresolved_result_legs": 2,
+  "wins": 0
+}
