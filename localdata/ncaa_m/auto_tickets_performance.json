@@ -1,41 +1,48 @@
 {
-  "awaiting_game_legs": 4,
-  "awaiting_game_legs_open": 4,
+  "awaiting_game_legs": 1,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
     {
-      "awaiting_game_legs": 4,
-      "bank_units": 99.0,
+      "awaiting_game_legs": 1,
+      "bank_units": 97.0,
       "candidate_pool_outcomes": {
+        "0aaaecd8a01cb7a304a6": "win",
         "170d91a1bcf1dda44311": "loss",
         "19bec0ed6d9d8aed93c6": "loss",
+        "1b299b1ac0ef4e1b01c9": "loss",
+        "1d63ce03a19dc623edb4": "loss",
+        "35dbbb3593d8aba78be2": "loss",
         "4d24d17a9dcb719e561e": "win",
         "639e5a7454a9450b8b2d": "win",
-        "ccdd1ae87b1e548ff4ce": "loss"
+        "9034ac104de320459edd": "win",
+        "cb61cceed8889c943d50": "loss",
+        "ccdd1ae87b1e548ff4ce": "loss",
+        "f1f8b07725b2af3a7328": "win"
       },
       "date": "2026-11-29",
       "decision_id": "46302625010_ncaa_m_1_attempt_1",
       "frozen_at": "2026-11-29T19:48:11Z",
       "league": "NCAA_M",
-      "losses": 1,
-      "pending_accas": 2,
-      "pending_positions": 2,
+      "losses": 3,
+      "pending_accas": 0,
+      "pending_positions": 0,
       "pending_singles": 0,
-      "pending_units": 2.0,
+      "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 2,
+          "awaiting_game_legs": 1,
           "bookmakers": [
             "DraftKings"
           ],
           "combined_decimal_odds": 3.6006,
           "effective_decimal_odds": 3.600644122383253,
           "estimated_joint_win_probability": 0.34411341,
-          "grade_status": "pending",
+          "grade_status": "loss",
           "leg_count": 2,
           "leg_outcomes": [
-            null,
+            "loss",
             null
           ],
           "legs": [
@@ -45,13 +52,13 @@
               "book_provider": "espn",
               "forecast_id": "1b299b1ac0ef4e1b01c9",
               "game_id": "401917552",
-              "grade_status": "pending",
+              "grade_status": "loss",
               "home": "Stanford Cardinal",
               "line": -16.5,
               "market": "spread",
+              "outcome": "loss",
               "period": "full_game",
               "pick_id": "1b299b1ac0ef4e1b01c9",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T21:00:00Z",
               "selected_decimal_price": 1.925925925925926,
               "selection": "away"
@@ -75,6 +82,7 @@
             }
           ],
           "paper_only": true,
+          "profit_units": -1.0,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 1,
@@ -84,7 +92,7 @@
           "stake_units": 1.0,
           "ticket_id": "c58cfca1500c00df6685",
           "ticket_type": "acca",
-          "unresolved_legs": 2
+          "unresolved_legs": 1
         },
         {
           "awaiting_game_legs": 0,
@@ -150,18 +158,18 @@
           "unresolved_legs": 0
         },
         {
-          "awaiting_game_legs": 2,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "DraftKings"
           ],
           "combined_decimal_odds": 3.5239,
           "effective_decimal_odds": 3.5238534933825796,
           "estimated_joint_win_probability": 0.33248074,
-          "grade_status": "pending",
+          "grade_status": "loss",
           "leg_count": 2,
           "leg_outcomes": [
-            null,
-            null
+            "win",
+            "loss"
           ],
           "legs": [
             {
@@ -170,13 +178,13 @@
               "book_provider": "espn",
               "forecast_id": "9034ac104de320459edd",
               "game_id": "401911255",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Saint Louis Billikens",
               "line": -6.5,
               "market": "spread",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "9034ac104de320459edd",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T20:30:00Z",
               "selected_decimal_price": 1.8771929824561404,
               "selection": "away"
@@ -187,19 +195,20 @@
               "book_provider": "espn",
               "forecast_id": "cb61cceed8889c943d50",
               "game_id": "401912215",
-              "grade_status": "pending",
+              "grade_status": "loss",
               "home": "American University Eagles",
               "line": -8.5,
               "market": "spread",
+              "outcome": "loss",
               "period": "full_game",
               "pick_id": "cb61cceed8889c943d50",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-11-29T21:00:00Z",
               "selected_decimal_price": 1.8771929824561404,
               "selection": "away"
             }
           ],
           "paper_only": true,
+          "profit_units": -1.0,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 3,
@@ -209,46 +218,46 @@
           "stake_units": 1.0,
           "ticket_id": "c0c570a53762da1a85f8",
           "ticket_type": "acca",
-          "unresolved_legs": 2
+          "unresolved_legs": 0
         }
       ],
-      "profit_units": -1.0,
+      "profit_units": -3.0,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-11-29_decision.json",
       "result_unresolvable_legs": 0,
       "returned_units": 0.0,
-      "settled_accas": 1,
-      "settled_positions": 1,
+      "settled_accas": 3,
+      "settled_positions": 3,
       "settled_singles": 0,
-      "staked_units": 1.0,
-      "unresolved_result_legs": 4,
+      "staked_units": 3.0,
+      "unresolved_result_legs": 1,
       "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
   "hit_rate": 0.0,
   "league": "NCAA_M",
-  "losses": 1,
-  "paper_bank_units": 99.0,
-  "paper_committed_units": 2.0,
+  "losses": 3,
+  "paper_bank_units": 97.0,
+  "paper_committed_units": 0,
   "paper_free_units": 97.0,
   "paper_only": true,
-  "pending_accas": 2,
-  "pending_positions": 2,
+  "pending_accas": 0,
+  "pending_positions": 0,
   "pending_singles": 0,
-  "profit_units": -1.0,
+  "profit_units": -3.0,
   "pushes": 0,
   "result_unresolvable_legs": 0,
   "roi": -1.0,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.2398391972405688,
-  "selected_leg_brier_delta": 0.005392089448431253,
-  "selected_leg_brier_score": 0.24523128668900004,
-  "settled_accas": 1,
-  "settled_positions": 1,
+  "selected_leg_book_brier_score": 0.2451035034619533,
+  "selected_leg_brier_delta": 0.021007447227046727,
+  "selected_leg_brier_score": 0.26611095068900004,
+  "settled_accas": 3,
+  "settled_positions": 3,
   "settled_singles": 0,
-  "settled_stake_units": 1.0,
+  "settled_stake_units": 3.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 4,
+  "unresolved_result_legs": 1,
   "wins": 0
 }
