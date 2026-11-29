@@ -81,9 +81,9 @@ _REST_EXCLUDED_STATUSES = frozenset(
 CALIBRATED_VALUE_PAPER_LEAGUES = frozenset(
     {League.NBA, League.WNBA, League.NCAA_M, League.NCAA_W}
 )
-#: All named-book value paper lanes that use the unified Option 1 + Option A
-#: ticket policy (Kelly g* ranking, variable 2-3 legs, limit 3, @3.30-5.00,
-#: EV > 15% audit flag, EV > 40% sanity cap, no alt-line reuse).
+#: All named-book value paper lanes that use the unified Kelly ticket policy
+#: (Kelly g* ranking, variable 2-3 legs, limit 3, no combined-odds floor,
+#: ceiling @5.00, EV > 10% audit flag, EV > 15% hard cap, no alt-line reuse).
 STRICT_VALUE_TICKET_LEAGUES = CALIBRATED_VALUE_PAPER_LEAGUES | frozenset(
     {League.EUROLEAGUE}
 )
@@ -1100,8 +1100,9 @@ class MarketForecastService:
             # surfaces audit-only, reject calibrated segments whose walk-forward
             # Brier is no better than a 50/50 coin flip (>= 0.25), require
             # positive calibrated EV at exact pre-tip named-book quotes, apply
-            # the Option A edge tripwire (15% audit flag / 40% sanity cap), and
-            # require at least 5 prior settled picks in the matching ROI band.
+            # the edge tripwire (10% audit flag / 15% hard cap), enforce paired
+            # Model-vs-Book Brier (n >= 30) and road away-B2B veto, and require
+            # at least 5 prior settled picks in the matching ROI band.
             league_has_calibrated_candidates = any(
                 (row.calibration or {}).get("sufficient_for_accas") is True
                 for row in ticket_eligible_current
