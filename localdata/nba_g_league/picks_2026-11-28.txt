@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-11-28
 ========================================================================
-Generated at: 2026-11-29 06:46 SAST
+Generated at: 2026-11-29 07:48 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,28 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
-      MONEYLINE H1 -> AWAY · p=52.7% (raw 52.7%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:46:50Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
-  [provider:history_model/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
-      MONEYLINE full_game -> HOME · p=51.0% (raw 50.5%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:46:50Z
-      calibration=provisional n=15 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [provider:history_model/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
-      MONEYLINE full_game -> AWAY · p=50.7% (raw 51.1%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:46:50Z
-      calibration=provisional n=14 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
-      HIGHEST QUARTER full_game -> Q2 · p=37.4% (raw 37.4%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:46:50Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -113,6 +92,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=168.5h (b2b=false) · diff=-0.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
+      MONEYLINE H1 -> AWAY · p=52.7% (raw 52.7%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:46:50Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
   [provider:history_model/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
       MONEYLINE full_game -> AWAY · p=52.0% (raw 51.6%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
@@ -135,11 +119,28 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:46:48Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=23.0h (b2b=true) · away_rest=23.0h (b2b=true) · diff=+0.0h · any_b2b=true
+  [provider:history_model/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
+      MONEYLINE full_game -> HOME · p=51.0% (raw 50.5%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:46:50Z
+      calibration=provisional n=15 · reasons=no_exact_bookmaker_market · prediction=history_model
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+  [provider:history_model/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
+      MONEYLINE full_game -> AWAY · p=50.7% (raw 51.1%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:46:50Z
+      calibration=provisional n=14 · reasons=no_exact_bookmaker_market · prediction=history_model
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Austin Spurs vs Mexico City Capitanes · KO 2026-11-28 21:00 SAST
       HIGHEST QUARTER full_game -> Q2 · p=39.1% (raw 39.1%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T17:46:43Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.0h (b2b=false) · away_rest=210.0h (b2b=false) · diff=-120.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Valley Suns · KO 2026-11-29 05:00 SAST
+      HIGHEST QUARTER full_game -> Q2 · p=37.4% (raw 37.4%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:46:50Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+0.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] Rio Grande Valley Vipers vs Memphis Hustle · KO 2026-11-29 03:30 SAST
       HIGHEST QUARTER full_game -> Q4 · p=36.6% (raw 36.6%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:46:36Z
@@ -173,7 +174,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=4 SETTLED=21
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=25
 Logical picks shown: 25 · superseded observations: 0 · book/model rows collapsed: 9
 Total archived pick evidence rows: 34
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.

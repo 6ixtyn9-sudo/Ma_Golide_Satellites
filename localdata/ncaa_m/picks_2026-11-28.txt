@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_M 2026-11-28
 ========================================================================
-Generated at: 2026-11-29 06:47 SAST
+Generated at: 2026-11-29 07:49 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,94 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      SPREAD full_game +4.5 -> AWAY · p=74.7% (raw 77.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=401 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      MONEYLINE full_game -> HOME · p=70.1% (raw 76.0%) @1.741 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=733 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      MONEYLINE H1 -> HOME · p=64.8% (raw 72.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [provider:espn/team_history_empirical] Louisville Cardinals vs Creighton Bluejays · KO 2026-11-29 05:30 SAST
-      MONEYLINE full_game -> HOME · p=53.1% (raw 57.1%) @1.488 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=462 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=true · home_rest=25.5h (b2b=true) · away_rest=23.2h (b2b=true) · diff=+2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      SPREAD full_game -1.5 -> HOME · p=52.7% (raw 55.0%) @1.885 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=401 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      TOTAL full_game 158.5 -> OVER · p=51.8% (raw 56.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=400 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      SPREAD full_game +6.5 -> HOME · p=51.7% (raw 54.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=401 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      SPREAD full_game -2.5 -> HOME · p=51.7% (raw 54.0%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=401 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=308 · recency ROI +5.1% / adjusted +5.0%
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      TOTAL full_game 153.5 -> OVER · p=49.8% (raw 54.0%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=400 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      SPREAD full_game -5.5 -> AWAY · p=49.7% (raw 52.0%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=401 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      SPREAD full_game +5.5 -> HOME · p=49.5% (raw 51.0%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=382 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      MONEYLINE full_game -> AWAY · p=49.1% (raw 55.0%) @1.420 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=733 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      TOTAL full_game 160.5 -> UNDER · p=46.4% (raw 51.0%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      TOTAL full_game 154.5 -> UNDER · p=46.4% (raw 51.0%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
-      TOTAL full_game 154.5 -> OVER · p=46.2% (raw 51.0%) @1.901 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=389 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      MONEYLINE H1 -> AWAY · p=45.9% (raw 53.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=725 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
-      MONEYLINE H1 -> HOME · p=45.1% (raw 52.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T01:48:54Z
-      calibration=calibrated n=701 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -402,6 +315,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T20:48:44Z
       calibration=calibrated n=690 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=144.0h (b2b=false) · away_rest=71.0h (b2b=false) · diff=+73.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      SPREAD full_game +4.5 -> AWAY · p=74.7% (raw 77.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=401 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [provider:espn/team_history_empirical] Eastern Illinois Panthers vs Northern Illinois Huskies · KO 2026-11-28 22:00 SAST
       MONEYLINE full_game -> AWAY · p=73.9% (raw 77.9%) @1.148 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
@@ -524,6 +442,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T20:48:44Z
       calibration=calibrated n=690 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.0h (b2b=false) · away_rest=166.0h (b2b=false) · diff=-97.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      MONEYLINE full_game -> HOME · p=70.1% (raw 76.0%) @1.741 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=733 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Louisiana Ragin' Cajuns vs McNeese Cowboys · KO 2026-11-28 23:00 SAST
       MONEYLINE H1 -> HOME · p=70.1% (raw 77.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -722,6 +646,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
       calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=+21.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      MONEYLINE H1 -> HOME · p=64.8% (raw 72.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=667 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Central Arkansas Bears vs Southwestern Christian U Eagles · KO 2026-11-28 21:00 SAST
       MONEYLINE H1 -> HOME · p=64.6% (raw 72.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T17:49:13Z
@@ -1528,12 +1457,22 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
       calibration=calibrated n=355 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=22.0h (b2b=true) · away_rest=19.5h (b2b=true) · diff=+2.5h · any_b2b=true
+  [provider:espn/team_history_empirical] Louisville Cardinals vs Creighton Bluejays · KO 2026-11-29 05:30 SAST
+      MONEYLINE full_game -> HOME · p=53.1% (raw 57.1%) @1.488 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=462 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=true · home_rest=25.5h (b2b=true) · away_rest=23.2h (b2b=true) · diff=+2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] North Dakota State Bison vs Drake Bulldogs · KO 2026-11-29 01:00 SAST
       SPREAD full_game -4.5 -> AWAY · p=52.9% (raw 55.0%) @1.962 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:49:33Z
       calibration=calibrated n=363 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=22.0h (b2b=true) · away_rest=24.5h (b2b=true) · diff=-2.5h · any_b2b=true
       PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=276 · recency ROI +4.9% / adjusted +4.9%
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      SPREAD full_game -1.5 -> HOME · p=52.7% (raw 55.0%) @1.885 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=401 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Eastern Kentucky Colonels vs Tennessee Tech Golden Eagles · KO 2026-11-28 23:00 SAST
       TOTAL full_game 168.5 -> UNDER · p=52.7% (raw 57.0%) @n/a DraftKings
       bucket=WATCHLIST_NO_ODDS · price_evidence=MATCHED_BUT_SELECTED_PRICE_MISSING · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -1652,6 +1591,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
       calibration=calibrated n=676 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=65.5h (b2b=false) · away_rest=18.5h (b2b=true) · diff=+47.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      TOTAL full_game 158.5 -> OVER · p=51.8% (raw 56.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=400 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] Army Black Knights vs Rider Broncs · KO 2026-11-29 02:00 SAST
       TOTAL full_game 136.5 -> OVER · p=51.8% (raw 56.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
@@ -1667,6 +1611,17 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
       calibration=calibrated n=367 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=123.7h (b2b=false) · away_rest=74.0h (b2b=false) · diff=+49.7h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      SPREAD full_game +6.5 -> HOME · p=51.7% (raw 54.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=401 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      SPREAD full_game -2.5 -> HOME · p=51.7% (raw 54.0%) @1.935 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=401 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
+      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=308 · recency ROI +5.1% / adjusted +5.0%
   [team_history_empirical/team_history_empirical] Louisiana Ragin' Cajuns vs McNeese Cowboys · KO 2026-11-28 23:00 SAST
       TOTAL full_game 135.5 -> OVER · p=51.7% (raw 56.0%) @1.901 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -1929,6 +1884,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
       calibration=calibrated n=363 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=55.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=-41.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      TOTAL full_game 153.5 -> OVER · p=49.8% (raw 54.0%) @1.926 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=400 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Charleston Southern Buccaneers vs Morehead State Eagles · KO 2026-11-29 02:00 SAST
       TOTAL full_game 148.5 -> OVER · p=49.8% (raw 54.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T22:49:12Z
@@ -1969,6 +1929,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
       calibration=calibrated n=355 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=113.0h (b2b=false) · away_rest=168.0h (b2b=false) · diff=-55.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      SPREAD full_game -5.5 -> AWAY · p=49.7% (raw 52.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=401 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] Louisiana Ragin' Cajuns vs McNeese Cowboys · KO 2026-11-28 23:00 SAST
       TOTAL full_game 138.5 -> UNDER · p=49.7% (raw 54.0%) @1.917 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -1989,6 +1954,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:49:33Z
       calibration=calibrated n=358 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=22.0h (b2b=true) · away_rest=24.5h (b2b=true) · diff=-2.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      SPREAD full_game +5.5 -> HOME · p=49.5% (raw 51.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=382 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] Furman Paladins vs Austin Peay Governors · KO 2026-11-28 23:00 SAST
       TOTAL full_game 151.5 -> UNDER · p=49.4% (raw 52.0%) @1.870 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T19:48:57Z
@@ -2039,6 +2009,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T18:49:02Z
       calibration=calibrated n=355 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=100.0h (b2b=false) · away_rest=115.0h (b2b=false) · diff=-15.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      MONEYLINE full_game -> AWAY · p=49.1% (raw 55.0%) @1.420 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=733 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Seton Hall Pirates vs Siena Saints · KO 2026-11-28 19:00 SAST
       TOTAL full_game 156.5 -> UNDER · p=49.1% (raw 53.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T15:54:29Z
@@ -2390,16 +2366,41 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
       calibration=calibrated n=689 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=146.0h (b2b=false) · away_rest=118.0h (b2b=false) · diff=+28.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      TOTAL full_game 160.5 -> UNDER · p=46.4% (raw 51.0%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs Stonehill Skyhawks · KO 2026-11-29 03:00 SAST
       TOTAL full_game 149.5 -> OVER · p=46.4% (raw 51.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T23:49:02Z
       calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=103.0h (b2b=false) · diff=-7.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      TOTAL full_game 154.5 -> UNDER · p=46.4% (raw 51.0%) @1.926 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=380 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UC San Diego Tritons vs Loyola Marymount Lions · KO 2026-11-29 05:00 SAST
+      TOTAL full_game 154.5 -> OVER · p=46.2% (raw 51.0%) @1.901 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=389 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=+45.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      MONEYLINE H1 -> AWAY · p=45.9% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=725 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] St. Thomas Tommies vs Princeton Tigers · KO 2026-11-28 19:00 SAST
       MONEYLINE H1 -> HOME · p=45.8% (raw 53.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T15:54:29Z
       calibration=calibrated n=667 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=24.0h (b2b=true) · away_rest=21.0h (b2b=true) · diff=+3.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Creighton Bluejays vs Louisville Cardinals · KO 2026-11-29 05:30 SAST
+      MONEYLINE H1 -> HOME · p=45.1% (raw 52.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T01:48:54Z
+      calibration=calibrated n=701 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=23.2h (b2b=true) · away_rest=25.5h (b2b=true) · diff=-2.2h · any_b2b=true
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Hampton Pirates · KO 2026-11-28 20:00 SAST
       MONEYLINE H1 -> AWAY · p=44.9% (raw 52.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T16:55:22Z
@@ -2448,7 +2449,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=17 SETTLED=440
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=457
 Logical picks shown: 457 · superseded observations: 0 · book/model rows collapsed: 63
 Total archived pick evidence rows: 520
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
