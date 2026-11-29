@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA 2026-11-28
 ========================================================================
-Generated at: 2026-11-29 02:46 SAST
+Generated at: 2026-11-29 03:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -9,6 +9,42 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
+  (none)
+
+CAUTION PICKS
+========================================================================
+  (none)
+
+PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
+========================================================================
+  (none)
+
+WATCHLIST — NO MATCHED ODDS
+========================================================================
+  (none)
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  (none)
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
+  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
+      SPREAD full_game +13.5 -> AWAY · p=75.4% (raw 79.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
+      SPREAD full_game +12.5 -> AWAY · p=74.4% (raw 78.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
       SPREAD full_game +13.5 -> HOME · p=74.4% (raw 78.0%) @1.877 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
@@ -27,6 +63,22 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=59 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
+      MONEYLINE H1 -> AWAY · p=63.9% (raw 64.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> AWAY · p=63.4% (raw 62.0%) @1.156 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=129 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
+  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
+      MONEYLINE H1 -> HOME · p=59.9% (raw 60.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
   [provider:hardwood+team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
       TOTAL full_game 222.5 -> OVER · p=59.0% (raw 59.0%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
@@ -60,90 +112,6 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=58 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
       ROI-BAND BLOCKED · NBA spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=10 · recency ROI -6.4% / adjusted -3.7%
-  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> AWAY · p=53.4% (raw 52.0%) @1.833 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=129 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
-  [provider:hardwood+team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
-      SPREAD full_game -2.5 -> HOME · p=51.0% (raw 51.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=no_history n=0 · reasons=none · prediction=hardwood
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [provider:espn/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> HOME · p=51.0% (raw 53.2%) @2.020 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=59 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      ROI-BAND BLOCKED · NBA moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=0 · recency ROI n/a / adjusted n/a
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood
-
-CAUTION PICKS
-========================================================================
-  (none)
-
-PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
-========================================================================
-  (none)
-
-WATCHLIST — NO MATCHED ODDS
-========================================================================
-  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
-      MONEYLINE H1 -> AWAY · p=63.9% (raw 64.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
-      MONEYLINE H1 -> HOME · p=59.9% (raw 60.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
-      MONEYLINE H1 -> HOME · p=52.9% (raw 53.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=47.3% (raw 44.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
-
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
-      SPREAD full_game +13.5 -> AWAY · p=75.4% (raw 79.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
-      SPREAD full_game +12.5 -> AWAY · p=74.4% (raw 78.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
-      MONEYLINE full_game -> AWAY · p=63.4% (raw 62.0%) @1.156 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
-      calibration=calibrated n=129 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
   [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
       MONEYLINE full_game -> HOME · p=56.4% (raw 55.0%) @1.161 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
@@ -157,17 +125,45 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> AWAY · p=53.4% (raw 52.0%) @1.833 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=129 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
+      MONEYLINE H1 -> HOME · p=52.9% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
       TOTAL full_game 234.5 -> UNDER · p=51.9% (raw 64.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
       calibration=calibrated n=58 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:hardwood+team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
+      SPREAD full_game -2.5 -> HOME · p=51.0% (raw 51.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=no_history n=0 · reasons=none · prediction=hardwood
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
+  [provider:espn/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
+      MONEYLINE full_game -> HOME · p=51.0% (raw 53.2%) @2.020 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=59 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      ROI-BAND BLOCKED · NBA moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=0 · recency ROI n/a / adjusted n/a
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood
   [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
       SPREAD full_game +1.5 -> HOME · p=47.4% (raw 51.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
       calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=47.3% (raw 44.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
   [provider:espn+team_history_empirical/team_history_empirical] Milwaukee Bucks vs Oklahoma City Thunder · KO 2026-11-29 03:00 SAST
       TOTAL full_game 228.5 -> UNDER · p=46.9% (raw 64.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
@@ -197,6 +193,16 @@ SKIPPED — INELIGIBLE
       calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+48.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Houston Rockets vs Philadelphia 76ers · KO 2026-11-29 03:30 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
+      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+47.0h · any_b2b=true
   [provider:espn+team_history_empirical/team_history_empirical] Chicago Bulls vs Indiana Pacers · KO 2026-11-29 03:00 SAST
       TOTAL full_game 234.5 -> OVER · p=37.9% (raw 55.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T23:46:58Z
@@ -209,64 +215,6 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=72.5h (b2b=false) · diff=-48.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
 
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      MONEYLINE H1 -> HOME · p=60.9% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [context_availability+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      TOTAL full_game 213.5 -> UNDER · p=58.5% (raw 65.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=54 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      MONEYLINE full_game -> HOME · p=58.4% (raw 57.0%) @1.380 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=129 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
-  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      SPREAD full_game +6.5 -> AWAY · p=57.4% (raw 61.0%) @1.901 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [context_availability+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      TOTAL full_game 212.5 -> UNDER · p=56.5% (raw 63.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=54 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      SPREAD full_game +5.5 -> AWAY · p=55.4% (raw 59.0%) @1.952 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
-  [provider:hardwood+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      SPREAD full_game -5.5 -> HOME · p=51.0% (raw 51.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=no_history n=0 · reasons=none · prediction=hardwood
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [provider:espn+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      TOTAL full_game 212.5 -> OVER · p=41.9% (raw 59.0%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-  [provider:espn+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
-      TOTAL full_game 213.5 -> OVER · p=37.9% (raw 55.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-28T21:47:21Z
-      calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   [team_history_empirical/team_history_empirical] Washington Wizards vs Orlando Magic · KO 2026-11-29 00:00 SAST
@@ -274,12 +222,45 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T20:47:01Z
       calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      MONEYLINE H1 -> HOME · p=60.9% (raw 61.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=129 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
   [team_history_empirical/team_history_empirical] Washington Wizards vs Orlando Magic · KO 2026-11-29 00:00 SAST
       MONEYLINE full_game -> AWAY · p=60.4% (raw 59.0%) @1.510 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T20:47:01Z
       calibration=calibrated n=129 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=-1.0h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood, team_history_empirical
+  [context_availability+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      TOTAL full_game 213.5 -> UNDER · p=58.5% (raw 65.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=54 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      MONEYLINE full_game -> HOME · p=58.4% (raw 57.0%) @1.380 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=129 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
+  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      SPREAD full_game +6.5 -> AWAY · p=57.4% (raw 61.0%) @1.901 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [context_availability+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      TOTAL full_game 212.5 -> UNDER · p=56.5% (raw 63.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=54 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      SPREAD full_game +5.5 -> AWAY · p=55.4% (raw 59.0%) @1.952 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
   [provider:hardwood+team_history_empirical/team_history_empirical] Washington Wizards vs Orlando Magic · KO 2026-11-29 00:00 SAST
       SPREAD full_game -3.5 -> AWAY · p=53.0% (raw 53.0%) @1.901 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T20:47:01Z
@@ -296,6 +277,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=59 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=-1.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:hardwood+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      SPREAD full_game -5.5 -> HOME · p=51.0% (raw 51.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=no_history n=0 · reasons=none · prediction=hardwood
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
   [provider:espn+team_history_empirical/team_history_empirical] Washington Wizards vs Orlando Magic · KO 2026-11-29 00:00 SAST
       SPREAD full_game +3.5 -> HOME · p=48.5% (raw 51.0%) @1.917 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T20:47:01Z
@@ -335,15 +321,32 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=-1.0h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      TOTAL full_game 212.5 -> OVER · p=41.9% (raw 59.0%) @1.926 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=39.3% (raw 36.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
   [team_history_empirical/team_history_empirical] Washington Wizards vs Orlando Magic · KO 2026-11-29 00:00 SAST
       HIGHEST QUARTER full_game -> Q3 · p=38.3% (raw 35.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T20:47:01Z
       calibration=calibrated n=131 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [provider:espn+team_history_empirical/team_history_empirical] Charlotte Hornets vs Brooklyn Nets · KO 2026-11-29 01:00 SAST
+      TOTAL full_game 213.5 -> OVER · p=37.9% (raw 55.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-28T21:47:21Z
+      calibration=calibrated n=59 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=22.5h (b2b=true) · diff=+48.5h · any_b2b=true
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
 
-Active summary: ELIGIBLE_CLEAN=12 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=6 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=14
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=10 SETTLED=13
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=32 SETTLED=23
 Logical picks shown: 55 · superseded observations: 0 · book/model rows collapsed: 63
 Total archived pick evidence rows: 118
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
