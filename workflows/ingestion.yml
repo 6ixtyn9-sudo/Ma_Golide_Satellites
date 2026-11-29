@@ -306,6 +306,7 @@ jobs:
               for pattern in (
                   rf"picks_{date}\.txt",
                   r"pick_lifecycle_state\.json",
+                  r"picks_lifecycle_archive_\d{4}-\d{2}\.json",
                   rf"coverage_gap_{date}\.json",
                   r"archive_manifest\.json",
                   r"auto_tickets_state\.json",
