@@ -3744,16 +3744,16 @@ def test_operator_archives_settled_old_pick_freezes_and_reloads_transparently(tm
     assert "2026-11-11" not in state["frozen_by_date"]
 
 
-def test_ncaa_w_waits_for_1600_sast_publication_cutoff_before_freezing_tickets(tmp_path):
-    """NCAA_W waits until 16:00 SAST (14:00Z / 09:00 AM ET) instead of locking a
-    no-bet at 12:00 SAST hours before US sportsbooks post women's college lines."""
+def test_ncaa_w_waits_for_2100_sast_publication_cutoff_before_freezing_tickets(tmp_path):
+    """NCAA_W waits until 21:00 SAST (19:00Z / 14:00 ET) instead of locking a
+    no-bet at 12:00 or 16:00 SAST hours before US sportsbooks post women's college lines."""
 
     ncaa_games = [
         Game(
             game_id=f"w{number}",
             league=League.NCAA_W,
             season="2026-27",
-            scheduled_utc=f"2026-11-07T{19 + number:02d}:00:00Z",
+            scheduled_utc=f"2026-11-07T{20 + number:02d}:00:00Z",
             home_team_id=f"h{number}",
             away_team_id=f"a{number}",
             home_name=f"Home {number}",
@@ -3767,54 +3767,57 @@ def test_ncaa_w_waits_for_1600_sast_publication_cutoff_before_freezing_tickets(t
             **forecast(number, price=None, eligible=False, reasons=["no_exact_bookmaker_market"]),
             "game_id": f"w{number}",
             "league": "NCAA_W",
-            "scheduled_utc": f"2026-11-07T{19 + number:02d}:00:00Z",
+            "scheduled_utc": f"2026-11-07T{20 + number:02d}:00:00Z",
         }
         for number in (1, 2, 3)
     ]
-    # At 12:15 SAST (10:15Z), NCAA_W must stay pending instead of freezing no-bet.
-    midday = publish_operator_reports(
+    # At 16:15 SAST (14:15Z), NCAA_W must stay pending instead of freezing no-bet.
+    afternoon_early = publish_operator_reports(
         Store(ncaa_games),
         League.NCAA_W,
-        {**report(ncaa_rows, []), "league": "NCAA_W", "generated_utc": "2026-11-07T10:15:00Z"},
+        {**report(ncaa_rows, []), "league": "NCAA_W", "generated_utc": "2026-11-07T14:15:00Z"},
         tmp_path,
         target_date=DATE,
-        generated_utc="2026-11-07T10:15:00Z",
-        run_id="ncaa-w-midday",
+        generated_utc="2026-11-07T14:15:00Z",
+        run_id="ncaa-w-early",
         slate_timezone_name="America/New_York",
     )
-    assert midday["ticket_receipt"] is None
-    assert midday["ticket_decision"]["status"] == "pending_cutoff"
-    assert midday["ticket_decision"]["policy"] == "1600_sast_or_first_slate_tip_minus_120_minutes"
-    assert midday["ticket_decision"]["publication_local_time"] == "16:00"
-    assert midday["ticket_decision"]["planned_cutoff_utc"] == "2026-11-07T14:00:00Z"
-    assert "16:00 SAST publication" in Path(midday["ticket_text"]).read_text()
+    assert afternoon_early["ticket_receipt"] is None
+    assert afternoon_early["ticket_decision"]["status"] == "pending_cutoff"
+    assert (
+        afternoon_early["ticket_decision"]["policy"]
+        == "2100_sast_or_first_slate_tip_minus_120_minutes"
+    )
+    assert afternoon_early["ticket_decision"]["publication_local_time"] == "21:00"
+    assert afternoon_early["ticket_decision"]["planned_cutoff_utc"] == "2026-11-07T19:00:00Z"
+    assert "21:00 SAST publication" in Path(afternoon_early["ticket_text"]).read_text()
 
-    # At 16:05 SAST (14:05Z), post-14:00 SAST DraftKings prices have arrived and freeze cleanly.
+    # At 21:05 SAST (19:05Z), afternoon ET DraftKings prices have arrived and freeze cleanly.
     priced_rows = [
         {
             **forecast(number, price=1.85),
             "game_id": f"w{number}",
             "league": "NCAA_W",
-            "scheduled_utc": f"2026-11-07T{19 + number:02d}:00:00Z",
+            "scheduled_utc": f"2026-11-07T{20 + number:02d}:00:00Z",
         }
         for number in (1, 2, 3)
     ]
-    afternoon = publish_operator_reports(
+    evening = publish_operator_reports(
         Store(ncaa_games),
         League.NCAA_W,
         {
-            **report(priced_rows, [acca(priced_rows, acca_id="ncaa-w-afternoon")]),
+            **report(priced_rows, [acca(priced_rows, acca_id="ncaa-w-evening")]),
             "league": "NCAA_W",
-            "generated_utc": "2026-11-07T14:05:00Z",
+            "generated_utc": "2026-11-07T19:05:00Z",
         },
         tmp_path,
         target_date=DATE,
-        generated_utc="2026-11-07T14:05:00Z",
-        run_id="ncaa-w-afternoon",
+        generated_utc="2026-11-07T19:05:00Z",
+        run_id="ncaa-w-evening",
         slate_timezone_name="America/New_York",
     )
-    receipt = json.loads(Path(afternoon["ticket_receipt"]).read_text())
-    assert receipt["decision_id"] == "ncaa-w-afternoon"
+    receipt = json.loads(Path(evening["ticket_receipt"]).read_text())
+    assert receipt["decision_id"] == "ncaa-w-evening"
     assert receipt["ticket_decision"]["status"] == "due"
     assert len(receipt["accas"]) == 1
 

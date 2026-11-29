@@ -398,7 +398,7 @@ def test_receipt_captures_pool_compacts_cleanly_grades_counterfactuals_and_passe
 
 def test_cross_league_replay_ab_noop_and_cli_smoke(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     target_date = "2026-11-28"
-    # Publish NBA (12:15 SAST) AND NCAA_W (16:15 SAST) on the same calendar day!
+    # Publish NBA (12:15 SAST) AND NCAA_W (21:15 SAST) on the same calendar day!
     nba_f1 = _make_forecast(
         league=League.NBA, game_id="n1", home="Bucks", away="Bulls",
         scheduled_utc="2026-11-28T23:00:00Z", prob=0.72, price=1.80,
@@ -439,7 +439,7 @@ def test_cross_league_replay_ab_noop_and_cli_smoke(tmp_path: Path, capsys: pytes
     )
     ncaaw_dir = _publish_lane_day(
         tmp_path, league=League.NCAA_W, target_date=target_date,
-        generated_utc="2026-11-28T14:15:00Z", forecasts=[ncaaw_f1, ncaaw_f2],
+        generated_utc="2026-11-28T19:15:00Z", forecasts=[ncaaw_f1, ncaaw_f2],
         games=ncaaw_sched, forbid_opposing=True,
     )
     for d_dir, finals in ((nba_dir, nba_finals), (ncaaw_dir, ncaaw_finals)):
