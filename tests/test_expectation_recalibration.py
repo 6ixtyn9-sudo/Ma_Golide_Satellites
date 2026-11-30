@@ -145,16 +145,33 @@ def test_posted_line_weight_centres_spread_between_model_and_line():
     full_weight = _spread_probability(
         _config(recalibrate_expectations=True, posted_line_model_weight=1.0), line
     )
-    anchored = _spread_probability(
-        _config(recalibrate_expectations=True, posted_line_model_weight=0.0), line
+    # Zero model weight centers and symmetrizes strictly on the posted line
+    # (exact 50.0% / 50.0% tie -> _select emits no artificial pick).
+    model_zero, target_zero, hist_zero, _ = _mismatch_distribution(
+        _config(recalibrate_expectations=True, posted_line_model_weight=0.0)
+    )
+    zero_snap = BookSnapshot(
+        game_id=target_zero.game_id,
+        provider="espn",
+        book="DraftKings",
+        market=Market.SPREAD,
+        period=Period.FULL_GAME,
+        observed_utc=target_zero.scheduled_utc,
+        line=line,
+        home_price_decimal=1.91,
+        away_price_decimal=1.91,
+    )
+    assert model_zero.lines(target_zero, hist_zero, [zero_snap], {}) == []
+
+    lightly_blended = _spread_probability(
+        _config(recalibrate_expectations=True, posted_line_model_weight=0.05), line
     )
     blended = _spread_probability(
         _config(recalibrate_expectations=True, posted_line_model_weight=0.2), line
     )
     assert pure > 0.9
     assert full_weight == pytest.approx(pure)
-    assert 0.35 <= anchored <= 0.65
-    assert anchored < blended < pure
+    assert 0.50 < lightly_blended < blended < pure
 
 
 def test_posted_line_model_weight_is_validated():
@@ -202,6 +219,8 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         assert config.venue_split_ratings is True
         assert config.anchor_evidence_scaled is True
         assert config.opponent_adjusted_ratings is True
+        assert config.srs_prior_games == 2.5
+        assert config.srs_half_life_days == 180.0
         service = MarketForecastService(InMemoryStore(), league)
         assert service.forecast_config == config
     for league in (
@@ -222,6 +241,8 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         venue_split_ratings=True,
         anchor_evidence_scaled=True,
         opponent_adjusted_ratings=True,
+        srs_prior_games=2.5,
+        srs_half_life_days=180.0,
     )
 
 

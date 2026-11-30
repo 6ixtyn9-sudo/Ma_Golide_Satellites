@@ -453,11 +453,12 @@ def test_a_settlement_only_tick_is_not_a_full_pipeline_tick(tmp_path: Path):
     assert decision.matrix_row()["mode"] == "settle_only"
     assert decision.as_dict()["mode"] == "settle_only"
 
-    # Anything that needs fresh forecast, freeze or ticket state is a full tick.
+    # Anything that needs fresh forecast, freeze or ticket state (or uncertain/rebased state) is a full tick.
     assert not is_settlement_only_reasons(["fixture_pick_freeze_due"])
     assert not is_settlement_only_reasons(["pick_draft_publication_due"])
     assert not is_settlement_only_reasons(["ticket_creation_or_acquisition_due"])
     assert not is_settlement_only_reasons(["pending_settlement", "fixture_pick_freeze_due"])
+    assert not is_settlement_only_reasons(["state_uncertain: missing operator state"])
     # Fail safe on a reason nobody classified: it gets the full pipeline.
     assert not is_settlement_only_reasons(["something_new_we_have_not_classified"])
     assert not is_settlement_only_reasons([])

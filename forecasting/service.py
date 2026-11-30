@@ -1435,7 +1435,7 @@ class MarketForecastService:
                         if self.league is League.EUROLEAGUE
                         else f"; {self.league.value} additionally requires calibrated segments once calibrated history "
                         "exists, walk-forward Brier < 0.25, exact pre-tip named-book quotes, "
-                        "positive calibrated expected value, at least five prior settled picks in "
+                        "positive calibrated expected value, at least twenty prior settled picks in "
                         "the matching ROI band, and no opposing game sides across accas"
                         if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
                         else ""

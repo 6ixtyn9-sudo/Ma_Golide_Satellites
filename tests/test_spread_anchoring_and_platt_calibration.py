@@ -269,8 +269,8 @@ def test_evidence_scaled_anchor_eliminates_early_season_underdog_fade():
         0.5,
     )
     expected_max_mean = -10.0 + ANCHOR_MAX_TILT_SIGMA * scale * raw_sigma
-    # Mean of shifted distribution is anchored_mean + scale * mean_res.
-    actual_anchored_mean = (sum(shifted) / len(shifted)) - scale * mean_res
+    # Mean-centered symmetrization places the distribution mean directly at anchored_mean.
+    actual_anchored_mean = sum(shifted) / len(shifted)
     assert actual_anchored_mean == pytest.approx(expected_max_mean, abs=1e-6)
 
 
@@ -626,3 +626,178 @@ def test_hardened_roi_band_requires_20_picks_and_two_percent_adjusted_roi():
     )
     assert len(admitted_strong) == 1
     assert summary_strong["bands"][0]["adjusted_roi"] >= 0.02
+
+
+def test_anchored_distribution_symmetrizes_skewed_residuals_and_deduplicates_anchor_lines():
+    """Mean-zero skewed residuals must not create artificial one-sided spread/total picks,
+    and moved historical main_line captures must not skew _anchor_lines."""
+    from ingestion.models import Prediction
+
+    base = datetime(2026, 11, 1, 18, 0, tzinfo=UTC)
+    # Build 40 games with mean-zero but heavily median-skewed margins:
+    # 30 small negative margins (-3) and 10 large positive blowouts (+9), mean = 0, median = -3.
+    history: list[Game] = []
+    for i in range(40):
+        margin = -3 if i % 4 != 0 else 9
+        h_pts = 100 + margin
+        a_pts = 100
+        history.append(
+            _make_game(
+                f"g-{i}",
+                base + timedelta(hours=4 * i),
+                f"Home{i % 5}",
+                f"Away{i % 5}",
+                h_pts,
+                a_pts,
+            )
+        )
+    # Ensure target teams have mature history >= 8.
+    for i in range(12):
+        history.append(
+            _make_game(
+                f"eh-{i}",
+                base + timedelta(days=10, hours=4 * i),
+                "Pistons",
+                f"Home{i % 5}",
+                105,
+                100,
+            )
+        )
+        history.append(
+            _make_game(
+                f"ea-{i}",
+                base + timedelta(days=10, hours=4 * i + 2),
+                "Nuggets",
+                f"Away{i % 5}",
+                105,
+                100,
+            )
+        )
+
+    tip = base + timedelta(days=20)
+    target = _make_game("pistons-nuggets", tip, "Pistons", "Nuggets")
+    model = HistoryModel(
+        ForecastConfig(
+            min_residual_games=20,
+            recalibrate_expectations=True,
+            posted_line_model_weight=0.2,
+            anchor_dispersion_rescale=True,
+            venue_split_ratings=True,
+            anchor_evidence_scaled=True,
+        )
+    )
+    # Symmetrizing a skewed residual vector around baseline_mean == anchor_target
+    # gives exact 50.0% / 50.0% probabilities.
+    skewed_values = tuple([97.0] * 30 + [109.0] * 10)  # mean=100.0, median=97.0
+    mature_base = type(model.baseline(target, history, Period.FULL_GAME))(
+        home=50.0,
+        away=50.0,
+        games=len(history),
+        home_team_effective_games=12.0,
+        away_team_effective_games=12.0,
+    )
+    anchored_even = model._anchored_distribution(
+        skewed_values,
+        mature_base,
+        100.0,
+        100.0,
+        League.NBA,
+        Market.SPREAD,
+        Period.FULL_GAME,
+        base_weight=0.2,
+    )
+    p_above = sum(v > 100.0 for v in anchored_even) / len(anchored_even)
+    p_below = sum(v < 100.0 for v in anchored_even) / len(anchored_even)
+    assert p_above == pytest.approx(0.50)
+    assert p_below == pytest.approx(0.50)
+
+    # A positive-home prediction (+1.5 home margin on +1.5 spread -> expected +1.5 vs -1.5 market)
+    # must select "home", never flipping to "away" from residual median skew.
+    obs_old = _iso(tip - timedelta(hours=5))
+    obs_new = _iso(tip - timedelta(hours=1))
+    moved_snaps = [
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="theoddsapi",
+            book="DraftKings",
+            observed_utc=obs_old,
+            market=Market.TOTAL,
+            period=Period.FULL_GAME,
+            line=216.5,
+            over_price_decimal=1.91,
+            under_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="theoddsapi",
+            book="DraftKings",
+            observed_utc=obs_new,
+            market=Market.TOTAL,
+            period=Period.FULL_GAME,
+            line=212.5,
+            over_price_decimal=1.91,
+            under_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="theoddsapi",
+            book="DraftKings",
+            observed_utc=obs_new,
+            market=Market.SPREAD,
+            period=Period.FULL_GAME,
+            line=1.5,
+            home_price_decimal=1.91,
+            away_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+    ]
+    # _anchor_lines must deduplicate moved DraftKings TOTAL to 212.5 (not 214.5 median).
+    anchors = model._anchor_lines(moved_snaps)
+    assert anchors[(Market.TOTAL, Period.FULL_GAME)] == pytest.approx(212.5)
+    assert anchors[(Market.SPREAD, Period.FULL_GAME)] == pytest.approx(1.5)
+
+    # Multiple books: median uses each book's latest capture only.
+    multi_snaps = [
+        *moved_snaps,
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="theoddsapi",
+            book="FanDuel",
+            observed_utc=obs_old,
+            market=Market.TOTAL,
+            period=Period.FULL_GAME,
+            line=210.5,
+            over_price_decimal=1.91,
+            under_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+    ]
+    assert model._anchor_lines(multi_snaps)[(Market.TOTAL, Period.FULL_GAME)] == pytest.approx(211.5)
+
+    pred = Prediction(
+        game_id=target.game_id,
+        provider="espn",
+        observed_utc=obs_new,
+        model="espn-bpi",
+        prob_home=0.58,
+        prob_away=0.42,
+        expected_margin=1.5,
+        expected_total=212.5,
+    )
+    spread_forecasts = model.lines(
+        target,
+        history,
+        [moved_snaps[-1]],
+        {"theoddsapi": True},
+        prediction=pred,
+    )
+    assert len(spread_forecasts) == 1
+    assert spread_forecasts[0].selection == "home"
+    assert spread_forecasts[0].raw_probability > 0.50
+

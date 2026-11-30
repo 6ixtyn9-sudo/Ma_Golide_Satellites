@@ -233,15 +233,19 @@ def test_opponent_adjusted_ratings_resolves_cross_conference_sos_mismatch():
         main_line=True,
     )
     (raw_fc,) = raw_model.lines(target, raw_hist, [spread_snap], {})
-    (srs_fc,) = srs_model.lines(target, srs_hist, [spread_snap], {})
+    srs_dist = srs_model.distribution(target, srs_hist, Period.FULL_GAME)
+    srs_lines = srs_model.lines(target, srs_hist, [spread_snap], {})
 
-    assert raw_fc.expected_margin is not None and srs_fc.expected_margin is not None
+    assert raw_fc.expected_margin is not None
     assert raw_fc.expected_margin < 10.0
-    assert srs_fc.expected_margin > 35.0
+    assert srs_dist is not None
+    assert srs_dist.baseline.margin > 35.0
     assert raw_fc.selection == "away"
     assert raw_fc.alternative_probabilities["away"] > 0.60
-    assert srs_fc.alternative_probabilities["away"] < 0.55
-    assert abs(srs_fc.expected_margin - 43.5) < abs(raw_fc.expected_margin - 43.5)
+    # Either SRS aligns so tightly with -41.5 that symmetrized probabilities tie at 50/50
+    # (no bogus side selected), or any slight residual tilt stays < 0.55 away.
+    assert not srs_lines or srs_lines[0].alternative_probabilities["away"] < 0.55
+    assert abs(srs_dist.baseline.margin - 43.5) < abs(raw_fc.expected_margin - 43.5)
 
 
 def test_opponent_adjusted_ratings_indexed_unindexed_and_window_parity():
@@ -704,3 +708,73 @@ def test_opponent_adjusted_edge_cases_and_config_validation():
     r_high = m_high._residual_samples(view, Period.FULL_GAME)
     assert r_low and r_high
     assert r_low != r_high
+
+
+def test_opponent_adjusted_preserves_game_count_effective_games_across_offseason():
+    """Offseason calendar-day decay in SRS must not drop team_history effective_games
+    below team_prior_games (8.0) and starve the calibration pool."""
+    prior_season_start = START - timedelta(days=280)
+    games: list[Game] = []
+    # 20 prior-season games for Home_A and Away_B ~250 days ago, plus 4 current games.
+    for i in range(20):
+        games.append(
+            _make_game(
+                f"prior_h_{i}",
+                "Home_A" if i % 2 == 0 else "Peer_1",
+                "Peer_1" if i % 2 == 0 else "Home_A",
+                prior_season_start + timedelta(days=i * 2),
+                home_score=80.0,
+                away_score=74.0,
+            )
+        )
+        games.append(
+            _make_game(
+                f"prior_a_{i}",
+                "Away_B" if i % 2 == 0 else "Peer_2",
+                "Peer_2" if i % 2 == 0 else "Away_B",
+                prior_season_start + timedelta(days=i * 2 + 1),
+                home_score=75.0,
+                away_score=72.0,
+            )
+        )
+    for i in range(4):
+        games.append(
+            _make_game(
+                f"curr_h_{i}",
+                "Home_A",
+                "Peer_1",
+                START + timedelta(days=i * 3),
+                home_score=82.0,
+                away_score=75.0,
+            )
+        )
+        games.append(
+            _make_game(
+                f"curr_a_{i}",
+                "Away_B",
+                "Peer_2",
+                START + timedelta(days=i * 3 + 1),
+                home_score=77.0,
+                away_score=73.0,
+            )
+        )
+    games.sort(key=lambda g: g.scheduled_utc)
+
+    cfg = league_forecast_config(League.NCAA_M)
+    model = HistoryModel(cfg)
+    index = _IndexedHistory(games, cfg.recent_half_life_games)
+    view = _HistoryView(index, 0, len(games))
+    target = _make_game("curr_matchup", "Home_A", "Away_B", START + timedelta(days=20))
+
+    b_idx = model.baseline(target, view, Period.FULL_GAME)
+    b_raw = model.baseline(target, games, Period.FULL_GAME)
+    assert b_idx is not None and b_raw is not None
+    assert b_idx.home_team_effective_games == pytest.approx(b_raw.home_team_effective_games, abs=1e-9)
+    assert b_idx.away_team_effective_games == pytest.approx(b_raw.away_team_effective_games, abs=1e-9)
+    # 24 games with recent_half_life_games=20.0 -> ~16.2 effective games >= 8.0,
+    # even though 20 of those games happened ~260 days earlier.
+    assert b_idx.home_team_effective_games >= cfg.team_prior_games
+    assert b_idx.away_team_effective_games >= cfg.team_prior_games
+    th = model._team_history([b_idx])
+    assert th is not None and th["sufficient_for_accas"] is True
+

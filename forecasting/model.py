@@ -166,6 +166,8 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
         "opponent_adjusted_ratings": True,
+        "srs_prior_games": 2.5,
+        "srs_half_life_days": 180.0,
     },
     League.NCAA_W: {
         "recalibrate_expectations": True,
@@ -174,6 +176,8 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
         "opponent_adjusted_ratings": True,
+        "srs_prior_games": 2.5,
+        "srs_half_life_days": 180.0,
     },
     League.NCAA_M: {
         "recalibrate_expectations": True,
@@ -182,6 +186,8 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
         "opponent_adjusted_ratings": True,
+        "srs_prior_games": 2.5,
+        "srs_half_life_days": 180.0,
     },
     # FIBA ELW starts on the transparent empirical/default surface.  It does
     # not inherit men's EuroLeague backtests, model weights, or price lane.
@@ -1339,13 +1345,23 @@ class HistoryModel:
             )
             if solution is None:
                 return None
-            expected_home, expected_away, home_eff, away_eff = _srs_expected_scores(
-                solution,
-                home_key,
-                away_key,
-                is_neutral=is_neutral,
-                venue_split_ratings=self.config.venue_split_ratings,
+            expected_home, expected_away, _srs_home_eff, _srs_away_eff = (
+                _srs_expected_scores(
+                    solution,
+                    home_key,
+                    away_key,
+                    is_neutral=is_neutral,
+                    venue_split_ratings=self.config.venue_split_ratings,
+                )
             )
+            # Keep team maturity / calibration eligibility on the game-count
+            # decay metric (`recent_half_life_games`), matching non-SRS mode so
+            # calendar-day SRS offseason decay does not starve `sufficient_for_accas`.
+            half_life = self.config.recent_half_life_games
+            home_rates = stats.team_rates_by_key(home_key, start, end, half_life)
+            away_rates = stats.team_rates_by_key(away_key, start, end, half_life)
+            home_eff = home_rates.effective_games if home_rates is not None else 0.0
+            away_eff = away_rates.effective_games if away_rates is not None else 0.0
             return Baseline(
                 expected_home,
                 expected_away,
@@ -1471,13 +1487,19 @@ class HistoryModel:
             )
             if solution is None:
                 return None
-            expected_home, expected_away, home_eff, away_eff = _srs_expected_scores(
-                solution,
-                canonical_team_key(game.home_name),
-                canonical_team_key(game.away_name),
-                is_neutral=_game_neutral_site(game) is True,
-                venue_split_ratings=self.config.venue_split_ratings,
+            expected_home, expected_away, _srs_home_eff, _srs_away_eff = (
+                _srs_expected_scores(
+                    solution,
+                    canonical_team_key(game.home_name),
+                    canonical_team_key(game.away_name),
+                    is_neutral=_game_neutral_site(game) is True,
+                    venue_split_ratings=self.config.venue_split_ratings,
+                )
             )
+            home_rates = self._team_rates(game.home_name, history, period)
+            away_rates = self._team_rates(game.away_name, history, period)
+            home_eff = home_rates.effective_games if home_rates is not None else 0.0
+            away_eff = away_rates.effective_games if away_rates is not None else 0.0
             return Baseline(
                 expected_home,
                 expected_away,
@@ -1950,8 +1972,10 @@ class HistoryModel:
         alternate line as if it were the 50/50 main line — stamping identical
         probabilities onto lines 1–2 points apart. Instead, compute a single
         deterministic anchor per ``(market, period)`` (preferring ``main_line``
-        quotes, taking their median when multiple books/captures exist) and
-        evaluate every alternate line against that one shifted distribution.
+        quotes, keeping only the latest ``observed_utc`` capture per
+        ``(provider, book)`` so moved historical snapshots never skew the
+        anchor, and taking the median across books) and evaluate every alternate
+        line against that one shifted distribution.
         """
         grouped: Dict[Tuple[Market, Period], List[BookSnapshot]] = {}
         for snapshot in snapshots:
@@ -1965,7 +1989,21 @@ class HistoryModel:
         for key, group in grouped.items():
             preferred = [snap for snap in group if snap.main_line]
             chosen = preferred if preferred else group
-            values = sorted(float(snap.line) for snap in chosen if snap.line is not None)
+            latest_by_source: Dict[Tuple[str, str], Tuple[datetime, List[float]]] = {}
+            for snap in chosen:
+                if snap.line is None:
+                    continue
+                source_key = (snap.provider, snap.book)
+                obs = parse_utc(snap.observed_utc)
+                line_val = float(snap.line)
+                prev = latest_by_source.get(source_key)
+                if prev is None or obs > prev[0]:
+                    latest_by_source[source_key] = (obs, [line_val])
+                elif obs == prev[0]:
+                    prev[1].append(line_val)
+            values = sorted(
+                val for _obs, lines in latest_by_source.values() for val in lines
+            )
             if not values:
                 continue
             mid = len(values) // 2
@@ -2046,9 +2084,10 @@ class HistoryModel:
     ) -> Tuple[float, ...]:
         """Centre and optionally rescale/clamp a line distribution around ``anchor_target``."""
         effective_weight = self._effective_anchor_weight(base_weight, baseline)
-        anchored_mean = (
-            effective_weight * baseline_mean + (1.0 - effective_weight) * anchor_target
-        )
+        if effective_weight >= 1.0:
+            return values
+        # Compute relative to anchor_target so zero disagreement is float-exact.
+        anchored_mean = anchor_target + effective_weight * (baseline_mean - anchor_target)
         scale = 1.0
         if self.config.anchor_dispersion_rescale:
             scale = self._anchored_dispersion_scale(
@@ -2057,10 +2096,13 @@ class HistoryModel:
                 self._anchor_market_sigma_prior(league, market, period),
                 effective_weight,
             )
-        if self.config.anchor_evidence_scaled and values:
-            residuals = [value - baseline_mean for value in values]
-            mean_residual = sum(residuals) / len(residuals)
-            variance = sum((res - mean_residual) ** 2 for res in residuals) / len(residuals)
+        if not values:
+            return values
+        residuals = [value - baseline_mean for value in values]
+        mean_residual = sum(residuals) / len(residuals)
+        centered = [res - mean_residual for res in residuals]
+        if self.config.anchor_evidence_scaled:
+            variance = sum(res * res for res in centered) / len(centered)
             anchor_sigma = scale * math.sqrt(max(variance, 0.0))
             if anchor_sigma > 0.0:
                 max_tilt = ANCHOR_MAX_TILT_SIGMA * anchor_sigma
@@ -2069,12 +2111,16 @@ class HistoryModel:
                     anchored_mean = anchor_target + max_tilt
                 elif tilt < -max_tilt:
                     anchored_mean = anchor_target - max_tilt
-        if self.config.anchor_dispersion_rescale:
-            return tuple(
-                anchored_mean + scale * (value - baseline_mean) for value in values
-            )
-        shift = anchored_mean - baseline_mean
-        return tuple(value + shift for value in values)
+        # Symmetrize mean-centered residuals around ``anchored_mean`` (+d, -d)
+        # so residual sample median skew cannot manufacture artificial one-sided
+        # bias when anchored close to the posted line while preserving mean,
+        # variance, and excess kurtosis.
+        symmetrized: List[float] = []
+        for res in centered:
+            delta = scale * res
+            symmetrized.append(anchored_mean + delta)
+            symmetrized.append(anchored_mean - delta)
+        return tuple(symmetrized)
 
     def lines(
         self,
@@ -2130,15 +2176,12 @@ class HistoryModel:
                         snapshot.period,
                         weight,
                     )
+                sample_count = len(totals)
                 probabilities = {
-                    "over": sum(value > line for value in totals)
-                    / distribution.residuals,
-                    "under": sum(value < line for value in totals)
-                    / distribution.residuals,
+                    "over": sum(value > line for value in totals) / sample_count,
+                    "under": sum(value < line for value in totals) / sample_count,
                 }
-                push = sum(value == line for value in totals) / (
-                    distribution.residuals
-                )
+                push = sum(value == line for value in totals) / sample_count
             else:
                 margins = distribution.margins
                 if weight is not None:
@@ -2157,11 +2200,12 @@ class HistoryModel:
                         weight,
                     )
                 adjusted = [value + snapshot.line for value in margins]
+                sample_count = len(adjusted)
                 probabilities = {
-                    "home": sum(value > 0 for value in adjusted) / distribution.residuals,
-                    "away": sum(value < 0 for value in adjusted) / distribution.residuals,
+                    "home": sum(value > 0 for value in adjusted) / sample_count,
+                    "away": sum(value < 0 for value in adjusted) / sample_count,
                 }
-                push = sum(value == 0 for value in adjusted) / distribution.residuals
+                push = sum(value == 0 for value in adjusted) / sample_count
             selection = self._select(probabilities, probabilities.keys())
             if selection is None:
                 continue
