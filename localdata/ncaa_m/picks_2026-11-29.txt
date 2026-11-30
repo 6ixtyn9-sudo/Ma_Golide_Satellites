@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_M 2026-11-29
 ========================================================================
-Generated at: 2026-11-30 03:47 SAST
+Generated at: 2026-11-30 04:48 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -44,23 +44,12 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=788 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      MONEYLINE full_game -> HOME · p=69.4% (raw 75.0%) @1.020 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=768 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Grand Canyon Lopes vs Incarnate Word Cardinals · KO 2026-11-30 03:00 SAST
       SPREAD full_game +32.5 -> AWAY · p=69.4% (raw 71.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=417 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
       ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=63 · recency ROI -14.7% / adjusted -13.6%
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      SPREAD full_game +23.5 -> AWAY · p=67.3% (raw 70.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=427 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Grand Canyon Lopes vs Incarnate Word Cardinals · KO 2026-11-30 03:00 SAST
       SPREAD full_game +31.5 -> AWAY · p=65.4% (raw 67.0%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
@@ -72,22 +61,6 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=440 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      SPREAD full_game +22.5 -> AWAY · p=62.3% (raw 65.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=427 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      MONEYLINE H1 -> HOME · p=59.1% (raw 67.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=774 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      SPREAD full_game +21.5 -> AWAY · p=57.3% (raw 60.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=427 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=334 · recency ROI +6.1% / adjusted +6.0%
   [team_history_empirical/team_history_empirical] Grand Canyon Lopes vs Incarnate Word Cardinals · KO 2026-11-30 03:00 SAST
       TOTAL full_game 152.5 -> OVER · p=51.1% (raw 56.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
@@ -103,41 +76,16 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=444 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      TOTAL full_game 143.5 -> OVER · p=48.7% (raw 54.0%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Grand Canyon Lopes vs Incarnate Word Cardinals · KO 2026-11-30 03:00 SAST
       TOTAL full_game 153.5 -> UNDER · p=48.7% (raw 52.0%) @1.935 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=418 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      TOTAL full_game 144.5 -> UNDER · p=47.7% (raw 51.0%) @1.862 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=418 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      TOTAL full_game 144.5 -> OVER · p=46.7% (raw 52.0%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Grand Canyon Lopes vs Incarnate Word Cardinals · KO 2026-11-30 03:00 SAST
       TOTAL full_game 154.5 -> OVER · p=46.1% (raw 51.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T23:49:13Z
       calibration=calibrated n=444 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      TOTAL full_game 145.5 -> OVER · p=45.7% (raw 51.0%) @1.943 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
-      TOTAL full_game 145.5 -> UNDER · p=45.6% (raw 51.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-11-29T22:48:43Z
-      calibration=calibrated n=425 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -246,6 +194,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T20:49:56Z
       calibration=calibrated n=752 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=118.5h (b2b=false) · away_rest=117.5h (b2b=false) · diff=+1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      MONEYLINE full_game -> HOME · p=69.4% (raw 75.0%) @1.020 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=768 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Florida State Seminoles vs West Florida Argonauts · KO 2026-11-29 22:00 SAST
       SPREAD full_game +26.5 -> AWAY · p=69.2% (raw 72.0%) @1.893 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -293,6 +247,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
       calibration=calibrated n=752 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=144.5h (b2b=false) · diff=-27.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      SPREAD full_game +23.5 -> AWAY · p=67.3% (raw 70.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=427 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Houston Cougars vs Queens University Royals · KO 2026-11-29 23:00 SAST
       SPREAD full_game +35.5 -> AWAY · p=67.2% (raw 70.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -396,6 +355,11 @@ SETTLED PICKS — ARCHIVE ONLY
       venue/rest (evidence only) · neutral_site=true · home_rest=23.0h (b2b=true) · away_rest=20.5h (b2b=true) · diff=+2.5h · any_b2b=true
       ROI-BAND BLOCKED · NCAA_M spread full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=63 · recency ROI -14.7% / adjusted -13.6%
       archived_revisions=5 · latest_evidence_utc=2026-11-29T13:47:22Z
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      SPREAD full_game +22.5 -> AWAY · p=62.3% (raw 65.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=427 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [provider:espn/team_history_empirical] Colgate Raiders vs Merrimack Warriors · KO 2026-11-29 19:00 SAST
       MONEYLINE full_game -> HOME · p=62.0% (raw 65.3%) @1.893 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
@@ -537,6 +501,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=417 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=117.5h (b2b=false) · away_rest=90.0h (b2b=false) · diff=+27.5h · any_b2b=false
       PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=328 · recency ROI +6.5% / adjusted +6.4%
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      MONEYLINE H1 -> HOME · p=59.1% (raw 67.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=774 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Lafayette Leopards vs Le Moyne Dolphins · KO 2026-11-29 21:30 SAST
       SPREAD full_game +7.5 -> AWAY · p=58.4% (raw 60.0%) @1.855 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
@@ -645,6 +614,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T20:49:56Z
       calibration=calibrated n=752 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=97.0h (b2b=false) · away_rest=97.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      SPREAD full_game +21.5 -> AWAY · p=57.3% (raw 60.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=427 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
+      PAPER SINGLE · NCAA_M spread full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=334 · recency ROI +6.1% / adjusted +6.0%
   [team_history_empirical/team_history_empirical] Southern Miss Golden Eagles vs Grambling Tigers · KO 2026-11-29 23:00 SAST
       MONEYLINE H1 -> HOME · p=57.3% (raw 65.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -1537,6 +1512,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
       calibration=calibrated n=538 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=141.0h (b2b=false) · diff=-24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      TOTAL full_game 143.5 -> OVER · p=48.7% (raw 54.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] East Tennessee State Buccaneers vs Morehead State Eagles · KO 2026-11-29 23:00 SAST
       TOTAL full_game 139.5 -> UNDER · p=48.7% (raw 52.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -1708,6 +1688,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=418 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=21.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=-3.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      TOTAL full_game 144.5 -> UNDER · p=47.7% (raw 51.0%) @1.862 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=418 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Maryland Eastern Shore Hawks · KO 2026-11-29 22:00 SAST
       TOTAL full_game 138.5 -> OVER · p=47.6% (raw 53.0%) @1.862 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -1784,6 +1769,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T21:50:07Z
       calibration=calibrated n=769 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=52.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+28.0h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      TOTAL full_game 144.5 -> OVER · p=46.7% (raw 52.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Texas State Bobcats vs Nicholls Colonels · KO 2026-11-30 00:00 SAST
       TOTAL full_game 142.5 -> OVER · p=46.6% (raw 52.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T20:49:56Z
@@ -1857,6 +1847,11 @@ SETTLED PICKS — ARCHIVE ONLY
       venue/rest (evidence only) · neutral_site=true · home_rest=19.5h (b2b=true) · away_rest=22.0h (b2b=true) · diff=-2.5h · any_b2b=true
       evidence_advisories=calibration_twin_disagreement
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      TOTAL full_game 145.5 -> OVER · p=45.7% (raw 51.0%) @1.943 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=430 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] East Tennessee State Buccaneers vs Morehead State Eagles · KO 2026-11-29 23:00 SAST
       TOTAL full_game 139.5 -> OVER · p=45.6% (raw 51.0%) @1.870 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -1882,6 +1877,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T21:50:07Z
       calibration=calibrated n=425 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=27.0h (b2b=false) · away_rest=24.5h (b2b=true) · diff=+2.5h · any_b2b=true
+  [team_history_empirical/team_history_empirical] Washington Huskies vs Norfolk State Spartans · KO 2026-11-30 02:30 SAST
+      TOTAL full_game 145.5 -> UNDER · p=45.6% (raw 51.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-11-29T22:48:43Z
+      calibration=calibrated n=425 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=96.5h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Florida State Seminoles vs West Florida Argonauts · KO 2026-11-29 22:00 SAST
       TOTAL full_game 154.5 -> UNDER · p=45.5% (raw 51.0%) @1.877 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-11-29T19:48:11Z
@@ -1951,7 +1951,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=20 SETTLED=315
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=10 SETTLED=325
 Logical picks shown: 335 · superseded observations: 635 · book/model rows collapsed: 47
 Total archived pick evidence rows: 1017
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
