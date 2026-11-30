@@ -502,10 +502,12 @@ def filter_paper_candidate_picks(
     *,
     as_of_utc: str,
     history_source: str = "prequential_settled_individual_forecasts",
+    paired_history: Iterable[Forecast] = (),
     half_life_days: float = 14.0,
     prior_strength: float = 3.0,
     result_available_after_hours: float = 4.0,
     minimum_historical_picks_for_band: int = 1,
+    minimum_adjusted_roi: float = 0.0,
     require_positive_expected_value: bool = False,
     require_point_in_time_price: bool = False,
     require_named_book_quote: bool = False,
@@ -513,6 +515,8 @@ def filter_paper_candidate_picks(
     maximum_segment_brier_score: float | None = None,
     require_model_beats_book_brier: bool = False,
     min_book_brier_samples: int = 30,
+    min_book_brier_edge: float = 0.0,
+    require_book_brier_se_margin: bool = False,
     exclude_away_back_to_back: bool = False,
     max_claimed_edge: float | None = None,
     edge_flag_threshold: float | None = None,
@@ -574,6 +578,13 @@ def filter_paper_candidate_picks(
         or minimum_historical_picks_for_band < 1
     ):
         raise ValueError("minimum historical picks for band must be a positive integer")
+    if (
+        isinstance(minimum_adjusted_roi, bool)
+        or not isinstance(minimum_adjusted_roi, (int, float))
+        or not math.isfinite(float(minimum_adjusted_roi))
+        or float(minimum_adjusted_roi) < 0.0
+    ):
+        raise ValueError("minimum_adjusted_roi must be finite and non-negative")
     if not isinstance(require_positive_expected_value, bool):
         raise ValueError("require_positive_expected_value must be a boolean")
     if not isinstance(require_point_in_time_price, bool):
@@ -590,6 +601,15 @@ def filter_paper_candidate_picks(
         or min_book_brier_samples < 1
     ):
         raise ValueError("min_book_brier_samples must be a positive integer")
+    if (
+        isinstance(min_book_brier_edge, bool)
+        or not isinstance(min_book_brier_edge, (int, float))
+        or not math.isfinite(float(min_book_brier_edge))
+        or float(min_book_brier_edge) < 0.0
+    ):
+        raise ValueError("min_book_brier_edge must be finite and non-negative")
+    if not isinstance(require_book_brier_se_margin, bool):
+        raise ValueError("require_book_brier_se_margin must be a boolean")
     if not isinstance(exclude_away_back_to_back, bool):
         raise ValueError("exclude_away_back_to_back must be a boolean")
     if maximum_segment_brier_score is not None and (
@@ -697,6 +717,41 @@ def filter_paper_candidate_picks(
     paired_by_segment_wager: Dict[
         Tuple[str, str, str, str, str, str, str], Tuple[float, float, Tuple[int, float]]
     ] = {}
+
+    def _record_paired_observation(forecast: Forecast, probability: float, y: float) -> None:
+        book_prob = _implied_book_probability(forecast)
+        if book_prob is None:
+            return
+        # Key paired Model-vs-Book Brier by (league, market, period,
+        # source, calibration_version) so content-addressed model
+        # upgrades do not inherit stale verdicts from retired surfaces,
+        # and deduplicate alternate lines preferring main_line=True then
+        # latest observed_utc deterministically.
+        cal_ver = forecast.calibration_version or ""
+        paired_seg_key = (
+            forecast.league,
+            forecast.market,
+            forecast.period,
+            forecast.source,
+            cal_ver,
+        )
+        seg_wager_key = (*paired_seg_key, forecast.game_id, forecast.selection)
+        is_main = 1 if (forecast.book is not None and forecast.book.main_line is True) else 0
+        obs_ts = float("-inf")
+        if forecast.book is not None and forecast.book.observed_utc:
+            try:
+                obs_ts = parse_utc(forecast.book.observed_utc).timestamp()
+            except (TypeError, ValueError):
+                obs_ts = float("-inf")
+        priority = (is_main, obs_ts)
+        prev_entry = paired_by_segment_wager.get(seg_wager_key)
+        if prev_entry is None or priority > prev_entry[2]:
+            paired_by_segment_wager[seg_wager_key] = (
+                (float(probability) - y) ** 2,
+                (book_prob - y) ** 2,
+                priority,
+            )
+
     for forecast in historical_forecasts:
         outcome = forecast.outcome
         probability = forecast.calibrated_probability
@@ -740,57 +795,73 @@ def filter_paper_candidate_picks(
                 float(probability) - y
             ) ** 2
             segment_brier_counts[seg_key] = segment_brier_counts.get(seg_key, 0) + 1
-            book_prob = _implied_book_probability(forecast)
-            if book_prob is not None:
-                # Key paired Model-vs-Book Brier by (league, market, period,
-                # source, calibration_version) so content-addressed model
-                # upgrades do not inherit stale verdicts from retired surfaces,
-                # and deduplicate alternate lines preferring main_line=True then
-                # latest observed_utc deterministically.
-                cal_ver = forecast.calibration_version or ""
-                paired_seg_key = (*seg_key, cal_ver)
-                seg_wager_key = (*paired_seg_key, forecast.game_id, forecast.selection)
-                is_main = 1 if (forecast.book is not None and forecast.book.main_line is True) else 0
-                obs_ts = float("-inf")
-                if forecast.book is not None and forecast.book.observed_utc:
-                    try:
-                        obs_ts = parse_utc(forecast.book.observed_utc).timestamp()
-                    except (TypeError, ValueError):
-                        obs_ts = float("-inf")
-                priority = (is_main, obs_ts)
-                prev_entry = paired_by_segment_wager.get(seg_wager_key)
-                if prev_entry is None or priority > prev_entry[2]:
-                    paired_by_segment_wager[seg_wager_key] = (
-                        (float(probability) - y) ** 2,
-                        (book_prob - y) ** 2,
-                        priority,
-                    )
+            _record_paired_observation(forecast, float(probability), y)
+
+    # Union walk-forward prequential records into paired Model-vs-Book Brier
+    # (same point-in-time and result-availability rules) so content-addressed
+    # calibration_version upgrades are immediately vetted on their full
+    # walk-forward book-quoted history instead of seeing n=0 on day 1.
+    for forecast in paired_history:
+        outcome = forecast.outcome
+        probability = forecast.calibrated_probability
+        if (
+            outcome not in {"win", "loss"}
+            or probability is None
+            or isinstance(probability, bool)
+            or not isinstance(probability, (int, float))
+            or not math.isfinite(probability)
+            or not 0.0 < probability <= 1.0
+            or not _same_historical_scope(forecast)
+        ):
+            continue
+        try:
+            if parse_utc(forecast.scheduled_utc) > history_cutoff:
+                continue
+        except (TypeError, ValueError):
+            continue
+        y = 1.0 if outcome == "win" else 0.0
+        _record_paired_observation(forecast, float(probability), y)
 
     empirical_segment_brier: Dict[Tuple[str, str, str, str], float] = {
         seg_key: segment_brier_sums[seg_key] / count
         for seg_key, count in segment_brier_counts.items()
         if count >= 5
     }
-    paired_segment_sums: Dict[Tuple[str, str, str, str, str], List[float]] = {}
+    paired_segment_entries: Dict[
+        Tuple[str, str, str, str, str], List[Tuple[float, float]]
+    ] = {}
     for seg_wager_key, (mod_sq, book_sq, _priority) in paired_by_segment_wager.items():
         paired_seg_key = seg_wager_key[:5]
-        acc = paired_segment_sums.setdefault(paired_seg_key, [0.0, 0.0, 0.0])
-        acc[0] += mod_sq
-        acc[1] += book_sq
-        acc[2] += 1.0
+        paired_segment_entries.setdefault(paired_seg_key, []).append((mod_sq, book_sq))
     segment_book_brier: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
-    for paired_seg_key, (mod_sum, book_sum, n_f) in paired_segment_sums.items():
-        n = int(n_f)
+    for paired_seg_key, entries in paired_segment_entries.items():
+        n = len(entries)
         if n <= 0:
             continue
-        mod_b = mod_sum / n
-        book_b = book_sum / n
+        mod_b = sum(mod_sq for mod_sq, _ in entries) / n
+        book_b = sum(book_sq for _, book_sq in entries) / n
+        delta = mod_b - book_b
+        if n >= 2:
+            diffs = [mod_sq - book_sq for mod_sq, book_sq in entries]
+            var = sum((diff - delta) ** 2 for diff in diffs) / (n - 1)
+            paired_se = math.sqrt(max(0.0, var) / n)
+        else:
+            paired_se = 0.0
+        required_edge = float(min_book_brier_edge)
+        if require_book_brier_se_margin:
+            required_edge = max(required_edge, paired_se)
+        if required_edge > 0.0:
+            beats_book = (book_b - mod_b) >= required_edge
+        else:
+            beats_book = mod_b < book_b
         segment_book_brier[paired_seg_key] = {
             "n": n,
             "model_brier": round(mod_b, 6),
             "book_brier": round(book_b, 6),
-            "brier_delta": round(mod_b - book_b, 6),
-            "beats_book": mod_b < book_b,
+            "brier_delta": round(delta, 6),
+            "brier_delta_se": round(paired_se, 6),
+            "required_brier_edge": round(required_edge, 6),
+            "beats_book": beats_book,
         }
     excluded_worse_than_book_brier = 0
     if require_model_beats_book_brier:
@@ -907,12 +978,13 @@ def filter_paper_candidate_picks(
             and historical_count == 0
             and stats["count"] == 0
         )
+        min_adj_roi = float(minimum_adjusted_roi)
         qualifies = cold_start or (
             stats["count"] >= minimum_historical_picks_for_band
             and weighted_roi is not None
             and weighted_roi > 0.0
             and adjusted_roi is not None
-            and adjusted_roi > 0.0
+            and (adjusted_roi >= min_adj_roi if min_adj_roi > 0.0 else adjusted_roi > 0.0)
         )
         qualifying_rows = [
             row
@@ -1005,6 +1077,7 @@ def filter_paper_candidate_picks(
         "prior_strength_effective_picks": float(prior_strength),
         "result_available_after_hours": float(result_available_after_hours),
         "minimum_historical_pick_count_for_band": minimum_historical_picks_for_band,
+        "minimum_adjusted_roi": float(minimum_adjusted_roi),
         "require_positive_expected_value": require_positive_expected_value,
         "require_point_in_time_price": require_point_in_time_price,
         "require_named_book_quote": require_named_book_quote,
@@ -1019,6 +1092,8 @@ def filter_paper_candidate_picks(
         "excluded_segment_brier_count": excluded_segment_brier,
         "require_model_beats_book_brier": require_model_beats_book_brier,
         "min_book_brier_samples": min_book_brier_samples,
+        "min_book_brier_edge": float(min_book_brier_edge),
+        "require_book_brier_se_margin": require_book_brier_se_margin,
         "excluded_worse_than_book_brier_count": excluded_worse_than_book_brier,
         "segment_book_brier": {
             (f"{lg}:{mkt}:{per}:{src}:{cal_ver}" if cal_ver else f"{lg}:{mkt}:{per}:{src}"): stats

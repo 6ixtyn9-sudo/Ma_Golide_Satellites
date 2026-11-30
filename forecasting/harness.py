@@ -63,6 +63,7 @@ class CalibrationConfig:
     probability_floor: float = 0.01
     probability_ceiling: float = 0.99
     calibration_epoch_utc: Optional[str] = CALIBRATION_EPOCH_UTC
+    use_platt: bool = True
 
     def __post_init__(self) -> None:
         if self.prior_strength <= 0 or self.min_samples < 1:
@@ -73,6 +74,158 @@ class CalibrationConfig:
             raise ValueError("push tolerance must be in [0, 1)")
         if not 0 < self.probability_floor < self.probability_ceiling < 1:
             raise ValueError("invalid calibrated probability bounds")
+        if not isinstance(self.use_platt, bool):
+            raise ValueError("use_platt must be a boolean")
+
+
+_PLATT_MIN_SLOPE = 0.0
+_PLATT_MAX_SLOPE = 2.0
+
+
+def _logit(probability: float) -> float:
+    bounded = min(1.0 - 1e-6, max(1e-6, float(probability)))
+    return math.log(bounded / (1.0 - bounded))
+
+
+def _sigmoid(x: float) -> float:
+    if x >= 0.0:
+        z = math.exp(-x)
+        return 1.0 / (1.0 + z)
+    z = math.exp(x)
+    return z / (1.0 + z)
+
+
+def _selection_direction(selection: Optional[str]) -> float:
+    if not selection:
+        return 0.0
+    token = str(selection).strip().lower()
+    if token in {"home", "over"}:
+        return 1.0
+    if token in {"away", "under"}:
+        return -1.0
+    return 0.0
+
+
+def _solve_3x3(
+    hessian: Tuple[
+        Tuple[float, float, float],
+        Tuple[float, float, float],
+        Tuple[float, float, float],
+    ],
+    grad: Tuple[float, float, float],
+) -> Tuple[float, float, float]:
+    a00, a01, a02 = hessian[0]
+    a10, a11, a12 = hessian[1]
+    a20, a21, a22 = hessian[2]
+    det = (
+        a00 * (a11 * a22 - a12 * a21)
+        - a01 * (a10 * a22 - a12 * a20)
+        + a02 * (a10 * a21 - a11 * a20)
+    )
+    if abs(det) < 1e-12:
+        return (0.0, 0.0, 0.0)
+    inv_det = 1.0 / det
+    g0, g1, g2 = grad
+    d0 = (
+        g0 * (a11 * a22 - a12 * a21)
+        - a01 * (g1 * a22 - a12 * g2)
+        + a02 * (g1 * a21 - a11 * g2)
+    ) * inv_det
+    d1 = (
+        a00 * (g1 * a22 - a12 * g2)
+        - g0 * (a10 * a22 - a12 * a20)
+        + a02 * (a10 * g2 - g1 * a20)
+    ) * inv_det
+    d2 = (
+        a00 * (a11 * g2 - g1 * a21)
+        - a01 * (a10 * g2 - g1 * a20)
+        + g0 * (a10 * a21 - a11 * a20)
+    ) * inv_det
+    return (d0, d1, d2)
+
+
+def _fit_platt(
+    samples: Sequence[Tuple[float, float, float, str]],
+    prior_strength: float,
+) -> Tuple[float, float, float, bool, bool]:
+    """Fit L2-regularized directional Platt scaling via projected Newton-Raphson.
+
+    Handles both regimes cleanly:
+    - Mirrored 2-way buckets (same game_id observed on both opposing sides):
+      fits ``sigmoid(a * logit(p) + sign * b_dir)`` (``b = 0``), preserving
+      exact complementarity ``p_home + p_away == 1``.
+    - Selected-side-only buckets (e.g. one argmax ``p >= 0.5`` side per game):
+      fits ``sigmoid(a * logit(p) + b + sign * b_dir)`` when both sides have
+      been observed, or ``sigmoid(a * logit(p) + b)`` on single-side / non-binary
+      markets so slope compression and overall overconfidence are both corrected.
+    """
+    has_pos = False
+    has_neg = False
+    pos_games: set[str] = set()
+    neg_games: set[str] = set()
+    for _z, _y, sign, game_id in samples:
+        if sign > 0.0:
+            has_pos = True
+            if game_id:
+                pos_games.add(game_id)
+        elif sign < 0.0:
+            has_neg = True
+            if game_id:
+                neg_games.add(game_id)
+    is_mirrored = bool(pos_games and neg_games and (pos_games & neg_games))
+    fit_b = not is_mirrored
+    fit_dir = has_pos and has_neg
+
+    lam_a = 0.05 * float(prior_strength)
+    lam_b = 0.10 * float(prior_strength)
+    lam_d = 0.10 * float(prior_strength)
+
+    a, b, d = 1.0, 0.0, 0.0
+    for _ in range(15):
+        g0 = lam_a * (a - 1.0)
+        g1 = lam_b * b if fit_b else 0.0
+        g2 = lam_d * d if fit_dir else 0.0
+        h00 = lam_a
+        h01 = 0.0
+        h02 = 0.0
+        h11 = lam_b if fit_b else 1.0
+        h12 = 0.0
+        h22 = lam_d if fit_dir else 1.0
+        for z, y, sign, _game_id in samples:
+            eta = a * z + (b if fit_b else 0.0) + (d * sign if fit_dir else 0.0)
+            p = _sigmoid(eta)
+            err = p - y
+            w = max(1e-9, p * (1.0 - p))
+            g0 += err * z
+            h00 += w * z * z
+            if fit_b:
+                g1 += err
+                h01 += w * z
+                h11 += w
+            if fit_dir:
+                g2 += err * sign
+                h02 += w * z * sign
+                h22 += w * sign * sign
+                if fit_b:
+                    h12 += w * sign
+        if (a <= _PLATT_MIN_SLOPE and g0 > 0.0) or (a >= _PLATT_MAX_SLOPE and g0 < 0.0):
+            # Slope is active on its box bound; solve exact 2x2 for (b, d).
+            g0 = 0.0
+            h00 = 1.0
+            h01 = 0.0
+            h02 = 0.0
+        step0, step1, step2 = _solve_3x3(
+            ((h00, h01, h02), (h01, h11, h12), (h02, h12, h22)),
+            (g0, g1, g2),
+        )
+        a_new = min(_PLATT_MAX_SLOPE, max(_PLATT_MIN_SLOPE, a - step0))
+        b_new = (b - step1) if fit_b else 0.0
+        d_new = (d - step2) if fit_dir else 0.0
+        if abs(a_new - a) + abs(b_new - b) + abs(d_new - d) < 1e-8:
+            a, b, d = a_new, b_new, d_new
+            break
+        a, b, d = a_new, b_new, d_new
+    return (a, b, d, fit_dir, is_mirrored)
 
 
 @dataclass(frozen=True)
@@ -88,6 +241,12 @@ class CalibrationProfile:
     brier_score: float
     log_loss: float
     min_samples: int
+    platt_slope: float = 1.0
+    platt_intercept: float = 0.0
+    platt_directional_intercept: float = 0.0
+    platt_directional: bool = False
+    platt_mirrored: bool = False
+    use_platt: bool = False
 
     @property
     def n(self) -> int:
@@ -97,8 +256,23 @@ class CalibrationProfile:
     def sufficient(self) -> bool:
         return self.n >= self.min_samples
 
-    def calibrate(self, probability: float, config: CalibrationConfig) -> float:
-        adjusted = probability + self.adjustment
+    def calibrate(
+        self,
+        probability: float,
+        config: CalibrationConfig,
+        selection: Optional[str] = None,
+    ) -> float:
+        if self.use_platt and self.sufficient:
+            z = _logit(probability)
+            sign = _selection_direction(selection) if self.platt_directional else 0.0
+            eta = (
+                self.platt_slope * z
+                + self.platt_intercept
+                + self.platt_directional_intercept * sign
+            )
+            adjusted = _sigmoid(eta)
+        else:
+            adjusted = probability + self.adjustment
         return min(config.probability_ceiling, max(config.probability_floor, adjusted))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -108,6 +282,7 @@ class CalibrationProfile:
         # but are structurally never applied: apply_profiles matches the
         # forecast's versioned 5-tuple key only.
         is_diag = bool(self.key) and self.key[-1] == DIAG_POOL_TAG
+        platt_active = self.use_platt and self.sufficient
         result = {
             "league": self.key[0],
             "market": self.key[1],
@@ -121,6 +296,14 @@ class CalibrationProfile:
             "mean_raw_probability": round(self.mean_raw_probability, 6),
             "observed_win_rate": round(self.observed_win_rate, 6),
             "probability_adjustment": round(self.adjustment, 6),
+            "calibration_method": (
+                ("platt_directional" if self.platt_directional else "platt")
+                if platt_active
+                else "additive"
+            ),
+            "platt_slope": round(self.platt_slope, 6),
+            "platt_intercept": round(self.platt_intercept, 6),
+            "platt_directional_intercept": round(self.platt_directional_intercept, 6),
             "wilson_lower_95": round(self.wilson_lower_95, 6),
             "brier_score": round(self.brier_score, 6),
             "log_loss": round(self.log_loss, 6),
@@ -267,81 +450,123 @@ def calibration_population_diagnostics(
     return diagnostics
 
 
+def _build_profile_from_stats(
+    key: SegmentKey,
+    wins: int,
+    losses: int,
+    pushes: int,
+    sum_raw: float,
+    sum_brier: float,
+    sum_log_loss: float,
+    samples: Sequence[Tuple[float, float, float, str]],
+    cfg: CalibrationConfig,
+) -> CalibrationProfile:
+    n = wins + losses
+    raw_mean = sum_raw / n
+    observed = wins / n
+    # Small samples stay near the model's own mean confidence. The
+    # correction approaches observed-minus-claimed only as evidence grows.
+    weight = n / (n + cfg.prior_strength)
+    adjustment = weight * (observed - raw_mean)
+    if cfg.use_platt and n >= cfg.min_samples:
+        slope, intercept, dir_intercept, is_directional, is_mirrored = _fit_platt(
+            samples, cfg.prior_strength
+        )
+        use_platt = True
+    else:
+        slope = 1.0
+        intercept = 0.0
+        dir_intercept = 0.0
+        is_directional = False
+        is_mirrored = False
+        use_platt = False
+    return CalibrationProfile(
+        key=key,
+        wins=wins,
+        losses=losses,
+        pushes=pushes,
+        mean_raw_probability=raw_mean,
+        observed_win_rate=observed,
+        adjustment=adjustment,
+        wilson_lower_95=wilson_lower_bound(wins, n),
+        brier_score=sum_brier / n,
+        log_loss=sum_log_loss / n,
+        min_samples=cfg.min_samples,
+        platt_slope=slope,
+        platt_intercept=intercept,
+        platt_directional_intercept=dir_intercept,
+        platt_directional=is_directional,
+        platt_mirrored=is_mirrored,
+        use_platt=use_platt,
+    )
+
+
+def _summarize_bucket(
+    key: SegmentKey, rows: Sequence[Forecast], cfg: CalibrationConfig
+) -> Optional[CalibrationProfile]:
+    wins = 0
+    losses = 0
+    pushes = 0
+    sum_raw = 0.0
+    sum_brier = 0.0
+    sum_log_loss = 0.0
+    samples: List[Tuple[float, float, float, str]] = []
+    for row in rows:
+        if row.outcome == "push":
+            pushes += 1
+        elif row.outcome in {"win", "loss"}:
+            won = row.outcome == "win"
+            if won:
+                wins += 1
+            else:
+                losses += 1
+            prob = row.raw_probability
+            sum_raw += prob
+            sum_brier += (prob - float(won)) ** 2
+            sum_log_loss += _log_loss(prob, won)
+            samples.append(
+                (_logit(prob), 1.0 if won else 0.0, _selection_direction(row.selection), row.game_id)
+            )
+    if not (wins + losses):
+        return None
+    return _build_profile_from_stats(
+        key=key,
+        wins=wins,
+        losses=losses,
+        pushes=pushes,
+        sum_raw=sum_raw,
+        sum_brier=sum_brier,
+        sum_log_loss=sum_log_loss,
+        samples=samples,
+        cfg=cfg,
+    )
+
+
 def build_profiles(
     records: Iterable[Forecast], config: CalibrationConfig | None = None
 ) -> Dict[SegmentKey, CalibrationProfile]:
-    """Fit additive reliability adjustments from graded past forecasts only."""
+    """Fit reliability calibration profiles from graded past forecasts only."""
     cfg = config or CalibrationConfig()
     grouped, grouped_insufficient, _ = _group_profile_records(records, cfg)
     profiles: Dict[SegmentKey, CalibrationProfile] = {}
     for key, rows in grouped.items():
-        graded = [row for row in rows if row.outcome in {"win", "loss"}]
-        pushes = sum(row.outcome == "push" for row in rows)
-        n = len(graded)
-        if not n:
-            continue
-        wins = sum(row.outcome == "win" for row in graded)
-        raw_mean = sum(row.raw_probability for row in graded) / n
-        observed = wins / n
-        # Small samples stay near the model's own mean confidence. The
-        # correction approaches observed-minus-claimed only as evidence grows.
-        weight = n / (n + cfg.prior_strength)
-        adjustment = weight * (observed - raw_mean)
-        profiles[key] = CalibrationProfile(
-            key=key,
-            wins=wins,
-            losses=n - wins,
-            pushes=pushes,
-            mean_raw_probability=raw_mean,
-            observed_win_rate=observed,
-            adjustment=adjustment,
-            wilson_lower_95=wilson_lower_bound(wins, n),
-            brier_score=sum(
-                (row.raw_probability - float(row.outcome == "win")) ** 2 for row in graded
-            )
-            / n,
-            log_loss=sum(_log_loss(row.raw_probability, row.outcome == "win") for row in graded)
-            / n,
-            min_samples=cfg.min_samples,
-        )
+        profile = _summarize_bucket(key, rows, cfg)
+        if profile is not None:
+            profiles[key] = profile
     # Diagnostics-only parallel pool for rows that did not clear team-history.
     # These profiles are visible in walk_forward.segments with the reserved
     # DIAG_POOL_TAG as the final key dimension and are structurally never
     # applied (apply_profiles matches the forecast's versioned 5-tuple only).
     for key, rows in grouped_insufficient.items():
-        graded = [row for row in rows if row.outcome in {"win", "loss"}]
-        pushes = sum(row.outcome == "push" for row in rows)
-        n = len(graded)
-        if not n:
-            continue
-        wins = sum(row.outcome == "win" for row in graded)
-        raw_mean = sum(row.raw_probability for row in graded) / n
-        observed = wins / n
-        weight = n / (n + cfg.prior_strength)
-        adjustment = weight * (observed - raw_mean)
         diag_key = (*key, DIAG_POOL_TAG)
-        profiles[diag_key] = CalibrationProfile(
-            key=diag_key,
-            wins=wins,
-            losses=n - wins,
-            pushes=pushes,
-            mean_raw_probability=raw_mean,
-            observed_win_rate=observed,
-            adjustment=adjustment,
-            wilson_lower_95=wilson_lower_bound(wins, n),
-            brier_score=sum(
-                (row.raw_probability - float(row.outcome == "win")) ** 2 for row in graded
-            )
-            / n,
-            log_loss=sum(_log_loss(row.raw_probability, row.outcome == "win") for row in graded)
-            / n,
-            min_samples=cfg.min_samples,
-        )
+        profile = _summarize_bucket(diag_key, rows, cfg)
+        if profile is not None:
+            profiles[diag_key] = profile
     return profiles
 
 
 class IncrementalProfileBuilder:
-    """O(1)-per-record sufficient-statistics tracker identical to ``build_profiles``.
+    """Incremental sufficient-statistics tracker identical to ``build_profiles``.
 
     Used by prequential walk-forward replay so advancing the availability
     cutoff over ``N`` historical finals updates only newly settled forecasts
@@ -357,6 +582,7 @@ class IncrementalProfileBuilder:
             self._epoch = None
         # bucket_key -> [wins, losses, pushes, sum_raw, sum_brier, sum_log_loss]
         self._stats: Dict[SegmentKey, List[Any]] = {}
+        self._samples: Dict[SegmentKey, List[Tuple[float, float, float, str]]] = {}
         self._cache: Dict[SegmentKey, CalibrationProfile] = {}
 
     def add(self, record: Forecast) -> None:
@@ -381,6 +607,7 @@ class IncrementalProfileBuilder:
         if stats is None:
             stats = [0, 0, 0, 0.0, 0.0, 0.0]
             self._stats[bucket] = stats
+            self._samples[bucket] = []
         if record.outcome == "push":
             stats[2] += 1
         else:
@@ -393,6 +620,14 @@ class IncrementalProfileBuilder:
             stats[3] += prob
             stats[4] += (prob - float(won)) ** 2
             stats[5] += _log_loss(prob, won)
+            self._samples[bucket].append(
+                (
+                    _logit(prob),
+                    1.0 if won else 0.0,
+                    _selection_direction(record.selection),
+                    record.game_id,
+                )
+            )
         self._cache.pop(bucket, None)
 
     def get(
@@ -405,25 +640,18 @@ class IncrementalProfileBuilder:
         if stats is None:
             return default
         wins, losses, pushes, sum_raw, sum_brier, sum_log_loss = stats
-        n = wins + losses
-        if not n:
+        if not (wins + losses):
             return default
-        raw_mean = sum_raw / n
-        observed = wins / n
-        weight = n / (n + self.cfg.prior_strength)
-        adjustment = weight * (observed - raw_mean)
-        profile = CalibrationProfile(
+        profile = _build_profile_from_stats(
             key=key,
             wins=wins,
             losses=losses,
             pushes=pushes,
-            mean_raw_probability=raw_mean,
-            observed_win_rate=observed,
-            adjustment=adjustment,
-            wilson_lower_95=wilson_lower_bound(wins, n),
-            brier_score=sum_brier / n,
-            log_loss=sum_log_loss / n,
-            min_samples=self.cfg.min_samples,
+            sum_raw=sum_raw,
+            sum_brier=sum_brier,
+            sum_log_loss=sum_log_loss,
+            samples=self._samples[key],
+            cfg=self.cfg,
         )
         self._cache[key] = profile
         return profile
@@ -559,7 +787,9 @@ def apply_profiles(
                 "calibration_version": forecast.version_tag,
             }
         else:
-            probability = profile.calibrate(forecast.raw_probability, cfg)
+            probability = profile.calibrate(
+                forecast.raw_probability, cfg, selection=forecast.selection
+            )
             forecast.calibration = profile.to_dict()
             forecast.calibration["status"] = "calibrated" if profile.sufficient else "provisional"
         forecast.calibrated_probability = probability
