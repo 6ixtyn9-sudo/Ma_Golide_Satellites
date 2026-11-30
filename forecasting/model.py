@@ -33,6 +33,14 @@ RECALIBRATION_MAX_SLOPE = 6.0
 # is enabled. Prevents OLS slope spikes or thin-sample shrinkage from fabricating
 # extreme fades against efficient bookmaker spreads/totals.
 ANCHOR_MAX_TILT_SIGMA = 0.35
+# Solver settings for opponent-adjusted Ridge-SRS ratings (exact SPD normal
+# equations via diagonal-preconditioned conjugate gradient).
+SRS_DEFAULT_PRIOR_GAMES = 3.5
+SRS_DEFAULT_HALF_LIFE_DAYS = 150.0
+SRS_SOLVER_MAX_ITER = 120
+SRS_SOLVER_TOL = 1e-9
+_SRS_SOLUTION_CACHE_MAX = 256
+_SRS_EXPONENT_REBASE_THRESHOLD = 200.0
 # Settings added after calibration identities were established. At their
 # defaults they are omitted from the fingerprint so leagues that keep the
 # original behaviour keep their accumulated calibration version.
@@ -42,6 +50,9 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "anchor_dispersion_rescale": False,
     "venue_split_ratings": False,
     "anchor_evidence_scaled": False,
+    "opponent_adjusted_ratings": False,
+    "srs_prior_games": SRS_DEFAULT_PRIOR_GAMES,
+    "srs_half_life_days": SRS_DEFAULT_HALF_LIFE_DAYS,
 }
 
 # Full-game market closing-line residual RMSE priors (margin, total) used when
@@ -105,12 +116,27 @@ class ForecastConfig:
     # early-season shrinkage toward league average cannot fabricate systematic
     # underdog fades against posted spreads/totals.
     anchor_evidence_scaled: bool = False
+    # Jointly solve time-decayed Ridge-SRS offensive/defensive team ratings and
+    # symmetric home-court advantage across the schedule graph instead of
+    # combining raw unadjusted points-for/points-against averages. Resolves
+    # strength-of-schedule blindness in multi-tier college basketball while
+    # preserving or improving balanced-schedule NBA accuracy.
+    opponent_adjusted_ratings: bool = False
+    # Ridge shrinkage weight (in effective games) pulling each team's
+    # opponent-adjusted offense, defense, and the league home-court advantage
+    # toward zero when ``opponent_adjusted_ratings`` is enabled.
+    srs_prior_games: float = SRS_DEFAULT_PRIOR_GAMES
+    # Calendar-day exponential decay half-life applied to historical games in
+    # the opponent-adjusted Ridge-SRS rating solver.
+    srs_half_life_days: float = SRS_DEFAULT_HALF_LIFE_DAYS
 
     def __post_init__(self) -> None:
         if self.min_history_games < 1 or self.min_residual_games < 1:
             raise ValueError("history and residual minimums must be positive")
         if self.team_prior_games <= 0 or self.recent_half_life_games <= 0:
             raise ValueError("shrinkage and half-life must be positive")
+        if self.srs_prior_games <= 0 or self.srs_half_life_days <= 0:
+            raise ValueError("SRS shrinkage prior and half-life must be positive")
         if self.training_window is not None and self.training_window < self.min_history_games:
             raise ValueError("training window is smaller than minimum history")
         if self.residual_window < self.min_residual_games:
@@ -139,6 +165,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "opponent_adjusted_ratings": True,
     },
     League.NCAA_W: {
         "recalibrate_expectations": True,
@@ -146,6 +173,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "opponent_adjusted_ratings": True,
     },
     League.NCAA_M: {
         "recalibrate_expectations": True,
@@ -153,6 +181,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "opponent_adjusted_ratings": True,
     },
     # FIBA ELW starts on the transparent empirical/default surface.  It does
     # not inherit men's EuroLeague backtests, model weights, or price lane.
@@ -208,6 +237,372 @@ class _TeamPrefix:
     weights: Tuple[float, ...]
 
 
+@dataclass(frozen=True)
+class _SrsSolution:
+    """Immutable snapshot of converged Ridge-SRS offensive/defensive ratings."""
+
+    mean: float
+    home_advantage: float
+    team_ids: Dict[str, int]
+    offense: Tuple[float, ...]
+    defense: Tuple[float, ...]
+    effective_games: Tuple[float, ...]
+    home_delta_for: Optional[Tuple[float, ...]] = None
+    home_delta_against: Optional[Tuple[float, ...]] = None
+    away_delta_for: Optional[Tuple[float, ...]] = None
+    away_delta_against: Optional[Tuple[float, ...]] = None
+
+
+class _SrsAccumulator:
+    """Factored O(1)-per-game sufficient statistics for time-decayed Ridge-SRS.
+
+    Game weights ``w_g = 2^((d_g - d_ref) / H)`` factor into a constant
+    unscaled weight ``u_g = 2^((d_g - d_0) / H)`` and a global scalar
+    ``s = 2^((d_0 - d_ref) / H)``. Advancing history by Δ games therefore
+    updates all team/opponent sufficient statistics in O(Δ) without re-scanning
+    earlier games, while solving the exact same SPD Ridge-SRS normal equations.
+    """
+
+    def __init__(self, half_life_days: float, *, d0: Optional[float] = None) -> None:
+        self.half_life_days = half_life_days
+        self.d0: Optional[float] = d0
+        self.last_scored_day: Optional[float] = None
+        self.cursor: int = 0
+        self.u_tot: float = 0.0
+        self.score_u: float = 0.0
+        self.hca_u_tot: float = 0.0
+        self.hca_margin_u: float = 0.0
+        self.team_ids: Dict[str, int] = {}
+        self.u_team: List[float] = []
+        self.for_u: List[float] = []
+        self.ag_u: List[float] = []
+        self.hc_u: List[float] = []
+        self.opp_u: List[Dict[int, float]] = []
+        self.home_u: List[float] = []
+        self.home_for_u: List[float] = []
+        self.home_ag_u: List[float] = []
+        self.home_opp_u: List[Dict[int, float]] = []
+        self.away_u: List[float] = []
+        self.away_for_u: List[float] = []
+        self.away_ag_u: List[float] = []
+        self.away_opp_u: List[Dict[int, float]] = []
+        self.last_off: Optional[Tuple[float, ...]] = None
+        self.last_def: Optional[Tuple[float, ...]] = None
+        self.last_hca: Optional[float] = None
+
+    def _team_id(self, team_key: str) -> int:
+        tid = self.team_ids.get(team_key)
+        if tid is None:
+            tid = len(self.u_team)
+            self.team_ids[team_key] = tid
+            self.u_team.append(0.0)
+            self.for_u.append(0.0)
+            self.ag_u.append(0.0)
+            self.hc_u.append(0.0)
+            self.opp_u.append({})
+            self.home_u.append(0.0)
+            self.home_for_u.append(0.0)
+            self.home_ag_u.append(0.0)
+            self.home_opp_u.append({})
+            self.away_u.append(0.0)
+            self.away_for_u.append(0.0)
+            self.away_ag_u.append(0.0)
+            self.away_opp_u.append({})
+        return tid
+
+    def _rebase_anchor(self, new_d0: float) -> None:
+        assert self.d0 is not None
+        factor = 2.0 ** ((self.d0 - new_d0) / self.half_life_days)
+        self.d0 = new_d0
+        self.u_tot *= factor
+        self.score_u *= factor
+        self.hca_u_tot *= factor
+        self.hca_margin_u *= factor
+        for i in range(len(self.u_team)):
+            self.u_team[i] *= factor
+            self.for_u[i] *= factor
+            self.ag_u[i] *= factor
+            self.hc_u[i] *= factor
+            self.home_u[i] *= factor
+            self.home_for_u[i] *= factor
+            self.home_ag_u[i] *= factor
+            self.away_u[i] *= factor
+            self.away_for_u[i] *= factor
+            self.away_ag_u[i] *= factor
+            for d in (self.opp_u[i], self.home_opp_u[i], self.away_opp_u[i]):
+                for opp_id in d:
+                    d[opp_id] *= factor
+
+    def add_game(
+        self,
+        day: float,
+        home_key: str,
+        away_key: str,
+        is_neutral: bool,
+        home_score: float,
+        away_score: float,
+    ) -> None:
+        if self.d0 is None:
+            self.d0 = day
+        elif (day - self.d0) / self.half_life_days > _SRS_EXPONENT_REBASE_THRESHOLD:
+            self._rebase_anchor(day)
+        if self.last_scored_day is None or day > self.last_scored_day:
+            self.last_scored_day = day
+        u = 2.0 ** ((day - self.d0) / self.half_life_days)
+        self.u_tot += u
+        self.score_u += u * 0.5 * (home_score + away_score)
+        ih = self._team_id(home_key)
+        ia = self._team_id(away_key)
+        self.u_team[ih] += u
+        self.u_team[ia] += u
+        self.for_u[ih] += u * home_score
+        self.ag_u[ih] += u * away_score
+        self.for_u[ia] += u * away_score
+        self.ag_u[ia] += u * home_score
+        oh = self.opp_u[ih]
+        oh[ia] = oh.get(ia, 0.0) + u
+        oa = self.opp_u[ia]
+        oa[ih] = oa.get(ih, 0.0) + u
+        if not is_neutral:
+            self.hc_u[ih] += u
+            self.hc_u[ia] -= u
+            self.hca_u_tot += u
+            self.hca_margin_u += u * (home_score - away_score)
+            if ih != ia:
+                self.home_u[ih] += u
+                self.home_for_u[ih] += u * home_score
+                self.home_ag_u[ih] += u * away_score
+                ho = self.home_opp_u[ih]
+                ho[ia] = ho.get(ia, 0.0) + u
+                self.away_u[ia] += u
+                self.away_for_u[ia] += u * away_score
+                self.away_ag_u[ia] += u * home_score
+                ao = self.away_opp_u[ia]
+                ao[ih] = ao.get(ih, 0.0) + u
+
+    def solve(
+        self,
+        prior: float,
+        *,
+        venue_split: bool,
+        venue_prior: float,
+        init_off: Optional[Sequence[float]] = None,
+        init_def: Optional[Sequence[float]] = None,
+        init_hca: Optional[float] = None,
+    ) -> Optional[_SrsSolution]:
+        if self.u_tot <= 0.0 or self.d0 is None or self.last_scored_day is None:
+            return None
+        n = len(self.u_team)
+        if n == 0:
+            return None
+        s_inv = 2.0 ** ((self.last_scored_day - self.d0) / self.half_life_days)
+        scale = 1.0 / s_inv
+        prior_eff = prior * s_inv
+        mean = self.score_u / self.u_tot
+
+        u_team = self.u_team
+        for_u = self.for_u
+        ag_u = self.ag_u
+        hc_u = self.hc_u
+        opp_items = [tuple(self.opp_u[i].items()) for i in range(n)]
+        diag = [u_team[i] + prior_eff for i in range(n)]
+        inv_diag = [1.0 / d for d in diag]
+        has_hca = self.hca_u_tot > 0.0
+        hca_diag = 0.5 * (self.hca_u_tot + prior_eff) if has_hca else 1.0
+        inv_hca_diag = 1.0 / hca_diag
+        hc_half = [0.5 * hc_u[i] for i in range(n)]
+
+        bo = [for_u[i] - u_team[i] * mean for i in range(n)]
+        bd = [ag_u[i] - u_team[i] * mean for i in range(n)]
+        bh = 0.5 * self.hca_margin_u if has_hca else 0.0
+
+        if init_off is not None and init_def is not None:
+            k = min(len(init_off), n)
+            xo = list(init_off[:k]) + [0.0] * (n - k)
+            xd = list(init_def[:k]) + [0.0] * (n - k)
+            xh = init_hca if (init_hca is not None and has_hca) else 0.0
+            ro = [0.0] * n
+            rd = [0.0] * n
+            rh_adj = 0.0
+            for i in range(n):
+                sd = 0.0
+                so = 0.0
+                for j, u_ij in opp_items[i]:
+                    sd += u_ij * xd[j]
+                    so += u_ij * xo[j]
+                hi = hc_half[i]
+                ro[i] = bo[i] - (diag[i] * xo[i] + sd + hi * xh)
+                rd[i] = bd[i] - (diag[i] * xd[i] + so - hi * xh)
+                if hi:
+                    rh_adj += hi * (xo[i] - xd[i])
+            rh = bh - (rh_adj + hca_diag * xh) if has_hca else 0.0
+        else:
+            xo = [0.0] * n
+            xd = [0.0] * n
+            xh = 0.0
+            ro = list(bo)
+            rd = list(bd)
+            rh = bh
+
+        zo = [ro[i] * inv_diag[i] for i in range(n)]
+        zd = [rd[i] * inv_diag[i] for i in range(n)]
+        zh = rh * inv_hca_diag if has_hca else 0.0
+        po = list(zo)
+        pd = list(zd)
+        ph = zh
+        rz = sum(ro[i] * zo[i] + rd[i] * zd[i] for i in range(n)) + rh * zh
+
+        for _ in range(SRS_SOLVER_MAX_ITER):
+            max_z = abs(zh)
+            for i in range(n):
+                az = abs(zo[i])
+                if az > max_z:
+                    max_z = az
+                az = abs(zd[i])
+                if az > max_z:
+                    max_z = az
+            if max_z < SRS_SOLVER_TOL or rz <= 0.0:
+                break
+            apo = [0.0] * n
+            apd = [0.0] * n
+            aph_adj = 0.0
+            p_ap = 0.0
+            for i in range(n):
+                sd = 0.0
+                so = 0.0
+                for j, u_ij in opp_items[i]:
+                    sd += u_ij * pd[j]
+                    so += u_ij * po[j]
+                hi = hc_half[i]
+                vi = diag[i] * po[i] + sd + hi * ph
+                wi = diag[i] * pd[i] + so - hi * ph
+                apo[i] = vi
+                apd[i] = wi
+                p_ap += po[i] * vi + pd[i] * wi
+                if hi:
+                    aph_adj += hi * (po[i] - pd[i])
+            aph = (aph_adj + hca_diag * ph) if has_hca else 0.0
+            p_ap += ph * aph
+            if p_ap <= 0.0:
+                break
+            alpha = rz / p_ap
+            rz_new = 0.0
+            for i in range(n):
+                xo[i] += alpha * po[i]
+                xd[i] += alpha * pd[i]
+                r_oi = ro[i] - alpha * apo[i]
+                r_di = rd[i] - alpha * apd[i]
+                ro[i] = r_oi
+                rd[i] = r_di
+                z_oi = r_oi * inv_diag[i]
+                z_di = r_di * inv_diag[i]
+                zo[i] = z_oi
+                zd[i] = z_di
+                rz_new += r_oi * z_oi + r_di * z_di
+            if has_hca:
+                xh += alpha * ph
+                rh -= alpha * aph
+                zh = rh * inv_hca_diag
+                rz_new += rh * zh
+            beta = rz_new / rz
+            rz = rz_new
+            for i in range(n):
+                po[i] = zo[i] + beta * po[i]
+                pd[i] = zd[i] + beta * pd[i]
+            if has_hca:
+                ph = zh + beta * ph
+
+        home_delta_for: Optional[Tuple[float, ...]] = None
+        home_delta_against: Optional[Tuple[float, ...]] = None
+        away_delta_for: Optional[Tuple[float, ...]] = None
+        away_delta_against: Optional[Tuple[float, ...]] = None
+        if venue_split:
+            venue_prior_eff = venue_prior * s_inv
+            half_hca = 0.5 * xh
+            hdf = [0.0] * n
+            hda = [0.0] * n
+            adf = [0.0] * n
+            ada = [0.0] * n
+            for i in range(n):
+                hu = self.home_u[i]
+                if hu > 0.0:
+                    s_opp_def = 0.0
+                    s_opp_off = 0.0
+                    for j, u_ij in self.home_opp_u[i].items():
+                        s_opp_def += u_ij * xd[j]
+                        s_opp_off += u_ij * xo[j]
+                    inv_h = 1.0 / (hu + venue_prior_eff)
+                    exp_hf = hu * (mean + xo[i] + half_hca) + s_opp_def
+                    exp_ha = hu * (mean + xd[i] - half_hca) + s_opp_off
+                    hdf[i] = (self.home_for_u[i] - exp_hf) * inv_h
+                    hda[i] = (self.home_ag_u[i] - exp_ha) * inv_h
+                au = self.away_u[i]
+                if au > 0.0:
+                    s_opp_def = 0.0
+                    s_opp_off = 0.0
+                    for j, u_ij in self.away_opp_u[i].items():
+                        s_opp_def += u_ij * xd[j]
+                        s_opp_off += u_ij * xo[j]
+                    inv_a = 1.0 / (au + venue_prior_eff)
+                    exp_af = au * (mean + xo[i] - half_hca) + s_opp_def
+                    exp_aa = au * (mean + xd[i] + half_hca) + s_opp_off
+                    adf[i] = (self.away_for_u[i] - exp_af) * inv_a
+                    ada[i] = (self.away_ag_u[i] - exp_aa) * inv_a
+            home_delta_for = tuple(hdf)
+            home_delta_against = tuple(hda)
+            away_delta_for = tuple(adf)
+            away_delta_against = tuple(ada)
+
+        return _SrsSolution(
+            mean=mean,
+            home_advantage=xh,
+            team_ids=dict(self.team_ids),
+            offense=tuple(xo),
+            defense=tuple(xd),
+            effective_games=tuple(u_team[i] * scale for i in range(n)),
+            home_delta_for=home_delta_for,
+            home_delta_against=home_delta_against,
+            away_delta_for=away_delta_for,
+            away_delta_against=away_delta_against,
+        )
+
+
+def _srs_expected_scores(
+    solution: _SrsSolution,
+    home_key: str,
+    away_key: str,
+    *,
+    is_neutral: bool,
+    venue_split_ratings: bool,
+) -> Tuple[float, float, float, float]:
+    ih = solution.team_ids.get(home_key)
+    ia = solution.team_ids.get(away_key)
+    home_off = solution.offense[ih] if ih is not None else 0.0
+    home_def = solution.defense[ih] if ih is not None else 0.0
+    home_eff = solution.effective_games[ih] if ih is not None else 0.0
+    away_off = solution.offense[ia] if ia is not None else 0.0
+    away_def = solution.defense[ia] if ia is not None else 0.0
+    away_eff = solution.effective_games[ia] if ia is not None else 0.0
+    half_hca = 0.0 if is_neutral else 0.5 * solution.home_advantage
+    expected_home = solution.mean + home_off + away_def + half_hca
+    expected_away = solution.mean + away_off + home_def - half_hca
+    if (
+        venue_split_ratings
+        and not is_neutral
+        and solution.home_delta_for is not None
+        and solution.home_delta_against is not None
+        and solution.away_delta_for is not None
+        and solution.away_delta_against is not None
+    ):
+        dh_for = solution.home_delta_for[ih] if ih is not None else 0.0
+        dh_ag = solution.home_delta_against[ih] if ih is not None else 0.0
+        da_for = solution.away_delta_for[ia] if ia is not None else 0.0
+        da_ag = solution.away_delta_against[ia] if ia is not None else 0.0
+        expected_home += 0.5 * (dh_for + da_ag)
+        expected_away += 0.5 * (da_for + dh_ag)
+    return expected_home, expected_away, home_eff, away_eff
+
+
 def _game_neutral_site(game: Game) -> Optional[bool]:
     """Return tri-state neutral-site venue flag from provider evidence.
 
@@ -245,7 +640,28 @@ class _PeriodHistoryIndex:
         home_keys: Optional[Tuple[str, ...]] = None,
         away_keys: Optional[Tuple[str, ...]] = None,
         neutral_sites: Optional[Tuple[bool, ...]] = None,
+        times_days: Optional[Tuple[float, ...]] = None,
     ) -> None:
+        resolved_home_keys = (
+            home_keys
+            if home_keys is not None
+            else tuple(canonical_team_key(game.home_name) for game in games)
+        )
+        resolved_away_keys = (
+            away_keys
+            if away_keys is not None
+            else tuple(canonical_team_key(game.away_name) for game in games)
+        )
+        resolved_neutral_sites = (
+            neutral_sites
+            if neutral_sites is not None
+            else tuple(_game_neutral_site(game) is True for game in games)
+        )
+        resolved_times_days = (
+            times_days
+            if times_days is not None
+            else tuple(parse_utc(game.scheduled_utc).timestamp() / 86400.0 for game in games)
+        )
         league_home = [0.0]
         league_away = [0.0]
         league_count = [0]
@@ -299,23 +715,15 @@ class _PeriodHistoryIndex:
             league_home.append(league_home[-1] + home)
             league_away.append(league_away[-1] + away)
             league_count.append(league_count[-1] + 1)
-            is_neutral = (
-                neutral_sites[index]
-                if neutral_sites is not None
-                else (_game_neutral_site(game) is True)
-            )
+            is_neutral = resolved_neutral_sites[index]
             if is_neutral:
                 ha_diff.append(ha_diff[-1])
                 ha_count.append(ha_count[-1])
             else:
                 ha_diff.append(ha_diff[-1] + (home - away))
                 ha_count.append(ha_count[-1] + 1)
-            home_team = (
-                home_keys[index] if home_keys is not None else canonical_team_key(game.home_name)
-            )
-            away_team = (
-                away_keys[index] if away_keys is not None else canonical_team_key(game.away_name)
-            )
+            home_team = resolved_home_keys[index]
+            away_team = resolved_away_keys[index]
             add_series(team_games, team_for, team_against, team_weights, home_team, index, home, away)
             if away_team != home_team:
                 add_series(
@@ -338,6 +746,10 @@ class _PeriodHistoryIndex:
                     )
 
         self.scores = tuple(scores_list)
+        self.home_keys = resolved_home_keys
+        self.away_keys = resolved_away_keys
+        self.neutral_sites = resolved_neutral_sites
+        self.times_days = resolved_times_days
         self.half_life = half_life
         self.decay = decay
         self.league_home = tuple(league_home)
@@ -373,6 +785,106 @@ class _PeriodHistoryIndex:
             for team in away_games
         }
         self.period = period
+        self._srs_accumulators: Dict[float, _SrsAccumulator] = {}
+        self._srs_solutions: Dict[
+            Tuple[int, int, float, float, bool, float], Optional[_SrsSolution]
+        ] = {}
+
+    def _populate_srs_range(
+        self, accum: _SrsAccumulator, start: int, end: int
+    ) -> None:
+        scores = self.scores
+        times_days = self.times_days
+        home_keys = self.home_keys
+        away_keys = self.away_keys
+        neutral_sites = self.neutral_sites
+        for idx in range(start, end):
+            pair = scores[idx]
+            if pair is None:
+                continue
+            accum.add_game(
+                times_days[idx],
+                home_keys[idx],
+                away_keys[idx],
+                neutral_sites[idx],
+                pair[0],
+                pair[1],
+            )
+
+    def srs_solution(
+        self,
+        start: int,
+        end: int,
+        *,
+        prior: float,
+        half_life_days: float,
+        venue_split: bool,
+        venue_prior: float,
+    ) -> Optional[_SrsSolution]:
+        if self.league_count[end] - self.league_count[start] == 0:
+            return None
+        cache_key = (start, end, prior, half_life_days, venue_split, venue_prior)
+        if cache_key in self._srs_solutions:
+            return self._srs_solutions[cache_key]
+
+        solution: Optional[_SrsSolution]
+        if start == 0:
+            accum = self._srs_accumulators.get(half_life_days)
+            if accum is None:
+                accum = _SrsAccumulator(half_life_days)
+                self._srs_accumulators[half_life_days] = accum
+            if end >= accum.cursor:
+                self._populate_srs_range(accum, accum.cursor, end)
+                accum.cursor = end
+                solution = accum.solve(
+                    prior,
+                    venue_split=venue_split,
+                    venue_prior=venue_prior,
+                    init_off=accum.last_off,
+                    init_def=accum.last_def,
+                    init_hca=accum.last_hca,
+                )
+                if solution is not None:
+                    accum.last_off = solution.offense
+                    accum.last_def = solution.defense
+                    accum.last_hca = solution.home_advantage
+            else:
+                local = _SrsAccumulator(half_life_days)
+                self._populate_srs_range(local, 0, end)
+                init_off: Optional[List[float]] = None
+                init_def: Optional[List[float]] = None
+                init_hca: Optional[float] = None
+                if accum.last_off is not None and accum.last_def is not None:
+                    n_local = len(local.u_team)
+                    init_off = [0.0] * n_local
+                    init_def = [0.0] * n_local
+                    for team_key, local_id in local.team_ids.items():
+                        prev_id = accum.team_ids.get(team_key)
+                        if prev_id is not None and prev_id < len(accum.last_off):
+                            init_off[local_id] = accum.last_off[prev_id]
+                            init_def[local_id] = accum.last_def[prev_id]
+                    init_hca = accum.last_hca
+                solution = local.solve(
+                    prior,
+                    venue_split=venue_split,
+                    venue_prior=venue_prior,
+                    init_off=init_off,
+                    init_def=init_def,
+                    init_hca=init_hca,
+                )
+        else:
+            local = _SrsAccumulator(half_life_days)
+            self._populate_srs_range(local, start, end)
+            solution = local.solve(
+                prior,
+                venue_split=venue_split,
+                venue_prior=venue_prior,
+            )
+
+        if len(self._srs_solutions) >= _SRS_SOLUTION_CACHE_MAX:
+            self._srs_solutions.pop(next(iter(self._srs_solutions)))
+        self._srs_solutions[cache_key] = solution
+        return solution
 
     def league_rates(self, start: int, end: int) -> Optional[tuple[float, float]]:
         count = self.league_count[end] - self.league_count[start]
@@ -432,6 +944,7 @@ class _IndexedHistory(Sequence[Game]):
     def __init__(self, games: Sequence[Game], half_life: float) -> None:
         self.games = tuple(games)
         self.times = tuple(parse_utc(game.scheduled_utc) for game in self.games)
+        self.times_days = tuple(dt.timestamp() / 86400.0 for dt in self.times)
         self.home_keys = tuple(canonical_team_key(game.home_name) for game in self.games)
         self.away_keys = tuple(canonical_team_key(game.away_name) for game in self.games)
         self.neutral_sites = tuple(_game_neutral_site(game) is True for game in self.games)
@@ -471,6 +984,7 @@ class _IndexedHistory(Sequence[Game]):
                 home_keys=self.home_keys,
                 away_keys=self.away_keys,
                 neutral_sites=self.neutral_sites,
+                times_days=self.times_days,
             )
             self._periods[period] = result
         return result
@@ -483,7 +997,9 @@ class _HistoryView(Sequence[Game]):
         self.index = index
         self.start = start
         self.end = end
-        self.residual_cache: Dict[Period, List[Tuple[float, float, float, float]]] = {}
+        self.residual_cache: Dict[
+            Tuple[Period, Tuple[Any, ...]], List[Tuple[float, float, float, float]]
+        ] = {}
 
     def __len__(self) -> int:
         return self.end - self.start
@@ -743,6 +1259,9 @@ class HistoryModel:
             cfg.recent_half_life_games,
             cfg.result_available_after_hours,
             cfg.venue_split_ratings,
+            cfg.opponent_adjusted_ratings,
+            cfg.srs_prior_games,
+            cfg.srs_half_life_days,
         )
 
     @staticmethod
@@ -809,6 +1328,31 @@ class HistoryModel:
         if end - start < self.config.min_history_games:
             return None
         stats = index.period(period)
+        if self.config.opponent_adjusted_ratings:
+            solution = stats.srs_solution(
+                start,
+                end,
+                prior=self.config.srs_prior_games,
+                half_life_days=self.config.srs_half_life_days,
+                venue_split=self.config.venue_split_ratings,
+                venue_prior=self.config.team_prior_games,
+            )
+            if solution is None:
+                return None
+            expected_home, expected_away, home_eff, away_eff = _srs_expected_scores(
+                solution,
+                home_key,
+                away_key,
+                is_neutral=is_neutral,
+                venue_split_ratings=self.config.venue_split_ratings,
+            )
+            return Baseline(
+                expected_home,
+                expected_away,
+                end - start,
+                home_team_effective_games=home_eff,
+                away_team_effective_games=away_eff,
+            )
         league = stats.league_rates(start, end)
         if league is None:
             return None
@@ -896,6 +1440,51 @@ class HistoryModel:
             )
         if len(history) < self.config.min_history_games:
             return None
+        if self.config.opponent_adjusted_ratings:
+            scored: List[Tuple[float, str, str, bool, float, float]] = []
+            for item in history:
+                scores = _period_scores(item, period)
+                if scores is None:
+                    continue
+                scored.append(
+                    (
+                        parse_utc(item.scheduled_utc).timestamp() / 86400.0,
+                        canonical_team_key(item.home_name),
+                        canonical_team_key(item.away_name),
+                        _game_neutral_site(item) is True,
+                        scores[0],
+                        scores[1],
+                    )
+                )
+            if not scored:
+                return None
+            ref_day = max(row[0] for row in scored)
+            accum = _SrsAccumulator(self.config.srs_half_life_days, d0=ref_day)
+            for day, home_key, away_key, neutral_flag, home_score, away_score in scored:
+                accum.add_game(
+                    day, home_key, away_key, neutral_flag, home_score, away_score
+                )
+            solution = accum.solve(
+                self.config.srs_prior_games,
+                venue_split=self.config.venue_split_ratings,
+                venue_prior=self.config.team_prior_games,
+            )
+            if solution is None:
+                return None
+            expected_home, expected_away, home_eff, away_eff = _srs_expected_scores(
+                solution,
+                canonical_team_key(game.home_name),
+                canonical_team_key(game.away_name),
+                is_neutral=_game_neutral_site(game) is True,
+                venue_split_ratings=self.config.venue_split_ratings,
+            )
+            return Baseline(
+                expected_home,
+                expected_away,
+                len(history),
+                home_team_effective_games=home_eff,
+                away_team_effective_games=away_eff,
+            )
         league = self._league_rates(history, period)
         if league is None:
             return None
@@ -1003,8 +1592,10 @@ class HistoryModel:
     ) -> List[Tuple[float, float, float, float]]:
         """Walk-forward ``(baseline margin, baseline total, actual margin,
         actual total)`` samples, oldest first, for the configured window."""
+        cfg_sig = self._baseline_config_signature()
+        view_key = (period, cfg_sig)
         if isinstance(history, _HistoryView):
-            cached = history.residual_cache.get(period)
+            cached = history.residual_cache.get(view_key)
             if cached is not None:
                 return cached
             index, start, end = history.index, history.start, history.end
@@ -1013,7 +1604,6 @@ class HistoryModel:
             start, end = 0, len(index)
         stats = index.period(period)
         delay = timedelta(hours=self.config.result_available_after_hours)
-        cfg_sig = self._baseline_config_signature()
         window = self.config.residual_window
 
         if start == 0:
@@ -1040,7 +1630,7 @@ class HistoryModel:
                 )
                 samples = valid_samples[max(0, pos - window) : pos]
                 if isinstance(history, _HistoryView):
-                    history.residual_cache[period] = samples
+                    history.residual_cache[view_key] = samples
                 return samples
 
         samples: List[Tuple[float, float, float, float]] = []
@@ -1063,7 +1653,7 @@ class HistoryModel:
                 break
         samples.reverse()
         if isinstance(history, _HistoryView):
-            history.residual_cache[period] = samples
+            history.residual_cache[view_key] = samples
         return samples
 
     def _residuals(
