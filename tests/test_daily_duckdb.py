@@ -549,4 +549,40 @@ def test_slate_window_line_formats_window_lanes_and_is_silent_on_other_lanes(tmp
     assert "slate_window=" not in captured.out
 
 
+def test_purge_stale_cache_operator_audits_after_rebase(tmp_path):
+    """After a Git rebase removes pick_lifecycle_state and auto_tickets_state,
+    cache-only pick audit files are purged while canonical files stay intact."""
+    from scripts.daily import _purge_stale_cache_operator_audits_after_rebase
+
+    # Canonical files that must NEVER be touched.
+    warehouse = tmp_path / "warehouse.duckdb"
+    manifest = tmp_path / "archive_manifest.json"
+    warehouse.write_text("db")
+    manifest.write_text("{}")
+
+    # Cache-only operator pick audit files left over from a warm cache.
+    stale_files = [
+        tmp_path / "picks_audit_rolling.json",
+        tmp_path / "picks_audit_2026-11-29.md",
+        tmp_path / "picks_2026-11-29.json",
+        tmp_path / "picks_2026-11-29_lifecycle.json",
+    ]
+    for path in stale_files:
+        path.write_text("{}")
+
+    # Steady-state tick (Git-durable state present): must be a complete no-op.
+    lifecycle_state = tmp_path / "pick_lifecycle_state.json"
+    lifecycle_state.write_text("{}")
+    assert _purge_stale_cache_operator_audits_after_rebase(tmp_path) == 0
+    assert all(path.exists() for path in stale_files)
+
+    # Post-rebase state (both Git-durable state files absent): purges stale audits only.
+    lifecycle_state.unlink()
+    assert _purge_stale_cache_operator_audits_after_rebase(tmp_path) == len(stale_files)
+    assert not any(path.exists() for path in stale_files)
+    assert warehouse.exists()
+    assert manifest.exists()
+
+
+
 

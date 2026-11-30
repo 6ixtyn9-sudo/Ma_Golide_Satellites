@@ -419,6 +419,46 @@ def _prune_report_files(
     return pruned
 
 
+_CACHE_ONLY_PICK_AUDIT_PATTERNS = (
+    re.compile(r"^picks_audit_rolling\.json$"),
+    re.compile(r"^picks_audit_\d{4}-\d{2}-\d{2}\.md$"),
+    re.compile(r"^picks_\d{4}-\d{2}-\d{2}\.json$"),
+    re.compile(r"^picks_\d{4}-\d{2}-\d{2}_lifecycle\.json$"),
+)
+
+
+def _purge_stale_cache_operator_audits_after_rebase(localdata: Path) -> int:
+    """Drop stale cache-only pick audit files when Git-durable state was rebased.
+
+    After a paper-ledger rebase removes ``pick_lifecycle_state.json`` and
+    ``auto_tickets_state.json`` from Git, Actions cache recovery clears only
+    Git-durable operator files while preserving cache-only ``picks_*.json``
+    and ``picks_audit_rolling.json``. Purging those stale files before
+    forecasting ensures the rebased lane does not inherit pre-rebase ROI bands
+    from a warm cache while leaving canonical DuckDB and ledgers untouched.
+    """
+    if not localdata.is_dir():
+        return 0
+    if (
+        (localdata / "pick_lifecycle_state.json").exists()
+        or (localdata / "auto_tickets_state.json").exists()
+    ):
+        return 0
+    removed = 0
+    for entry in localdata.iterdir():
+        if (
+            entry.is_file()
+            and not entry.is_symlink()
+            and any(
+                pattern.fullmatch(entry.name)
+                for pattern in _CACHE_ONLY_PICK_AUDIT_PATTERNS
+            )
+        ):
+            entry.unlink()
+            removed += 1
+    return removed
+
+
 def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
     if args.write and os.environ.get("ALLOW_MAGOLIDE_WRITES", "").lower() != "true":
         raise RuntimeError("--write requires ALLOW_MAGOLIDE_WRITES=true")
@@ -610,6 +650,8 @@ def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
             # freeze stage preserves tip-passed rows for later grading.
             if command == "pregame" and not getattr(args, "skip_markets", False):
                 forecast_started = time.perf_counter()
+                if args.write:
+                    _purge_stale_cache_operator_audits_after_rebase(localdata)
                 market_report = MarketForecastService(
                     store,
                     config.league_enum,
