@@ -171,6 +171,9 @@ def test_default_config_keeps_its_calibration_identity():
     legacy.pop("anchor_dispersion_rescale")
     legacy.pop("venue_split_ratings")
     legacy.pop("anchor_evidence_scaled")
+    legacy.pop("opponent_adjusted_ratings")
+    legacy.pop("srs_prior_games")
+    legacy.pop("srs_half_life_days")
     expected = config_fingerprint({"model_version": id_spelling(MODEL_VERSION), **legacy})
     assert HistoryModel(ForecastConfig()).calibration_version == f"{MODEL_VERSION}-{expected}"
     assert (
@@ -198,6 +201,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         assert config.anchor_dispersion_rescale is True
         assert config.venue_split_ratings is True
         assert config.anchor_evidence_scaled is True
+        assert config.opponent_adjusted_ratings is True
         service = MarketForecastService(InMemoryStore(), league)
         assert service.forecast_config == config
     for league in (
@@ -217,6 +221,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         anchor_dispersion_rescale=True,
         venue_split_ratings=True,
         anchor_evidence_scaled=True,
+        opponent_adjusted_ratings=True,
     )
 
 
