@@ -10,7 +10,7 @@ from __future__ import annotations
 from bisect import bisect_right, bisect_left
 from collections.abc import Iterator
 from dataclasses import asdict, dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 import math
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
