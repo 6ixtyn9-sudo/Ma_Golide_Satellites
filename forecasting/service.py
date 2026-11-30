@@ -1101,14 +1101,16 @@ class MarketForecastService:
             # Brier is no better than a 50/50 coin flip (>= 0.25), require
             # positive calibrated EV at exact pre-tip named-book quotes, apply
             # the edge tripwire (10% audit flag / 15% hard cap), enforce paired
-            # Model-vs-Book Brier (n >= 30) and road away-B2B veto, and require
-            # at least 5 prior settled picks in the matching ROI band.
+            # Model-vs-Book Brier (n >= 30, beating book by >= max(0.002, SE))
+            # and road away-B2B veto, and require at least 20 prior settled picks
+            # and >= +2% shrinkage-adjusted ROI in the matching ROI band.
             league_has_calibrated_candidates = any(
                 (row.calibration or {}).get("sufficient_for_accas") is True
                 for row in ticket_eligible_current
             )
             paper_lane_options = {
-                "minimum_historical_picks_for_band": 5,
+                "minimum_historical_picks_for_band": 20,
+                "minimum_adjusted_roi": 0.02,
                 "require_positive_expected_value": True,
                 "require_point_in_time_price": True,
                 "require_named_book_quote": True,
@@ -1116,6 +1118,8 @@ class MarketForecastService:
                 "maximum_segment_brier_score": 0.25,
                 "require_model_beats_book_brier": True,
                 "min_book_brier_samples": 30,
+                "min_book_brier_edge": 0.002,
+                "require_book_brier_se_margin": True,
                 "exclude_away_back_to_back": True,
                 "max_claimed_edge": effective_max_claimed_edge,
                 "edge_flag_threshold": effective_edge_flag_threshold,
@@ -1129,6 +1133,7 @@ class MarketForecastService:
             paper_history,
             as_of_utc=as_of_utc,
             history_source=paper_history_source,
+            paired_history=(available_records if self.paper_pick_history is not None else ()),
             result_available_after_hours=self.forecast_config.result_available_after_hours,
             **paper_lane_options,
         )
@@ -1442,7 +1447,7 @@ class MarketForecastService:
                     + (
                         "_plus_EUROLEAGUE_exact_pretip_price_positive_EV_and_10_pick_band_gate"
                         if self.league is League.EUROLEAGUE
-                        else f"_plus_{self.league.value}_calibrated_brier_skill_positive_EV_and_5_pick_band_gate"
+                        else f"_plus_{self.league.value}_calibrated_brier_skill_positive_EV_and_20_pick_band_gate"
                         if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
                         else ""
                     )
@@ -1495,6 +1500,8 @@ class MarketForecastService:
                         "maximum_segment_brier_score": 0.25,
                         "requires_model_beats_book_brier": True,
                         "min_book_brier_samples": 30,
+                        "min_book_brier_edge": 0.002,
+                        "requires_book_brier_se_margin": True,
                         "excludes_away_back_to_back": True,
                         "excluded_uncalibrated_segment_candidates": int(
                             paper_pick_filter.get("excluded_uncalibrated_segment_count") or 0
@@ -1514,7 +1521,8 @@ class MarketForecastService:
                         "excluded_implausible_edge_candidates": int(
                             paper_pick_filter.get("excluded_implausible_edge_count") or 0
                         ),
-                        "minimum_prior_settled_picks_in_matching_roi_band": 5,
+                        "minimum_prior_settled_picks_in_matching_roi_band": 20,
+                        "minimum_adjusted_roi_for_band": 0.02,
                         "forbids_conflicting_game_sides_across_accas": True,
                         "forbids_alt_line_reuse_across_accas": True,
                         "roi_band_scope": [

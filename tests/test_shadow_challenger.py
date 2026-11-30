@@ -291,9 +291,10 @@ def test_champion_mirror_matches_harness_math_without_decay():
         for i in range(37)
     ]
     probe = _record("probe", "2026-11-12T20:00:00Z", 0.65, "loss")
-    profiles = build_profiles(rows)
+    additive_cfg = CalibrationConfig(use_platt=False)
+    profiles = build_profiles(rows, additive_cfg)
     (profile,) = profiles.values()
-    apply_profiles([probe], profiles, CalibrationConfig())
+    apply_profiles([probe], profiles, additive_cfg)
     # Huge half-life approximates the champion's undecayed pooling; the probe's
     # own result is not available before its tip (delay > 0), so no leakage.
     summary = prequential_shadow_evaluation(

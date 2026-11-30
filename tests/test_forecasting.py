@@ -138,7 +138,9 @@ def test_forecast_serialization_keeps_two_sided_snapshot_and_scope():
     assert evidence.price_for("home") is None
 
 
-def populated_store(*, finals: int = 12, upcoming: int = 3) -> InMemoryStore:
+def populated_store(
+    *, finals: int = 12, upcoming: int = 3, as_of: datetime = AS_OF
+) -> InMemoryStore:
     store = InMemoryStore()
     start = datetime(2026, 1, 1, 22, tzinfo=UTC)
     for index in range(finals + upcoming):
@@ -146,12 +148,12 @@ def populated_store(*, finals: int = 12, upcoming: int = 3) -> InMemoryStore:
         tip = (
             start + timedelta(days=2 * index)
             if final
-            else AS_OF + timedelta(hours=2 + 3 * (index - finals))
+            else as_of + timedelta(hours=2 + 3 * (index - finals))
         )
         game_id = f"g{index}"
         game = _game(game_id, tip, final, index)
         store.upsert_game(game)
-        observed = tip - timedelta(hours=2) if final else AS_OF - timedelta(hours=2)
+        observed = tip - timedelta(hours=2) if final else as_of - timedelta(hours=2)
         store.upsert_prediction(
             Prediction(
                 game_id=game_id,
@@ -169,7 +171,7 @@ def populated_store(*, finals: int = 12, upcoming: int = 3) -> InMemoryStore:
             ),
             frozen=final,
         )
-        book_observed = tip - timedelta(hours=1) if final else AS_OF - timedelta(hours=1)
+        book_observed = tip - timedelta(hours=1) if final else as_of - timedelta(hours=1)
         snapshots = [
             _snapshot(
                 game_id,
@@ -263,13 +265,14 @@ def service(
 
 
 def test_all_old_markets_are_forecast_and_accas_use_calibrated_probabilities():
-    report = service(populated_store()).build_report(
-        as_of_utc=iso(AS_OF),
+    report_as_of = datetime(2026, 3, 5, 20, tzinfo=UTC)
+    report = service(populated_store(finals=28, as_of=report_as_of)).build_report(
+        as_of_utc=iso(report_as_of),
         acca_legs=2,
         acca_limit=4,
         paper_max_claimed_edge=None,
     )
-    current = [row for row in report["forecasts"] if row["game_id"] == "g12"]
+    current = [row for row in report["forecasts"] if row["game_id"] == "g28"]
     markets = {(row["period"], row["market"]) for row in current}
     assert ("full_game", "moneyline") in markets
     assert ("H1", "moneyline") in markets
@@ -432,10 +435,12 @@ def test_walk_forward_diagnostics_count_result_delay_withheld_replay_rows():
 
 
 def test_service_publishes_sample_only_candidates_as_picks():
+    # 28 finals yields 25 prequential picks (>= 20 ROI-band minimum, still < 30 calibration minimum).
+    report_as_of = datetime(2026, 3, 5, 20, tzinfo=UTC)
     report = service(
-        populated_store(), min_calibration_samples=30
+        populated_store(finals=28, as_of=report_as_of), min_calibration_samples=30
     ).build_report(
-        as_of_utc=iso(AS_OF),
+        as_of_utc=iso(report_as_of),
         acca_legs=2,
         acca_limit=4,
         paper_max_claimed_edge=None,
@@ -446,7 +451,7 @@ def test_service_publishes_sample_only_candidates_as_picks():
     assert accas["results_policy"] == "strict"
     assert accas["paper_results_policy"] == (
         "strict_plus_sample_only_provisional_and_positive_roi_bands"
-        "_plus_NBA_calibrated_brier_skill_positive_EV_and_5_pick_band_gate"
+        "_plus_NBA_calibrated_brier_skill_positive_EV_and_20_pick_band_gate"
     )
     assert accas["paper_ticket_leg_reuse_policy"] == (
         "no_reused_wager_selections_or_opposing_game_sides"
@@ -458,7 +463,10 @@ def test_service_publishes_sample_only_candidates_as_picks():
     pick_filter = accas["paper_pick_filter"]
     assert pick_filter["history_source"] == "prequential_settled_individual_forecasts"
     assert pick_filter["performance_basis"] == "settled_individual_picks_only_not_acca_outcomes"
-    assert pick_filter["minimum_historical_pick_count_for_band"] == 5
+    assert pick_filter["minimum_historical_pick_count_for_band"] == 20
+    assert pick_filter["minimum_adjusted_roi"] == 0.02
+    assert pick_filter["min_book_brier_edge"] == 0.002
+    assert pick_filter["require_book_brier_se_margin"] is True
     assert pick_filter["require_positive_expected_value"] is True
     assert pick_filter["maximum_segment_brier_score"] == 0.25
     # Cold-start store has 0 calibrated (n>=30) segments, so NBA does not deadlock.
@@ -2188,12 +2196,15 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
     assert nba_lane["name"] == "NBA_CALIBRATED_VALUE_TICKET_LANE"
     assert nba_lane["requires_calibrated_segment"] is True
     assert nba_lane["maximum_segment_brier_score"] == 0.25
-    assert nba_lane["minimum_prior_settled_picks_in_matching_roi_band"] == 5
+    assert nba_lane["minimum_prior_settled_picks_in_matching_roi_band"] == 20
+    assert nba_lane["minimum_adjusted_roi_for_band"] == 0.02
     assert nba_lane["requires_positive_calibrated_expected_value"] is True
     assert nba_lane["forbids_conflicting_game_sides_across_accas"] is True
     assert nba_lane["forbids_alt_line_reuse_across_accas"] is True
     assert nba_lane["requires_model_beats_book_brier"] is True
     assert nba_lane["min_book_brier_samples"] == 30
+    assert nba_lane["min_book_brier_edge"] == 0.002
+    assert nba_lane["requires_book_brier_se_margin"] is True
     assert nba_lane["excludes_away_back_to_back"] is True
     assert nba_lane["max_claimed_edge"] == 0.15
     assert nba_lane["edge_flag_threshold"] == 0.10
@@ -2217,8 +2228,11 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
         assert lane["maximum_segment_brier_score"] == 0.25
         assert lane["requires_model_beats_book_brier"] is True
         assert lane["min_book_brier_samples"] == 30
+        assert lane["min_book_brier_edge"] == 0.002
+        assert lane["requires_book_brier_se_margin"] is True
         assert lane["excludes_away_back_to_back"] is True
-        assert lane["minimum_prior_settled_picks_in_matching_roi_band"] == 5
+        assert lane["minimum_prior_settled_picks_in_matching_roi_band"] == 20
+        assert lane["minimum_adjusted_roi_for_band"] == 0.02
         assert lane["requires_positive_calibrated_expected_value"] is True
         assert lane["forbids_conflicting_game_sides_across_accas"] is True
         assert lane["forbids_alt_line_reuse_across_accas"] is True

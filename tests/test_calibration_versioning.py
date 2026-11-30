@@ -257,14 +257,23 @@ def test_legacy_calibration_math_is_unchanged():
     rows = [
         _record(f"h{i}", "2026-11-12T20:00:00Z", 0.7, "win") for i in range(40)
     ]
-    profiles = build_profiles(rows)
+    additive_cfg = CalibrationConfig(use_platt=False)
+    profiles = build_profiles(rows, additive_cfg)
     forecast = _record("f1", "2026-11-13T02:00:00Z", 0.7, None)
-    apply_profiles([forecast], profiles, CalibrationConfig())
+    apply_profiles([forecast], profiles, additive_cfg)
     expected_adjustment = (40 / (40 + 30)) * (1.0 - 0.7)
     expected = min(0.99, max(0.01, 0.7 + expected_adjustment))
     assert forecast.calibrated_probability == pytest.approx(expected)
+    assert forecast.calibration["calibration_method"] == "additive"
     assert forecast.eligibility["acca_eligible"] is False
     assert "no_exact_bookmaker_market" in forecast.eligibility["reasons"]
+    # Default config enables Platt scaling once n >= min_samples, still lifting
+    # calibrated probability cleanly toward the observed 100% win rate.
+    platt_profiles = build_profiles(rows)
+    platt_forecast = _record("f2", "2026-11-13T02:00:00Z", 0.7, None)
+    apply_profiles([platt_forecast], platt_profiles, CalibrationConfig())
+    assert platt_forecast.calibration["calibration_method"] == "platt"
+    assert platt_forecast.calibrated_probability > 0.7
 
 
 def test_diagnostic_pool_still_serialized_and_never_applied():

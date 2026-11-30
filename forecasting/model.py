@@ -28,6 +28,11 @@ from .types import BookEvidence, Forecast, MODEL_VERSION, _period_scores, id_spe
 
 QUARTERS = (Period.Q1, Period.Q2, Period.Q3, Period.Q4)
 RECALIBRATION_MAX_SLOPE = 6.0
+# Maximum mean shift (in multiples of anchored residual sigma) that posted-line
+# anchoring may assert against the market main line when ``anchor_evidence_scaled``
+# is enabled. Prevents OLS slope spikes or thin-sample shrinkage from fabricating
+# extreme fades against efficient bookmaker spreads/totals.
+ANCHOR_MAX_TILT_SIGMA = 0.35
 # Settings added after calibration identities were established. At their
 # defaults they are omitted from the fingerprint so leagues that keep the
 # original behaviour keep their accumulated calibration version.
@@ -36,6 +41,7 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "posted_line_model_weight": None,
     "anchor_dispersion_rescale": False,
     "venue_split_ratings": False,
+    "anchor_evidence_scaled": False,
 }
 
 # Full-game market closing-line residual RMSE priors (margin, total) used when
@@ -93,6 +99,12 @@ class ForecastConfig:
     # A-hosts-B vs B-hosts-A asymmetry without double-counting HCA or blowing
     # up early-season teams (0 venue games reduces identically to macro HCA).
     venue_split_ratings: bool = False
+    # Scale ``posted_line_model_weight`` by team sample maturity
+    # ``min(1, min(home_eff, away_eff) / team_prior_games)`` and clamp the
+    # anchored mean tilt to ``ANCHOR_MAX_TILT_SIGMA * sigma_anchor`` so
+    # early-season shrinkage toward league average cannot fabricate systematic
+    # underdog fades against posted spreads/totals.
+    anchor_evidence_scaled: bool = False
 
     def __post_init__(self) -> None:
         if self.min_history_games < 1 or self.min_residual_games < 1:
@@ -126,18 +138,21 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "posted_line_model_weight": 0.2,
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
+        "anchor_evidence_scaled": True,
     },
     League.NCAA_W: {
         "recalibrate_expectations": True,
         "posted_line_model_weight": 0.2,
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
+        "anchor_evidence_scaled": True,
     },
     League.NCAA_M: {
         "recalibrate_expectations": True,
         "posted_line_model_weight": 0.2,
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
+        "anchor_evidence_scaled": True,
     },
     # FIBA ELW starts on the transparent empirical/default surface.  It does
     # not inherit men's EuroLeague backtests, model weights, or price lane.
@@ -1415,6 +1430,62 @@ class HistoryModel:
         base = total_prior if market is Market.TOTAL else margin_prior
         return base * _PERIOD_SIGMA_SCALE.get(period, 1.0)
 
+    def _effective_anchor_weight(
+        self, base_weight: float, baseline: Baseline
+    ) -> float:
+        """Throttle posted-line model weight when either team has thin evidence."""
+        if not self.config.anchor_evidence_scaled or base_weight <= 0.0:
+            return base_weight
+        min_eff = min(
+            max(0.0, float(baseline.home_team_effective_games)),
+            max(0.0, float(baseline.away_team_effective_games)),
+        )
+        evidence_ratio = min(1.0, min_eff / float(self.config.team_prior_games))
+        return base_weight * evidence_ratio
+
+    def _anchored_distribution(
+        self,
+        values: Tuple[float, ...],
+        baseline: Baseline,
+        baseline_mean: float,
+        anchor_target: float,
+        league: League,
+        market: Market,
+        period: Period,
+        base_weight: float,
+    ) -> Tuple[float, ...]:
+        """Centre and optionally rescale/clamp a line distribution around ``anchor_target``."""
+        effective_weight = self._effective_anchor_weight(base_weight, baseline)
+        anchored_mean = (
+            effective_weight * baseline_mean + (1.0 - effective_weight) * anchor_target
+        )
+        scale = 1.0
+        if self.config.anchor_dispersion_rescale:
+            scale = self._anchored_dispersion_scale(
+                values,
+                baseline_mean,
+                self._anchor_market_sigma_prior(league, market, period),
+                effective_weight,
+            )
+        if self.config.anchor_evidence_scaled and values:
+            residuals = [value - baseline_mean for value in values]
+            mean_residual = sum(residuals) / len(residuals)
+            variance = sum((res - mean_residual) ** 2 for res in residuals) / len(residuals)
+            anchor_sigma = scale * math.sqrt(max(variance, 0.0))
+            if anchor_sigma > 0.0:
+                max_tilt = ANCHOR_MAX_TILT_SIGMA * anchor_sigma
+                tilt = anchored_mean - anchor_target
+                if tilt > max_tilt:
+                    anchored_mean = anchor_target + max_tilt
+                elif tilt < -max_tilt:
+                    anchored_mean = anchor_target - max_tilt
+        if self.config.anchor_dispersion_rescale:
+            return tuple(
+                anchored_mean + scale * (value - baseline_mean) for value in values
+            )
+        shift = anchored_mean - baseline_mean
+        return tuple(value + shift for value in values)
+
     def lines(
         self,
         game: Game,
@@ -1459,25 +1530,16 @@ class HistoryModel:
                     # posted total, then price every line against that single
                     # distribution so probabilities stay monotonic in line.
                     anchor = anchor_lines.get((snapshot.market, snapshot.period), line)
-                    anchored_mean = (
-                        weight * distribution.baseline.total + (1.0 - weight) * anchor
+                    totals = self._anchored_distribution(
+                        totals,
+                        distribution.baseline,
+                        distribution.baseline.total,
+                        anchor,
+                        game.league,
+                        snapshot.market,
+                        snapshot.period,
+                        weight,
                     )
-                    if self.config.anchor_dispersion_rescale:
-                        scale = self._anchored_dispersion_scale(
-                            totals,
-                            distribution.baseline.total,
-                            self._anchor_market_sigma_prior(
-                                game.league, snapshot.market, snapshot.period
-                            ),
-                            weight,
-                        )
-                        totals = tuple(
-                            anchored_mean + scale * (value - distribution.baseline.total)
-                            for value in totals
-                        )
-                    else:
-                        shift = anchored_mean - distribution.baseline.total
-                        totals = tuple(value + shift for value in totals)
                 probabilities = {
                     "over": sum(value > line for value in totals)
                     / distribution.residuals,
@@ -1494,25 +1556,16 @@ class HistoryModel:
                     anchor = anchor_lines.get(
                         (snapshot.market, snapshot.period), snapshot.line
                     )
-                    anchored_mean = (
-                        weight * distribution.baseline.margin + (1.0 - weight) * (-anchor)
+                    margins = self._anchored_distribution(
+                        margins,
+                        distribution.baseline,
+                        distribution.baseline.margin,
+                        -anchor,
+                        game.league,
+                        snapshot.market,
+                        snapshot.period,
+                        weight,
                     )
-                    if self.config.anchor_dispersion_rescale:
-                        scale = self._anchored_dispersion_scale(
-                            margins,
-                            distribution.baseline.margin,
-                            self._anchor_market_sigma_prior(
-                                game.league, snapshot.market, snapshot.period
-                            ),
-                            weight,
-                        )
-                        margins = tuple(
-                            anchored_mean + scale * (value - distribution.baseline.margin)
-                            for value in margins
-                        )
-                    else:
-                        shift = anchored_mean - distribution.baseline.margin
-                        margins = tuple(value + shift for value in margins)
                 adjusted = [value + snapshot.line for value in margins]
                 probabilities = {
                     "home": sum(value > 0 for value in adjusted) / distribution.residuals,
