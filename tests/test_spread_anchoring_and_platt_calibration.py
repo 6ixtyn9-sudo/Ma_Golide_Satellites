@@ -1,5 +1,5 @@
-"""Regression tests for PR #277 spread-anchoring, Platt calibration, paired
-Model-vs-Book Brier statistical margin, and ROI-band hardening."""
+"""Regression tests for evidence-scaled spread anchoring, directional Platt
+calibration, paired Model-vs-Book Brier statistical margin, and ROI-band gates."""
 
 from __future__ import annotations
 
