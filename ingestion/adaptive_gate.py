@@ -117,7 +117,6 @@ SETTLEMENT_ONLY_REASON_STEMS: tuple[str, ...] = (
     "coverage_gap_scan_failed",
     "schedule_uncertain",
     "environment_error",
-    "state_uncertain",
 )
 
 
