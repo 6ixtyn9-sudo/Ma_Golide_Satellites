@@ -183,3 +183,39 @@ def test_the_card_loads_the_tuned_file_the_tick_wrote(tmp_path):
 
     assert reloaded.stamp_id == tuning["config_stamp"]
     assert reloaded.league_weight("LITHUANIA_NKL") == 0.7
+
+
+def test_daily_paper_filter_telemetry_prints_compact_stderr_without_raising(capsys):
+    daily._print_paper_filter_telemetry("nba", None)
+    assert capsys.readouterr().err == ""
+
+    daily._print_paper_filter_telemetry(
+        "nba",
+        {
+            "accas": {
+                "paper_pick_filter": {
+                    "status": "no_positive_historical_roi_band",
+                    "candidate_pool_pick_count": 12,
+                    "candidate_with_point_in_time_price_count": 12,
+                    "candidate_positive_expected_value_count": 5,
+                    "candidate_pick_count": 5,
+                    "qualifying_pick_count": 0,
+                    "historical_unique_pick_count": 19,
+                    "excluded_worse_than_book_brier_count": 0,
+                    "excluded_implausible_edge_count": 1,
+                    "excluded_away_back_to_back_count": 0,
+                    "segment_book_brier": {
+                        "NBA:total:full_game:history:v1": {
+                            "n": 18,
+                            "model_brier": 0.241,
+                            "book_brier": 0.249,
+                            "beats_book": True,
+                        }
+                    },
+                }
+            }
+        },
+    )
+    err = capsys.readouterr().err
+    assert "[paper_filter] league=nba status=no_positive_historical_roi_band" in err
+    assert "NBA:total:full_game:history:v1(n=18,mod=0.241,book=0.249,beats=True)" in err

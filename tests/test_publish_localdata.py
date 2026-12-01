@@ -1670,5 +1670,43 @@ def test_publisher_merges_monthly_pick_lifecycle_archives_and_blocks_stale_resur
         merge_downloaded_localdata(tampered_dir, repo)
 
 
+def test_compact_ticket_receipt_preserves_segment_book_brier_and_exclusion_counts():
+    from scripts.publish_localdata import _compact_ticket_receipt
+
+    receipt = {
+        "schema_version": "magolide.paper_ticket_receipt",
+        "accas": [
+            {
+                "legs": [{"forecast_id": "f1", "game_id": "g1"}],
+                "individual_pick_filter": {
+                    "status": "applied",
+                    "candidate_pick_count": 4,
+                    "qualifying_pick_count": 2,
+                    "excluded_worse_than_book_brier_count": 1,
+                    "segment_book_brier": {
+                        "NBA:spread:full_game:espn:v1": {
+                            "n": 35,
+                            "model_brier": 0.232,
+                            "book_brier": 0.246,
+                            "beats_book": True,
+                        }
+                    },
+                    "candidate_band_details": {
+                        "f1": {"qualifies": True, "observed_roi": 0.12},
+                        "f2": {"qualifies": False, "observed_roi": -0.05},
+                    },
+                },
+            }
+        ],
+    }
+
+    compacted = _compact_ticket_receipt(receipt)
+    pick_filter = compacted["accas"][0]["individual_pick_filter"]
+    assert pick_filter["excluded_worse_than_book_brier_count"] == 1
+    assert pick_filter["segment_book_brier"]["NBA:spread:full_game:espn:v1"]["n"] == 35
+    assert list(pick_filter["candidate_band_details"]) == ["f1"]
+
+
+
 
 
