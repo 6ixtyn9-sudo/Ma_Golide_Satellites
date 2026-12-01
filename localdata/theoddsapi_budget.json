@@ -7,7 +7,36 @@
   "provider": "theoddsapi",
   "provider_monthly_allowance": 500,
   "quota_month": "2026-12",
-  "reservations": [],
+  "reservations": [
+    {
+      "budget_date": "2026-12-01",
+      "issued_utc": "2026-12-01T10:46:20Z",
+      "league": "NBA",
+      "markets": [
+        "h2h",
+        "totals",
+        "spreads"
+      ],
+      "maximum_credits": 3,
+      "permit_id": "73a51399effa1e30546a",
+      "run_id": "46629692386_1",
+      "target_date": "2026-12-01"
+    },
+    {
+      "budget_date": "2026-12-01",
+      "issued_utc": "2026-12-01T10:46:20Z",
+      "league": "NCAA_M",
+      "markets": [
+        "h2h",
+        "totals",
+        "spreads"
+      ],
+      "maximum_credits": 3,
+      "permit_id": "e1b3d53cb25e0d8feeea",
+      "run_id": "46629692386_1",
+      "target_date": "2026-12-01"
+    }
+  ],
   "routine_full_game_cost": 3,
   "schema_version": "magolide.theoddsapi_budget"
 }
