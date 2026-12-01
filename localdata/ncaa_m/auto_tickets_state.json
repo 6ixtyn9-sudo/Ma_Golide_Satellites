@@ -102,44 +102,6 @@
           "require_named_book_quote": true,
           "require_point_in_time_price": true,
           "require_positive_expected_value": true,
-          "segment_book_brier": {
-            "NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d": {
-              "beats_book": false,
-              "book_brier": 0.185179,
-              "brier_delta": 0.005288,
-              "brier_delta_se": 0.004104,
-              "model_brier": 0.190467,
-              "n": 499,
-              "required_brier_edge": 0.004104
-            },
-            "NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
-              "beats_book": false,
-              "book_brier": 0.186036,
-              "brier_delta": 0.028934,
-              "brier_delta_se": 0.00679,
-              "model_brier": 0.214969,
-              "n": 505,
-              "required_brier_edge": 0.00679
-            },
-            "NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
-              "beats_book": false,
-              "book_brier": 0.249185,
-              "brier_delta": -0.001263,
-              "brier_delta_se": 0.003575,
-              "model_brier": 0.247922,
-              "n": 520,
-              "required_brier_edge": 0.003575
-            },
-            "NCAA_M:total:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
-              "beats_book": false,
-              "book_brier": 0.25015,
-              "brier_delta": 0.001168,
-              "brier_delta_se": 0.003448,
-              "model_brier": 0.251319,
-              "n": 522,
-              "required_brier_edge": 0.003448
-            }
-          },
           "status": "no_book_beating_segment_candidates"
         },
         "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
