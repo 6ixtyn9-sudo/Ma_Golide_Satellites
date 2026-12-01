@@ -3016,6 +3016,49 @@ def _new_receipt(
     return receipt
 
 
+def _compact_paper_pick_filter(pick_filter: Any) -> Optional[Dict[str, Any]]:
+    """Return a compact, Git-durable summary of paper pick filter verdicts."""
+    if not isinstance(pick_filter, dict) or not pick_filter:
+        return None
+    keys = (
+        "status",
+        "history_source",
+        "history_fallback",
+        "historical_unique_pick_count",
+        "candidate_pool_pick_count",
+        "candidate_with_point_in_time_price_count",
+        "candidate_positive_expected_value_count",
+        "candidate_pick_count",
+        "candidate_band_count",
+        "qualifying_band_count",
+        "qualifying_pick_count",
+        "minimum_historical_pick_count_for_band",
+        "minimum_adjusted_roi",
+        "require_positive_expected_value",
+        "require_point_in_time_price",
+        "require_named_book_quote",
+        "excluded_no_named_book_quote_count",
+        "require_calibrated_segment",
+        "excluded_uncalibrated_segment_count",
+        "maximum_segment_brier_score",
+        "excluded_segment_brier_count",
+        "require_model_beats_book_brier",
+        "min_book_brier_samples",
+        "min_book_brier_edge",
+        "require_book_brier_se_margin",
+        "excluded_worse_than_book_brier_count",
+        "exclude_away_back_to_back",
+        "excluded_away_back_to_back_count",
+        "max_claimed_edge",
+        "excluded_implausible_edge_count",
+        "flagged_implausible_edge_count",
+        "cold_start_admission",
+        "segment_book_brier",
+    )
+    compact = {key: deepcopy(pick_filter[key]) for key in keys if key in pick_filter}
+    return compact or None
+
+
 def _freeze_no_bet_decision(
     localdata: Path,
     *,
@@ -3025,6 +3068,7 @@ def _freeze_no_bet_decision(
     captured_utc: str,
     run_id: str,
     ticket_decision: Dict[str, Any],
+    paper_pick_filter: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Store the immutable terminal no-bet decision in the durable state lock."""
     existing = _read_no_bet_decision(state, target_date)
@@ -3035,7 +3079,7 @@ def _freeze_no_bet_decision(
         if ticket_decision.get("status") == "missed_pre_tip_window"
         else "no_qualifying_pre_tip_ticket_at_decision_cutoff"
     )
-    decision = {
+    decision: Dict[str, Any] = {
         "schema_version": NO_BET_DECISION_SCHEMA,
         "status": "frozen_no_bet",
         "league": league.value,
@@ -3045,6 +3089,9 @@ def _freeze_no_bet_decision(
         "reason": reason,
         "ticket_decision": deepcopy(ticket_decision),
     }
+    compact_filter = _compact_paper_pick_filter(paper_pick_filter)
+    if compact_filter is not None:
+        decision["paper_pick_filter"] = compact_filter
     state["frozen_by_date"][target_date] = {
         "decision_id": run_id,
         "frozen_at": captured_utc,
@@ -3073,6 +3120,7 @@ def _ticket_receipt(
     allow_new_decision: bool,
     candidate_pool: Optional[List[Dict[str, Any]]] = None,
     selection_policy: Optional[Dict[str, Any]] = None,
+    paper_pick_filter: Optional[Dict[str, Any]] = None,
 ) -> Optional[Dict[str, Any]]:
     """Load a prior receipt or make exactly one post-cutoff decision.
 
@@ -3158,6 +3206,7 @@ def _ticket_receipt(
             captured_utc=captured_utc,
             run_id=run_id,
             ticket_decision=ticket_decision,
+            paper_pick_filter=paper_pick_filter,
         )
         return None
     receipt = _new_receipt(
@@ -5984,6 +6033,7 @@ def publish_operator_reports(
         allow_new_decision=allow_new_decision,
         candidate_pool=decision_candidate_pool,
         selection_policy=decision_selection_policy,
+        paper_pick_filter=paper_filter,
     )
     no_bet_decision = _read_no_bet_decision(state, target_date)
     scan_record = {

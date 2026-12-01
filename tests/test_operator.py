@@ -3903,6 +3903,57 @@ def test_compacted_spread_preserves_side_prices_for_derived_spread_history():
     assert quote["book"] == "DraftKings"
 
 
+def test_terminal_no_bet_persists_compact_paper_pick_filter_diagnostics(tmp_path):
+    rows = [forecast(number) for number in (1, 2, 3)]
+    games = Store([game(number) for number in (1, 2, 3)])
+    market_report = report(rows)
+    market_report["accas"]["paper_pick_filter"] = {
+        "status": "no_book_beating_segment_candidates",
+        "history_source": "settled_pick_audit",
+        "historical_unique_pick_count": 42,
+        "candidate_pool_pick_count": 8,
+        "candidate_with_point_in_time_price_count": 8,
+        "candidate_positive_expected_value_count": 4,
+        "candidate_pick_count": 0,
+        "qualifying_pick_count": 0,
+        "excluded_worse_than_book_brier_count": 4,
+        "segment_book_brier": {
+            "NBA:moneyline:full_game:espn:v1": {
+                "n": 40,
+                "model_brier": 0.245,
+                "book_brier": 0.238,
+                "brier_delta": 0.007,
+                "brier_delta_se": 0.011,
+                "required_brier_edge": 0.011,
+                "beats_book": False,
+            }
+        },
+        "bands": [{"market": "moneyline"}],
+        "candidate_band_details": {"f1": {"qualifies": False}},
+    }
+
+    no_bet = publish(
+        tmp_path,
+        games,
+        market_report,
+        run_id="no-bet-diagnostics-test",
+        generated_utc=TICKET_DECISION_AS_OF,
+    )
+
+    frozen_no_bet = no_bet["no_bet_decision"]
+    persisted_filter = frozen_no_bet["paper_pick_filter"]
+    assert persisted_filter["status"] == "no_book_beating_segment_candidates"
+    assert persisted_filter["excluded_worse_than_book_brier_count"] == 4
+    assert persisted_filter["segment_book_brier"]["NBA:moneyline:full_game:espn:v1"]["n"] == 40
+    assert "bands" not in persisted_filter
+    assert "candidate_band_details" not in persisted_filter
+
+    state = json.loads(Path(no_bet["ticket_state"]).read_text())
+    assert state["frozen_by_date"][DATE]["no_bet_decision"]["paper_pick_filter"] == persisted_filter
+
+
+
+
 
 
 

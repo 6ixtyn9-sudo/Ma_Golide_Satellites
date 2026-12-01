@@ -412,12 +412,23 @@ def _compact_pick_filter(value: object, legs: object) -> dict[str, Any] | None:
         value,
         (
             "status",
+            "candidate_pool_pick_count",
+            "candidate_with_point_in_time_price_count",
+            "candidate_positive_expected_value_count",
             "candidate_pick_count",
             "qualifying_pick_count",
             "qualifying_band_count",
             "historical_unique_pick_count",
             "history_source",
             "history_fallback",
+            "excluded_no_named_book_quote_count",
+            "excluded_uncalibrated_segment_count",
+            "excluded_segment_brier_count",
+            "excluded_worse_than_book_brier_count",
+            "excluded_away_back_to_back_count",
+            "excluded_implausible_edge_count",
+            "cold_start_admission",
+            "segment_book_brier",
         ),
     )
     selected_ids = {

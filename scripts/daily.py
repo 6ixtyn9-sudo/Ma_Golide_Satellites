@@ -459,6 +459,49 @@ def _purge_stale_cache_operator_audits_after_rebase(localdata: Path) -> int:
     return removed
 
 
+def _print_paper_filter_telemetry(
+    league: str,
+    market_report: Dict[str, Any] | None,
+) -> None:
+    """Emit a single non-fatal stderr summary line of paper-filter gate verdicts."""
+    try:
+        accas = (market_report or {}).get("accas") if isinstance(market_report, dict) else None
+        pick_filter = accas.get("paper_pick_filter") if isinstance(accas, dict) else None
+        if not isinstance(pick_filter, dict) or not pick_filter:
+            return
+        book_brier = pick_filter.get("segment_book_brier")
+        book_parts = []
+        if isinstance(book_brier, dict):
+            for seg_key, stats in sorted(book_brier.items()):
+                if not isinstance(stats, dict):
+                    continue
+                book_parts.append(
+                    f"{seg_key}(n={stats.get('n')},mod={stats.get('model_brier')},"
+                    f"book={stats.get('book_brier')},beats={stats.get('beats_book')})"
+                )
+        print(
+            "[paper_filter] "
+            f"league={league} "
+            f"status={pick_filter.get('status')} "
+            f"pool={pick_filter.get('candidate_pool_pick_count')} "
+            f"pit={pick_filter.get('candidate_with_point_in_time_price_count')} "
+            f"ev={pick_filter.get('candidate_positive_expected_value_count')} "
+            f"candidates={pick_filter.get('candidate_pick_count')} "
+            f"qualifying={pick_filter.get('qualifying_pick_count')} "
+            f"hist={pick_filter.get('historical_unique_pick_count')} "
+            f"excl_book_brier={pick_filter.get('excluded_worse_than_book_brier_count')} "
+            f"excl_edge={pick_filter.get('excluded_implausible_edge_count')} "
+            f"excl_b2b={pick_filter.get('excluded_away_back_to_back_count')} "
+            f"book_brier=[{'; '.join(book_parts)}]",
+            file=sys.stderr,
+        )
+    except Exception as exc:  # pragma: no cover - defensive telemetry guard
+        print(
+            f"[paper_filter] unavailable: {type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
+
+
 def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
     if args.write and os.environ.get("ALLOW_MAGOLIDE_WRITES", "").lower() != "true":
         raise RuntimeError("--write requires ALLOW_MAGOLIDE_WRITES=true")
@@ -707,6 +750,7 @@ def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
             run_id=run_id,
             slate_timezone_name=config.timezone,
         )
+        _print_paper_filter_telemetry(args.league, market_report)
         stage_seconds["publish"] = round(time.perf_counter() - publish_started, 3)
 
         # Tuning runs inside the tick, on this lane's own settled ledgers. It is
