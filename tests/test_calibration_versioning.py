@@ -181,6 +181,37 @@ def test_predixsport_producer_labels_use_only_closed_model_phase_tags():
     assert no_phase == arbitrary_label
 
 
+def test_hardwood_daily_build_hashes_pool_under_semantic_model_version():
+    model = HistoryModel(ForecastConfig())
+    build_a = Prediction(
+        game_id="g1",
+        provider="hardwood",
+        observed_utc="2026-11-28T10:00:00Z",
+        model="hardwood",
+        model_version="2026.08.1+4df31239",
+        produced_by="Hardwood",
+        prob_home=0.62,
+        prob_away=0.38,
+    )
+    build_b = replace(
+        build_a,
+        game_id="g2",
+        observed_utc="2026-11-29T10:00:00Z",
+        model_version="2026.08.1+5289f584",
+    )
+    minor_bump = replace(build_a, model_version="2026.08.2+11111111")
+
+    assert model._prediction_calibration_version(build_a) == model._prediction_calibration_version(
+        build_b
+    )
+    assert model._prediction_calibration_version(
+        build_a, hybrid=True
+    ) == model._prediction_calibration_version(build_b, hybrid=True)
+    assert model._prediction_calibration_version(minor_bump) != model._prediction_calibration_version(
+        build_a
+    )
+
+
 def test_stamped_forecast_ids_change_but_legacy_ids_remain_stable():
     legacy = _record("g1", "2026-11-12T20:00:00Z", 0.7, "win")
     same_legacy = _record("g1", "2026-11-12T20:00:00Z", 0.7, "win")

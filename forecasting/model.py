@@ -1095,6 +1095,23 @@ class HistoryModel:
             return "mature"
         return None
 
+    @staticmethod
+    def _stable_prediction_model_version(prediction: Prediction) -> Optional[str]:
+        """Normalize volatile daily build metadata (SemVer ``+<build>``) for Hardwood.
+
+        Hardwood embeds a daily retrain artifact hash in ``model_version``
+        (e.g. ``2026.08.1+4df31239``), which otherwise splits a single model
+        release into daily sub-30 fragments. Semantic version changes still
+        isolate into distinct calibration buckets.
+        """
+        version = id_spelling(prediction.model_version)
+        provider = (prediction.provider or "").strip().casefold()
+        if provider == "hardwood" and isinstance(version, str) and "+" in version:
+            base, _sep, build = version.partition("+")
+            if base and build:
+                return base
+        return version
+
     def _prediction_calibration_version(
         self, prediction: Prediction, *, hybrid: bool = False
     ) -> str:
@@ -1110,7 +1127,7 @@ class HistoryModel:
         components = {
             "provider": prediction.provider,
             "model": prediction.model,
-            "model_version": id_spelling(prediction.model_version),
+            "model_version": self._stable_prediction_model_version(prediction),
         }
         model_phase = self._stable_prediction_model_phase(prediction)
         if model_phase is not None:
