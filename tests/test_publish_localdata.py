@@ -1670,8 +1670,11 @@ def test_publisher_merges_monthly_pick_lifecycle_archives_and_blocks_stale_resur
         merge_downloaded_localdata(tampered_dir, repo)
 
 
-def test_compact_ticket_receipt_preserves_segment_book_brier_and_exclusion_counts():
-    from scripts.publish_localdata import _compact_ticket_receipt
+def test_compact_ticket_receipt_and_state_strip_segment_book_brier_and_keep_counts():
+    from scripts.publish_localdata import (
+        _compact_ticket_receipt,
+        _git_durable_bytes_from_raw,
+    )
 
     receipt = {
         "schema_version": "magolide.paper_ticket_receipt",
@@ -1703,8 +1706,43 @@ def test_compact_ticket_receipt_preserves_segment_book_brier_and_exclusion_count
     compacted = _compact_ticket_receipt(receipt)
     pick_filter = compacted["accas"][0]["individual_pick_filter"]
     assert pick_filter["excluded_worse_than_book_brier_count"] == 1
-    assert pick_filter["segment_book_brier"]["NBA:spread:full_game:espn:v1"]["n"] == 35
+    assert "segment_book_brier" not in pick_filter
     assert list(pick_filter["candidate_band_details"]) == ["f1"]
+
+    state_raw = json.dumps(
+        {
+            "schema_version": "magolide.paper_ticket_state",
+            "scans": [{"k": "v"}],
+            "last_generated_utc": "2026-12-01T10:47:17Z",
+            "frozen_by_date": {
+                "2026-12-01": {
+                    "no_bet": True,
+                    "no_bet_decision": {
+                        "decision_id": "d1",
+                        "paper_pick_filter": {
+                            "status": "no_book_beating_segment_candidates",
+                            "excluded_worse_than_book_brier_count": 12,
+                            "segment_book_brier": {"NBA:ml": {"n": 80}},
+                        },
+                    },
+                }
+            },
+        }
+    ).encode()
+    compacted_state = json.loads(
+        _git_durable_bytes_from_raw(
+            state_raw,
+            name="auto_tickets_state.json",
+            source=Path("auto_tickets_state.json"),
+        )
+    )
+    assert "scans" not in compacted_state
+    assert "last_generated_utc" not in compacted_state
+    persisted_filter = compacted_state["frozen_by_date"]["2026-12-01"]["no_bet_decision"][
+        "paper_pick_filter"
+    ]
+    assert persisted_filter["excluded_worse_than_book_brier_count"] == 12
+    assert "segment_book_brier" not in persisted_filter
 
 
 

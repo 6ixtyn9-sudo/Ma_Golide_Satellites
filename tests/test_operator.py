@@ -3944,7 +3944,7 @@ def test_terminal_no_bet_persists_compact_paper_pick_filter_diagnostics(tmp_path
     persisted_filter = frozen_no_bet["paper_pick_filter"]
     assert persisted_filter["status"] == "no_book_beating_segment_candidates"
     assert persisted_filter["excluded_worse_than_book_brier_count"] == 4
-    assert persisted_filter["segment_book_brier"]["NBA:moneyline:full_game:espn:v1"]["n"] == 40
+    assert "segment_book_brier" not in persisted_filter
     assert "bands" not in persisted_filter
     assert "candidate_band_details" not in persisted_filter
 

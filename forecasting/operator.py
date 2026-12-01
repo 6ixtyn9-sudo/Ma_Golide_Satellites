@@ -3053,7 +3053,6 @@ def _compact_paper_pick_filter(pick_filter: Any) -> Optional[Dict[str, Any]]:
         "excluded_implausible_edge_count",
         "flagged_implausible_edge_count",
         "cold_start_admission",
-        "segment_book_brier",
     )
     compact = {key: deepcopy(pick_filter[key]) for key in keys if key in pick_filter}
     return compact or None
