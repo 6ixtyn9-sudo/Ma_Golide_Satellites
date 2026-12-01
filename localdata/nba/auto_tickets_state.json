@@ -54,6 +54,478 @@
           "status": "due"
         }
       }
+    },
+    "2026-12-01": {
+      "decision_cutoff_utc": "2026-12-01T10:00:00Z",
+      "decision_id": "46629692386_nba_1_attempt_1",
+      "final": true,
+      "frozen_at": "2026-12-01T10:47:17Z",
+      "lock_source": "inline_state_no_bet",
+      "no_bet": true,
+      "no_bet_decision": {
+        "decision_id": "46629692386_nba_1_attempt_1",
+        "frozen_at": "2026-12-01T10:47:17Z",
+        "league": "NBA",
+        "paper_pick_filter": {
+          "candidate_band_count": 0,
+          "candidate_pick_count": 0,
+          "candidate_pool_pick_count": 20,
+          "candidate_positive_expected_value_count": 14,
+          "candidate_with_point_in_time_price_count": 20,
+          "cold_start_admission": {
+            "admitted_band_count": 0,
+            "applied_this_run": false,
+            "applies_when_lane_settled_pick_count_is_zero": true,
+            "enabled": true
+          },
+          "exclude_away_back_to_back": true,
+          "excluded_away_back_to_back_count": 0,
+          "excluded_implausible_edge_count": 2,
+          "excluded_no_named_book_quote_count": 0,
+          "excluded_segment_brier_count": 3,
+          "excluded_uncalibrated_segment_count": 0,
+          "excluded_worse_than_book_brier_count": 12,
+          "flagged_implausible_edge_count": 0,
+          "historical_unique_pick_count": 33,
+          "history_source": "settled_pick_audit",
+          "max_claimed_edge": 0.15,
+          "maximum_segment_brier_score": 0.25,
+          "min_book_brier_edge": 0.002,
+          "min_book_brier_samples": 30,
+          "minimum_adjusted_roi": 0.02,
+          "minimum_historical_pick_count_for_band": 20,
+          "qualifying_band_count": 0,
+          "qualifying_pick_count": 0,
+          "require_book_brier_se_margin": true,
+          "require_calibrated_segment": true,
+          "require_model_beats_book_brier": true,
+          "require_named_book_quote": true,
+          "require_point_in_time_price": true,
+          "require_positive_expected_value": true,
+          "segment_book_brier": {
+            "NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f7061c24bba4": {
+              "beats_book": false,
+              "book_brier": 0.226962,
+              "brier_delta": 0.032493,
+              "brier_delta_se": 0.015184,
+              "model_brier": 0.259456,
+              "n": 75,
+              "required_brier_edge": 0.015184
+            },
+            "NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d": {
+              "beats_book": false,
+              "book_brier": 0.220388,
+              "brier_delta": 0.005578,
+              "brier_delta_se": 0.007171,
+              "model_brier": 0.225966,
+              "n": 82,
+              "required_brier_edge": 0.007171
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-2c62d82d52a2": {
+              "beats_book": false,
+              "book_brier": 0.263555,
+              "brier_delta": -0.009606,
+              "brier_delta_se": 0.023059,
+              "model_brier": 0.253949,
+              "n": 9,
+              "required_brier_edge": 0.023059
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-528abcd7f594": {
+              "beats_book": true,
+              "book_brier": 0.258277,
+              "brier_delta": -0.027842,
+              "brier_delta_se": 0.021432,
+              "model_brier": 0.230435,
+              "n": 3,
+              "required_brier_edge": 0.021432
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-6c902ac1472e": {
+              "beats_book": false,
+              "book_brier": 0.223329,
+              "brier_delta": -0.024764,
+              "brier_delta_se": 0.036572,
+              "model_brier": 0.198565,
+              "n": 5,
+              "required_brier_edge": 0.036572
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-6da59ac0c247": {
+              "beats_book": false,
+              "book_brier": 0.242473,
+              "brier_delta": -0.006006,
+              "brier_delta_se": 0.043538,
+              "model_brier": 0.236467,
+              "n": 7,
+              "required_brier_edge": 0.043538
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-76f2a203be7a": {
+              "beats_book": false,
+              "book_brier": 0.211653,
+              "brier_delta": 0.017871,
+              "brier_delta_se": 0.019962,
+              "model_brier": 0.229524,
+              "n": 7,
+              "required_brier_edge": 0.019962
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-8c3c91f8888b": {
+              "beats_book": false,
+              "book_brier": 0.211925,
+              "brier_delta": 0.00825,
+              "brier_delta_se": 0.029018,
+              "model_brier": 0.220175,
+              "n": 10,
+              "required_brier_edge": 0.029018
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-917d2dfc171e": {
+              "beats_book": false,
+              "book_brier": 0.171666,
+              "brier_delta": 0.0152,
+              "brier_delta_se": 0.014489,
+              "model_brier": 0.186866,
+              "n": 9,
+              "required_brier_edge": 0.014489
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-99d509af7dfa": {
+              "beats_book": false,
+              "book_brier": 0.233829,
+              "brier_delta": 0.024945,
+              "brier_delta_se": 0.014486,
+              "model_brier": 0.258775,
+              "n": 15,
+              "required_brier_edge": 0.014486
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-a321167c3953": {
+              "beats_book": true,
+              "book_brier": 0.229462,
+              "brier_delta": -0.018038,
+              "brier_delta_se": 0.016697,
+              "model_brier": 0.211424,
+              "n": 8,
+              "required_brier_edge": 0.016697
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-e689676da35c": {
+              "beats_book": false,
+              "book_brier": 0.131844,
+              "brier_delta": 0.028391,
+              "brier_delta_se": 0.006772,
+              "model_brier": 0.160236,
+              "n": 3,
+              "required_brier_edge": 0.006772
+            },
+            "NBA:moneyline:full_game:provider:hardwood:provider_prediction-fd3d79700a9b": {
+              "beats_book": false,
+              "book_brier": 0.325913,
+              "brier_delta": -0.018386,
+              "brier_delta_se": 0.048548,
+              "model_brier": 0.307527,
+              "n": 5,
+              "required_brier_edge": 0.048548
+            },
+            "NBA:moneyline:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
+              "beats_book": false,
+              "book_brier": 0.217994,
+              "brier_delta": 0.021392,
+              "brier_delta_se": 0.012106,
+              "model_brier": 0.239386,
+              "n": 79,
+              "required_brier_edge": 0.012106
+            },
+            "NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f7061c24bba4": {
+              "beats_book": false,
+              "book_brier": 0.250106,
+              "brier_delta": 0.004081,
+              "brier_delta_se": 0.007449,
+              "model_brier": 0.254187,
+              "n": 77,
+              "required_brier_edge": 0.007449
+            },
+            "NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-711c3557e018": {
+              "beats_book": false,
+              "book_brier": 0.249392,
+              "brier_delta": 0.005406,
+              "brier_delta_se": 0.006157,
+              "model_brier": 0.254798,
+              "n": 83,
+              "required_brier_edge": 0.006157
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-3cd800edbccd": {
+              "beats_book": false,
+              "book_brier": 0.254283,
+              "brier_delta": -0.011672,
+              "brier_delta_se": 0.023479,
+              "model_brier": 0.242611,
+              "n": 5,
+              "required_brier_edge": 0.023479
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-485a22e8da3d": {
+              "beats_book": false,
+              "book_brier": 0.256945,
+              "brier_delta": 0.010372,
+              "brier_delta_se": 0.008258,
+              "model_brier": 0.267317,
+              "n": 3,
+              "required_brier_edge": 0.008258
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-5340f368464e": {
+              "beats_book": false,
+              "book_brier": 0.251921,
+              "brier_delta": 0.00797,
+              "brier_delta_se": 0.023378,
+              "model_brier": 0.259892,
+              "n": 3,
+              "required_brier_edge": 0.023378
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-6932c4480d5a": {
+              "beats_book": false,
+              "book_brier": 0.242868,
+              "brier_delta": -0.007394,
+              "brier_delta_se": 0.037121,
+              "model_brier": 0.235474,
+              "n": 7,
+              "required_brier_edge": 0.037121
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-718499aae2aa": {
+              "beats_book": true,
+              "book_brier": 0.255696,
+              "brier_delta": -0.025136,
+              "brier_delta_se": 0.021165,
+              "model_brier": 0.23056,
+              "n": 5,
+              "required_brier_edge": 0.021165
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8dd3aa2d9773": {
+              "beats_book": false,
+              "book_brier": 0.249965,
+              "brier_delta": -0.001138,
+              "brier_delta_se": 0.009999,
+              "model_brier": 0.248828,
+              "n": 9,
+              "required_brier_edge": 0.009999
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8e5b0a33318f": {
+              "beats_book": false,
+              "book_brier": 0.251053,
+              "brier_delta": 0.003625,
+              "brier_delta_se": 0.012754,
+              "model_brier": 0.254678,
+              "n": 9,
+              "required_brier_edge": 0.012754
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8ea4ffc723e3": {
+              "beats_book": false,
+              "book_brier": 0.253711,
+              "brier_delta": -0.00819,
+              "brier_delta_se": 0.016912,
+              "model_brier": 0.245521,
+              "n": 6,
+              "required_brier_edge": 0.016912
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-91f9d2ed9bd1": {
+              "beats_book": false,
+              "book_brier": 0.247819,
+              "brier_delta": 0.002536,
+              "brier_delta_se": 0.004527,
+              "model_brier": 0.250355,
+              "n": 10,
+              "required_brier_edge": 0.004527
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-ac564de7bae3": {
+              "beats_book": false,
+              "book_brier": 0.250333,
+              "brier_delta": 0.00479,
+              "brier_delta_se": 0.007813,
+              "model_brier": 0.255123,
+              "n": 17,
+              "required_brier_edge": 0.007813
+            },
+            "NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-cb5e23c6b407": {
+              "beats_book": false,
+              "book_brier": 0.251152,
+              "brier_delta": 0.004035,
+              "brier_delta_se": 0.014456,
+              "model_brier": 0.255187,
+              "n": 7,
+              "required_brier_edge": 0.014456
+            },
+            "NBA:spread:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
+              "beats_book": false,
+              "book_brier": 0.250576,
+              "brier_delta": 0.002704,
+              "brier_delta_se": 0.008464,
+              "model_brier": 0.253281,
+              "n": 83,
+              "required_brier_edge": 0.008464
+            },
+            "NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f7061c24bba4": {
+              "beats_book": false,
+              "book_brier": 0.250626,
+              "brier_delta": 0.005037,
+              "brier_delta_se": 0.006973,
+              "model_brier": 0.255663,
+              "n": 78,
+              "required_brier_edge": 0.006973
+            },
+            "NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-711c3557e018": {
+              "beats_book": true,
+              "book_brier": 0.250004,
+              "brier_delta": -0.011814,
+              "brier_delta_se": 0.011351,
+              "model_brier": 0.23819,
+              "n": 84,
+              "required_brier_edge": 0.011351
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-3cd800edbccd": {
+              "beats_book": false,
+              "book_brier": 0.248082,
+              "brier_delta": 0.018223,
+              "brier_delta_se": 0.013182,
+              "model_brier": 0.266306,
+              "n": 5,
+              "required_brier_edge": 0.013182
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-485a22e8da3d": {
+              "beats_book": false,
+              "book_brier": 0.250742,
+              "brier_delta": 0.035608,
+              "brier_delta_se": 0.029406,
+              "model_brier": 0.28635,
+              "n": 3,
+              "required_brier_edge": 0.029406
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-5340f368464e": {
+              "beats_book": false,
+              "book_brier": 0.252214,
+              "brier_delta": 0.036003,
+              "brier_delta_se": 0.013241,
+              "model_brier": 0.288217,
+              "n": 3,
+              "required_brier_edge": 0.013241
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-6932c4480d5a": {
+              "beats_book": false,
+              "book_brier": 0.247452,
+              "brier_delta": -0.000163,
+              "brier_delta_se": 0.011836,
+              "model_brier": 0.247289,
+              "n": 7,
+              "required_brier_edge": 0.011836
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-718499aae2aa": {
+              "beats_book": false,
+              "book_brier": 0.249185,
+              "brier_delta": -0.00827,
+              "brier_delta_se": 0.020045,
+              "model_brier": 0.240915,
+              "n": 5,
+              "required_brier_edge": 0.020045
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8dd3aa2d9773": {
+              "beats_book": false,
+              "book_brier": 0.253052,
+              "brier_delta": 0.012312,
+              "brier_delta_se": 0.012029,
+              "model_brier": 0.265364,
+              "n": 9,
+              "required_brier_edge": 0.012029
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8e5b0a33318f": {
+              "beats_book": false,
+              "book_brier": 0.251147,
+              "brier_delta": 0.020825,
+              "brier_delta_se": 0.01273,
+              "model_brier": 0.271972,
+              "n": 8,
+              "required_brier_edge": 0.01273
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-8ea4ffc723e3": {
+              "beats_book": false,
+              "book_brier": 0.250862,
+              "brier_delta": -0.011003,
+              "brier_delta_se": 0.022496,
+              "model_brier": 0.239859,
+              "n": 8,
+              "required_brier_edge": 0.022496
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-91f9d2ed9bd1": {
+              "beats_book": false,
+              "book_brier": 0.251571,
+              "brier_delta": 0.012571,
+              "brier_delta_se": 0.012093,
+              "model_brier": 0.264143,
+              "n": 10,
+              "required_brier_edge": 0.012093
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-ac564de7bae3": {
+              "beats_book": false,
+              "book_brier": 0.251078,
+              "brier_delta": -0.002843,
+              "brier_delta_se": 0.010188,
+              "model_brier": 0.248234,
+              "n": 18,
+              "required_brier_edge": 0.010188
+            },
+            "NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-cb5e23c6b407": {
+              "beats_book": false,
+              "book_brier": 0.250079,
+              "brier_delta": 0.009076,
+              "brier_delta_se": 0.016804,
+              "model_brier": 0.259155,
+              "n": 8,
+              "required_brier_edge": 0.016804
+            },
+            "NBA:total:full_game:team_history_empirical:team_history_empirical-bc27dced852c": {
+              "beats_book": false,
+              "book_brier": 0.250858,
+              "brier_delta": -0.005232,
+              "brier_delta_se": 0.012765,
+              "model_brier": 0.245625,
+              "n": 82,
+              "required_brier_edge": 0.012765
+            }
+          },
+          "status": "no_book_beating_segment_candidates"
+        },
+        "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+        "schema_version": "magolide.paper_ticket_no_bet",
+        "status": "frozen_no_bet",
+        "target_date": "2026-12-01",
+        "ticket_decision": {
+          "candidate_tickets_pre_tip": 0,
+          "candidate_tickets_seen": 0,
+          "derived_spread_candidates_seen": 0,
+          "derived_spread_history": {
+            "contract": "unpriced_moneyline_spread",
+            "cover_rate": null,
+            "decisions": 0,
+            "history_scope": "derived_spread_named_book_pre_tip_quotes",
+            "losses": 0,
+            "minimum_cover_rate": 0.7,
+            "minimum_decisions_exclusive": 10,
+            "positive_roi_required": true,
+            "priced_settled": 0,
+            "pushes": 0,
+            "qualifies": false,
+            "roi": null,
+            "status": "insufficient_history",
+            "units": 0,
+            "wins": 0
+          },
+          "earliest_slate_tip_utc": "2026-12-02T00:00:00Z",
+          "generated_utc": "2026-12-01T10:47:17Z",
+          "lead_minutes": 120,
+          "market_report_available": true,
+          "planned_cutoff_utc": "2026-12-01T10:00:00Z",
+          "policy": "1200_sast_or_first_slate_tip_minus_120_minutes",
+          "pre_tip_safety_cutoff_utc": "2026-12-01T22:00:00Z",
+          "preview_rows_excluded_from_tickets": 0,
+          "preview_rows_seen": 0,
+          "publication_cutoff_utc": "2026-12-01T10:00:00Z",
+          "publication_local_time": "12:00",
+          "publication_timezone": "Africa/Johannesburg",
+          "slate_time_source": "games",
+          "slate_timezone": "America/New_York",
+          "status": "due"
+        }
+      }
     }
   },
   "paper_bank_units": 100.0,
