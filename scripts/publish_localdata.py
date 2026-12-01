@@ -428,7 +428,6 @@ def _compact_pick_filter(value: object, legs: object) -> dict[str, Any] | None:
             "excluded_away_back_to_back_count",
             "excluded_implausible_edge_count",
             "cold_start_admission",
-            "segment_book_brier",
         ),
     )
     selected_ids = {
@@ -505,6 +504,17 @@ def _git_durable_bytes_from_raw(raw: bytes, *, name: str, source: Path) -> bytes
     if name == "auto_tickets_state.json":
         data.pop("scans", None)
         data.pop("last_generated_utc", None)
+        frozen_by_date = data.get("frozen_by_date")
+        if isinstance(frozen_by_date, dict):
+            for lock in frozen_by_date.values():
+                if not isinstance(lock, dict):
+                    continue
+                no_bet_decision = lock.get("no_bet_decision")
+                if not isinstance(no_bet_decision, dict):
+                    continue
+                pick_filter = no_bet_decision.get("paper_pick_filter")
+                if isinstance(pick_filter, dict):
+                    pick_filter.pop("segment_book_brier", None)
     elif name == "auto_tickets_performance.json":
         data.pop("generated_utc", None)
     else:
