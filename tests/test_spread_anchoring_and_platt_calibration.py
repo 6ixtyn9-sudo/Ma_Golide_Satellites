@@ -780,6 +780,39 @@ def test_anchored_distribution_symmetrizes_skewed_residuals_and_deduplicates_anc
     ]
     assert model._anchor_lines(multi_snaps)[(Market.TOTAL, Period.FULL_GAME)] == pytest.approx(211.5)
 
+    # Same canonical book reported by two different providers (e.g. stale 10:46Z
+    # theoddsapi quote +39.5 and fresh 21:45Z espn quote +44.5): the newer capture
+    # must win rather than averaging stale and fresh quotes for the same book.
+    cross_provider_snaps = [
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="theoddsapi",
+            book="draftkings",
+            observed_utc=obs_old,
+            market=Market.SPREAD,
+            period=Period.FULL_GAME,
+            line=39.5,
+            home_price_decimal=1.862,
+            away_price_decimal=1.95,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        BookSnapshot(
+            game_id=target.game_id,
+            provider="espn",
+            book="Draft Kings",
+            observed_utc=obs_new,
+            market=Market.SPREAD,
+            period=Period.FULL_GAME,
+            line=44.5,
+            home_price_decimal=1.885,
+            away_price_decimal=1.92,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+    ]
+    assert model._anchor_lines(cross_provider_snaps)[(Market.SPREAD, Period.FULL_GAME)] == pytest.approx(44.5)
+
     pred = Prediction(
         game_id=target.game_id,
         provider="espn",

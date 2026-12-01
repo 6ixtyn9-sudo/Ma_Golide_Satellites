@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 import math
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from ingestion.identity import canonical_team_key, parse_utc
+from ingestion.identity import canonical_book_name, canonical_team_key, parse_utc
 from ingestion.models import BookSnapshot, Game, League, Market, Period, Prediction
 
 from .context_adjustment import (
@@ -1989,10 +1989,10 @@ class HistoryModel:
         alternate line as if it were the 50/50 main line — stamping identical
         probabilities onto lines 1–2 points apart. Instead, compute a single
         deterministic anchor per ``(market, period)`` (preferring ``main_line``
-        quotes, keeping only the latest ``observed_utc`` capture per
-        ``(provider, book)`` so moved historical snapshots never skew the
-        anchor, and taking the median across books) and evaluate every alternate
-        line against that one shifted distribution.
+        quotes, keeping only the latest ``observed_utc`` capture per canonical
+        sportsbook across providers so stale cross-provider snapshots never skew
+        the anchor, and taking the median across books) and evaluate every
+        alternate line against that one shifted distribution.
         """
         grouped: Dict[Tuple[Market, Period], List[BookSnapshot]] = {}
         for snapshot in snapshots:
@@ -2010,7 +2010,12 @@ class HistoryModel:
             for snap in chosen:
                 if snap.line is None:
                     continue
-                source_key = (snap.provider, snap.book)
+                book_name = canonical_book_name(snap.book)
+                source_key = (
+                    ("book", book_name.lower())
+                    if book_name
+                    else ("provider", (snap.provider or "").strip().lower())
+                )
                 obs = parse_utc(snap.observed_utc)
                 line_val = float(snap.line)
                 prev = latest_by_source.get(source_key)
