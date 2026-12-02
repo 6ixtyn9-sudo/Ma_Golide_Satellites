@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA 2026-12-01
 ========================================================================
-Generated at: 2026-12-02 07:47 SAST
+Generated at: 2026-12-02 08:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,87 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [context_availability+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 217.5 -> UNDER · p=58.9% (raw 56.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=74 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-  [context_availability+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 216.5 -> UNDER · p=56.9% (raw 53.5%) @1.943 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=74 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-  [provider:espn/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      MONEYLINE full_game -> HOME · p=53.0% (raw 55.0%) @1.578 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=81 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      SPREAD full_game +3.5 -> AWAY · p=52.9% (raw 54.0%) @1.855 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=80 · reasons=superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      MONEYLINE full_game -> AWAY · p=50.6% (raw 57.0%) @2.450 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=155 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      SPREAD full_game +4.5 -> AWAY · p=49.9% (raw 51.0%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      SPREAD full_game +2.5 -> AWAY · p=49.4% (raw 50.5%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      SPREAD full_game -2.5 -> HOME · p=45.5% (raw 54.5%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      SPREAD full_game -3.5 -> HOME · p=41.6% (raw 50.5%) @1.971 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 216.5 -> OVER · p=40.1% (raw 59.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 217.5 -> OVER · p=39.1% (raw 57.5%) @1.952 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 219.5 -> UNDER · p=38.0% (raw 54.0%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      TOTAL full_game 219.5 -> OVER · p=36.6% (raw 53.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, team_history_empirical
-  [team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=32.2% (raw 30.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T02:47:27Z
-      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -138,6 +58,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
       calibration=calibrated n=74 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.5h (b2b=false) · away_rest=51.0h (b2b=false) · diff=+19.5h · any_b2b=false
+  [context_availability+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 217.5 -> UNDER · p=58.9% (raw 56.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=74 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
   [context_availability+team_history_empirical/team_history_empirical] Houston Rockets vs Toronto Raptors · KO 2026-12-02 03:30 SAST
       TOTAL full_game 214.5 -> UNDER · p=58.5% (raw 55.5%) @1.926 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T23:47:16Z
@@ -154,6 +79,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T01:47:05Z
       calibration=calibrated n=74 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=49.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=-3.5h · any_b2b=false
+  [context_availability+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 216.5 -> UNDER · p=56.9% (raw 53.5%) @1.943 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=74 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Golden State Warriors vs Utah Jazz · KO 2026-12-02 05:00 SAST
       MONEYLINE full_game -> HOME · p=55.5% (raw 61.0%) @1.524 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T01:47:05Z
@@ -178,6 +108,18 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=155 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=51.5h (b2b=false) · away_rest=71.0h (b2b=false) · diff=-19.5h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood, team_history_empirical
+  [provider:espn/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      MONEYLINE full_game -> HOME · p=53.0% (raw 55.0%) @1.578 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=81 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, provider:hardwood
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      SPREAD full_game +3.5 -> AWAY · p=52.9% (raw 54.0%) @1.855 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=80 · reasons=superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Chicago Bulls vs New York Knicks · KO 2026-12-02 03:00 SAST
       MONEYLINE H1 -> AWAY · p=52.8% (raw 63.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:47:16Z
@@ -216,11 +158,23 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T01:47:05Z
       calibration=calibrated n=80 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=49.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=-3.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      MONEYLINE full_game -> AWAY · p=50.6% (raw 57.0%) @2.450 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=155 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Cleveland Cavaliers vs Indiana Pacers · KO 2026-12-02 02:00 SAST
       MONEYLINE H1 -> HOME · p=50.4% (raw 57.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
       calibration=calibrated n=152 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=51.5h (b2b=false) · away_rest=71.0h (b2b=false) · diff=-19.5h · any_b2b=false
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      SPREAD full_game +4.5 -> AWAY · p=49.9% (raw 51.0%) @1.893 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Miami Heat vs Atlanta Hawks · KO 2026-12-02 02:30 SAST
       MONEYLINE full_game -> AWAY · p=49.8% (raw 56.0%) @2.430 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
@@ -250,6 +204,12 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=51.5h (b2b=false) · away_rest=71.0h (b2b=false) · diff=-19.5h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      SPREAD full_game +2.5 -> AWAY · p=49.4% (raw 50.5%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
   [context_availability+team_history_empirical/team_history_empirical] Cleveland Cavaliers vs Indiana Pacers · KO 2026-12-02 02:00 SAST
       MONEYLINE full_game -> AWAY · p=49.4% (raw 59.0%) @2.190 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
@@ -287,6 +247,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:47:22Z
       calibration=calibrated n=155 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=52.0h (b2b=false) · away_rest=48.5h (b2b=false) · diff=+3.5h · any_b2b=false
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      SPREAD full_game -2.5 -> HOME · p=45.5% (raw 54.5%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Miami Heat vs Atlanta Hawks · KO 2026-12-02 02:30 SAST
       TOTAL full_game 235.5 -> UNDER · p=43.9% (raw 53.5%) @1.870 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
@@ -343,6 +309,12 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=49.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=-3.5h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      SPREAD full_game -3.5 -> HOME · p=41.6% (raw 50.5%) @1.971 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=80 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:espn+team_history_empirical/team_history_empirical] Cleveland Cavaliers vs Indiana Pacers · KO 2026-12-02 02:00 SAST
       TOTAL full_game 238.5 -> UNDER · p=41.4% (raw 59.0%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
@@ -354,6 +326,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:47:22Z
       calibration=calibrated n=79 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=52.0h (b2b=false) · away_rest=48.5h (b2b=false) · diff=+3.5h · any_b2b=false
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 216.5 -> OVER · p=40.1% (raw 59.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:espn+team_history_empirical/team_history_empirical] Cleveland Cavaliers vs Indiana Pacers · KO 2026-12-02 02:00 SAST
       TOTAL full_game 237.5 -> UNDER · p=40.0% (raw 57.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
@@ -372,11 +350,23 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=50.5h (b2b=false) · diff=-25.5h · any_b2b=true
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 217.5 -> OVER · p=39.1% (raw 57.5%) @1.952 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:espn+team_history_empirical/team_history_empirical] Golden State Warriors vs Utah Jazz · KO 2026-12-02 05:00 SAST
       TOTAL full_game 215.5 -> OVER · p=38.8% (raw 57.0%) @1.870 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T01:47:05Z
       calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=49.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=-3.5h · any_b2b=false
+      collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 219.5 -> UNDER · p=38.0% (raw 54.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:espn+team_history_empirical/team_history_empirical] Phoenix Suns vs Los Angeles Clippers · KO 2026-12-02 04:00 SAST
       TOTAL full_game 221.5 -> OVER · p=37.7% (raw 56.0%) @1.870 DraftKings
@@ -424,6 +414,12 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=50.5h (b2b=false) · diff=-25.5h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      TOTAL full_game 219.5 -> OVER · p=36.6% (raw 53.5%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=81 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Chicago Bulls vs New York Knicks · KO 2026-12-02 03:00 SAST
       SPREAD full_game +8.5 -> HOME · p=36.4% (raw 52.0%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:47:16Z
@@ -483,6 +479,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:47:59Z
       calibration=calibrated n=147 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=52.0h (b2b=false) · away_rest=49.5h (b2b=false) · diff=+2.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Portland Trail Blazers vs Minnesota Timberwolves · KO 2026-12-02 06:00 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=32.2% (raw 30.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T02:47:27Z
+      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=50.0h (b2b=false) · diff=+3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Chicago Bulls vs New York Knicks · KO 2026-12-02 03:00 SAST
       HIGHEST QUARTER full_game -> Q3 · p=31.4% (raw 28.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T23:47:16Z
@@ -491,7 +492,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=14 SETTLED=67
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=81
 Logical picks shown: 81 · superseded observations: 0 · book/model rows collapsed: 104
 Total archived pick evidence rows: 185
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
