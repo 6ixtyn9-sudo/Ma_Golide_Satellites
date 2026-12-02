@@ -834,3 +834,87 @@ def test_anchored_distribution_symmetrizes_skewed_residuals_and_deduplicates_anc
     assert spread_forecasts[0].selection == "home"
     assert spread_forecasts[0].raw_probability > 0.50
 
+
+def test_service_books_supersedes_stale_cross_provider_book_snapshots():
+    """Live _books() drops stale earlier-in-the-day quotes for the same canonical book."""
+    from dataclasses import replace
+
+    from forecasting.service import MarketForecastService
+    from ingestion.books import BookConfig
+    from ingestion.store import InMemoryStore
+
+    store = InMemoryStore()
+    tip = datetime(2026, 12, 2, 2, 0, tzinfo=timezone.utc)
+    game = replace(
+        _make_game("nba-move", tip, "Portland Trail Blazers", "Minnesota Timberwolves"),
+        league=League.NBA,
+    )
+    store.upsert_game(game)
+    obs_stale = _iso(tip - timedelta(hours=11))
+    obs_fresh = _iso(tip - timedelta(hours=1))
+    snaps = [
+        BookSnapshot(
+            game_id=game.game_id,
+            provider="theoddsapi",
+            book="DraftKings",
+            observed_utc=obs_stale,
+            market=Market.SPREAD,
+            period=Period.FULL_GAME,
+            line=2.5,
+            home_price_decimal=1.91,
+            away_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        BookSnapshot(
+            game_id=game.game_id,
+            provider="espn",
+            book="DraftKings",
+            observed_utc=obs_fresh,
+            market=Market.SPREAD,
+            period=Period.FULL_GAME,
+            line=4.5,
+            home_price_decimal=1.91,
+            away_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        # Partial/empty later capture must not erase an earlier valid TOTAL quote.
+        BookSnapshot(
+            game_id=game.game_id,
+            provider="theoddsapi",
+            book="DraftKings",
+            observed_utc=obs_stale,
+            market=Market.TOTAL,
+            period=Period.FULL_GAME,
+            line=217.5,
+            over_price_decimal=1.91,
+            under_price_decimal=1.91,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+        BookSnapshot(
+            game_id=game.game_id,
+            provider="espn",
+            book="DraftKings",
+            observed_utc=obs_fresh,
+            market=Market.TOTAL,
+            period=Period.FULL_GAME,
+            line=None,
+            price_provenance=PriceProvenance.NAMED_BOOK,
+            main_line=True,
+        ),
+    ]
+    for snap in snaps:
+        store.upsert_book_snapshot(snap)
+    as_of = _iso(tip - timedelta(minutes=15))
+    svc = MarketForecastService(store, League.NBA, book_config=BookConfig(prefer_main_line=True))
+    live = svc._books(game, as_of_utc=as_of, historical=False)
+    spreads = [s for s in live if s.market is Market.SPREAD]
+    totals = [s for s in live if s.market is Market.TOTAL]
+    assert len(spreads) == 1
+    assert spreads[0].line == pytest.approx(4.5)
+    assert spreads[0].provider == "espn"
+    assert [t.line for t in totals if t.line is not None] == [217.5]
+
+

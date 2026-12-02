@@ -191,6 +191,7 @@ def test_default_config_keeps_its_calibration_identity():
     legacy.pop("opponent_adjusted_ratings")
     legacy.pop("srs_prior_games")
     legacy.pop("srs_half_life_days")
+    legacy.pop("srs_unbiased_hca")
     expected = config_fingerprint({"model_version": id_spelling(MODEL_VERSION), **legacy})
     assert HistoryModel(ForecastConfig()).calibration_version == f"{MODEL_VERSION}-{expected}"
     assert (
@@ -221,6 +222,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         assert config.opponent_adjusted_ratings is True
         assert config.srs_prior_games == 2.5
         assert config.srs_half_life_days == 180.0
+        assert config.srs_unbiased_hca is (league in (League.NCAA_W, League.NCAA_M))
         service = MarketForecastService(InMemoryStore(), league)
         assert service.forecast_config == config
     for league in (
@@ -243,6 +245,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         opponent_adjusted_ratings=True,
         srs_prior_games=2.5,
         srs_half_life_days=180.0,
+        srs_unbiased_hca=True,
     )
 
 
