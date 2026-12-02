@@ -39,6 +39,7 @@ SRS_DEFAULT_PRIOR_GAMES = 3.5
 SRS_DEFAULT_HALF_LIFE_DAYS = 150.0
 SRS_SOLVER_MAX_ITER = 120
 SRS_SOLVER_TOL = 1e-9
+_SRS_HCA_SOLVE_PRIOR = 0.05
 _SRS_SOLUTION_CACHE_MAX = 256
 _SRS_EXPONENT_REBASE_THRESHOLD = 200.0
 # Settings added after calibration identities were established. At their
@@ -53,6 +54,7 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "opponent_adjusted_ratings": False,
     "srs_prior_games": SRS_DEFAULT_PRIOR_GAMES,
     "srs_half_life_days": SRS_DEFAULT_HALF_LIFE_DAYS,
+    "srs_unbiased_hca": False,
 }
 
 # Full-game market closing-line residual RMSE priors (margin, total) used when
@@ -129,6 +131,12 @@ class ForecastConfig:
     # Calendar-day exponential decay half-life applied to historical games in
     # the opponent-adjusted Ridge-SRS rating solver.
     srs_half_life_days: float = SRS_DEFAULT_HALF_LIFE_DAYS
+    # Decouple league home-court advantage estimation from team-rating Ridge
+    # shrinkage (two-stage solve: estimate HCA with minimal team ridge, then
+    # solve team offense/defense with ``srs_prior_games`` at fixed HCA).
+    # Prevents early-season buy-game schedules (strong teams hosting weak
+    # teams) from leaking shrunk team-strength differentials into phantom HCA.
+    srs_unbiased_hca: bool = False
 
     def __post_init__(self) -> None:
         if self.min_history_games < 1 or self.min_residual_games < 1:
@@ -178,6 +186,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "opponent_adjusted_ratings": True,
         "srs_prior_games": 2.5,
         "srs_half_life_days": 180.0,
+        "srs_unbiased_hca": True,
     },
     League.NCAA_M: {
         "recalibrate_expectations": True,
@@ -188,6 +197,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "opponent_adjusted_ratings": True,
         "srs_prior_games": 2.5,
         "srs_half_life_days": 180.0,
+        "srs_unbiased_hca": True,
     },
     # FIBA ELW starts on the transparent empirical/default surface.  It does
     # not inherit men's EuroLeague backtests, model weights, or price lane.
@@ -386,23 +396,18 @@ class _SrsAccumulator:
                 ao = self.away_opp_u[ia]
                 ao[ih] = ao.get(ih, 0.0) + u
 
-    def solve(
+    def _solve_normal_equations(
         self,
         prior: float,
         *,
-        venue_split: bool,
-        venue_prior: float,
+        fixed_hca: Optional[float] = None,
         init_off: Optional[Sequence[float]] = None,
         init_def: Optional[Sequence[float]] = None,
         init_hca: Optional[float] = None,
-    ) -> Optional[_SrsSolution]:
-        if self.u_tot <= 0.0 or self.d0 is None or self.last_scored_day is None:
-            return None
+    ) -> Tuple[List[float], List[float], float, float, float]:
         n = len(self.u_team)
-        if n == 0:
-            return None
+        assert self.d0 is not None and self.last_scored_day is not None
         s_inv = 2.0 ** ((self.last_scored_day - self.d0) / self.half_life_days)
-        scale = 1.0 / s_inv
         prior_eff = prior * s_inv
         mean = self.score_u / self.u_tot
 
@@ -413,20 +418,29 @@ class _SrsAccumulator:
         opp_items = [tuple(self.opp_u[i].items()) for i in range(n)]
         diag = [u_team[i] + prior_eff for i in range(n)]
         inv_diag = [1.0 / d for d in diag]
-        has_hca = self.hca_u_tot > 0.0
+        has_hca = fixed_hca is None and self.hca_u_tot > 0.0
         hca_diag = 0.5 * (self.hca_u_tot + prior_eff) if has_hca else 1.0
         inv_hca_diag = 1.0 / hca_diag
         hc_half = [0.5 * hc_u[i] for i in range(n)]
 
-        bo = [for_u[i] - u_team[i] * mean for i in range(n)]
-        bd = [ag_u[i] - u_team[i] * mean for i in range(n)]
-        bh = 0.5 * self.hca_margin_u if has_hca else 0.0
+        if fixed_hca is not None:
+            bo = [for_u[i] - u_team[i] * mean - hc_half[i] * fixed_hca for i in range(n)]
+            bd = [ag_u[i] - u_team[i] * mean + hc_half[i] * fixed_hca for i in range(n)]
+            bh = 0.0
+        else:
+            bo = [for_u[i] - u_team[i] * mean for i in range(n)]
+            bd = [ag_u[i] - u_team[i] * mean for i in range(n)]
+            bh = 0.5 * self.hca_margin_u if has_hca else 0.0
 
         if init_off is not None and init_def is not None:
             k = min(len(init_off), n)
             xo = list(init_off[:k]) + [0.0] * (n - k)
             xd = list(init_def[:k]) + [0.0] * (n - k)
-            xh = init_hca if (init_hca is not None and has_hca) else 0.0
+            xh = (
+                fixed_hca
+                if fixed_hca is not None
+                else (init_hca if (init_hca is not None and has_hca) else 0.0)
+            )
             ro = [0.0] * n
             rd = [0.0] * n
             rh_adj = 0.0
@@ -437,15 +451,15 @@ class _SrsAccumulator:
                     sd += u_ij * xd[j]
                     so += u_ij * xo[j]
                 hi = hc_half[i]
-                ro[i] = bo[i] - (diag[i] * xo[i] + sd + hi * xh)
-                rd[i] = bd[i] - (diag[i] * xd[i] + so - hi * xh)
-                if hi:
+                ro[i] = bo[i] - (diag[i] * xo[i] + sd + (hi * xh if fixed_hca is None else 0.0))
+                rd[i] = bd[i] - (diag[i] * xd[i] + so - (hi * xh if fixed_hca is None else 0.0))
+                if has_hca and hi:
                     rh_adj += hi * (xo[i] - xd[i])
             rh = bh - (rh_adj + hca_diag * xh) if has_hca else 0.0
         else:
             xo = [0.0] * n
             xd = [0.0] * n
-            xh = 0.0
+            xh = fixed_hca if fixed_hca is not None else 0.0
             ro = list(bo)
             rd = list(bd)
             rh = bh
@@ -480,12 +494,12 @@ class _SrsAccumulator:
                     sd += u_ij * pd[j]
                     so += u_ij * po[j]
                 hi = hc_half[i]
-                vi = diag[i] * po[i] + sd + hi * ph
-                wi = diag[i] * pd[i] + so - hi * ph
+                vi = diag[i] * po[i] + sd + (hi * ph if has_hca else 0.0)
+                wi = diag[i] * pd[i] + so - (hi * ph if has_hca else 0.0)
                 apo[i] = vi
                 apd[i] = wi
                 p_ap += po[i] * vi + pd[i] * wi
-                if hi:
+                if has_hca and hi:
                     aph_adj += hi * (po[i] - pd[i])
             aph = (aph_adj + hca_diag * ph) if has_hca else 0.0
             p_ap += ph * aph
@@ -517,6 +531,45 @@ class _SrsAccumulator:
                 pd[i] = zd[i] + beta * pd[i]
             if has_hca:
                 ph = zh + beta * ph
+
+        return xo, xd, xh, mean, s_inv
+
+    def solve(
+        self,
+        prior: float,
+        *,
+        venue_split: bool,
+        venue_prior: float,
+        unbiased_hca: bool = False,
+        init_off: Optional[Sequence[float]] = None,
+        init_def: Optional[Sequence[float]] = None,
+        init_hca: Optional[float] = None,
+    ) -> Optional[_SrsSolution]:
+        if self.u_tot <= 0.0 or self.d0 is None or self.last_scored_day is None:
+            return None
+        n = len(self.u_team)
+        if n == 0:
+            return None
+        u_team = self.u_team
+        if unbiased_hca and self.hca_u_tot > 0.0 and prior > _SRS_HCA_SOLVE_PRIOR:
+            _, _, xh, _, _ = self._solve_normal_equations(
+                _SRS_HCA_SOLVE_PRIOR,
+                init_hca=init_hca,
+            )
+            xo, xd, xh, mean, s_inv = self._solve_normal_equations(
+                prior,
+                fixed_hca=xh,
+                init_off=init_off,
+                init_def=init_def,
+            )
+        else:
+            xo, xd, xh, mean, s_inv = self._solve_normal_equations(
+                prior,
+                init_off=init_off,
+                init_def=init_def,
+                init_hca=init_hca,
+            )
+        scale = 1.0 / s_inv
 
         home_delta_for: Optional[Tuple[float, ...]] = None
         home_delta_against: Optional[Tuple[float, ...]] = None
@@ -791,9 +844,9 @@ class _PeriodHistoryIndex:
             for team in away_games
         }
         self.period = period
-        self._srs_accumulators: Dict[float, _SrsAccumulator] = {}
+        self._srs_accumulators: Dict[Tuple[float, bool], _SrsAccumulator] = {}
         self._srs_solutions: Dict[
-            Tuple[int, int, float, float, bool, float], Optional[_SrsSolution]
+            Tuple[int, int, float, float, bool, float, bool], Optional[_SrsSolution]
         ] = {}
 
     def _populate_srs_range(
@@ -826,19 +879,21 @@ class _PeriodHistoryIndex:
         half_life_days: float,
         venue_split: bool,
         venue_prior: float,
+        unbiased_hca: bool = False,
     ) -> Optional[_SrsSolution]:
         if self.league_count[end] - self.league_count[start] == 0:
             return None
-        cache_key = (start, end, prior, half_life_days, venue_split, venue_prior)
+        cache_key = (start, end, prior, half_life_days, venue_split, venue_prior, unbiased_hca)
         if cache_key in self._srs_solutions:
             return self._srs_solutions[cache_key]
 
         solution: Optional[_SrsSolution]
         if start == 0:
-            accum = self._srs_accumulators.get(half_life_days)
+            accum_key = (half_life_days, unbiased_hca)
+            accum = self._srs_accumulators.get(accum_key)
             if accum is None:
                 accum = _SrsAccumulator(half_life_days)
-                self._srs_accumulators[half_life_days] = accum
+                self._srs_accumulators[accum_key] = accum
             if end >= accum.cursor:
                 self._populate_srs_range(accum, accum.cursor, end)
                 accum.cursor = end
@@ -846,6 +901,7 @@ class _PeriodHistoryIndex:
                     prior,
                     venue_split=venue_split,
                     venue_prior=venue_prior,
+                    unbiased_hca=unbiased_hca,
                     init_off=accum.last_off,
                     init_def=accum.last_def,
                     init_hca=accum.last_hca,
@@ -874,6 +930,7 @@ class _PeriodHistoryIndex:
                     prior,
                     venue_split=venue_split,
                     venue_prior=venue_prior,
+                    unbiased_hca=unbiased_hca,
                     init_off=init_off,
                     init_def=init_def,
                     init_hca=init_hca,
@@ -885,6 +942,7 @@ class _PeriodHistoryIndex:
                 prior,
                 venue_split=venue_split,
                 venue_prior=venue_prior,
+                unbiased_hca=unbiased_hca,
             )
 
         if len(self._srs_solutions) >= _SRS_SOLUTION_CACHE_MAX:
@@ -1285,6 +1343,7 @@ class HistoryModel:
             cfg.opponent_adjusted_ratings,
             cfg.srs_prior_games,
             cfg.srs_half_life_days,
+            cfg.srs_unbiased_hca,
         )
 
     @staticmethod
@@ -1359,6 +1418,7 @@ class HistoryModel:
                 half_life_days=self.config.srs_half_life_days,
                 venue_split=self.config.venue_split_ratings,
                 venue_prior=self.config.team_prior_games,
+                unbiased_hca=self.config.srs_unbiased_hca,
             )
             if solution is None:
                 return None
@@ -1501,6 +1561,7 @@ class HistoryModel:
                 self.config.srs_prior_games,
                 venue_split=self.config.venue_split_ratings,
                 venue_prior=self.config.team_prior_games,
+                unbiased_hca=self.config.srs_unbiased_hca,
             )
             if solution is None:
                 return None

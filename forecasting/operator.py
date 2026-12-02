@@ -5332,6 +5332,77 @@ def _render_named_price_draft_section(
     return lines
 
 
+def _render_segment_book_brier_section(
+    pick_filter: Any,
+    rows: Optional[List[Dict[str, Any]]] = None,
+    *,
+    limit: int = 12,
+) -> List[str]:
+    """Render a compact, read-only Book-Brier scorecard for active scan segments."""
+    if not isinstance(pick_filter, dict):
+        return []
+    raw = pick_filter.get("segment_book_brier")
+    if not isinstance(raw, dict) or not raw:
+        return []
+    active_keys: set[str] = set()
+    for row in rows or ():
+        if not isinstance(row, dict):
+            continue
+        lg = row.get("league")
+        mkt = row.get("market")
+        per = row.get("period")
+        src = row.get("source") or row.get("model")
+        cal_ver = row.get("calibration_version") or (
+            (row.get("calibration") or {}).get("version")
+            if isinstance(row.get("calibration"), dict)
+            else None
+        )
+        if not (lg and mkt and per and src):
+            continue
+        base = f"{lg}:{mkt}:{per}:{src}"
+        active_keys.add(f"{base}:{cal_ver}" if cal_ver else base)
+        active_keys.add(base)
+
+    items = [
+        (key, stats)
+        for key, stats in raw.items()
+        if isinstance(stats, dict) and (not active_keys or key in active_keys)
+    ]
+    if not items and active_keys:
+        items = [
+            (key, stats)
+            for key, stats in raw.items()
+            if isinstance(stats, dict)
+        ]
+    if not items:
+        return []
+    items.sort(key=lambda item: (-int(item[1].get("n") or 0), str(item[0])))
+    min_samples = pick_filter.get("min_book_brier_samples")
+    header = (
+        f"ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n={min_samples}):"
+        if min_samples is not None
+        else "ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes):"
+    )
+    lines = ["", header]
+    for key, stats in items[:limit]:
+        n = int(stats.get("n") or 0)
+        mod_b = stats.get("model_brier")
+        book_b = stats.get("book_brier")
+        delta = stats.get("brier_delta")
+        se = stats.get("brier_delta_se")
+        beats = stats.get("beats_book")
+        mod_txt = f"{float(mod_b):.4f}" if isinstance(mod_b, (int, float)) else "n/a"
+        book_txt = f"{float(book_b):.4f}" if isinstance(book_b, (int, float)) else "n/a"
+        delta_txt = f"{float(delta):+.4f}" if isinstance(delta, (int, float)) else "n/a"
+        se_txt = f"{float(se):.4f}" if isinstance(se, (int, float)) else "n/a"
+        beats_txt = "yes" if beats is True else "no"
+        lines.append(
+            f"  - {key} · n={n} · model={mod_txt} vs book={book_txt} · "
+            f"delta={delta_txt} · se={se_txt} · beats_book={beats_txt}"
+        )
+    return lines
+
+
 def _render_empty_ticket_scan(
     *,
     league: League,
@@ -5541,6 +5612,13 @@ def _render_empty_ticket_scan(
                 f"- Current pre-tip derived single candidate(s): {derived_count}. "
                 "They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.",
             ]
+        )
+    if not historical_archive:
+        lines.extend(
+            _render_segment_book_brier_section(
+                pick_filter,
+                named_price_draft_rows,
+            )
         )
     if league is League.EUROLEAGUE_W:
         lines.insert(

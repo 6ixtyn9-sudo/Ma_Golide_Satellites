@@ -16,13 +16,14 @@ from ingestion.books import (
     select_spread_snapshots,
     select_total_snapshots,
 )
-from ingestion.identity import canonical_team_key, parse_utc
+from ingestion.identity import canonical_book_name, canonical_team_key, parse_utc
 from ingestion.leagues import line_periods, supports_highest_quarter
 from ingestion.models import (
     BookSnapshot,
     Game,
     GameStatus,
     League,
+    Market,
     Period,
     Prediction,
 )
@@ -410,6 +411,28 @@ class MarketForecastService:
 
         return self.history_prediction(game, as_of_utc=as_of_utc)[0]
 
+    @staticmethod
+    def _book_snapshot_has_quote(snapshot: BookSnapshot) -> bool:
+        if snapshot.market in {Market.SPREAD, Market.TOTAL}:
+            if snapshot.line is None:
+                return False
+            prices = (
+                (snapshot.home_price_decimal, snapshot.away_price_decimal)
+                if snapshot.market is Market.SPREAD
+                else (snapshot.over_price_decimal, snapshot.under_price_decimal)
+            )
+            return any(p is not None and p > 1.0 for p in prices)
+        if snapshot.market is Market.MONEYLINE:
+            return any(
+                p is not None and p > 1.0
+                for p in (
+                    snapshot.home_price_decimal,
+                    snapshot.away_price_decimal,
+                    snapshot.draw_price_decimal,
+                )
+            )
+        return True
+
     def _books(self, game: Game, *, as_of_utc: str, historical: bool) -> List[BookSnapshot]:
         tip = parse_utc(game.scheduled_utc)
         as_of = parse_utc(as_of_utc)
@@ -425,6 +448,39 @@ class MarketForecastService:
             if historical and not self.store.is_book_snapshot_frozen(game.game_id, snapshot):
                 continue
             visible.append(snapshot)
+        if not historical and visible:
+            # Keep only the freshest usable capture per canonical sportsbook and
+            # market/period so stale earlier-in-the-day quotes (e.g. 10:46Z
+            # theoddsapi vs 21:45Z espn for DraftKings) cannot survive alongside
+            # live moved lines as zombie candidates.
+            latest_by_book: Dict[tuple[Market, Period, str], datetime] = {}
+            for snapshot in visible:
+                if not self._book_snapshot_has_quote(snapshot):
+                    continue
+                book_name = canonical_book_name(snapshot.book)
+                book_key = (
+                    book_name.casefold()
+                    if book_name
+                    else f"provider:{snapshot.provider.strip().casefold()}"
+                )
+                group_key = (snapshot.market, snapshot.period, book_key)
+                obs = parse_utc(snapshot.observed_utc)
+                prev = latest_by_book.get(group_key)
+                if prev is None or obs > prev:
+                    latest_by_book[group_key] = obs
+            filtered: List[BookSnapshot] = []
+            for snapshot in visible:
+                book_name = canonical_book_name(snapshot.book)
+                book_key = (
+                    book_name.casefold()
+                    if book_name
+                    else f"provider:{snapshot.provider.strip().casefold()}"
+                )
+                latest_obs = latest_by_book.get((snapshot.market, snapshot.period, book_key))
+                if latest_obs is not None and parse_utc(snapshot.observed_utc) < latest_obs:
+                    continue
+                filtered.append(snapshot)
+            visible = filtered
         return sorted(
             visible,
             key=lambda snapshot: (

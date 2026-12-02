@@ -3951,6 +3951,13 @@ def test_terminal_no_bet_persists_compact_paper_pick_filter_diagnostics(tmp_path
     state = json.loads(Path(no_bet["ticket_state"]).read_text())
     assert state["frozen_by_date"][DATE]["no_bet_decision"]["paper_pick_filter"] == persisted_filter
 
+    # Compact per-segment Book-Brier benchmark renders onto auto_tickets_<date>.txt
+    # even though segment_book_brier is stripped from persisted state JSON.
+    ticket_card_text = Path(no_bet["ticket_text"]).read_text()
+    assert "ACTIVE SEGMENT BOOK BRIER" in ticket_card_text
+    assert "NBA:moneyline:full_game:espn:v1" in ticket_card_text
+    assert "beats_book=no" in ticket_card_text
+
 
 
 

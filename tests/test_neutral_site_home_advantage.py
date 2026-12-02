@@ -381,5 +381,85 @@ def test_calibration_version_unchanged_by_neutral_site_fix():
     assert pre_evidence_scaled_ncaa_m_model.calibration_version == "team_history_empirical-6a5ed3fd2045"
     assert pre_srs_ncaa_m_model.calibration_version == "team_history_empirical-100fce47fc9f"
     assert pre_tuned_srs_ncaa_m_model.calibration_version == "team_history_empirical-614d9f3b2a88"
-    assert ncaa_m_model.calibration_version == "team_history_empirical-bc27dced852c"
+    assert ncaa_m_model.calibration_version == "team_history_empirical-f74b431648bf"
     assert nba_model.calibration_version == "team_history_empirical-bc27dced852c"
+
+
+def test_srs_unbiased_hca_prevents_buy_game_home_inflation():
+    """Decoupling HCA from Ridge team-strength shrinkage stops buy-game HCA inflation."""
+    import random
+
+    from forecasting.model import _SrsAccumulator
+    from ingestion.models import ActualResult, PeriodKind
+
+    rng = random.Random(7)
+    n_teams = 120
+    ratings = [rng.gauss(0.0, 14.0) for _ in range(n_teams)]
+    acc = _SrsAccumulator(180.0)
+    games: list[Game] = []
+    base_time = datetime(2026, 11, 1, 18, 0, tzinfo=timezone.utc)
+    gid = 0
+    for day in range(25):
+        for _ in range(24):
+            h = rng.randrange(n_teams)
+            a = rng.randrange(n_teams)
+            while a == h:
+                a = rng.randrange(n_teams)
+            if ratings[a] > ratings[h] and rng.random() < 0.75:
+                h, a = a, h
+            mh = float(max(35, round(72.0 + 0.5 * (ratings[h] - ratings[a]) + 1.75 + rng.gauss(0.0, 6.0))))
+            ma = float(max(35, round(72.0 - 0.5 * (ratings[h] - ratings[a]) - 1.75 + rng.gauss(0.0, 6.0))))
+            acc.add_game(float(day), f"team {h}", f"team {a}", False, mh, ma)
+            gid += 1
+            h1, a1 = round(mh / 2.0), round(ma / 2.0)
+            games.append(
+                Game(
+                    game_id=f"buy-{gid}",
+                    league=League.NCAA_M,
+                    season="2026-27",
+                    home_team_id=f"t{h}",
+                    away_team_id=f"t{a}",
+                    home_name=f"Team {h}",
+                    away_name=f"Team {a}",
+                    scheduled_utc=(base_time + timedelta(days=day, hours=gid % 4)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    status=GameStatus.FINAL,
+                    actual=ActualResult(
+                        period_kind=PeriodKind.HALVES,
+                        home_quarters=[h1, mh - h1],
+                        away_quarters=[a1, ma - a1],
+                        home_final=mh,
+                        away_final=ma,
+                    ),
+                    evidence={"neutral_site": False},
+                )
+            )
+
+    coupled = acc.solve(2.5, venue_split=True, venue_prior=8.0, unbiased_hca=False)
+    unbiased = acc.solve(2.5, venue_split=True, venue_prior=8.0, unbiased_hca=True)
+    assert coupled is not None and unbiased is not None
+    # True HCA is 3.5; coupled Ridge leaks shrunk buy-game strength into HCA (>5.5).
+    assert coupled.home_advantage > 5.5
+    assert 2.5 < unbiased.home_advantage < 4.5
+
+    # Verify indexed (_HistoryView) and non-indexed HistoryModel baseline paths agree.
+    as_of_utc = (base_time + timedelta(days=27)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    target = Game(
+        game_id="buy-target",
+        league=League.NCAA_M,
+        season="2026-27",
+        home_team_id="t0",
+        away_team_id="t1",
+        home_name="Team 0",
+        away_name="Team 1",
+        scheduled_utc=as_of_utc,
+        status=GameStatus.SCHEDULED,
+        evidence={"neutral_site": False},
+    )
+    model = HistoryModel(league_forecast_config(League.NCAA_M))
+    avail = model.available_history(games, scheduled_utc=as_of_utc, as_of_utc=as_of_utc)
+    b_indexed = model.baseline(target, avail, Period.FULL_GAME)
+    b_direct = model.baseline(target, list(avail), Period.FULL_GAME)
+    assert b_indexed is not None and b_direct is not None
+    assert b_indexed.margin == pytest.approx(b_direct.margin, abs=1e-5)
+    assert b_indexed.total == pytest.approx(b_direct.total, abs=1e-5)
+
