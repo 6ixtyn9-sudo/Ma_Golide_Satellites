@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-01
 ========================================================================
-Generated at: 2026-12-02 05:49 SAST
+Generated at: 2026-12-02 06:50 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,21 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [provider:espn/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
-      MONEYLINE full_game -> AWAY · p=76.8% (raw 90.4%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
-      MONEYLINE H1 -> AWAY · p=61.2% (raw 62.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=833 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
-      MONEYLINE full_game -> HOME · p=52.9% (raw 53.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -179,6 +165,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=105.0h (b2b=false) · away_rest=149.0h (b2b=false) · diff=-44.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
+      MONEYLINE full_game -> AWAY · p=76.8% (raw 90.4%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
       MONEYLINE full_game -> AWAY · p=76.3% (raw 85.0%) @1.001 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -247,6 +238,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
       calibration=calibrated n=70 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
+      MONEYLINE H1 -> AWAY · p=61.2% (raw 62.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=833 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
       SPREAD full_game +31.5 -> HOME · p=61.0% (raw 56.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -319,6 +315,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
       calibration=calibrated n=69 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
+      MONEYLINE full_game -> HOME · p=52.9% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] North Carolina A&T Aggies vs Bowling Green Falcons · KO 2026-12-02 02:00 SAST
       MONEYLINE H1 -> HOME · p=51.9% (raw 62.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -372,7 +373,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=60
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=63
 Logical picks shown: 63 · superseded observations: 0 · book/model rows collapsed: 18
 Total archived pick evidence rows: 81
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
