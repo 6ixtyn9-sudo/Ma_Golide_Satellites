@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-01
 ========================================================================
-Generated at: 2026-12-02 04:50 SAST
+Generated at: 2026-12-02 05:49 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,17 +33,6 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
-      MONEYLINE H1 -> HOME · p=93.7% (raw 97.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=833 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
-      MONEYLINE full_game -> HOME · p=92.0% (raw 97.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
       MONEYLINE full_game -> AWAY · p=76.8% (raw 90.4%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-02T00:51:01Z
@@ -113,6 +102,17 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
       calibration=calibrated n=826 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=688.5h (b2b=false) · diff=-615.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
+      MONEYLINE H1 -> HOME · p=93.7% (raw 97.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=833 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
+      MONEYLINE full_game -> HOME · p=92.0% (raw 97.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Maryland Terrapins vs Ball State Cardinals · KO 2026-12-02 01:30 SAST
       MONEYLINE H1 -> HOME · p=87.2% (raw 93.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
@@ -372,7 +372,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=5 SETTLED=58
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=60
 Logical picks shown: 63 · superseded observations: 0 · book/model rows collapsed: 18
 Total archived pick evidence rows: 81
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
