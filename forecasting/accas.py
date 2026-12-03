@@ -51,6 +51,9 @@ PAPER_MAX_ACCA_LEGS = 3
 PAPER_ACCA_LIMIT = 3
 PAPER_MIN_COMBINED_ODDS: Optional[float] = None
 PAPER_MAX_COMBINED_ODDS = 5.00
+PAPER_MIN_LEG_ODDS = 1.30
+PAPER_MIN_LEG_PROBABILITY = 0.60
+BOOK_BRIER_NON_INFERIOR_SE_CAP = 0.01
 EDGE_FLAG_THRESHOLD = 0.10
 MAX_CLAIMED_EDGE = 0.15
 RANKING_METRIC_BLEND = "probability_price_blend"
@@ -319,7 +322,11 @@ def _best_leg_per_game(
 
 
 def ticket_leg_pool(
-    forecasts: Iterable[Forecast], *, allow_provisional: bool = False
+    forecasts: Iterable[Forecast],
+    *,
+    allow_provisional: bool = False,
+    min_leg_odds: Optional[float] = None,
+    min_leg_probability: Optional[float] = None,
 ) -> List[Forecast]:
     """Legs a multi-leg ticket could actually be built from, one per fixture.
 
@@ -330,7 +337,12 @@ def ticket_leg_pool(
     ``acca_eligible``, and only this pool can answer that.
     """
 
-    return _best_leg_per_game(forecasts, allow_provisional=allow_provisional)
+    return _best_leg_per_game(
+        forecasts,
+        allow_provisional=allow_provisional,
+        min_leg_odds=min_leg_odds,
+        min_leg_probability=min_leg_probability,
+    )
 
 
 def _probability_band(probability: float) -> str:
@@ -484,6 +496,59 @@ def _implied_book_probability(forecast: Forecast) -> Optional[float]:
     return selected_inv
 
 
+def summarize_paired_book_brier(
+    entries: Sequence[Tuple[float, float]],
+    *,
+    min_edge: float = 0.0,
+    require_se_margin: bool = False,
+    se_cap: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Compute paired Model-vs-Book Brier summary with strict & non-inferior verdicts."""
+    n = len(entries)
+    if n <= 0:
+        return {
+            "n": 0,
+            "model_brier": None,
+            "book_brier": None,
+            "brier_delta": None,
+            "brier_delta_se": None,
+            "required_brier_edge": None,
+            "beats_book": None,
+            "non_inferior_tolerance": None,
+            "non_inferior_to_book": None,
+        }
+    mod_b = sum(mod_sq for mod_sq, _ in entries) / n
+    book_b = sum(book_sq for _, book_sq in entries) / n
+    delta = mod_b - book_b
+    if n >= 2:
+        diffs = [mod_sq - book_sq for mod_sq, book_sq in entries]
+        var = sum((diff - delta) ** 2 for diff in diffs) / (n - 1)
+        paired_se = math.sqrt(max(0.0, var) / n)
+    else:
+        paired_se = 0.0
+    required_edge = float(min_edge)
+    if require_se_margin:
+        required_edge = max(required_edge, paired_se)
+    if required_edge > 0.0:
+        beats_book = (book_b - mod_b) >= required_edge
+    else:
+        beats_book = mod_b < book_b
+    capped_se = min(paired_se, float(se_cap)) if se_cap is not None else paired_se
+    non_inferior_tol = max(float(min_edge), capped_se) if require_se_margin else float(min_edge)
+    non_inferior_to_book = delta <= non_inferior_tol
+    return {
+        "n": n,
+        "model_brier": round(mod_b, 6),
+        "book_brier": round(book_b, 6),
+        "brier_delta": round(delta, 6),
+        "brier_delta_se": round(paired_se, 6),
+        "required_brier_edge": round(required_edge, 6),
+        "beats_book": beats_book,
+        "non_inferior_tolerance": round(non_inferior_tol, 6),
+        "non_inferior_to_book": non_inferior_to_book,
+    }
+
+
 def _is_away_back_to_back_selection(forecast: Forecast) -> bool:
     """True when selecting the road away side on a back-to-back (non-neutral)."""
     if forecast.selection != "away" or forecast.market not in {"moneyline", "spread"}:
@@ -517,6 +582,12 @@ def filter_paper_candidate_picks(
     min_book_brier_samples: int = 30,
     min_book_brier_edge: float = 0.0,
     require_book_brier_se_margin: bool = False,
+    allow_book_brier_non_inferior: bool = False,
+    book_brier_se_cap: float | None = None,
+    roi_band_granularity: str = "probability_odds_band",
+    roi_history_eligible_only: bool = False,
+    min_candidate_odds: float | None = None,
+    min_candidate_probability: float | None = None,
     exclude_away_back_to_back: bool = False,
     max_claimed_edge: float | None = None,
     edge_flag_threshold: float | None = None,
@@ -610,6 +681,35 @@ def filter_paper_candidate_picks(
         raise ValueError("min_book_brier_edge must be finite and non-negative")
     if not isinstance(require_book_brier_se_margin, bool):
         raise ValueError("require_book_brier_se_margin must be a boolean")
+    if not isinstance(allow_book_brier_non_inferior, bool):
+        raise ValueError("allow_book_brier_non_inferior must be a boolean")
+    if book_brier_se_cap is not None and (
+        isinstance(book_brier_se_cap, bool)
+        or not isinstance(book_brier_se_cap, (int, float))
+        or not math.isfinite(float(book_brier_se_cap))
+        or float(book_brier_se_cap) < 0.0
+    ):
+        raise ValueError("book_brier_se_cap must be finite and non-negative")
+    if roi_band_granularity not in {"probability_odds_band", "market_period"}:
+        raise ValueError(
+            "roi_band_granularity must be 'probability_odds_band' or 'market_period'"
+        )
+    if not isinstance(roi_history_eligible_only, bool):
+        raise ValueError("roi_history_eligible_only must be a boolean")
+    if min_candidate_odds is not None and (
+        isinstance(min_candidate_odds, bool)
+        or not isinstance(min_candidate_odds, (int, float))
+        or not math.isfinite(float(min_candidate_odds))
+        or float(min_candidate_odds) <= 1.0
+    ):
+        raise ValueError("min_candidate_odds must be finite and > 1.0")
+    if min_candidate_probability is not None and (
+        isinstance(min_candidate_probability, bool)
+        or not isinstance(min_candidate_probability, (int, float))
+        or not math.isfinite(float(min_candidate_probability))
+        or not 0.0 < float(min_candidate_probability) <= 1.0
+    ):
+        raise ValueError("min_candidate_probability must be in (0, 1]")
     if not isinstance(exclude_away_back_to_back, bool):
         raise ValueError("exclude_away_back_to_back must be a boolean")
     if maximum_segment_brier_score is not None and (
@@ -640,14 +740,22 @@ def filter_paper_candidate_picks(
     candidate_pool = _eligible_candidate_picks(
         forecasts, allow_provisional=not require_calibrated_segment
     )
+    candidate_block_reasons: Dict[str, List[str]] = {}
+
+    def _mark_blocked(row: Forecast, reason: str) -> None:
+        reasons = candidate_block_reasons.setdefault(row.forecast_id, [])
+        if reason not in reasons:
+            reasons.append(reason)
+
     excluded_uncalibrated_segment = 0
     if require_calibrated_segment:
-        calibrated_only = [
-            row
-            for row in candidate_pool
-            if (row.calibration or {}).get("sufficient_for_accas") is True
-        ]
-        excluded_uncalibrated_segment = len(candidate_pool) - len(calibrated_only)
+        calibrated_only = []
+        for row in candidate_pool:
+            if (row.calibration or {}).get("sufficient_for_accas") is True:
+                calibrated_only.append(row)
+            else:
+                excluded_uncalibrated_segment += 1
+                _mark_blocked(row, "uncalibrated_segment")
         candidate_pool = calibrated_only
     excluded_segment_brier = 0
     if maximum_segment_brier_score is not None:
@@ -662,6 +770,7 @@ def filter_paper_candidate_picks(
                 and float(brier) >= max_brier
             ):
                 excluded_segment_brier += 1
+                _mark_blocked(row, "segment_brier_above_max")
                 continue
             skilled_only.append(row)
         candidate_pool = skilled_only
@@ -669,46 +778,80 @@ def filter_paper_candidate_picks(
         scoped_candidates = []
         for row in candidate_pool:
             if not _same_historical_scope(row) or row.book is None:
+                _mark_blocked(row, "missing_point_in_time_price")
                 continue
             try:
                 if parse_utc(row.book.observed_utc) > as_of:
+                    _mark_blocked(row, "post_as_of_price")
                     continue
             except (TypeError, ValueError):
+                _mark_blocked(row, "invalid_price_timestamp")
                 continue
             scoped_candidates.append(row)
     else:
         scoped_candidates = candidate_pool
     excluded_no_named_book_quote = 0
     if require_named_book_quote:
-        named_book_only = [row for row in scoped_candidates if _is_named_book_priced(row)]
-        excluded_no_named_book_quote = len(scoped_candidates) - len(named_book_only)
+        named_book_only = []
+        for row in scoped_candidates:
+            if _is_named_book_priced(row):
+                named_book_only.append(row)
+            else:
+                excluded_no_named_book_quote += 1
+                _mark_blocked(row, "not_named_book_quote")
         scoped_candidates = named_book_only
-    candidates = (
-        [
-            row
-            for row in scoped_candidates
-            if float(row.calibrated_probability) * float(row.decimal_price) > 1.0
-        ]
-        if require_positive_expected_value
-        else scoped_candidates
-    )
+    if require_positive_expected_value:
+        candidates = []
+        for row in scoped_candidates:
+            if float(row.calibrated_probability) * float(row.decimal_price) > 1.0:
+                candidates.append(row)
+            else:
+                _mark_blocked(row, "non_positive_expected_value")
+    else:
+        candidates = scoped_candidates
     positive_ev_count = len(candidates)
+    excluded_below_min_probability = 0
+    if min_candidate_probability is not None:
+        min_prob = float(min_candidate_probability)
+        prob_eligible = []
+        for row in candidates:
+            if float(row.calibrated_probability) >= min_prob:
+                prob_eligible.append(row)
+            else:
+                excluded_below_min_probability += 1
+                _mark_blocked(row, "below_min_leg_probability")
+        candidates = prob_eligible
+    excluded_below_min_odds = 0
+    if min_candidate_odds is not None:
+        min_odds = float(min_candidate_odds)
+        odds_eligible = []
+        for row in candidates:
+            if float(row.decimal_price) >= min_odds:
+                odds_eligible.append(row)
+            else:
+                excluded_below_min_odds += 1
+                _mark_blocked(row, "below_min_leg_odds")
+        candidates = odds_eligible
     excluded_implausible_edge = 0
     if max_claimed_edge is not None:
         edge_cap = float(max_claimed_edge)
-        plausible_only = [
-            row
-            for row in candidates
-            if float(row.calibrated_probability) * float(row.decimal_price) - 1.0 <= edge_cap
-        ]
-        excluded_implausible_edge = len(candidates) - len(plausible_only)
+        plausible_only = []
+        for row in candidates:
+            if float(row.calibrated_probability) * float(row.decimal_price) - 1.0 <= edge_cap:
+                plausible_only.append(row)
+            else:
+                excluded_implausible_edge += 1
+                _mark_blocked(row, "implausible_claimed_edge")
         candidates = plausible_only
     excluded_away_back_to_back = 0
     if exclude_away_back_to_back:
-        rest_eligible = [
-            row for row in candidates if not _is_away_back_to_back_selection(row)
-        ]
-        excluded_away_back_to_back = len(candidates) - len(rest_eligible)
+        rest_eligible = []
+        for row in candidates:
+            if not _is_away_back_to_back_selection(row):
+                rest_eligible.append(row)
+            else:
+                excluded_away_back_to_back += 1
+                _mark_blocked(row, "away_back_to_back")
         candidates = rest_eligible
 
     valid_history: List[Forecast] = []
@@ -835,37 +978,20 @@ def filter_paper_candidate_picks(
         paired_segment_entries.setdefault(paired_seg_key, []).append((mod_sq, book_sq))
     segment_book_brier: Dict[Tuple[str, str, str, str, str], Dict[str, Any]] = {}
     for paired_seg_key, entries in paired_segment_entries.items():
-        n = len(entries)
-        if n <= 0:
+        if not entries:
             continue
-        mod_b = sum(mod_sq for mod_sq, _ in entries) / n
-        book_b = sum(book_sq for _, book_sq in entries) / n
-        delta = mod_b - book_b
-        if n >= 2:
-            diffs = [mod_sq - book_sq for mod_sq, book_sq in entries]
-            var = sum((diff - delta) ** 2 for diff in diffs) / (n - 1)
-            paired_se = math.sqrt(max(0.0, var) / n)
-        else:
-            paired_se = 0.0
-        required_edge = float(min_book_brier_edge)
-        if require_book_brier_se_margin:
-            required_edge = max(required_edge, paired_se)
-        if required_edge > 0.0:
-            beats_book = (book_b - mod_b) >= required_edge
-        else:
-            beats_book = mod_b < book_b
-        segment_book_brier[paired_seg_key] = {
-            "n": n,
-            "model_brier": round(mod_b, 6),
-            "book_brier": round(book_b, 6),
-            "brier_delta": round(delta, 6),
-            "brier_delta_se": round(paired_se, 6),
-            "required_brier_edge": round(required_edge, 6),
-            "beats_book": beats_book,
-        }
+        segment_book_brier[paired_seg_key] = summarize_paired_book_brier(
+            entries,
+            min_edge=float(min_book_brier_edge),
+            require_se_margin=require_book_brier_se_margin,
+            se_cap=book_brier_se_cap,
+        )
     excluded_worse_than_book_brier = 0
     if require_model_beats_book_brier:
         book_beating_candidates = []
+        verdict_field = (
+            "non_inferior_to_book" if allow_book_brier_non_inferior else "beats_book"
+        )
         for row in candidates:
             paired_seg_key = (
                 row.league,
@@ -878,15 +1004,23 @@ def filter_paper_candidate_picks(
             if (
                 comparison is not None
                 and comparison["n"] >= min_book_brier_samples
-                and not comparison["beats_book"]
+                and not comparison[verdict_field]
             ):
                 excluded_worse_than_book_brier += 1
+                _mark_blocked(row, "worse_than_book_brier")
                 continue
             book_beating_candidates.append(row)
         candidates = book_beating_candidates
 
     historical_by_wager: Dict[Tuple[str, str, str, str, str], Forecast] = {}
+    allow_provisional_history = not require_calibrated_segment
     for forecast in valid_history:
+        if roi_history_eligible_only:
+            elig = forecast.eligibility or {}
+            if elig.get("acca_eligible") is not True and not (
+                allow_provisional_history and is_provisional_sample_only(forecast)
+            ):
+                continue
         # Deduplicate across alternate lines on the same fixture/market/period/selection
         # so multi-line captures on one game cannot multiply correlated counts in band_stats.
         wager_key = _market_selection_leg_key(
@@ -902,10 +1036,22 @@ def filter_paper_candidate_picks(
         ) < _history_canonical_rank(previous, empirical_segment_brier):
             historical_by_wager[wager_key] = forecast
 
+    def _roi_band_key(row: Forecast, prob: float, decimal_price: float) -> Tuple[str, ...]:
+        if roi_band_granularity == "market_period":
+            return (row.league, row.market, row.period)
+        return (
+            row.league,
+            row.market,
+            row.period,
+            row.source,
+            _probability_band(prob),
+            _odds_band(decimal_price),
+        )
+
     league_stats: Dict[str, dict] = {}
     market_stats: Dict[Tuple[str, str], dict] = {}
     model_stats: Dict[Tuple[str, str, str, str], dict] = {}
-    band_stats: Dict[Tuple[str, str, str, str, str, str], dict] = {}
+    band_stats: Dict[Tuple[str, ...], dict] = {}
     historical_count = 0
     for forecast in historical_by_wager.values():
         probability = float(forecast.calibrated_probability)
@@ -920,7 +1066,7 @@ def filter_paper_candidate_picks(
         outcome = str(forecast.outcome)
         market_key = (forecast.league, forecast.market)
         model_key = (*market_key, forecast.period, forecast.source)
-        band_key = (*model_key, _probability_band(probability), _odds_band(price))
+        band_key = _roi_band_key(forecast, probability, price)
         _record_roi(
             league_stats.setdefault(forecast.league, _roi_stats()),
             outcome,
@@ -944,15 +1090,12 @@ def filter_paper_candidate_picks(
             float(prior_strength),
         )
 
-    candidate_groups: Dict[Tuple[str, str, str, str, str, str], List[Forecast]] = {}
+    candidate_groups: Dict[Tuple[str, ...], List[Forecast]] = {}
     for forecast in candidates:
-        band_key = (
-            forecast.league,
-            forecast.market,
-            forecast.period,
-            forecast.source,
-            _probability_band(float(forecast.calibrated_probability)),
-            _odds_band(float(forecast.decimal_price)),
+        band_key = _roi_band_key(
+            forecast,
+            float(forecast.calibrated_probability),
+            float(forecast.decimal_price),
         )
         candidate_groups.setdefault(band_key, []).append(forecast)
 
@@ -960,11 +1103,18 @@ def filter_paper_candidate_picks(
     band_reports = []
     candidate_band_details = {}
     for band_key, rows in sorted(candidate_groups.items()):
-        league, market, period, source, probability_band, price_band = band_key
-        parent_roi = model_roi.get(
-            (league, market, period, source),
-            market_roi.get((league, market), league_roi.get(league)),
-        )
+        if roi_band_granularity == "market_period":
+            league, market, period = band_key
+            source = "all"
+            probability_band = "all"
+            price_band = "all"
+            parent_roi = market_roi.get((league, market), league_roi.get(league))
+        else:
+            league, market, period, source, probability_band, price_band = band_key
+            parent_roi = model_roi.get(
+                (league, market, period, source),
+                market_roi.get((league, market), league_roi.get(league)),
+            )
         stats = band_stats.get(band_key, _roi_stats())
         weighted_roi = _roi(stats)
         raw_roi = _observed_roi(stats)
@@ -986,6 +1136,14 @@ def filter_paper_candidate_picks(
             and adjusted_roi is not None
             and (adjusted_roi >= min_adj_roi if min_adj_roi > 0.0 else adjusted_roi > 0.0)
         )
+        band_block_reason: Optional[str] = None
+        if not qualifies:
+            if stats["count"] < minimum_historical_picks_for_band:
+                band_block_reason = "roi_band_insufficient_history"
+            elif weighted_roi is None or weighted_roi <= 0.0:
+                band_block_reason = "roi_band_negative_weighted_roi"
+            else:
+                band_block_reason = "roi_band_below_adjusted_roi"
         qualifying_rows = [
             row
             for row in rows
@@ -995,6 +1153,9 @@ def filter_paper_candidate_picks(
                 or float(row.calibrated_probability) * float(row.decimal_price) > 1.0
             )
         ]
+        if band_block_reason is not None:
+            for row in rows:
+                _mark_blocked(row, band_block_reason)
         qualifying.extend(qualifying_rows)
         details = {
             "league": league,
@@ -1003,6 +1164,7 @@ def filter_paper_candidate_picks(
             "model": source,
             "probability_band": probability_band,
             "individual_odds_band": price_band,
+            "granularity": roi_band_granularity,
             "candidate_pick_count": len(rows),
             "qualified_candidate_pick_count": sum(
                 not require_positive_expected_value
@@ -1094,6 +1256,22 @@ def filter_paper_candidate_picks(
         "min_book_brier_samples": min_book_brier_samples,
         "min_book_brier_edge": float(min_book_brier_edge),
         "require_book_brier_se_margin": require_book_brier_se_margin,
+        "allow_book_brier_non_inferior": allow_book_brier_non_inferior,
+        "book_brier_se_cap": (
+            float(book_brier_se_cap) if book_brier_se_cap is not None else None
+        ),
+        "roi_band_granularity": roi_band_granularity,
+        "roi_history_eligible_only": roi_history_eligible_only,
+        "min_candidate_probability": (
+            float(min_candidate_probability)
+            if min_candidate_probability is not None
+            else None
+        ),
+        "excluded_below_min_probability_count": excluded_below_min_probability,
+        "min_candidate_odds": (
+            float(min_candidate_odds) if min_candidate_odds is not None else None
+        ),
+        "excluded_below_min_odds_count": excluded_below_min_odds,
         "excluded_worse_than_book_brier_count": excluded_worse_than_book_brier,
         "segment_book_brier": {
             (f"{lg}:{mkt}:{per}:{src}:{cal_ver}" if cal_ver else f"{lg}:{mkt}:{per}:{src}"): stats
@@ -1139,6 +1317,7 @@ def filter_paper_candidate_picks(
         "qualifying_pick_count": len(qualifying),
         "bands": band_reports,
         "candidate_band_details": candidate_band_details,
+        "candidate_block_reasons": candidate_block_reasons,
         "status": (
             "no_calibrated_skill_candidates"
             if not candidate_pool and excluded_segment_brier > 0
@@ -1154,6 +1333,10 @@ def filter_paper_candidate_picks(
             if not candidates and excluded_away_back_to_back > 0
             else "no_plausible_edge_candidates"
             if not candidates and excluded_implausible_edge > 0
+            else "no_candidate_picks_meeting_min_odds"
+            if not candidates and excluded_below_min_odds > 0
+            else "no_candidate_picks_meeting_min_probability"
+            if not candidates and excluded_below_min_probability > 0
             else "no_positive_expected_value_candidates"
             if not candidates
             else "applied_cold_start_no_settled_history"
@@ -1966,6 +2149,7 @@ def build_accas(
 
 
 __all__ = [
+    "BOOK_BRIER_NON_INFERIOR_SE_CAP",
     "EDGE_FLAG_THRESHOLD",
     "MAX_CLAIMED_EDGE",
     "PAPER_ACCA_LIMIT",
@@ -1973,6 +2157,8 @@ __all__ = [
     "PAPER_MAX_COMBINED_ODDS",
     "PAPER_MIN_ACCA_LEGS",
     "PAPER_MIN_COMBINED_ODDS",
+    "PAPER_MIN_LEG_ODDS",
+    "PAPER_MIN_LEG_PROBABILITY",
     "RANKING_METRIC_BLEND",
     "RANKING_METRIC_KELLY",
     "VALID_RANKING_METRICS",
@@ -1980,5 +2166,6 @@ __all__ = [
     "filter_paper_candidate_picks",
     "is_provisional_sample_only",
     "kelly_log_growth",
+    "summarize_paired_book_brier",
     "ticket_leg_pool",
 ]

@@ -12,7 +12,7 @@ from ingestion.identity import parse_utc
 
 from assayer.assayer_engine import wilson_lower_bound
 
-from .accas import _implied_book_probability
+from .accas import _implied_book_probability, summarize_paired_book_brier
 from .types import LEGACY_VERSION_TAG, MODEL_VERSION, Forecast, current_spelling
 
 # Hard-reset: calibration must not borrow from pre-feature-freeze history.
@@ -512,22 +512,21 @@ def _record_paired_wager(
 def _summarize_paired_wagers(
     paired_wagers: Mapping[Tuple[str, str], Tuple[float, float, Tuple[int, float]]],
 ) -> Tuple[int, Optional[float], Optional[float], Optional[float], Optional[bool]]:
-    n = len(paired_wagers)
-    if n <= 0:
+    if not paired_wagers:
         return 0, None, None, None, None
-    entries = list(paired_wagers.values())
-    mod_b = sum(mod_sq for mod_sq, _, _ in entries) / n
-    book_b = sum(book_sq for _, book_sq, _ in entries) / n
-    delta = mod_b - book_b
-    if n >= 2:
-        diffs = [mod_sq - book_sq for mod_sq, book_sq, _ in entries]
-        var = sum((diff - delta) ** 2 for diff in diffs) / (n - 1)
-        paired_se = math.sqrt(max(0.0, var) / n)
-    else:
-        paired_se = 0.0
-    required_edge = max(TWIN_BOOK_BRIER_MIN_EDGE, paired_se)
-    beats_book = (book_b - mod_b) >= required_edge
-    return n, mod_b, book_b, paired_se, beats_book
+    entries = [(mod_sq, book_sq) for mod_sq, book_sq, _ in paired_wagers.values()]
+    summary = summarize_paired_book_brier(
+        entries,
+        min_edge=TWIN_BOOK_BRIER_MIN_EDGE,
+        require_se_margin=True,
+    )
+    return (
+        int(summary["n"]),
+        float(summary["model_brier"]),
+        float(summary["book_brier"]),
+        float(summary["brier_delta_se"]),
+        bool(summary["beats_book"]),
+    )
 
 
 def _build_profile_from_stats(

@@ -103,6 +103,9 @@ UNPRICED_SHADOW_GROUP_MAX_PICKS = SHADOW_GROUP_MAX_PICKS
 PRICED_INELIGIBLE_SHADOW_MIN_DECIMAL_ODDS = 1.30
 PRICED_INELIGIBLE_SHADOW_MIN_PROBABILITY = 0.70
 PRICED_INELIGIBLE_SHADOW_SCHEMA = "magolide.priced_ineligible_shadow"
+ELIGIBLE_BLOCKED_SHADOW_MIN_DECIMAL_ODDS = 1.30
+ELIGIBLE_BLOCKED_SHADOW_MIN_PROBABILITY = 0.60
+ELIGIBLE_BLOCKED_SHADOW_SCHEMA = "magolide.eligible_blocked_shadow"
 UNPRICED_SPREAD_SHADOW_SCHEMA = "magolide.unpriced_spread_shadow"
 # No-price full-game moneyline picks at or above this model probability are
 # re-expressed as the same side against the bookmaker's posted full-game spread.
@@ -2752,7 +2755,12 @@ def _compact_scan_record(record: Dict[str, Any]) -> Dict[str, Any]:
     file grow to multiple megabytes per league.
     """
     compact = deepcopy(record)
-    for key in ("unpriced_audit", "priced_ineligible_shadow", "unpriced_spread_shadow"):
+    for key in (
+        "unpriced_audit",
+        "priced_ineligible_shadow",
+        "unpriced_spread_shadow",
+        "eligible_blocked_shadow",
+    ):
         summary = compact.get(key)
         if isinstance(summary, dict):
             summary.pop("candidate_records", None)
@@ -2763,6 +2771,7 @@ def _compact_scan_record(record: Dict[str, Any]) -> Dict[str, Any]:
         if isinstance(pick_filter, dict):
             pick_filter.pop("candidate_band_details", None)
             pick_filter.pop("bands", None)
+            pick_filter.pop("candidate_block_reasons", None)
     return compact
 
 
@@ -3073,6 +3082,14 @@ def _compact_paper_pick_filter(pick_filter: Any) -> Optional[Dict[str, Any]]:
         "min_book_brier_samples",
         "min_book_brier_edge",
         "require_book_brier_se_margin",
+        "allow_book_brier_non_inferior",
+        "book_brier_se_cap",
+        "roi_band_granularity",
+        "roi_history_eligible_only",
+        "min_candidate_probability",
+        "excluded_below_min_probability_count",
+        "min_candidate_odds",
+        "excluded_below_min_odds_count",
         "excluded_worse_than_book_brier_count",
         "exclude_away_back_to_back",
         "excluded_away_back_to_back_count",
@@ -4804,6 +4821,187 @@ def _render_priced_ineligible_shadow_section(
     return lines
 
 
+def _eligible_blocked_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Return canonical named-book acca-eligible rows blocked by the paper filter."""
+    blocked: List[Dict[str, Any]] = []
+    for row in rows:
+        if _is_twin_superseded(row) or not _has_exact_selected_price(row):
+            continue
+        if str(row.get("price_evidence") or _price_evidence(row)) != "NAMED_BOOKMAKER_PRICE":
+            continue
+        eligibility = row.get("eligibility")
+        if not isinstance(eligibility, dict) or eligibility.get("acca_eligible") is not True:
+            continue
+        block_reasons = row.get("paper_filter_block_reasons")
+        if row.get("paper_roi_band_eligible") is False or (
+            isinstance(block_reasons, list) and len(block_reasons) > 0
+        ):
+            blocked.append(row)
+    return blocked
+
+
+def _eligible_blocked_shadow_candidates(
+    rows: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Filter blocked ELIGIBLE_CLEAN named-book +EV rows meeting R2 floors."""
+    candidates: List[Dict[str, Any]] = []
+    for row in _eligible_blocked_rows(rows):
+        book = row.get("book") or {}
+        try:
+            price = float(book.get("selected_decimal_price"))
+        except (TypeError, ValueError, OverflowError):
+            continue
+        probability, probability_basis = _confidence_probability(row)
+        if (
+            price < ELIGIBLE_BLOCKED_SHADOW_MIN_DECIMAL_ODDS
+            or probability is None
+            or probability < ELIGIBLE_BLOCKED_SHADOW_MIN_PROBABILITY
+        ):
+            continue
+        ev = float(probability) * float(price) - 1.0
+        if ev <= 0.0:
+            continue
+        reasons = list(row.get("paper_filter_block_reasons") or [])
+        if not reasons:
+            band = row.get("paper_roi_band")
+            if isinstance(band, dict) and band.get("qualifies") is False:
+                reasons = ["roi_band_rejected"]
+            else:
+                reasons = ["paper_pick_filter_rejected"]
+        candidate = dict(row)
+        candidate["_shadow_probability"] = float(probability)
+        candidate["_shadow_probability_basis"] = probability_basis
+        candidate["_shadow_ev"] = ev
+        candidate["_shadow_block_reasons"] = reasons
+        candidates.append(candidate)
+
+    candidates.sort(
+        key=lambda row: (
+            -float(row["_shadow_ev"]),
+            -float(row["_shadow_probability"]),
+            str(row.get("scheduled_utc") or ""),
+            str(row.get("game_id") or ""),
+            str(row.get("market") or ""),
+            str(row.get("period") or ""),
+            str(row.get("selection") or ""),
+            str(row.get("forecast_id") or row.get("pick_id") or ""),
+        )
+    )
+    return candidates
+
+
+def _eligible_blocked_candidate_record(row: Dict[str, Any]) -> Dict[str, Any]:
+    book = row.get("book") if isinstance(row.get("book"), dict) else {}
+    probability = float(row["_shadow_probability"])
+    price = float(book["selected_decimal_price"])
+    forecast_id = str(row.get("forecast_id") or row.get("pick_id") or "")
+    return {
+        "record_type": "eligible_blocked_forecast_candidate",
+        "candidate_id": forecast_id,
+        "forecast_id": forecast_id or None,
+        "pick_id": str(row.get("pick_id") or forecast_id) or None,
+        "date": str(row.get("date") or "")[:10] or None,
+        "game_id": row.get("game_id"),
+        "home": row.get("home"),
+        "away": row.get("away"),
+        "scheduled_utc": row.get("scheduled_utc"),
+        "market": row.get("market"),
+        "period": row.get("period"),
+        "selection": row.get("selection"),
+        "line": row.get("line"),
+        "model": row.get("model"),
+        "model_version": row.get("model_version"),
+        "bucket": row.get("bucket"),
+        "acca_eligible": True,
+        "block_reasons": list(row.get("_shadow_block_reasons") or []),
+        "probability": probability,
+        "probability_basis": row.get("_shadow_probability_basis"),
+        "selected_decimal_price": price,
+        "expected_value_per_unit": round(float(row["_shadow_ev"]), 6),
+        "price_evidence": str(row.get("price_evidence") or _price_evidence(row)),
+        "book_provider": book.get("provider"),
+        "book": _canonical_book_for_key(book.get("book")),
+        "book_observed_utc": book.get("observed_utc"),
+        "book_pre_match": book.get("pre_match"),
+        "grade_status": str(row.get("grade_status") or "pending"),
+        "outcome": row.get("outcome"),
+        "ticket_id": None,
+        "ticketable": False,
+        "audit_only": True,
+        "stake_units": 0.0,
+    }
+
+
+def _eligible_blocked_shadow_summary(
+    audited_rows: List[Dict[str, Any]],
+    candidates: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    return {
+        "schema_version": ELIGIBLE_BLOCKED_SHADOW_SCHEMA,
+        "record_type": "eligible_blocked_shadow_audit",
+        "audit_only": True,
+        "ticketable": False,
+        "stake_units": 0.0,
+        "eligible_blocked_audited_count": len(audited_rows),
+        "qualified_count": len(candidates),
+        "minimum_selected_decimal_odds": ELIGIBLE_BLOCKED_SHADOW_MIN_DECIMAL_ODDS,
+        "minimum_probability": ELIGIBLE_BLOCKED_SHADOW_MIN_PROBABILITY,
+        "requires_positive_expected_value": True,
+        "requires_named_book_quote": True,
+        "excluded_from_calibration_and_roi": True,
+        "candidate_records": [
+            _eligible_blocked_candidate_record(row) for row in candidates
+        ],
+    }
+
+
+def _render_eligible_blocked_candidate_line(
+    row: Dict[str, Any], timezone_name: str
+) -> str:
+    probability = float(row["_shadow_probability"])
+    book = row.get("book") or {}
+    price = float(book["selected_decimal_price"])
+    ev = float(row["_shadow_ev"])
+    book_name = _canonical_book_for_key(book.get("book")) or "named book"
+    observed = str(book.get("observed_utc") or "time unknown")
+    reason_text = ", ".join(str(r) for r in (row.get("_shadow_block_reasons") or [])) or "unknown"
+    status = _grade_badge(row.get("grade_status"))
+    tip = _local_time(str(row["scheduled_utc"]), timezone_name)
+    forecast_id = row.get("forecast_id") or row.get("pick_id") or "unknown"
+    return (
+        f"    [{status}] {row['home']} vs {row['away']} · {tip} · "
+        f"{_audit_market_selection(row)} · p={probability:.1%} · "
+        f"@{price:.3f} {book_name} (observed {observed}) · EV={ev:+.1%} · "
+        f"blockers: {reason_text} · forecast={forecast_id}"
+    )
+
+
+def _render_eligible_blocked_shadow_section(
+    rows: List[Dict[str, Any]],
+    *,
+    audited_count: int,
+    timezone_name: str,
+) -> List[str]:
+    """Render audit-only view of filter-blocked ELIGIBLE_CLEAN +EV named-book picks."""
+    if not rows:
+        return []
+    odds_text = f"{ELIGIBLE_BLOCKED_SHADOW_MIN_DECIMAL_ODDS:.2f}"
+    prob_text = f"{ELIGIBLE_BLOCKED_SHADOW_MIN_PROBABILITY:.0%}"
+    grade_counts = Counter(str(row.get("grade_status") or "pending") for row in rows)
+    grade_summary = _grade_count_summary(grade_counts, count_first=True, separator=", ")
+    pick_label = "pick" if len(rows) == 1 else "picks"
+    lines = [
+        "",
+        f"ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥{odds_text}; p ≥{prob_text}) — "
+        f"{len(rows)} {pick_label} ({grade_summary}; {audited_count} eligible-blocked audited)",
+        "Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.",
+    ]
+    lines.extend(
+        _render_eligible_blocked_candidate_line(row, timezone_name) for row in rows
+    )
+    return lines
+
+
 def _render_unpriced_audit_section(
     rows: List[Dict[str, Any]], timezone_name: str
 ) -> List[str]:
@@ -4923,6 +5121,8 @@ def _render_ticket_card(
     priced_ineligible_shadow_picks: Optional[List[Dict[str, Any]]] = None,
     priced_ineligible_audited_count: int = 0,
     unpriced_spread_shadow: Optional[Dict[str, Any]] = None,
+    eligible_blocked_shadow_picks: Optional[List[Dict[str, Any]]] = None,
+    eligible_blocked_audited_count: int = 0,
 ) -> str:
     positions = _receipt_positions(receipt)
     acca_count = sum(ticket_type == "acca" for ticket_type, _ in positions)
@@ -5094,6 +5294,15 @@ def _render_ticket_card(
                 timezone_name=timezone_name,
             )
         )
+    if eligible_blocked_shadow_picks:
+        lines.extend(
+            _render_eligible_blocked_shadow_section(
+                eligible_blocked_shadow_picks,
+                audited_count=eligible_blocked_audited_count,
+                timezone_name=timezone_name,
+            )
+        )
+        lines.append("")
     lines.extend(
         [
             f"DECISION FROZEN AT {_local_time(receipt['frozen_at'], timezone_name)[11:16]}",
@@ -5446,6 +5655,8 @@ def _render_empty_ticket_scan(
     priced_ineligible_shadow_picks: Optional[List[Dict[str, Any]]] = None,
     priced_ineligible_audited_count: int = 0,
     unpriced_spread_shadow: Optional[Dict[str, Any]] = None,
+    eligible_blocked_shadow_picks: Optional[List[Dict[str, Any]]] = None,
+    eligible_blocked_audited_count: int = 0,
     historical_archive: bool = False,
     named_price_draft_rows: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
@@ -5669,6 +5880,14 @@ def _render_empty_ticket_scan(
                 timezone_name=timezone_name,
             )
         )
+    if eligible_blocked_shadow_picks:
+        lines.extend(
+            _render_eligible_blocked_shadow_section(
+                eligible_blocked_shadow_picks,
+                audited_count=eligible_blocked_audited_count,
+                timezone_name=timezone_name,
+            )
+        )
     return "\n".join(lines)
 
 
@@ -5804,6 +6023,8 @@ def _ticket_card_audit_kwargs(
         return None
     logical_rows = _latest_logical_rows(rows)
     unpriced = [row for row in logical_rows if not _has_exact_selected_price(row)]
+    eligible_blocked = _eligible_blocked_rows(logical_rows)
+    eligible_blocked_shadow = _eligible_blocked_shadow_candidates(eligible_blocked)
     if league == League.NCAA_M:
         priced_ineligible = _priced_ineligible_rows(logical_rows)
         return {
@@ -5812,6 +6033,8 @@ def _ticket_card_audit_kwargs(
                 priced_ineligible
             ),
             "priced_ineligible_audited_count": len(priced_ineligible),
+            "eligible_blocked_shadow_picks": eligible_blocked_shadow,
+            "eligible_blocked_audited_count": len(eligible_blocked),
         }
     return {
         "unpriced_audit_picks": _annotate_unpriced_audit_rows(
@@ -5820,6 +6043,8 @@ def _ticket_card_audit_kwargs(
         "priced_ineligible_shadow_picks": None,
         "priced_ineligible_audited_count": 0,
         "unpriced_spread_shadow": _unpriced_spread_shadow(logical_rows, settled_history),
+        "eligible_blocked_shadow_picks": eligible_blocked_shadow,
+        "eligible_blocked_audited_count": len(eligible_blocked),
     }
 
 
@@ -5860,6 +6085,7 @@ def _preserve_ticket_audit_section(rendered: str, existing_path: Path) -> str:
                 (
                     "UNPRICED AUDIT-ONLY SHADOW GROUPS",
                     "PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS",
+                    "ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW",
                 )
             )
         ),
@@ -5924,6 +6150,7 @@ def publish_operator_reports(
     candidate_funnel = _ticket_candidate_funnel(market_report)
     paper_filter = acca_report.get("paper_pick_filter") or {}
     band_details = paper_filter.get("candidate_band_details") or {}
+    block_reasons = paper_filter.get("candidate_block_reasons") or {}
     single_rows = list(acca_report.get("paper_single_picks") or [])
     single_details = {
         str(row.get("forecast_id")): row.get("individual_pick_roi_band")
@@ -5939,6 +6166,13 @@ def publish_operator_reports(
             row["paper_roi_band_eligible"] = band.get("qualifies") is True
         elif pick_id in single_ids:
             row["paper_roi_band_eligible"] = True
+        reasons = block_reasons.get(pick_id)
+        if isinstance(reasons, list) and reasons:
+            row["paper_filter_block_reasons"] = list(reasons)
+            if pick_id not in single_ids and not isinstance(band, dict):
+                row["paper_roi_band_eligible"] = False
+        elif pick_id in single_ids or (isinstance(band, dict) and band.get("qualifies") is True):
+            row["paper_filter_block_reasons"] = []
     dated_path = localdata / f"picks_{target_date}.json"
     prior = _read_json(dated_path, [])
     if not isinstance(prior, list):
@@ -5995,6 +6229,14 @@ def publish_operator_reports(
         dated_priced_ineligible_shadow = _priced_ineligible_shadow_candidates(
             dated_priced_ineligible
         )
+    current_eligible_blocked = _eligible_blocked_rows(_latest_logical_rows(current))
+    dated_eligible_blocked = _eligible_blocked_rows(dated_logical_rows)
+    current_eligible_blocked_shadow = _eligible_blocked_shadow_candidates(
+        current_eligible_blocked
+    )
+    dated_eligible_blocked_shadow = _eligible_blocked_shadow_candidates(
+        dated_eligible_blocked
+    )
     _write_json(localdata / "picks_today.json", current)
     _write_json(dated_path, archived)
     current_pick_freezes = _freeze_due_pick_fixtures(
@@ -6163,6 +6405,10 @@ def publish_operator_reports(
             current_priced_ineligible,
             current_priced_ineligible_shadow,
         )
+    scan_record["eligible_blocked_shadow"] = _eligible_blocked_shadow_summary(
+        current_eligible_blocked,
+        current_eligible_blocked_shadow,
+    )
     state["scans"].append(_compact_scan_record(scan_record))
     state["scans"] = state["scans"][-100:]
     withdrawal = state["frozen_by_date"].get(target_date)
@@ -6355,6 +6601,8 @@ def publish_operator_reports(
                     else 0
                 ),
                 unpriced_spread_shadow=dated_spread_shadow,
+                eligible_blocked_shadow_picks=dated_eligible_blocked_shadow,
+                eligible_blocked_audited_count=len(dated_eligible_blocked),
                 # The current scan feeds the pre-cutoff section of the single
                 # dated card; terminal/history renders never receive it.
                 named_price_draft_rows=current,
@@ -6400,6 +6648,10 @@ def publish_operator_reports(
             )
             if league == League.NCAA_M
             else None
+        ),
+        "eligible_blocked_shadow": _eligible_blocked_shadow_summary(
+            dated_eligible_blocked,
+            dated_eligible_blocked_shadow,
         ),
         "counts": {
             "current_picks": len(current),

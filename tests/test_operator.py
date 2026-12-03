@@ -4041,6 +4041,191 @@ def test_superseded_twin_display_priority_and_priced_ineligible_exclusion():
     assert [row["pick_id"] for row in shadow] == ["pick-canonical-ineligible"]
 
 
+def test_eligible_blocked_ev_shadow_renders_and_refreshes_audit_only(tmp_path):
+    from datetime import UTC, datetime, timedelta
+    from forecasting.operator import (
+        _eligible_blocked_shadow_candidates,
+        publish_operator_reports,
+    )
+
+    tip = datetime(2026, 12, 3, 22, 0, tzinfo=UTC)
+    store = Store(
+        [
+            game(
+                1,
+                league=League.NBA,
+                game_id="g-blocked-1",
+                scheduled_utc=tip.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            )
+        ]
+    )
+
+    def _row(pick_id: str, *, prob: float, price: float, eligible: bool, reasons: list[str]):
+        return {
+            "pick_id": pick_id,
+            "forecast_id": pick_id,
+            "game_id": "g-blocked-1",
+            "league": "NBA",
+            "home": "Boston Celtics",
+            "away": "New York Knicks",
+            "scheduled_utc": tip.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "market": "moneyline" if pick_id != "p-spread" else "spread",
+            "period": "full_game",
+            "selection": "home",
+            "line": None if pick_id != "p-spread" else -3.5,
+            "model": "team_history_empirical",
+            "model_version": "test",
+            "raw_probability": prob,
+            "calibrated_probability": prob,
+            "bucket": "high_confidence",
+            "eligibility": {
+                "acca_eligible": eligible,
+                "reasons": [] if eligible else ["below_calibrated_probability_floor"],
+            },
+            "book": {
+                "book": "fanduel",
+                "provider": "odds_api",
+                "selected_decimal_price": price,
+                "observed_utc": (tip - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "pre_match": True,
+                "main_line": True,
+            },
+            "price_evidence": "NAMED_BOOKMAKER_PRICE",
+            "paper_roi_band_eligible": not reasons,
+            "paper_filter_block_reasons": reasons,
+        }
+
+    qualifying_blocked = _row(
+        "p-qual-blocked",
+        prob=0.64,
+        price=1.70,
+        eligible=True,
+        reasons=["roi_band_negative_weighted_roi"],
+    )
+    low_prob_blocked = _row(
+        "p-low-prob",
+        prob=0.58,
+        price=1.90,
+        eligible=True,
+        reasons=["below_min_leg_probability"],
+    )
+    low_odds_blocked = _row(
+        "p-low-odds",
+        prob=0.82,
+        price=1.25,
+        eligible=True,
+        reasons=["below_min_leg_odds"],
+    )
+    neg_ev_blocked = _row(
+        "p-neg-ev",
+        prob=0.62,
+        price=1.55,
+        eligible=True,
+        reasons=["non_positive_expected_value"],
+    )
+    ineligible_row = _row(
+        "p-inelig",
+        prob=0.72,
+        price=1.80,
+        eligible=False,
+        reasons=["roi_band_insufficient_history"],
+    )
+    passed_row = _row(
+        "p-passed",
+        prob=0.66,
+        price=1.70,
+        eligible=True,
+        reasons=[],
+    )
+
+    shadow = _eligible_blocked_shadow_candidates(
+        [
+            qualifying_blocked,
+            low_prob_blocked,
+            low_odds_blocked,
+            neg_ev_blocked,
+            ineligible_row,
+            passed_row,
+        ]
+    )
+    assert [row["pick_id"] for row in shadow] == ["p-qual-blocked"]
+
+    # End-to-end operator publish + historical grade refresh
+    localdata = tmp_path / "nba"
+    report = {
+        "forecasts": [
+            {
+                **qualifying_blocked,
+                "date": "2026-12-03",
+                "paper_roi_band": None,
+            }
+        ],
+        "accas": {
+            "paper_single_picks": [],
+            "paper_results": [],
+            "paper_pick_filter": {
+                "candidate_pick_count": 1,
+                "qualifying_pick_count": 0,
+                "candidate_band_details": {
+                    "p-qual-blocked": {
+                        "qualifies": False,
+                        "market": "moneyline",
+                        "period": "full_game",
+                    }
+                },
+                "candidate_block_reasons": {
+                    "p-qual-blocked": ["roi_band_negative_weighted_roi"]
+                },
+            },
+        },
+    }
+    pub1 = publish_operator_reports(
+        store,
+        league=League.NBA,
+        market_report=report,
+        localdata=localdata,
+        target_date="2026-12-03",
+        generated_utc="2026-12-03T18:00:00Z",
+        run_id="run-1",
+    )
+    assert pub1["eligible_blocked_shadow"]["qualified_count"] == 1
+    assert pub1["eligible_blocked_shadow"]["audit_only"] is True
+    assert pub1["eligible_blocked_shadow"]["ticketable"] is False
+    assert pub1["eligible_blocked_shadow"]["stake_units"] == 0.0
+    card_text = (localdata / "auto_tickets_2026-12-03.txt").read_text()
+    assert "ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW" in card_text
+    assert "blockers: roi_band_negative_weighted_roi" in card_text
+    assert "[⏳ PENDING]" in card_text
+    state_json = json.loads((localdata / "auto_tickets_state.json").read_text())
+    assert "candidate_records" not in state_json["scans"][-1]["eligible_blocked_shadow"]
+    assert "candidate_block_reasons" not in (
+        state_json["scans"][-1]["candidate_funnel"].get("paper_pick_filter") or {}
+    )
+
+    # Settle the game on the next day and ensure the historical archive card refreshes [WIN].
+    store.games[0] = game(
+        1,
+        league=League.NBA,
+        game_id="g-blocked-1",
+        scheduled_utc=tip.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        home_score=112,
+        away_score=101,
+    )
+    publish_operator_reports(
+        store,
+        league=League.NBA,
+        market_report={"forecasts": [], "accas": {}},
+        localdata=localdata,
+        target_date="2026-12-04",
+        generated_utc="2026-12-04T12:00:00Z",
+        run_id="run-2",
+    )
+    refreshed_card = (localdata / "auto_tickets_2026-12-03.txt").read_text()
+    assert "ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW" in refreshed_card
+    assert "[✅ WIN]" in refreshed_card
+
+
+
 
 
 

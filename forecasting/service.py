@@ -30,13 +30,17 @@ from ingestion.models import (
 from ingestion.predictions import DEFAULT_PROVIDER_ORDER
 
 from .accas import (
+    BOOK_BRIER_NON_INFERIOR_SE_CAP,
     EDGE_FLAG_THRESHOLD,
     MAX_CLAIMED_EDGE,
+    MIN_TICKET_LEG_DECIMAL,
     PAPER_ACCA_LIMIT,
     PAPER_MAX_ACCA_LEGS,
     PAPER_MAX_COMBINED_ODDS,
     PAPER_MIN_ACCA_LEGS,
     PAPER_MIN_COMBINED_ODDS,
+    PAPER_MIN_LEG_ODDS,
+    PAPER_MIN_LEG_PROBABILITY,
     RANKING_METRIC_BLEND,
     RANKING_METRIC_KELLY,
     build_accas,
@@ -1160,18 +1164,22 @@ class MarketForecastService:
             # (n >= minimum_samples) segments, keep provisional experimental
             # surfaces audit-only, reject calibrated segments whose walk-forward
             # Brier is no better than a 50/50 coin flip (>= 0.25), require
-            # positive calibrated EV at exact pre-tip named-book quotes, apply
-            # the edge tripwire (10% audit flag / 15% hard cap), enforce paired
-            # Model-vs-Book Brier (n >= 30, beating book by >= max(0.002, SE))
-            # and road away-B2B veto, and require at least 20 prior settled picks
-            # and >= +2% shrinkage-adjusted ROI in the matching ROI band.
+            # positive calibrated EV at exact pre-tip named-book quotes with R2
+            # floors (p >= 60%, decimal odds >= 1.30), apply the edge tripwire
+            # (10% audit flag / 15% EV hard cap), enforce paired Model-vs-Book
+            # non-inferiority (n >= 30, model_brier - book_brier <= max(0.002,
+            # min(SE, 0.01))) and road away-B2B veto, and require at least 10
+            # prior eligible settled picks and >= +2% shrinkage-adjusted ROI in
+            # the matching (league, market, period) ROI band.
             league_has_calibrated_candidates = any(
                 (row.calibration or {}).get("sufficient_for_accas") is True
                 for row in ticket_eligible_current
             )
             paper_lane_options = {
-                "minimum_historical_picks_for_band": 20,
+                "minimum_historical_picks_for_band": 10,
                 "minimum_adjusted_roi": 0.02,
+                "roi_band_granularity": "market_period",
+                "roi_history_eligible_only": True,
                 "require_positive_expected_value": True,
                 "require_point_in_time_price": True,
                 "require_named_book_quote": True,
@@ -1181,6 +1189,10 @@ class MarketForecastService:
                 "min_book_brier_samples": 30,
                 "min_book_brier_edge": 0.002,
                 "require_book_brier_se_margin": True,
+                "allow_book_brier_non_inferior": True,
+                "book_brier_se_cap": BOOK_BRIER_NON_INFERIOR_SE_CAP,
+                "min_candidate_odds": PAPER_MIN_LEG_ODDS,
+                "min_candidate_probability": PAPER_MIN_LEG_PROBABILITY,
                 "exclude_away_back_to_back": True,
                 "max_claimed_edge": effective_max_claimed_edge,
                 "edge_flag_threshold": effective_edge_flag_threshold,
@@ -1236,12 +1248,24 @@ class MarketForecastService:
             paper_single_picks.append(single)
 
         qualified_game_count = len({candidate.game_id for candidate in paper_candidates})
+        effective_min_leg_odds = (
+            PAPER_MIN_LEG_ODDS
+            if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
+            else MIN_TICKET_LEG_DECIMAL
+        )
+        effective_min_leg_probability = (
+            PAPER_MIN_LEG_PROBABILITY
+            if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
+            else None
+        )
         # Why a ticket may be missing even when singles qualified: the acca
         # builder applies its own eligibility and price band on top of the ROI
         # filter, so the card must name that instead of blaming the acca step.
         acca_pool = ticket_leg_pool(
             paper_candidates,
             allow_provisional=not bool(paper_lane_options.get("require_calibrated_segment")),
+            min_leg_odds=effective_min_leg_odds,
+            min_leg_probability=effective_min_leg_probability,
         )
         acca_pool_ids = {row.forecast_id for row in acca_pool}
         acca_pool_games = len({row.game_id for row in acca_pool})
@@ -1304,6 +1328,8 @@ class MarketForecastService:
                 require_disjoint_legs=True,
                 forbid_conflicting_game_sides=effective_forbid_opposing,
                 forbid_alt_line_reuse=effective_forbid_alt_line_reuse,
+                min_leg_odds=effective_min_leg_odds,
+                min_leg_probability=effective_min_leg_probability,
                 min_combined_odds=effective_min_combined_odds,
                 max_combined_odds=effective_max_combined_odds,
                 ranking_metric=effective_ranking_metric,
@@ -1317,6 +1343,8 @@ class MarketForecastService:
             "effective_paper_legs": effective_paper_legs,
             "limit": acca_limit,
             "ranking_metric": effective_ranking_metric,
+            "min_leg_odds": effective_min_leg_odds,
+            "min_leg_probability": effective_min_leg_probability,
             "min_combined_odds": effective_min_combined_odds,
             "max_combined_odds": effective_max_combined_odds,
             "forbid_conflicting_game_sides": effective_forbid_opposing,
@@ -1496,8 +1524,9 @@ class MarketForecastService:
                         if self.league is League.EUROLEAGUE
                         else f"; {self.league.value} additionally requires calibrated segments once calibrated history "
                         "exists, walk-forward Brier < 0.25, exact pre-tip named-book quotes, "
-                        "positive calibrated expected value, at least twenty prior settled picks in "
-                        "the matching ROI band, and no opposing game sides across accas"
+                        "positive calibrated expected value with p >= 60% and decimal odds >= 1.30, "
+                        "at least ten prior eligible settled picks in the matching (league, market, period) "
+                        "ROI band, and no opposing game sides across accas"
                         if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
                         else ""
                     )
@@ -1508,7 +1537,7 @@ class MarketForecastService:
                     + (
                         "_plus_EUROLEAGUE_exact_pretip_price_positive_EV_and_10_pick_band_gate"
                         if self.league is League.EUROLEAGUE
-                        else f"_plus_{self.league.value}_calibrated_brier_skill_positive_EV_and_20_pick_band_gate"
+                        else f"_plus_{self.league.value}_calibrated_brier_skill_positive_EV_and_10_pick_market_period_band_gate"
                         if self.league in CALIBRATED_VALUE_PAPER_LEAGUES
                         else ""
                     )
@@ -1560,9 +1589,11 @@ class MarketForecastService:
                         ),
                         "maximum_segment_brier_score": 0.25,
                         "requires_model_beats_book_brier": True,
+                        "requires_book_brier_non_inferior": True,
                         "min_book_brier_samples": 30,
                         "min_book_brier_edge": 0.002,
                         "requires_book_brier_se_margin": True,
+                        "book_brier_se_cap": BOOK_BRIER_NON_INFERIOR_SE_CAP,
                         "excludes_away_back_to_back": True,
                         "excluded_uncalibrated_segment_candidates": int(
                             paper_pick_filter.get("excluded_uncalibrated_segment_count") or 0
@@ -1577,18 +1608,20 @@ class MarketForecastService:
                             paper_pick_filter.get("excluded_away_back_to_back_count") or 0
                         ),
                         "requires_positive_calibrated_expected_value": True,
+                        "min_leg_probability": PAPER_MIN_LEG_PROBABILITY,
+                        "min_leg_odds": PAPER_MIN_LEG_ODDS,
                         "max_claimed_edge": effective_max_claimed_edge,
                         "edge_flag_threshold": effective_edge_flag_threshold,
                         "excluded_implausible_edge_candidates": int(
                             paper_pick_filter.get("excluded_implausible_edge_count") or 0
                         ),
-                        "minimum_prior_settled_picks_in_matching_roi_band": 20,
+                        "minimum_prior_settled_picks_in_matching_roi_band": 10,
                         "minimum_adjusted_roi_for_band": 0.02,
+                        "roi_history_eligible_only": True,
                         "forbids_conflicting_game_sides_across_accas": True,
                         "forbids_alt_line_reuse_across_accas": True,
                         "roi_band_scope": [
-                            "league", "market", "period", "model", "calibrated_probability_band",
-                            "individual_odds_band",
+                            "league", "market", "period",
                         ],
                         "history_is_past_only_with_result_delay": True,
                         "status": paper_pick_filter["status"],
