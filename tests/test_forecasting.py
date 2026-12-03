@@ -451,7 +451,7 @@ def test_service_publishes_sample_only_candidates_as_picks():
     assert accas["results_policy"] == "strict"
     assert accas["paper_results_policy"] == (
         "strict_plus_sample_only_provisional_and_positive_roi_bands"
-        "_plus_NBA_calibrated_brier_skill_positive_EV_and_20_pick_band_gate"
+        "_plus_NBA_calibrated_brier_skill_positive_EV_and_10_pick_market_period_band_gate"
     )
     assert accas["paper_ticket_leg_reuse_policy"] == (
         "no_reused_wager_selections_or_opposing_game_sides"
@@ -463,10 +463,16 @@ def test_service_publishes_sample_only_candidates_as_picks():
     pick_filter = accas["paper_pick_filter"]
     assert pick_filter["history_source"] == "prequential_settled_individual_forecasts"
     assert pick_filter["performance_basis"] == "settled_individual_picks_only_not_acca_outcomes"
-    assert pick_filter["minimum_historical_pick_count_for_band"] == 20
+    assert pick_filter["minimum_historical_pick_count_for_band"] == 10
     assert pick_filter["minimum_adjusted_roi"] == 0.02
+    assert pick_filter["roi_band_granularity"] == "market_period"
+    assert pick_filter["roi_history_eligible_only"] is True
     assert pick_filter["min_book_brier_edge"] == 0.002
     assert pick_filter["require_book_brier_se_margin"] is True
+    assert pick_filter["allow_book_brier_non_inferior"] is True
+    assert pick_filter["book_brier_se_cap"] == 0.01
+    assert pick_filter["min_candidate_probability"] == 0.60
+    assert pick_filter["min_candidate_odds"] == 1.30
     assert pick_filter["require_positive_expected_value"] is True
     assert pick_filter["maximum_segment_brier_score"] == 0.25
     # Cold-start store has 0 calibrated (n>=30) segments, so NBA does not deadlock.
@@ -2196,21 +2202,29 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
     assert nba_lane["name"] == "NBA_CALIBRATED_VALUE_TICKET_LANE"
     assert nba_lane["requires_calibrated_segment"] is True
     assert nba_lane["maximum_segment_brier_score"] == 0.25
-    assert nba_lane["minimum_prior_settled_picks_in_matching_roi_band"] == 20
+    assert nba_lane["minimum_prior_settled_picks_in_matching_roi_band"] == 10
     assert nba_lane["minimum_adjusted_roi_for_band"] == 0.02
+    assert nba_lane["roi_history_eligible_only"] is True
+    assert nba_lane["roi_band_scope"] == ["league", "market", "period"]
     assert nba_lane["requires_positive_calibrated_expected_value"] is True
+    assert nba_lane["min_leg_probability"] == 0.60
+    assert nba_lane["min_leg_odds"] == 1.30
     assert nba_lane["forbids_conflicting_game_sides_across_accas"] is True
     assert nba_lane["forbids_alt_line_reuse_across_accas"] is True
     assert nba_lane["requires_model_beats_book_brier"] is True
+    assert nba_lane["requires_book_brier_non_inferior"] is True
     assert nba_lane["min_book_brier_samples"] == 30
     assert nba_lane["min_book_brier_edge"] == 0.002
     assert nba_lane["requires_book_brier_se_margin"] is True
+    assert nba_lane["book_brier_se_cap"] == 0.01
     assert nba_lane["excludes_away_back_to_back"] is True
     assert nba_lane["max_claimed_edge"] == 0.15
     assert nba_lane["edge_flag_threshold"] == 0.10
     assert nba_report["accas"]["paper_ticket_policy"]["ranking_metric"] == "kelly_log_growth"
     assert nba_report["accas"]["paper_ticket_policy"]["min_legs"] == 2
     assert nba_report["accas"]["paper_ticket_policy"]["max_legs"] == 3
+    assert nba_report["accas"]["paper_ticket_policy"]["min_leg_odds"] == 1.30
+    assert nba_report["accas"]["paper_ticket_policy"]["min_leg_probability"] == 0.60
     assert nba_report["accas"]["paper_ticket_policy"]["min_combined_odds"] is None
     assert nba_report["accas"]["paper_ticket_policy"]["max_combined_odds"] == 5.00
 
@@ -2231,7 +2245,7 @@ def test_nba_ncaa_m_ncaa_w_enforce_calibrated_value_lane_while_standard_lanes_do
         assert lane["min_book_brier_edge"] == 0.002
         assert lane["requires_book_brier_se_margin"] is True
         assert lane["excludes_away_back_to_back"] is True
-        assert lane["minimum_prior_settled_picks_in_matching_roi_band"] == 20
+        assert lane["minimum_prior_settled_picks_in_matching_roi_band"] == 10
         assert lane["minimum_adjusted_roi_for_band"] == 0.02
         assert lane["requires_positive_calibrated_expected_value"] is True
         assert lane["forbids_conflicting_game_sides_across_accas"] is True
@@ -3108,6 +3122,151 @@ def test_paired_book_brier_twin_ranking_prefers_calibrated_market_beating_segmen
         < noisy_prof.paired_book_brier_se
     )
     assert noisy_prof.paired_book_brier_beats_book is False
+
+
+def test_r2_non_inferior_book_brier_prob_odds_floors_and_market_period_clean_history():
+    from forecasting.accas import (
+        BOOK_BRIER_NON_INFERIOR_SE_CAP,
+        PAPER_MIN_LEG_ODDS,
+        PAPER_MIN_LEG_PROBABILITY,
+        filter_paper_candidate_picks,
+        summarize_paired_book_brier,
+    )
+
+    # 1. Paired non-inferiority helper preserves strict beats_book while allowing
+    #    coin-toss parity within max(min_edge, min(SE, se_cap)).
+    near_parity = summarize_paired_book_brier(
+        [(0.1831, 0.1815) for _ in range(300)] + [(0.1931, 0.1815) for _ in range(308)],
+        min_edge=0.002,
+        require_se_margin=True,
+        se_cap=BOOK_BRIER_NON_INFERIOR_SE_CAP,
+    )
+    assert near_parity["beats_book"] is False
+    assert near_parity["non_inferior_to_book"] is False
+    # Exact NCAA_M ML delta (~0.0015 <= 0.002) is non-inferior even though beats_book=False.
+    ncaa_parity = summarize_paired_book_brier(
+        [(0.1830, 0.1815) for _ in range(608)],
+        min_edge=0.002,
+        require_se_margin=True,
+        se_cap=BOOK_BRIER_NON_INFERIOR_SE_CAP,
+    )
+    assert ncaa_parity["beats_book"] is False
+    assert ncaa_parity["non_inferior_to_book"] is True
+
+    # Large-SE cap: SE=0.020 should be capped at 0.010, so delta=+0.015 fails.
+    high_se_worse = summarize_paired_book_brier(
+        [(0.30, 0.20) for _ in range(16)] + [(0.15, 0.22) for _ in range(16)],
+        min_edge=0.002,
+        require_se_margin=True,
+        se_cap=BOOK_BRIER_NON_INFERIOR_SE_CAP,
+    )
+    assert high_se_worse["brier_delta_se"] > BOOK_BRIER_NON_INFERIOR_SE_CAP
+    assert high_se_worse["non_inferior_to_book"] is False
+
+    # 2. filter_paper_candidate_picks R2 rules:
+    #    - roi_history_eligible_only excludes acca_eligible=False losing rows
+    #    - roi_band_granularity='market_period' pools across sources & prob/odds bands
+    #    - non_inferior allows delta=+0.0015 while still blocking genuinely worse segments
+    #    - min_candidate_probability=0.60 and min_candidate_odds=1.30 record block reasons
+    history = []
+    paired_history = []
+    for idx in range(10):
+        # 10 clean historical ML picks across two sources (5 each, winning @1.90)
+        src = "team_history_empirical" if idx % 2 == 0 else "provider:espn"
+        hist_row = _roi_forecast(
+            f"hist-clean-{idx}",
+            0.64,
+            1.90,
+            "win" if idx < 8 else "loss",
+            source=src,
+            scheduled_utc=f"2026-11-{idx + 1:02d}T20:00:00Z",
+        )
+        history.append(hist_row)
+    for idx in range(10):
+        # 10 losing INELIGIBLE rows in the same (league, market, period) that would
+        # drag ROI negative if roi_history_eligible_only=False.
+        inelig_hist = _roi_forecast(
+            f"hist-inelig-{idx}",
+            0.40,
+            2.10,
+            "loss",
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{idx + 1:02d}T21:00:00Z",
+        )
+        inelig_hist.eligibility = {"acca_eligible": False, "reasons": ["below_prob_floor"]}
+        history.append(inelig_hist)
+
+    for idx in range(32):
+        # Paired history for team_history_empirical: exact tie/near-parity (delta ~ +0.001)
+        p_row = _roi_forecast(
+            f"paired-ok-{idx}",
+            0.60,
+            1.6667,
+            "win" if idx % 5 != 0 else "loss",
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{(idx % 20) + 1:02d}T19:00:00Z",
+        )
+        p_row.calibrated_probability = 0.601 if p_row.outcome == "loss" else 0.599
+        assert p_row.book is not None
+        p_row.book = replace(p_row.book, main_line=True, prices={"home": 1.6667, "away": 2.50})
+        paired_history.append(p_row)
+
+        # Paired history for provider:espn: much worse than book
+        bad_row = _roi_forecast(
+            f"paired-bad-{idx}",
+            0.80,
+            2.00,
+            "loss" if idx % 2 == 0 else "win",
+            source="provider:espn",
+            scheduled_utc=f"2026-11-{(idx % 20) + 1:02d}T19:30:00Z",
+        )
+        assert bad_row.book is not None
+        bad_row.book = replace(bad_row.book, main_line=True, prices={"home": 2.00, "away": 2.00})
+        paired_history.append(bad_row)
+
+    cand_pass = _roi_forecast(
+        "cand-pass", 0.64, 1.70, None, source="team_history_empirical", scheduled_utc="2026-12-01T20:00:00Z"
+    )
+    cand_low_prob = _roi_forecast(
+        "cand-low-p", 0.56, 1.95, None, source="team_history_empirical", scheduled_utc="2026-12-01T20:00:00Z"
+    )
+    cand_low_odds = _roi_forecast(
+        "cand-low-o", 0.85, 1.22, None, source="team_history_empirical", scheduled_utc="2026-12-01T20:00:00Z"
+    )
+    cand_bad_brier = _roi_forecast(
+        "cand-bad-brier", 0.65, 1.70, None, source="provider:espn", scheduled_utc="2026-12-01T20:00:00Z"
+    )
+
+    selected, summary = filter_paper_candidate_picks(
+        [cand_pass, cand_low_prob, cand_low_odds, cand_bad_brier],
+        history,
+        as_of_utc="2026-12-01T19:30:00Z",
+        paired_history=paired_history,
+        minimum_historical_picks_for_band=10,
+        minimum_adjusted_roi=0.02,
+        roi_band_granularity="market_period",
+        roi_history_eligible_only=True,
+        require_positive_expected_value=True,
+        require_point_in_time_price=True,
+        require_named_book_quote=True,
+        require_model_beats_book_brier=True,
+        min_book_brier_samples=30,
+        min_book_brier_edge=0.002,
+        require_book_brier_se_margin=True,
+        allow_book_brier_non_inferior=True,
+        book_brier_se_cap=BOOK_BRIER_NON_INFERIOR_SE_CAP,
+        min_candidate_probability=PAPER_MIN_LEG_PROBABILITY,
+        min_candidate_odds=PAPER_MIN_LEG_ODDS,
+        max_claimed_edge=0.15,
+    )
+    assert [row.forecast_id for row in selected] == [cand_pass.forecast_id]
+    assert summary["historical_unique_pick_count"] == 10
+    block_reasons = summary["candidate_block_reasons"]
+    assert block_reasons[cand_low_prob.forecast_id] == ["below_min_leg_probability"]
+    assert block_reasons[cand_low_odds.forecast_id] == ["below_min_leg_odds"]
+    assert block_reasons[cand_bad_brier.forecast_id] == ["worse_than_book_brier"]
+    assert cand_pass.forecast_id not in block_reasons
+
 
 
 
