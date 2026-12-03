@@ -12,6 +12,7 @@ from ingestion.identity import parse_utc
 
 from assayer.assayer_engine import wilson_lower_bound
 
+from .accas import _implied_book_probability
 from .types import LEGACY_VERSION_TAG, MODEL_VERSION, Forecast, current_spelling
 
 # Hard-reset: calibration must not borrow from pre-feature-freeze history.
@@ -247,6 +248,14 @@ class CalibrationProfile:
     platt_directional: bool = False
     platt_mirrored: bool = False
     use_platt: bool = False
+    # Paired Model-vs-Book Brier over this segment's deduplicated book-quoted
+    # walk-forward history: the same wager, same point-in-time book quote,
+    # same outcome for model and book, matching ``accas.py`` segment_book_brier.
+    paired_book_brier_n: int = 0
+    paired_book_brier_model: Optional[float] = None
+    paired_book_brier_book: Optional[float] = None
+    paired_book_brier_se: Optional[float] = None
+    paired_book_brier_beats_book: Optional[bool] = None
 
     @property
     def n(self) -> int:
@@ -311,6 +320,13 @@ class CalibrationProfile:
             "sufficient_for_accas": False if is_diag else self.sufficient,
             "pool": "league_prior_in_diagnostics_only" if is_diag else "eligible",
         }
+        if self.paired_book_brier_n > 0:
+            result["paired_book_brier_n"] = self.paired_book_brier_n
+            result["paired_book_brier_model"] = round(self.paired_book_brier_model, 6)
+            result["paired_book_brier_book"] = round(self.paired_book_brier_book, 6)
+            if self.paired_book_brier_se is not None:
+                result["paired_book_brier_se"] = round(self.paired_book_brier_se, 6)
+            result["paired_book_brier_beats_book"] = self.paired_book_brier_beats_book
         if is_diag:
             result["team_history_sufficient"] = False
             result["segment_key_5d"] = list(self.key)
@@ -450,6 +466,70 @@ def calibration_population_diagnostics(
     return diagnostics
 
 
+TWIN_BOOK_BRIER_MIN_SAMPLES = 30
+TWIN_BOOK_BRIER_MIN_EDGE = 0.002
+
+
+def _record_paired_wager(
+    paired_wagers: Dict[Tuple[str, str], Tuple[float, float, Tuple[int, float]]],
+    row: Forecast,
+    won: bool,
+) -> None:
+    """Deduplicate paired Model-vs-Book Brier entries per ``(game_id, selection)``."""
+    book_prob = _implied_book_probability(row)
+    if book_prob is None:
+        return
+    cal_prob = row.calibrated_probability
+    if (
+        cal_prob is not None
+        and not isinstance(cal_prob, bool)
+        and isinstance(cal_prob, (int, float))
+        and math.isfinite(float(cal_prob))
+        and 0.0 < float(cal_prob) <= 1.0
+    ):
+        eval_prob = float(cal_prob)
+    else:
+        eval_prob = float(row.raw_probability)
+    y = float(won)
+    is_main = 1 if (row.book is not None and row.book.main_line is True) else 0
+    obs_ts = float("-inf")
+    if row.book is not None and row.book.observed_utc:
+        try:
+            obs_ts = parse_utc(row.book.observed_utc).timestamp()
+        except (TypeError, ValueError):
+            obs_ts = float("-inf")
+    priority = (is_main, obs_ts)
+    wager_key = (row.game_id, row.selection)
+    prev = paired_wagers.get(wager_key)
+    if prev is None or priority > prev[2]:
+        paired_wagers[wager_key] = (
+            (eval_prob - y) ** 2,
+            (book_prob - y) ** 2,
+            priority,
+        )
+
+
+def _summarize_paired_wagers(
+    paired_wagers: Mapping[Tuple[str, str], Tuple[float, float, Tuple[int, float]]],
+) -> Tuple[int, Optional[float], Optional[float], Optional[float], Optional[bool]]:
+    n = len(paired_wagers)
+    if n <= 0:
+        return 0, None, None, None, None
+    entries = list(paired_wagers.values())
+    mod_b = sum(mod_sq for mod_sq, _, _ in entries) / n
+    book_b = sum(book_sq for _, book_sq, _ in entries) / n
+    delta = mod_b - book_b
+    if n >= 2:
+        diffs = [mod_sq - book_sq for mod_sq, book_sq, _ in entries]
+        var = sum((diff - delta) ** 2 for diff in diffs) / (n - 1)
+        paired_se = math.sqrt(max(0.0, var) / n)
+    else:
+        paired_se = 0.0
+    required_edge = max(TWIN_BOOK_BRIER_MIN_EDGE, paired_se)
+    beats_book = (book_b - mod_b) >= required_edge
+    return n, mod_b, book_b, paired_se, beats_book
+
+
 def _build_profile_from_stats(
     key: SegmentKey,
     wins: int,
@@ -460,6 +540,7 @@ def _build_profile_from_stats(
     sum_log_loss: float,
     samples: Sequence[Tuple[float, float, float, str]],
     cfg: CalibrationConfig,
+    paired_wagers: Mapping[Tuple[str, str], Tuple[float, float, Tuple[int, float]]] | None = None,
 ) -> CalibrationProfile:
     n = wins + losses
     raw_mean = sum_raw / n
@@ -480,6 +561,11 @@ def _build_profile_from_stats(
         is_directional = False
         is_mirrored = False
         use_platt = False
+    paired_n, paired_model, paired_book, paired_se, paired_beats = (
+        _summarize_paired_wagers(paired_wagers)
+        if paired_wagers
+        else (0, None, None, None, None)
+    )
     return CalibrationProfile(
         key=key,
         wins=wins,
@@ -498,6 +584,11 @@ def _build_profile_from_stats(
         platt_directional=is_directional,
         platt_mirrored=is_mirrored,
         use_platt=use_platt,
+        paired_book_brier_n=paired_n,
+        paired_book_brier_model=paired_model,
+        paired_book_brier_book=paired_book,
+        paired_book_brier_se=paired_se,
+        paired_book_brier_beats_book=paired_beats,
     )
 
 
@@ -511,6 +602,7 @@ def _summarize_bucket(
     sum_brier = 0.0
     sum_log_loss = 0.0
     samples: List[Tuple[float, float, float, str]] = []
+    paired_wagers: Dict[Tuple[str, str], Tuple[float, float, Tuple[int, float]]] = {}
     for row in rows:
         if row.outcome == "push":
             pushes += 1
@@ -524,6 +616,7 @@ def _summarize_bucket(
             sum_raw += prob
             sum_brier += (prob - float(won)) ** 2
             sum_log_loss += _log_loss(prob, won)
+            _record_paired_wager(paired_wagers, row, won)
             samples.append(
                 (_logit(prob), 1.0 if won else 0.0, _selection_direction(row.selection), row.game_id)
             )
@@ -539,6 +632,7 @@ def _summarize_bucket(
         sum_log_loss=sum_log_loss,
         samples=samples,
         cfg=cfg,
+        paired_wagers=paired_wagers,
     )
 
 
@@ -583,6 +677,9 @@ class IncrementalProfileBuilder:
         # bucket_key -> [wins, losses, pushes, sum_raw, sum_brier, sum_log_loss]
         self._stats: Dict[SegmentKey, List[Any]] = {}
         self._samples: Dict[SegmentKey, List[Tuple[float, float, float, str]]] = {}
+        self._paired_wagers: Dict[
+            SegmentKey, Dict[Tuple[str, str], Tuple[float, float, Tuple[int, float]]]
+        ] = {}
         self._cache: Dict[SegmentKey, CalibrationProfile] = {}
 
     def add(self, record: Forecast) -> None:
@@ -608,6 +705,7 @@ class IncrementalProfileBuilder:
             stats = [0, 0, 0, 0.0, 0.0, 0.0]
             self._stats[bucket] = stats
             self._samples[bucket] = []
+            self._paired_wagers[bucket] = {}
         if record.outcome == "push":
             stats[2] += 1
         else:
@@ -620,6 +718,7 @@ class IncrementalProfileBuilder:
             stats[3] += prob
             stats[4] += (prob - float(won)) ** 2
             stats[5] += _log_loss(prob, won)
+            _record_paired_wager(self._paired_wagers[bucket], record, won)
             self._samples[bucket].append(
                 (
                     _logit(prob),
@@ -652,6 +751,7 @@ class IncrementalProfileBuilder:
             sum_log_loss=sum_log_loss,
             samples=self._samples[key],
             cfg=self.cfg,
+            paired_wagers=self._paired_wagers.get(key),
         )
         self._cache[key] = profile
         return profile
@@ -691,19 +791,34 @@ def _wager_identity(forecast: Forecast) -> tuple:
 def _calibration_evidence_rank(forecast: Forecast) -> tuple:
     """Order twins by how much verified calibration skill stands behind them.
 
-    Sufficiency first (``n >= minimum_samples``), then lower walk-forward
-    ``brier_score`` among sufficient twins so a sharper calibrated model (e.g.
-    ``provider:espn``) is never suppressed merely because a weaker baseline
-    replayed more early-season games, then sample size, probability, and row
-    id so the winner never depends on emission order. Deliberately *not* "the
-    stricter verdict wins": that reads as cautious, but it hands a veto to
-    whichever model is worse, and a lane could then block every bet by also
-    emitting a badly-calibrated pessimistic twin.
+    Sufficiency first (``n >= minimum_samples``), then verified paired
+    Model-vs-Book Brier superiority (``paired_book_brier_n >= 30`` and
+    ``paired_book_brier_beats_book is True``, i.e. beats the book quote by at
+    least ``max(0.002, paired_se)``) so a model that genuinely beats the
+    market (e.g. ``NCAA_W`` ``team_history_empirical`` ML) is not suppressed by
+    a provider twin that does not, then lower walk-forward ``brier_score``
+    among sufficient twins, then sample size, probability, and row id so the
+    winner never depends on emission order. Deliberately *not* "the stricter
+    verdict wins": that reads as cautious, but it hands a veto to whichever
+    model is worse, and a lane could then block every bet by also emitting a
+    badly-calibrated pessimistic twin.
     """
 
     calibration = forecast.calibration or {}
     sample = calibration.get("n")
     sufficient = 1 if calibration.get("sufficient_for_accas") is True else 0
+    paired_n = calibration.get("paired_book_brier_n")
+    beats_book_paired = (
+        1
+        if (
+            sufficient == 1
+            and isinstance(paired_n, int)
+            and not isinstance(paired_n, bool)
+            and paired_n >= TWIN_BOOK_BRIER_MIN_SAMPLES
+            and calibration.get("paired_book_brier_beats_book") is True
+        )
+        else 0
+    )
     brier = calibration.get("brier_score")
     has_brier = (
         sufficient == 1
@@ -713,6 +828,7 @@ def _calibration_evidence_rank(forecast: Forecast) -> tuple:
     )
     return (
         sufficient,
+        beats_book_paired,
         1 if has_brier else 0,
         -float(brier) if has_brier else float("-inf"),
         int(sample) if isinstance(sample, int) and not isinstance(sample, bool) else 0,

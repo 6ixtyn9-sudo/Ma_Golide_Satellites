@@ -3959,6 +3959,89 @@ def test_terminal_no_bet_persists_compact_paper_pick_filter_diagnostics(tmp_path
     assert "beats_book=no" in ticket_card_text
 
 
+def test_superseded_twin_display_priority_and_priced_ineligible_exclusion():
+    """Patch 3: display collapse keeps eligible/canonical twins and drops superseded twins from shadow."""
+    from forecasting.operator import (
+        _collapse_display_observations,
+        _display_observation_rank,
+        _priced_ineligible_rows,
+        _priced_ineligible_shadow_candidates,
+    )
+
+    canonical_eligible = forecast(1, price=1.85, calibration_n=35, eligible=True)
+    canonical_eligible["pick_id"] = "pick-canonical-eligible"
+    canonical_eligible["model"] = "team_history_empirical"
+    canonical_eligible["price_evidence"] = "NAMED_BOOKMAKER_PRICE"
+    canonical_eligible["calibrated_probability"] = 0.75
+
+    # Superseded twin intentionally has larger n, newer timestamp, and higher price
+    # to prove eligibility + non-supersession outrank those tie-breakers under max().
+    superseded_twin = forecast(
+        1,
+        price=1.95,
+        calibration_n=400,
+        eligible=False,
+        reasons=["superseded_by_calibration_twin"],
+    )
+    superseded_twin["pick_id"] = "pick-superseded-twin"
+    superseded_twin["model"] = "provider:espn"
+    superseded_twin["price_evidence"] = "NAMED_BOOKMAKER_PRICE"
+    superseded_twin["calibrated_probability"] = 0.78
+    superseded_twin["book"]["observed_utc"] = "2026-11-07T18:30:00Z"
+
+    assert _display_observation_rank(canonical_eligible) > _display_observation_rank(superseded_twin)
+    collapsed = _collapse_display_observations([superseded_twin, canonical_eligible])
+    assert len(collapsed) == 1
+    assert collapsed[0]["pick_id"] == "pick-canonical-eligible"
+    assert collapsed[0]["eligibility"]["acca_eligible"] is True
+
+    # Even when canonical twin is ineligible (e.g. probability floor), canonical
+    # outranks the superseded twin in display collapse.
+    canonical_ineligible = forecast(
+        2,
+        price=1.80,
+        calibration_n=40,
+        eligible=False,
+        reasons=["below_calibrated_probability_floor"],
+    )
+    canonical_ineligible["pick_id"] = "pick-canonical-ineligible"
+    canonical_ineligible["price_evidence"] = "NAMED_BOOKMAKER_PRICE"
+    canonical_ineligible["calibrated_probability"] = 0.72
+
+    superseded_multi_reason = forecast(
+        2,
+        price=1.95,
+        calibration_n=300,
+        eligible=False,
+        reasons=["below_calibrated_probability_floor", "superseded_by_calibration_twin"],
+    )
+    superseded_multi_reason["pick_id"] = "pick-superseded-multi"
+    superseded_multi_reason["price_evidence"] = "NAMED_BOOKMAKER_PRICE"
+    superseded_multi_reason["calibrated_probability"] = 0.76
+    superseded_multi_reason["book"]["observed_utc"] = "2026-11-07T19:00:00Z"
+
+    assert _display_observation_rank(canonical_ineligible) > _display_observation_rank(
+        superseded_multi_reason
+    )
+    collapsed_inelig = _collapse_display_observations(
+        [superseded_multi_reason, canonical_ineligible]
+    )
+    assert len(collapsed_inelig) == 1
+    assert collapsed_inelig[0]["pick_id"] == "pick-canonical-ineligible"
+
+    # _priced_ineligible_rows and shadow candidates exclude both single-reason
+    # and multi-reason superseded twins, keeping only genuine canonical blockers.
+    ineligible = _priced_ineligible_rows(
+        [canonical_eligible, superseded_twin, canonical_ineligible, superseded_multi_reason]
+    )
+    assert [row["pick_id"] for row in ineligible] == ["pick-canonical-ineligible"]
+    shadow = _priced_ineligible_shadow_candidates(
+        [canonical_eligible, superseded_twin, canonical_ineligible, superseded_multi_reason]
+    )
+    assert [row["pick_id"] for row in shadow] == ["pick-canonical-ineligible"]
+
+
+
 
 
 

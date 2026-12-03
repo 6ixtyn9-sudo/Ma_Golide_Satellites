@@ -51,6 +51,7 @@ _FINGERPRINT_OPTIONAL_DEFAULTS: Dict[str, Any] = {
     "anchor_dispersion_rescale": False,
     "venue_split_ratings": False,
     "anchor_evidence_scaled": False,
+    "full_game_moneyline_anchor": False,
     "opponent_adjusted_ratings": False,
     "srs_prior_games": SRS_DEFAULT_PRIOR_GAMES,
     "srs_half_life_days": SRS_DEFAULT_HALF_LIFE_DAYS,
@@ -118,6 +119,11 @@ class ForecastConfig:
     # early-season shrinkage toward league average cannot fabricate systematic
     # underdog fades against posted spreads/totals.
     anchor_evidence_scaled: bool = False
+    # Anchor full-game moneyline probabilities to the posted spread main line
+    # exactly like ``lines()`` anchors spread line probabilities. Requires
+    # ``posted_line_model_weight`` to be configured; with no pre-tip spread
+    # anchor evidence the moneyline stays on the pure-model distribution.
+    full_game_moneyline_anchor: bool = False
     # Jointly solve time-decayed Ridge-SRS offensive/defensive team ratings and
     # symmetric home-court advantage across the schedule graph instead of
     # combining raw unadjusted points-for/points-against averages. Resolves
@@ -173,6 +179,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "full_game_moneyline_anchor": True,
         "opponent_adjusted_ratings": True,
         "srs_prior_games": 2.5,
         "srs_half_life_days": 180.0,
@@ -183,6 +190,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "full_game_moneyline_anchor": True,
         "opponent_adjusted_ratings": True,
         "srs_prior_games": 2.5,
         "srs_half_life_days": 180.0,
@@ -194,6 +202,7 @@ LEAGUE_FORECAST_OVERRIDES: Dict[League, Dict[str, Any]] = {
         "anchor_dispersion_rescale": True,
         "venue_split_ratings": True,
         "anchor_evidence_scaled": True,
+        "full_game_moneyline_anchor": True,
         "opponent_adjusted_ratings": True,
         "srs_prior_games": 2.5,
         "srs_half_life_days": 180.0,
@@ -1990,12 +1999,41 @@ class HistoryModel:
         frozen_books: Dict[str, bool],
         period: Period = Period.H1,
         context: Optional[ContextAdjustment] = None,
+        anchor_books: Sequence[BookSnapshot] = (),
     ) -> List[Forecast]:
         effective_context = context if period is Period.FULL_GAME else None
         distribution = self.distribution(game, history, period, context=effective_context)
         if distribution is None:
             return []
-        probabilities = self._winner_probabilities(distribution.margins)
+        margins = distribution.margins
+        # Full-game moneyline anchoring (config-gated). Mirror ``lines()``:
+        # when the league opts in and a pre-tip spread main line exists, centre
+        # the empirical margin distribution on ``w * model + (1 - w) * posted``
+        # so the moneyline is priced from the same anchored distribution as the
+        # spread market instead of unanchored raw SRS margins. Without spread
+        # anchor evidence, or for H1 / non-opted-in leagues, the distribution
+        # stays unchanged, so callers passing no anchor books (e.g. the
+        # prediction-replay path) keep their historical, leak-free behaviour.
+        if (
+            period is Period.FULL_GAME
+            and self.config.full_game_moneyline_anchor
+            and self.config.posted_line_model_weight is not None
+        ):
+            anchor = self._anchor_lines(list(anchor_books)).get(
+                (Market.SPREAD, Period.FULL_GAME)
+            )
+            if anchor is not None:
+                margins = self._anchored_distribution(
+                    margins,
+                    distribution.baseline,
+                    distribution.baseline.margin,
+                    -anchor,
+                    game.league,
+                    Market.SPREAD,
+                    Period.FULL_GAME,
+                    self.config.posted_line_model_weight,
+                )
+        probabilities = self._winner_probabilities(margins)
         # Basketball full-game moneyline is two-way because overtime decides
         # the final. H1 retains its explicit draw selection and exact draw
         # price requirement; no draw may leak into a two-way full-game book.

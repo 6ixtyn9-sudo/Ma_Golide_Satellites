@@ -192,6 +192,7 @@ def test_default_config_keeps_its_calibration_identity():
     legacy.pop("srs_prior_games")
     legacy.pop("srs_half_life_days")
     legacy.pop("srs_unbiased_hca")
+    legacy.pop("full_game_moneyline_anchor")
     expected = config_fingerprint({"model_version": id_spelling(MODEL_VERSION), **legacy})
     assert HistoryModel(ForecastConfig()).calibration_version == f"{MODEL_VERSION}-{expected}"
     assert (
@@ -223,6 +224,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         assert config.srs_prior_games == 2.5
         assert config.srs_half_life_days == 180.0
         assert config.srs_unbiased_hca is (league in (League.NCAA_W, League.NCAA_M))
+        assert config.full_game_moneyline_anchor is True
         service = MarketForecastService(InMemoryStore(), league)
         assert service.forecast_config == config
     for league in (
@@ -246,6 +248,7 @@ def test_league_defaults_apply_to_nba_and_backtested_college_leagues():
         srs_prior_games=2.5,
         srs_half_life_days=180.0,
         srs_unbiased_hca=True,
+        full_game_moneyline_anchor=True,
     )
 
 
@@ -593,6 +596,195 @@ def test_venue_split_ratings_captures_home_road_asymmetry_and_matches_indexed_pa
     assert split_model.baseline(cold_game, view, Period.FULL_GAME) == flat_model.baseline(
         cold_game, view, Period.FULL_GAME
     )
+
+
+def test_full_game_moneyline_anchor_anchors_period_winner_and_service():
+    """Patch 1: full_game_moneyline_anchor=True anchors FULL_GAME moneyline via spread snapshots."""
+    history = [_game(i, i % len(STRENGTHS), (i + 3) % len(STRENGTHS)) for i in range(60)]
+    target_dt = iso(START + timedelta(days=90))
+    # Even teams with near-zero history signal should track a +22.5 home underdog
+    # book spread when full_game_moneyline_anchor=True, instead of pricing a +22.5
+    # dog near ~50%.
+    target_game = Game(
+        game_id="target-ml-anchor",
+        league=League.NCAA_W,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="Underdog",
+        away_team_id="Juggernaut",
+        home_name="Underdog",
+        away_name="Juggernaut",
+        status=GameStatus.SCHEDULED,
+    )
+    spread_quote = BookSnapshot(
+        game_id="target-ml-anchor",
+        provider="espn",
+        book="DraftKings",
+        market=Market.SPREAD,
+        period=Period.FULL_GAME,
+        line=22.5,
+        home_price_decimal=1.91,
+        away_price_decimal=1.91,
+        main_line=True,
+        observed_utc=target_dt,
+        pre_match=True,
+    )
+    ml_quote = BookSnapshot(
+        game_id="target-ml-anchor",
+        provider="espn",
+        book="DraftKings",
+        market=Market.MONEYLINE,
+        period=Period.FULL_GAME,
+        line=None,
+        home_price_decimal=23.0,
+        away_price_decimal=1.02,
+        main_line=True,
+        observed_utc=target_dt,
+        pre_match=True,
+    )
+    h1_ml_quote = BookSnapshot(
+        game_id="target-ml-anchor",
+        provider="espn",
+        book="DraftKings",
+        market=Market.MONEYLINE,
+        period=Period.H1,
+        line=None,
+        home_price_decimal=12.0,
+        away_price_decimal=1.05,
+        main_line=True,
+        observed_utc=target_dt,
+        pre_match=True,
+    )
+
+    unanchored = HistoryModel(
+        ForecastConfig(posted_line_model_weight=0.2, full_game_moneyline_anchor=False)
+    )
+    anchored = HistoryModel(
+        ForecastConfig(posted_line_model_weight=0.2, full_game_moneyline_anchor=True)
+    )
+
+    unanchored_fg = unanchored.period_winner(
+        target_game, history, [ml_quote], {}, period=Period.FULL_GAME, anchor_books=(spread_quote,)
+    )
+    anchored_fg = anchored.period_winner(
+        target_game, history, [ml_quote], {}, period=Period.FULL_GAME, anchor_books=(spread_quote,)
+    )
+    assert len(unanchored_fg) == 1 and len(anchored_fg) == 1
+    assert unanchored_fg[0].alternative_probabilities["home"] > 0.45
+    assert anchored_fg[0].alternative_probabilities["home"] < 0.25
+    assert anchored_fg[0].selection == "away"
+    assert anchored_fg[0].raw_probability > 0.75
+
+    # Half-period period_winner must NOT use full-game spread anchoring.
+    unanchored_h1 = unanchored.period_winner(
+        target_game, history, [h1_ml_quote], {}, period=Period.H1, anchor_books=(spread_quote,)
+    )
+    anchored_h1 = anchored.period_winner(
+        target_game, history, [h1_ml_quote], {}, period=Period.H1, anchor_books=(spread_quote,)
+    )
+    assert len(unanchored_h1) == 1 and len(anchored_h1) == 1
+    assert anchored_h1[0].alternative_probabilities["home"] == pytest.approx(
+        unanchored_h1[0].alternative_probabilities["home"], abs=1e-12
+    )
+
+    # Give Underdog a back-to-back yesterday and Juggernaut 5 days rest so
+    # MarketForecastService emits BOTH base and context FULL_GAME moneyline surfaces.
+    b2b_game = Game(
+        game_id="hist-b2b-underdog",
+        league=League.NCAA_W,
+        season="2025-26",
+        scheduled_utc=iso(START + timedelta(days=89)),
+        home_team_id="Underdog",
+        away_team_id="t1",
+        home_name="Underdog",
+        away_name="Team 1",
+        status=GameStatus.FINAL,
+        actual=ActualResult(
+            period_kind=PeriodKind.QUARTERS,
+            home_quarters=[16.0, 16.0, 16.0, 17.0],
+            away_quarters=[17.0, 17.0, 18.0, 18.0],
+            home_final=65.0,
+            away_final=70.0,
+        ),
+    )
+    rested_game = Game(
+        game_id="hist-rested-juggernaut",
+        league=League.NCAA_W,
+        season="2025-26",
+        scheduled_utc=iso(START + timedelta(days=85)),
+        home_team_id="Juggernaut",
+        away_team_id="t2",
+        home_name="Juggernaut",
+        away_name="Team 2",
+        status=GameStatus.FINAL,
+        actual=ActualResult(
+            period_kind=PeriodKind.QUARTERS,
+            home_quarters=[21.0, 21.0, 21.0, 22.0],
+            away_quarters=[15.0, 15.0, 15.0, 15.0],
+            home_final=85.0,
+            away_final=60.0,
+        ),
+    )
+    service_history = [*history, b2b_game, rested_game]
+
+    # End-to-end MarketForecastService on NCAA_W and NBA (with context) passes
+    # full_game_spread_books to both base and context FULL_GAME moneyline calls.
+    from forecasting.context_adjustment import ContextAdjustment
+    from forecasting.model import CONTEXT_SOURCE
+
+    store = InMemoryStore()
+    for g in (*service_history, target_game):
+        store.upsert_game(g)
+    for snap in (spread_quote, ml_quote):
+        store.upsert_book_snapshot(snap, frozen=True)
+    service = MarketForecastService(store, League.NCAA_W)
+    forecasts = service._generate(
+        target_game, service_history, as_of_utc=target_dt, historical=False
+    )
+    ml_fg = [
+        f
+        for f in forecasts
+        if f.market == Market.MONEYLINE.value and f.period == Period.FULL_GAME.value
+    ]
+    assert {f.source for f in ml_fg} == {"team_history_empirical"}
+    for f in ml_fg:
+        assert f.selection == "away"
+        assert f.raw_probability > 0.75
+        assert f.alternative_probabilities["home"] < 0.25
+
+    # Also verify context surface receives anchor_books on NBA.
+    nba_target = Game(
+        game_id="target-ml-anchor",
+        league=League.NBA,
+        season="2025-26",
+        scheduled_utc=target_dt,
+        home_team_id="Underdog",
+        away_team_id="Juggernaut",
+        home_name="Underdog",
+        away_name="Juggernaut",
+        status=GameStatus.SCHEDULED,
+    )
+    nba_service = MarketForecastService(store, League.NBA)
+    nba_service._context_adjustment = lambda game, finals, *, as_of_utc: ContextAdjustment(
+        home_scale=0.96,
+        away_scale=1.0,
+        home_evidence={"reason": "test"},
+        away_evidence={},
+    )
+    nba_forecasts = nba_service._generate(
+        nba_target, service_history, as_of_utc=target_dt, historical=False
+    )
+    nba_ml_fg = [
+        f
+        for f in nba_forecasts
+        if f.market == Market.MONEYLINE.value and f.period == Period.FULL_GAME.value
+    ]
+    assert {f.source for f in nba_ml_fg} == {"team_history_empirical", CONTEXT_SOURCE}
+    for f in nba_ml_fg:
+        assert f.selection == "away"
+        assert f.raw_probability > 0.75
+        assert f.alternative_probabilities["home"] < 0.25
+
 
 
 

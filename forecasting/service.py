@@ -557,6 +557,9 @@ class MarketForecastService:
         # walk-forward calibration profile even when historical provider
         # predictions were never captured. Current exact book prices attach to
         # both surfaces; neither inherits the other's calibration history.
+        full_game_spread_books = select_spread_snapshots(
+            snapshots, self.book_config, Period.FULL_GAME
+        )
         forecasts.extend(
             self.model.period_winner(
                 game,
@@ -564,6 +567,7 @@ class MarketForecastService:
                 full_game_moneyline_books,
                 frozen_books,
                 period=Period.FULL_GAME,
+                anchor_books=full_game_spread_books,
             )
         )
         forecasts.extend(
@@ -602,6 +606,7 @@ class MarketForecastService:
                     frozen_books,
                     period=Period.FULL_GAME,
                     context=context,
+                    anchor_books=full_game_spread_books,
                 )
             )
             full_game_line_snapshots = [

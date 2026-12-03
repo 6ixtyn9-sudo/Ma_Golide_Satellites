@@ -65,6 +65,7 @@ from .accas import (
     RANKING_METRIC_BLEND,
     TICKET_RANKING_PRICE_WEIGHT,
 )
+from .harness import TWIN_SUPERSEDED_REASON
 from .service import CALIBRATED_VALUE_PAPER_LEAGUES
 from .types import (
     TICKET_PRICE_PROVENANCE,
@@ -1189,14 +1190,31 @@ def _selection_pick_key(row: Dict[str, Any]) -> tuple:
     return (*key[:5],)
 
 
+def _is_twin_superseded(row: Dict[str, Any]) -> bool:
+    eligibility = row.get("eligibility")
+    if not isinstance(eligibility, dict):
+        return False
+    reasons = eligibility.get("reasons") or ()
+    return TWIN_SUPERSEDED_REASON in reasons
+
+
 def _display_observation_rank(row: Dict[str, Any]) -> tuple:
     """Order the observations of one selection for the single line that prints.
 
-    A named-book quote outranks an aggregate, a calibrated probability outranks
-    an uncalibrated one, and a higher price wins the remaining ties. Nothing is
-    synthesised: the line always prints one real evidence row.
+    An ``acca_eligible`` canonical observation outranks an ineligible one, a
+    non-superseded row outranks a ``superseded_by_calibration_twin`` audit row
+    (so ``max(group, key=_display_observation_rank)`` never prints a
+    superseded twin over the canonical winner), then a named-book quote
+    outranks an aggregate, a calibrated probability outranks an uncalibrated
+    one, and a higher price wins the remaining ties. Nothing is synthesised:
+    the line always prints one real evidence row.
     """
 
+    eligibility = row.get("eligibility")
+    eligible_rank = (
+        1 if isinstance(eligibility, dict) and eligibility.get("acca_eligible") is True else 0
+    )
+    non_superseded_rank = 0 if _is_twin_superseded(row) else 1
     tier = {
         "NAMED_BOOKMAKER_PRICE": 3,
         "AGGREGATE_CONSENSUS_PRICE": 2,
@@ -1214,7 +1232,16 @@ def _display_observation_rank(row: Dict[str, Any]) -> tuple:
     )
     # Freshest quote before the best price: a stale 2.45 is not a better bet
     # than a live 1.90, and the card prints one price per selection.
-    return (tier, 1 if n > 0 else 0, n, _evidence_time(row), price, str(row.get("pick_id")))
+    return (
+        eligible_rank,
+        non_superseded_rank,
+        tier,
+        1 if n > 0 else 0,
+        n,
+        _evidence_time(row),
+        price,
+        str(row.get("pick_id")),
+    )
 
 
 def _collapse_display_observations(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -4508,13 +4535,14 @@ def _derived_spread_ticket_candidates(
 
 
 def _priced_ineligible_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Return exact-priced forecasts whose existing eligibility gate failed."""
+    """Return exact-priced canonical forecasts whose existing eligibility gate failed."""
     return [
         row
         for row in rows
         if _has_exact_selected_price(row)
         and isinstance(row.get("eligibility"), dict)
         and row["eligibility"].get("acca_eligible") is False
+        and not _is_twin_superseded(row)
     ]
 
 
