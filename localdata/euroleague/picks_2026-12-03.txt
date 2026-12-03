@@ -1,6 +1,6 @@
 Ma Golide Picks — EUROLEAGUE 2026-12-03
 ========================================================================
-Generated at: 2026-12-03 02:47 SAST
+Generated at: 2026-12-03 03:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,19 +10,11 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [team_history_empirical/team_history_empirical] Fenerbahce Tarfin Istanbul vs Crvena Zvezda Meridianbet Belgrade · KO 2026-12-03 19:45 SAST
-      MONEYLINE full_game -> HOME · p=59.0% (raw 56.0%) @1.270 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=59.0% (raw 56.0%) @1.300 Stake.com
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=36 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=213.8h (b2b=false) · away_rest=215.8h (b2b=false) · diff=-2.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-03T00:46:41Z
-  [team_history_empirical/team_history_empirical] Hapoel IBI Tel Aviv vs Armani Olimpia Milan · KO 2026-12-03 20:45 SAST
-      MONEYLINE full_game -> HOME · p=59.0% (raw 56.0%) @1.310 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=36 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=191.5h (b2b=false) · away_rest=215.0h (b2b=false) · diff=-23.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-03T00:46:41Z
+      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
 
 CAUTION PICKS
 ========================================================================
@@ -106,19 +98,26 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
+  [team_history_empirical/team_history_empirical] Hapoel IBI Tel Aviv vs Armani Olimpia Milan · KO 2026-12-03 20:45 SAST
+      MONEYLINE full_game -> HOME · p=59.0% (raw 56.0%) @1.330 Stake.com
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=36 · reasons=superseded_by_calibration_twin · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=191.5h (b2b=false) · away_rest=215.0h (b2b=false) · diff=-23.5h · any_b2b=false
+      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Real Madrid vs FC Barcelona · KO 2026-12-03 21:45 SAST
       MONEYLINE full_game -> HOME · p=59.0% (raw 56.0%) @1.220 Stake.com
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=36 · reasons=superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=192.0h (b2b=false) · away_rest=215.8h (b2b=false) · diff=-23.8h · any_b2b=false
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-03T01:46:44Z
   [team_history_empirical/team_history_empirical] Anadolu Efes Istanbul vs Valencia Basket · KO 2026-12-03 19:30 SAST
-      MONEYLINE full_game -> AWAY · p=47.4% (raw 54.0%) @1.670 average
+      MONEYLINE full_game -> AWAY · p=47.4% (raw 54.0%) @1.710 average
       bucket=SKIPPED_INELIGIBLE · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=36 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=190.0h (b2b=false) · away_rest=214.0h (b2b=false) · diff=-24.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-03T00:46:41Z
+      archived_revisions=3 · latest_evidence_utc=2026-12-03T01:46:42Z
   [team_history_empirical/team_history_empirical] Virtus Bologna vs Partizan Mozzart Bet Belgrade · KO 2026-12-03 22:00 SAST
       MONEYLINE full_game -> AWAY · p=46.1% (raw 53.0%) @2.250 BetMGM.us
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -126,12 +125,11 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=unknown · home_rest=218.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=+22.0h · any_b2b=false
       collapsed_observations=6 · books_quoted=3: BetMGM.us, Stake.com, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] FC Bayern Munich vs Paris Basketball · KO 2026-12-03 21:00 SAST
-      MONEYLINE full_game -> AWAY · p=43.5% (raw 51.0%) @2.010 average
-      bucket=SKIPPED_INELIGIBLE · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=36 · reasons=below_calibrated_probability_floor · prediction=history
+      MONEYLINE full_game -> AWAY · p=43.5% (raw 51.0%) @2.050 BetMGM.us
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=36 · reasons=below_calibrated_probability_floor,superseded_by_calibration_twin · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=216.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=-2.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-03T00:46:41Z
+      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Kosner Baskonia Vitoria-Gasteiz vs Maccabi Rapyd Tel Aviv · KO 2026-12-03 22:00 SAST
       MONEYLINE full_game -> AWAY · p=43.5% (raw 51.0%) @1.910 BetMGM.us
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -147,10 +145,10 @@ SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   (none)
 
-Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=13 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=5
+Active summary: ELIGIBLE_CLEAN=1 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=13 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=6
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 20 · superseded observations: 15 · book/model rows collapsed: 23
-Total archived pick evidence rows: 58
+Logical picks shown: 20 · superseded observations: 39 · book/model rows collapsed: 41
+Total archived pick evidence rows: 100
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
