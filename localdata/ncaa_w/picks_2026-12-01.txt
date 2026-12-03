@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-01
 ========================================================================
-Generated at: 2026-12-03 07:52 SAST
+Generated at: 2026-12-03 17:06 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -37,42 +37,66 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
-  [team_history_empirical/team_history_empirical] Lindenwood Lions vs Hannibal LaGrange Trojans · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=96.2% (raw 99.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=148.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+124.0h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Oklahoma State Cowgirls vs Oral Roberts Golden Eagles · KO 2026-12-02 02:30 SAST
-      MONEYLINE full_game -> HOME · p=96.2% (raw 99.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=78.0h (b2b=false) · away_rest=100.5h (b2b=false) · diff=-22.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Texas Tech Lady Raiders vs Texas Southern Tigers · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=96.2% (raw 99.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=127.5h (b2b=false) · diff=-51.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Maryland Terrapins vs Ball State Cardinals · KO 2026-12-02 01:30 SAST
-      MONEYLINE full_game -> HOME · p=96.1% (raw 99.0%) @1.002 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
-      calibration=calibrated n=829 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Nebraska Cornhuskers vs Omaha Mavericks · KO 2026-12-02 03:00 SAST
-      MONEYLINE full_game -> HOME · p=96.1% (raw 99.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:51:29Z
-      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=74.0h (b2b=false) · diff=+94.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Abilene Christian Wildcats vs McMurry War Hawks · KO 2026-12-01 19:00 SAST
-      MONEYLINE full_game -> HOME · p=96.1% (raw 99.0%) @n/a no matched book
+  [provider:espn/team_history_empirical] Abilene Christian Wildcats vs McMurry War Hawks · KO 2026-12-01 19:00 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 100.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
-      calibration=calibrated n=824 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
+      calibration=calibrated n=613 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=688.5h (b2b=false) · diff=-615.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] South Dakota Coyotes vs Waldorf Warriors · KO 2026-12-02 03:00 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 100.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:51:29Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=81.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Nebraska Cornhuskers vs Omaha Mavericks · KO 2026-12-02 03:00 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 99.9%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:51:29Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=168.0h (b2b=false) · away_rest=74.0h (b2b=false) · diff=+94.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Air Force Falcons vs Chadron State Eagles · KO 2026-12-02 01:00 SAST
+      MONEYLINE full_game -> HOME · p=98.8% (raw 99.9%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.5h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Texas Tech Lady Raiders vs Texas Southern Tigers · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=98.5% (raw 99.8%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=127.5h (b2b=false) · diff=-51.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Oklahoma State Cowgirls vs Oral Roberts Golden Eagles · KO 2026-12-02 02:30 SAST
+      MONEYLINE full_game -> HOME · p=98.0% (raw 99.7%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=78.0h (b2b=false) · away_rest=100.5h (b2b=false) · diff=-22.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Lindenwood Lions vs Hannibal LaGrange Trojans · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=98.0% (raw 99.7%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=148.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+124.0h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
+      MONEYLINE full_game -> HOME · p=97.6% (raw 99.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Maryland Terrapins vs Ball State Cardinals · KO 2026-12-02 01:30 SAST
+      MONEYLINE full_game -> HOME · p=95.8% (raw 99.1%) @1.002 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
+      calibration=calibrated n=618 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> AWAY · p=95.6% (raw 99.4%) @1.001 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=152.0h (b2b=false) · diff=-76.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Oklahoma State Cowgirls vs Oral Roberts Golden Eagles · KO 2026-12-02 02:30 SAST
       MONEYLINE H1 -> HOME · p=95.6% (raw 98.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -88,16 +112,40 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
       calibration=calibrated n=826 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=73.0h (b2b=false) · away_rest=688.5h (b2b=false) · diff=-615.5h · any_b2b=false
+  [provider:espn/team_history_empirical] South Florida Bulls vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=94.9% (raw 98.8%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=+20.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Iowa State Cyclones vs Norfolk State Spartans · KO 2026-12-01 19:00 SAST
+      MONEYLINE full_game -> HOME · p=94.8% (raw 98.8%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
+      calibration=calibrated n=613 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=46.5h (b2b=false) · away_rest=46.0h (b2b=false) · diff=+0.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
       MONEYLINE H1 -> HOME · p=93.7% (raw 97.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
       calibration=calibrated n=833 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Utah Utes vs Utah State Aggies · KO 2026-12-02 04:00 SAST
-      MONEYLINE full_game -> HOME · p=92.0% (raw 97.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
-      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=149.0h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+75.5h · any_b2b=false
+  [provider:espn/team_history_empirical] Alcorn State Lady Braves vs Rust Bearcats · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=93.5% (raw 98.3%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=175.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] North Carolina Central Eagles vs Carolina University Bruins · KO 2026-12-02 00:00 SAST
+      MONEYLINE full_game -> HOME · p=91.3% (raw 97.3%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T20:50:33Z
+      calibration=calibrated n=615 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=526.0h (b2b=false) · diff=-473.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Delaware State Hornets vs Washington Adventist Shock · KO 2026-12-01 18:00 SAST
+      MONEYLINE full_game -> HOME · p=90.3% (raw 96.8%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T14:54:54Z
+      calibration=calibrated n=613 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=94.0h (b2b=false) · away_rest=17.0h (b2b=true) · diff=+77.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Maryland Terrapins vs Ball State Cardinals · KO 2026-12-02 01:30 SAST
       MONEYLINE H1 -> HOME · p=87.2% (raw 93.0%) @n/a no matched book
@@ -119,36 +167,6 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
       calibration=calibrated n=613 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=45.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs Norfolk State Spartans · KO 2026-12-01 19:00 SAST
-      MONEYLINE full_game -> HOME · p=83.8% (raw 91.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
-      calibration=calibrated n=824 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=46.5h (b2b=false) · away_rest=46.0h (b2b=false) · diff=+0.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] North Carolina Central Eagles vs Carolina University Bruins · KO 2026-12-02 00:00 SAST
-      MONEYLINE full_game -> HOME · p=82.7% (raw 90.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T20:50:33Z
-      calibration=calibrated n=826 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=526.0h (b2b=false) · diff=-473.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Delaware State Hornets vs Washington Adventist Shock · KO 2026-12-01 18:00 SAST
-      MONEYLINE full_game -> HOME · p=81.7% (raw 89.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T14:54:54Z
-      calibration=calibrated n=824 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=94.0h (b2b=false) · away_rest=17.0h (b2b=true) · diff=+77.0h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] South Florida Bulls vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=81.6% (raw 89.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=53.0h (b2b=false) · diff=+20.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] South Dakota Coyotes vs Waldorf Warriors · KO 2026-12-02 03:00 SAST
-      MONEYLINE full_game -> HOME · p=81.5% (raw 89.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:51:29Z
-      calibration=calibrated n=831 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=81.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] South Florida Bulls vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-02 02:00 SAST
       MONEYLINE H1 -> HOME · p=78.9% (raw 87.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -159,23 +177,23 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
       calibration=calibrated n=832 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=152.0h (b2b=false) · diff=-76.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Stetson Hatters vs Florida A&M Rattlers · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=78.6% (raw 86.0%) @n/a no matched book
+  [provider:espn/team_history_empirical] Kansas State Wildcats vs Central Arkansas Sugar Bears · KO 2026-12-02 02:30 SAST
+      MONEYLINE full_game -> HOME · p=78.6% (raw 87.7%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=105.0h (b2b=false) · away_rest=149.0h (b2b=false) · diff=-44.0h · any_b2b=false
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=49.8h (b2b=false) · diff=+22.7h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
       MONEYLINE full_game -> AWAY · p=76.8% (raw 90.4%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
       calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=101.0h (b2b=false) · diff=-48.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> AWAY · p=76.3% (raw 85.0%) @1.001 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=152.0h (b2b=false) · diff=-76.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Stetson Hatters vs Florida A&M Rattlers · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=75.8% (raw 84.9%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=105.0h (b2b=false) · away_rest=149.0h (b2b=false) · diff=-44.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] South Dakota Coyotes vs Waldorf Warriors · KO 2026-12-02 03:00 SAST
       MONEYLINE H1 -> HOME · p=75.0% (raw 84.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T23:51:29Z
@@ -186,12 +204,6 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T20:50:33Z
       calibration=calibrated n=828 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=53.0h (b2b=false) · away_rest=526.0h (b2b=false) · diff=-473.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Kansas State Wildcats vs Central Arkansas Sugar Bears · KO 2026-12-02 02:30 SAST
-      MONEYLINE full_game -> HOME · p=72.3% (raw 79.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=49.8h (b2b=false) · diff=+22.7h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Delaware State Hornets vs Washington Adventist Shock · KO 2026-12-01 18:00 SAST
       MONEYLINE H1 -> HOME · p=68.4% (raw 78.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T14:54:54Z
@@ -202,12 +214,6 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
       calibration=calibrated n=70 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Air Force Falcons vs Chadron State Eagles · KO 2026-12-02 01:00 SAST
-      MONEYLINE full_game -> HOME · p=65.2% (raw 70.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
-      calibration=calibrated n=829 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.5h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
       SPREAD full_game +32.5 -> HOME · p=64.2% (raw 58.5%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
@@ -238,6 +244,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T21:51:45Z
       calibration=calibrated n=70 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=74.5h (b2b=false) · away_rest=53.5h (b2b=false) · diff=+21.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Evansville Purple Aces vs North Alabama Lions · KO 2026-12-02 02:00 SAST
+      MONEYLINE full_game -> AWAY · p=63.5% (raw 78.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
+      calibration=calibrated n=618 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=79.0h (b2b=false) · away_rest=100.0h (b2b=false) · diff=-21.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Nevada Wolf Pack vs Washington State Cougars · KO 2026-12-02 04:00 SAST
       MONEYLINE H1 -> AWAY · p=61.2% (raw 62.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-02T00:51:01Z
@@ -248,12 +260,6 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
       calibration=calibrated n=70 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=76.0h (b2b=false) · away_rest=152.0h (b2b=false) · diff=-76.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Alcorn State Lady Braves vs Rust Bearcats · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=60.8% (raw 64.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=175.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Temple Owls vs Villanova Wildcats · KO 2026-12-01 18:00 SAST
       MONEYLINE full_game -> HOME · p=58.5% (raw 60.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T14:54:54Z
@@ -279,12 +285,6 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T15:51:42Z
       calibration=calibrated n=824 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=45.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Evansville Purple Aces vs North Alabama Lions · KO 2026-12-02 02:00 SAST
-      MONEYLINE full_game -> AWAY · p=56.8% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
-      calibration=calibrated n=830 · reasons=no_exact_bookmaker_market,superseded_by_calibration_twin · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=79.0h (b2b=false) · away_rest=100.0h (b2b=false) · diff=-21.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Drake Bulldogs vs Iowa Hawkeyes · KO 2026-12-02 02:00 SAST
       SPREAD full_game +30.5 -> HOME · p=55.9% (raw 52.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-01T22:50:12Z
