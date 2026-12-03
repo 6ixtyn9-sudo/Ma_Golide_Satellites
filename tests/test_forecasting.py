@@ -2943,6 +2943,174 @@ def test_paired_book_brier_alt_dedup_prefers_latest_observed_and_isolates_calibr
     assert f"NBA:moneyline:full_game:team_history_empirical:{old_ver}" in summary["segment_book_brier"]
 
 
+def test_paired_book_brier_twin_ranking_prefers_calibrated_market_beating_segment():
+    """Patch 2: paired calibrated Book-Brier (deduped, SE-margined) outranks non-beating twins."""
+    from forecasting.harness import (
+        CalibrationConfig,
+        IncrementalProfileBuilder,
+        TWIN_SUPERSEDED_REASON,
+        apply_profiles,
+        build_profiles,
+    )
+
+    cfg = CalibrationConfig(min_samples=30, use_platt=False)
+    # History model segment (n=35 >= 30): raw_probability is slightly noisy,
+    # calibrated_probability is sharp (0.85 on wins, 0.15 on losses), beating the
+    # book quote (0.60 on wins, 0.40 on losses) by well over max(0.002, paired_se).
+    hist_rows = []
+    for idx in range(35):
+        won = idx < 28
+        row = _roi_forecast(
+            f"g-pair-{idx}",
+            0.70 if won else 0.30,
+            1.67 if won else 2.50,
+            "win" if won else "loss",
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{(idx % 15) + 10:02d}T20:00:00Z",
+        )
+        row.calibrated_probability = 0.85 if won else 0.15
+        assert row.book is not None
+        row.book = replace(
+            row.book,
+            main_line=True,
+            observed_utc=f"2026-11-{(idx % 15) + 10:02d}T19:00:00Z",
+            prices={"home": 1.67, "away": 2.50} if won else {"home": 2.50, "away": 1.67},
+        )
+        hist_rows.append(row)
+
+    # Add a duplicate non-main quote for g-pair-0 with terrible odds that must be
+    # ignored in favor of main_line=True.
+    dup_non_main = _roi_forecast(
+        "g-pair-0",
+        0.70,
+        1.05,
+        "win",
+        source="team_history_empirical",
+        scheduled_utc="2026-11-10T20:00:00Z",
+    )
+    dup_non_main.calibrated_probability = 0.85
+    assert dup_non_main.book is not None
+    dup_non_main.book = replace(
+        dup_non_main.book,
+        main_line=False,
+        observed_utc="2026-11-10T19:55:00Z",
+        prices={"home": 1.05, "away": 12.0},
+    )
+    hist_rows.append(dup_non_main)
+
+    # Provider twin (n=40): lower unpaired raw Brier (0.01) on unquoted/easy games,
+    # EXCEPT its 35 paired book-quoted games do NOT beat the book (calibrated=0.52 vs book=0.60).
+    espn_rows = []
+    for idx in range(40):
+        won = idx < 28
+        row = _roi_forecast(
+            f"g-espn-{idx}",
+            0.90 if won else 0.10,
+            1.67 if won else 2.50,
+            "win" if won else "loss",
+            source="provider:espn",
+            scheduled_utc=f"2026-11-{(idx % 15) + 10:02d}T20:00:00Z",
+        )
+        row.calibrated_probability = 0.52 if won else 0.48
+        assert row.book is not None
+        if idx < 35:
+            row.book = replace(
+                row.book,
+                main_line=True,
+                observed_utc=f"2026-11-{(idx % 15) + 10:02d}T19:00:00Z",
+                prices={"home": 1.67, "away": 2.50} if won else {"home": 2.50, "away": 1.67},
+            )
+        else:
+            row.book = None
+        espn_rows.append(row)
+
+    all_history = [*hist_rows, *espn_rows]
+    profiles = build_profiles(all_history, cfg)
+    inc = IncrementalProfileBuilder(cfg)
+    for row in all_history:
+        inc.add(row)
+    assert inc.profiles() == profiles
+
+    hist_key = hist_rows[0].versioned_segment_key
+    espn_key = espn_rows[0].versioned_segment_key
+    hist_prof = profiles[hist_key]
+    espn_prof = profiles[espn_key]
+    assert hist_prof.paired_book_brier_n == 35
+    assert hist_prof.paired_book_brier_beats_book is True
+    assert espn_prof.paired_book_brier_n == 35
+    assert espn_prof.paired_book_brier_beats_book is False
+    # ESPN still has lower unpaired raw Brier overall, yet loses twin resolution
+    # because only team_history_empirical beats the book on paired quotes!
+    assert espn_prof.brier_score < hist_prof.brier_score
+
+    live_hist = _roi_forecast(
+        "g-live", 0.72, 1.91, None, source="team_history_empirical", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    live_espn = _roi_forecast(
+        "g-live", 0.62, 1.91, None, source="provider:espn", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    resolved = apply_profiles([live_espn, live_hist], profiles, cfg)
+    by_source = {row.source: row for row in resolved}
+    assert by_source["team_history_empirical"].eligibility["acca_eligible"] is True
+    assert TWIN_SUPERSEDED_REASON not in by_source["team_history_empirical"].eligibility["reasons"]
+    assert by_source["provider:espn"].eligibility["acca_eligible"] is False
+    assert TWIN_SUPERSEDED_REASON in by_source["provider:espn"].eligibility["reasons"]
+
+    # Sub-30 paired sample (n=19 < 30) must NOT override lower unpaired Brier.
+    small_hist_prof = build_profiles(hist_rows[:19], CalibrationConfig(min_samples=15, use_platt=False))
+    small_espn_prof = build_profiles(espn_rows, CalibrationConfig(min_samples=15, use_platt=False))
+    merged_small = {**small_hist_prof, **small_espn_prof}
+    assert merged_small[hist_key].paired_book_brier_n == 19
+    assert merged_small[hist_key].paired_book_brier_beats_book is True
+    live_hist_2 = _roi_forecast(
+        "g-live-2", 0.72, 1.91, None, source="team_history_empirical", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    live_espn_2 = _roi_forecast(
+        "g-live-2", 0.62, 1.91, None, source="provider:espn", scheduled_utc="2026-11-28T20:00:00Z"
+    )
+    resolved_small = apply_profiles(
+        [live_hist_2, live_espn_2],
+        merged_small,
+        CalibrationConfig(min_samples=15, use_platt=False),
+    )
+    by_source_small = {row.source: row for row in resolved_small}
+    assert by_source_small["provider:espn"].eligibility["acca_eligible"] is True
+    assert TWIN_SUPERSEDED_REASON in by_source_small["team_history_empirical"].eligibility["reasons"]
+
+    # When average Brier improvement is positive (> 0.002) yet inside 1 paired SE,
+    # paired_book_brier_beats_book must remain False.
+    noisy_rows = []
+    for idx in range(32):
+        won = idx % 2 == 0
+        row = _roi_forecast(
+            f"g-noisy-{idx}",
+            0.55,
+            2.00,
+            "win" if won else "loss",
+            source="team_history_empirical",
+            scheduled_utc=f"2026-11-{(idx % 15) + 10:02d}T20:00:00Z",
+        )
+        # Alternating over/under-confident calibrated predictions yield a small
+        # positive mean Brier edge (~0.014 > 0.002) well inside 1 paired SE (~0.032).
+        cal_by_mod = {0: 0.70, 1: 0.70, 2: 0.75, 3: 0.55}
+        row.calibrated_probability = cal_by_mod[idx % 4]
+        assert row.book is not None
+        row.book = replace(row.book, main_line=True, prices={"home": 2.00, "away": 2.00})
+        noisy_rows.append(row)
+    noisy_prof = build_profiles(noisy_rows, cfg)[noisy_rows[0].versioned_segment_key]
+    assert noisy_prof.paired_book_brier_n == 32
+    assert noisy_prof.paired_book_brier_model is not None
+    assert noisy_prof.paired_book_brier_book is not None
+    assert noisy_prof.paired_book_brier_se is not None
+    assert (
+        0.002
+        < (noisy_prof.paired_book_brier_book - noisy_prof.paired_book_brier_model)
+        < noisy_prof.paired_book_brier_se
+    )
+    assert noisy_prof.paired_book_brier_beats_book is False
+
+
+
 
 
 

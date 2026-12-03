@@ -373,6 +373,32 @@ def test_calibration_version_unchanged_by_neutral_site_fix():
             opponent_adjusted_ratings=True,
         )
     )
+    pre_ml_anchor_ncaa_m_model = HistoryModel(
+        ForecastConfig(
+            recalibrate_expectations=True,
+            posted_line_model_weight=0.2,
+            anchor_dispersion_rescale=True,
+            venue_split_ratings=True,
+            anchor_evidence_scaled=True,
+            opponent_adjusted_ratings=True,
+            srs_prior_games=2.5,
+            srs_half_life_days=180.0,
+            srs_unbiased_hca=True,
+        )
+    )
+    pre_ml_anchor_nba_model = HistoryModel(
+        ForecastConfig(
+            recalibrate_expectations=True,
+            posted_line_model_weight=0.2,
+            anchor_dispersion_rescale=True,
+            venue_split_ratings=True,
+            anchor_evidence_scaled=True,
+            opponent_adjusted_ratings=True,
+            srs_prior_games=2.5,
+            srs_half_life_days=180.0,
+            srs_unbiased_hca=False,
+        )
+    )
     ncaa_m_model = HistoryModel(league_forecast_config(League.NCAA_M))
     nba_model = HistoryModel(league_forecast_config(League.NBA))
     assert default_model.calibration_version == "team_history_empirical-cb419eb48826"
@@ -381,8 +407,10 @@ def test_calibration_version_unchanged_by_neutral_site_fix():
     assert pre_evidence_scaled_ncaa_m_model.calibration_version == "team_history_empirical-6a5ed3fd2045"
     assert pre_srs_ncaa_m_model.calibration_version == "team_history_empirical-100fce47fc9f"
     assert pre_tuned_srs_ncaa_m_model.calibration_version == "team_history_empirical-614d9f3b2a88"
-    assert ncaa_m_model.calibration_version == "team_history_empirical-f74b431648bf"
-    assert nba_model.calibration_version == "team_history_empirical-bc27dced852c"
+    assert pre_ml_anchor_ncaa_m_model.calibration_version == "team_history_empirical-f74b431648bf"
+    assert pre_ml_anchor_nba_model.calibration_version == "team_history_empirical-bc27dced852c"
+    assert ncaa_m_model.calibration_version == "team_history_empirical-7f977b8ffc5a"
+    assert nba_model.calibration_version == "team_history_empirical-606d0e31e30f"
 
 
 def test_srs_unbiased_hca_prevents_buy_game_home_inflation():
