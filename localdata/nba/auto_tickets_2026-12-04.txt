@@ -3,36 +3,22 @@ MA GOLIDE PAPER TICKETS — NBA 2026-12-04
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-04 07:47 SAST
+Latest scan: 2026-12-04 12:47 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-04 12:00 SAST (12:00 SAST publication: 2026-12-04 12:00 SAST; first tip: 2026-12-05 02:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-04 12:47 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-04 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @2.462 · no stake / no receipt
-    [NAMED-BOOK PRICE] Dallas Mavericks vs San Antonio Spurs · MONEYLINE full_game -> AWAY · @1.290 DraftKings · p=66.5% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Atlanta Hawks vs Philadelphia 76ers · TOTAL full_game 227.5 -> UNDER · @1.909 DraftKings · p=59.6% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=102 · model=0.2332 vs book=0.2291 · delta=+0.0041 · se=0.0071 · beats_book=no
-  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=102 · model=0.2532 vs book=0.2502 · delta=+0.0030 · se=0.0063 · beats_book=no
-  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=102 · model=0.2517 vs book=0.2511 · delta=+0.0006 · se=0.0116 · beats_book=no
-  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=101 · model=0.2295 vs book=0.2287 · delta=+0.0008 · se=0.0062 · beats_book=no
-  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=100 · model=0.2416 vs book=0.2501 · delta=-0.0085 · se=0.0124 · beats_book=no
-  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=94 · model=0.2560 vs book=0.2504 · delta=+0.0056 · se=0.0060 · beats_book=no
-  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=92 · model=0.2527 vs book=0.2509 · delta=+0.0018 · se=0.0071 · beats_book=no
-  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=91 · model=0.2409 vs book=0.2357 · delta=+0.0052 · se=0.0081 · beats_book=no
+  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=104 · model=0.2523 vs book=0.2511 · delta=+0.0012 · se=0.0114 · beats_book=no
+  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=103 · model=0.2316 vs book=0.2273 · delta=+0.0043 · se=0.0071 · beats_book=no
+  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=103 · model=0.2529 vs book=0.2502 · delta=+0.0027 · se=0.0063 · beats_book=no
+  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=102 · model=0.2281 vs book=0.2269 · delta=+0.0012 · se=0.0062 · beats_book=no
+  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=101 · model=0.2431 vs book=0.2501 · delta=-0.0070 · se=0.0123 · beats_book=no
+  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=95 · model=0.2559 vs book=0.2504 · delta=+0.0054 · se=0.0060 · beats_book=no
+  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=93 · model=0.2537 vs book=0.2509 · delta=+0.0028 · se=0.0071 · beats_book=no
+  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=92 · model=0.2393 vs book=0.2337 · delta=+0.0056 · se=0.0080 · beats_book=no
 
 UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (4 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
