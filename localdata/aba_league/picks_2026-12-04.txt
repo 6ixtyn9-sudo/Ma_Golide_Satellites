@@ -1,6 +1,6 @@
 Ma Golide Picks — ABA_LEAGUE 2026-12-04
 ========================================================================
-Generated at: 2026-12-04 16:47 SAST
+Generated at: 2026-12-04 17:46 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -11,7 +11,7 @@ ELIGIBLE CLEAN PICKS
 ========================================================================
   [team_history_empirical/team_history_empirical] Igokea m:tel vs Cibona · KO 2026-12-04 19:30 SAST
       MONEYLINE full_game -> HOME · p=66.8% (raw 65.0%) @1.420 Stake.com
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T15:46:50Z
       calibration=provisional n=18 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=336.5h (b2b=false) · away_rest=293.5h (b2b=false) · diff=+43.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
@@ -30,7 +30,7 @@ WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] Igokea m:tel vs Cibona · KO 2026-12-04 19:30 SAST
       MONEYLINE H1 -> HOME · p=65.1% (raw 64.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T15:46:50Z
       calibration=provisional n=18 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=336.5h (b2b=false) · away_rest=293.5h (b2b=false) · diff=+43.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
@@ -73,7 +73,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=1 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=4 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 5 · superseded observations: 31 · book/model rows collapsed: 2
-Total archived pick evidence rows: 38
+Logical picks shown: 5 · superseded observations: 16 · book/model rows collapsed: 2
+Total archived pick evidence rows: 23
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
