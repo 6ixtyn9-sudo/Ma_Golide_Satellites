@@ -1,0 +1,54 @@
+MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-04
+========================================================================
+NO PAPER BET — 0 of 1 candidate pick passed individual-pick ROI.
+
+CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
+Latest scan: 2026-12-04 07:54 SAST
+
+Ticket decision pending — candidates and exact prices remain mutable until 2026-12-04 12:00 SAST (12:00 SAST publication: 2026-12-04 12:00 SAST; first tip: 2026-12-04 23:00 SAST).
+
+This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
+Empty scans never cancel or resize earlier frozen positions.
+Paper only. No real-money stakes or automatic promotion.
+
+
+PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
+- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
+- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
+- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
+- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
+- Current decision cutoff: 2026-12-04 12:00 SAST
+- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
+  [DRAFT 2-LEG SLIP #1] @1.241 · no stake / no receipt
+    [NAMED-BOOK PRICE] High Point Panthers vs Wagner Seahawks · MONEYLINE full_game -> HOME · @1.005 DraftKings · p=98.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+    [NAMED-BOOK PRICE] North Texas Mean Green vs Bradley Braves · MONEYLINE full_game -> HOME · @1.235 DraftKings · p=82.8% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT 2-LEG SLIP #2] @1.470 · no stake / no receipt
+    [NAMED-BOOK PRICE] Seton Hall Pirates vs Kansas State Wildcats · MONEYLINE full_game -> HOME · @1.182 DraftKings · p=82.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [NAMED-BOOK PRICE] New Haven Chargers vs Columbia Lions · MONEYLINE full_game -> AWAY · @1.244 DraftKings · p=82.0% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+  [DRAFT 2-LEG SLIP #3] @1.707 · no stake / no receipt
+    [NAMED-BOOK PRICE] Fairfield Stags vs Manhattan Jaspers · MONEYLINE full_game -> HOME · @1.278 DraftKings · p=81.4% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [NAMED-BOOK PRICE] Tennessee State Tigers vs Grambling Tigers · MONEYLINE full_game -> HOME · @1.336 DraftKings · p=69.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+  [DRAFT 2-LEG SLIP #4] @2.137 · no stake / no receipt
+    [NAMED-BOOK PRICE] Norfolk State Spartans vs Florida A&M Rattlers · MONEYLINE full_game -> HOME · @1.360 DraftKings · p=69.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+    [NAMED-BOOK PRICE] Loyola Marymount Lions vs Hawai'i Rainbow Warriors · MONEYLINE full_game -> HOME · @1.571 DraftKings · p=66.5% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
+
+DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
+- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
+- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
+- Historical gate: 2W-4L-0P · cover 0.333333 · ROI -0.354895 · status=insufficient_history
+- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
+
+ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
+  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=650 · model=0.2516 vs book=0.2500 · delta=+0.0016 · se=0.0030 · beats_book=no
+  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=643 · model=0.2469 vs book=0.2492 · delta=-0.0023 · se=0.0037 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=627 · model=0.1846 vs book=0.1824 · delta=+0.0022 · se=0.0034 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=623 · model=0.1835 vs book=0.1821 · delta=+0.0014 · se=0.0020 · beats_book=no
+
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (25 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+No candidate meets both shadow-display thresholds.
+These candidates remain ineligible; none is a paper position or ticket leg.
+
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 24 eligible-blocked audited)
+Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
+    [⏳ PENDING] Loyola Marymount Lions vs Hawai'i Rainbow Warriors · 2026-12-05 05:00 SAST · Full-game moneyline: Loyola Marymount Lions (home) · p=66.5% · @1.571 DraftKings (observed 2026-12-04T05:48:59Z) · EV=+4.5% · blockers: roi_band_below_adjusted_roi · forecast=d5947ceaf5904500f98b
