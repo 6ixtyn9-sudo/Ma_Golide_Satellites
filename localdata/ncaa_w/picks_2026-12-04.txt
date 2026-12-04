@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-04
 ========================================================================
-Generated at: 2026-12-04 20:56 SAST
+Generated at: 2026-12-04 21:54 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -9,7 +9,17 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
-  (none)
+  [team_history_empirical/team_history_empirical] West Virginia Mountaineers vs Harvard Crimson · KO 2026-12-05 02:00 SAST
+      MONEYLINE full_game -> HOME · p=82.3% (raw 89.5%) @1.174 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=974 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] West Virginia Mountaineers vs Harvard Crimson · KO 2026-12-05 02:00 SAST
+      SPREAD full_game -10.5 -> HOME · p=52.3% (raw 55.5%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=92 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
 
 CAUTION PICKS
 ========================================================================
@@ -38,12 +48,6 @@ WATCHLIST — NO MATCHED ODDS
       calibration=calibrated n=974 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=149.1h (b2b=false) · away_rest=124.5h (b2b=false) · diff=+24.6h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] St. John's Red Storm vs Providence Friars · KO 2026-12-04 21:00 SAST
-      MONEYLINE full_game -> HOME · p=92.7% (raw 97.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T17:56:56Z
-      calibration=calibrated n=974 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=146.0h (b2b=false) · diff=-2.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Butler Bulldogs vs Seton Hall Pirates · KO 2026-12-05 02:00 SAST
       MONEYLINE full_game -> HOME · p=89.5% (raw 95.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -60,12 +64,6 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=981 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=98.0h (b2b=false) · away_rest=151.8h (b2b=false) · diff=-53.8h · any_b2b=false
-  [team_history_empirical/team_history_empirical] West Virginia Mountaineers vs Harvard Crimson · KO 2026-12-05 02:00 SAST
-      MONEYLINE full_game -> HOME · p=86.7% (raw 93.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=974 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] San Francisco Dons vs Boise State Broncos · KO 2026-12-05 04:00 SAST
       MONEYLINE full_game -> HOME · p=80.6% (raw 88.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -77,11 +75,6 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=981 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=169.5h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+121.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] St. John's Red Storm vs Providence Friars · KO 2026-12-04 21:00 SAST
-      MONEYLINE H1 -> HOME · p=79.5% (raw 87.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T17:56:56Z
-      calibration=calibrated n=981 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=146.0h (b2b=false) · diff=-2.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] West Virginia Mountaineers vs Harvard Crimson · KO 2026-12-05 02:00 SAST
       MONEYLINE H1 -> HOME · p=79.5% (raw 87.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -98,7 +91,7 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=774 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=123.0h (b2b=false) · diff=-27.0h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2026-12-04T18:47:23Z
+      archived_revisions=6 · latest_evidence_utc=2026-12-04T19:48:03Z
   [team_history_empirical/team_history_empirical] Prairie View A&M Lady Panthers vs Hofstra Pride · KO 2026-12-05 02:00 SAST
       MONEYLINE H1 -> HOME · p=70.1% (raw 80.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -194,7 +187,17 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  (none)
+  [team_history_empirical/team_history_empirical] St. John's Red Storm vs Providence Friars · KO 2026-12-04 21:00 SAST
+      MONEYLINE full_game -> HOME · p=92.7% (raw 97.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T17:56:56Z
+      calibration=calibrated n=974 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=146.0h (b2b=false) · diff=-2.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] St. John's Red Storm vs Providence Friars · KO 2026-12-04 21:00 SAST
+      MONEYLINE H1 -> HOME · p=79.5% (raw 87.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T17:56:56Z
+      calibration=calibrated n=981 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=146.0h (b2b=false) · diff=-2.5h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -214,10 +217,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=774 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=142.5h (b2b=false) · away_rest=115.0h (b2b=false) · diff=+27.5h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=29 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=26 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=3
-Logical picks shown: 32 · superseded observations: 48 · book/model rows collapsed: 12
-Total archived pick evidence rows: 92
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=2 SETTLED=3
+Logical picks shown: 33 · superseded observations: 61 · book/model rows collapsed: 12
+Total archived pick evidence rows: 106
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
