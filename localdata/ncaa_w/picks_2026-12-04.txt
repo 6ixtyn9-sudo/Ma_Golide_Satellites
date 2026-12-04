@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-04
 ========================================================================
-Generated at: 2026-12-04 22:56 SAST
+Generated at: 2026-12-04 23:56 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -15,10 +15,10 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=975 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-04T20:47:33Z
+      archived_revisions=3 · latest_evidence_utc=2026-12-04T21:48:22Z
   [team_history_empirical/team_history_empirical] Cincinnati Bearcats vs Ball State Cardinals · KO 2026-12-05 01:30 SAST
       MONEYLINE full_game -> HOME · p=78.5% (raw 86.0%) @1.790 Stake.com
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T21:56:46Z
       calibration=calibrated n=975 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=55.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=-16.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: Stake.com · surfaces=provider:espn, team_history_empirical
@@ -27,12 +27,13 @@ ELIGIBLE CLEAN PICKS
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=92 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
-      archived_revisions=2 · latest_evidence_utc=2026-12-04T20:47:33Z
+      archived_revisions=3 · latest_evidence_utc=2026-12-04T21:48:22Z
   [team_history_empirical/team_history_empirical] West Virginia Mountaineers vs Harvard Crimson · KO 2026-12-05 02:00 SAST
       TOTAL full_game 126.5 -> UNDER · p=51.3% (raw 50.5%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=87 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.0h (b2b=true) · away_rest=122.0h (b2b=false) · diff=-98.0h · any_b2b=true
+      archived_revisions=2 · latest_evidence_utc=2026-12-04T21:48:22Z
 
 CAUTION PICKS
 ========================================================================
@@ -98,7 +99,7 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=775 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=123.0h (b2b=false) · diff=-27.0h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2026-12-04T20:47:36Z
+      archived_revisions=8 · latest_evidence_utc=2026-12-04T21:48:25Z
   [team_history_empirical/team_history_empirical] Lindenwood Lions vs South Dakota Coyotes · KO 2026-12-05 02:00 SAST
       MONEYLINE full_game -> AWAY · p=70.2% (raw 72.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -170,7 +171,7 @@ WATCHLIST — NO MATCHED ODDS
       thin team evidence · effective games home=9.3/8.0 away=0.0/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Cincinnati Bearcats vs Ball State Cardinals · KO 2026-12-05 01:30 SAST
       MONEYLINE H1 -> HOME · p=49.5% (raw 62.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-04T21:56:46Z
       calibration=calibrated n=982 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=55.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=-16.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Yale Bulldogs · KO 2026-12-05 04:00 SAST
@@ -228,7 +229,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=4 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=25 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=5
-Logical picks shown: 34 · superseded observations: 76 · book/model rows collapsed: 12
-Total archived pick evidence rows: 122
+Logical picks shown: 34 · superseded observations: 83 · book/model rows collapsed: 12
+Total archived pick evidence rows: 129
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
