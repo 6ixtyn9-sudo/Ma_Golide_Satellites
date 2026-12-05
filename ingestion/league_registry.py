@@ -439,7 +439,7 @@ _SPECS: Tuple[LeagueSpec, ...] = (
     # reconciled Q1–Q4 finals. This grants canonical schedule/result handling
     # only; ESPN BPI, deep core-index history, and named-book pricing remain
     # separately unvalidated and fail closed.
-    LeagueSpec(League.NBA_G_LEAGUE, "NBA G League", "nba_g_league", "America/New_York", "America/New_York", "espn", "espn", "espn", (_ESPN_RELAY_ONLY,), "ESPN public basketball/nba-development scoreboard and summary are validated for date-bounded schedule/results; forecasts are empirical-history-only until an independent pre-tip prediction source is validated."),
+    LeagueSpec(League.NBA_G_LEAGUE, "NBA G League", "nba_g_league", "America/New_York", "America/New_York", "espn", "espn", "espn", (_ESPN_RELAY_ONLY, _aggregate_consensus_price("betexplorer")), "ESPN public basketball/nba-development scoreboard and summary are validated for date-bounded schedule/results; forecasts are empirical-history-only until an independent pre-tip prediction source is validated."),
     # BAL is not on the FIBA GDAP service (competition id 48286 answers an empty
     # array), but bal.nba.com server-renders the whole season inside its Next.js
     # __NEXT_DATA__ blob with UTC tips, arena and team ids. One captured game

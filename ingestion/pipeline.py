@@ -2263,11 +2263,18 @@ class Pipeline:
         """Pass deterministic, bounded acquisition context to book providers."""
         if provider == "theoddsapi":
             return {"tz_name": self.config.timezone}
-        if provider == "betexplorer" and self.config.fixture_now_utc:
-            # Recorded fixture-table pages include relative Today/Tomorrow labels.
-            # Pin fixture replays to their configured observation time instead
-            # of the wall clock so results remain stable across calendar days.
-            return {"now_utc": self.config.fixture_now_utc}
+        if provider == "betexplorer":
+            # Filter BetExplorer fixtures in the lane's acquisition timezone so
+            # US evening slates (whose UTC/Paris date rolls into the next day)
+            # attach to the league-local slate date, while fixture replays stay
+            # pinned to their configured observation timestamp.
+            options: Dict[str, Any] = {
+                "tz_name": self.config.tz_name
+                or league_spec(self.config.league_enum).acquisition_timezone,
+            }
+            if self.config.fixture_now_utc:
+                options["now_utc"] = self.config.fixture_now_utc
+            return options
         if provider == "betexplorer_direct":
             # The direct fallback receives only canonical scheduled fixtures;
             # it fetches only the distinct Paris-local date boards represented

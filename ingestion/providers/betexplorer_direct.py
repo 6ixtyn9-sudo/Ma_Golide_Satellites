@@ -609,6 +609,25 @@ _LEAGUE_NAME_PAIRS = {
     ("ABA_LEAGUE", "hkksirokittkabeli", "sirokibrijeg"),
     ("ABA_LEAGUE", "krka", "kkkrkanovomesto"),
     ("ABA_LEAGUE", "bcvienna", "viennabasket"),
+    ("ABA_LEAGUE", "kkbosna", "bosnabhtelecom"),
+    ("ABA_LEAGUE", "megabasket", "megasuperbet"),
+    ("ABA_LEAGUE", "spartaksubotica", "spartakofficeshoes"),
+    # EUROLEAGUE_W (verified verbatim 2026-12-05 against the ELW results page;
+    # terminal " W" markers are stripped before computing these keys).
+    ("EUROLEAGUE_W", "uskprague", "zvvzuskpraha"),
+    # EUROCUP (verified verbatim 2026-12-05 against live board & api-live U2026).
+    ("EUROCUP", "aris", "aristhessaloniki"),
+    ("EUROCUP", "bcroma", "romabasketball"),
+    ("EUROCUP", "bahcesehirkol", "bahcesehircollegeistanbul"),
+    ("EUROCUP", "basketnapoli", "napolibasketball"),
+    ("EUROCUP", "kkbosna", "bosnabhtelecomsarajevo"),
+    ("EUROCUP", "paok", "paokthessaloniki"),
+    ("EUROCUP", "rigaszelli", "rigazelli"),
+    ("EUROCUP", "ulm", "ratiopharmulm"),
+    ("EUROCUP", "venezia", "umanareyervenice"),
+    # SOUTH_KOREA_KBL (verified verbatim 2026-12-05 against api.kbl.or.kr teamList).
+    ("SOUTH_KOREA_KBL", "anyangjungkwanjang", "anyangjungkwanjangredboosters"),
+    ("SOUTH_KOREA_KBL", "kogas", "daegukoreagascorporationpegasus"),
 }
 
 
@@ -624,6 +643,12 @@ def _team_names_agree(
     candidate = str(candidate_name or "")
     board = str(board_name or "")
     league_key = str(league or "").strip().upper()
+    if league_key in {"NCAA_W", "EUROLEAGUE_W"}:
+        # BetExplorer labels women's NCAA and EuroLeague Women teams with a
+        # terminal W marker; both schedule lanes are already gender-scoped.
+        # Strip before computing keys so _LEAGUE_NAME_PAIRS never encode " W".
+        candidate = re.sub(r"\s+W$", "", candidate, flags=re.IGNORECASE)
+        board = re.sub(r"\s+W$", "", board, flags=re.IGNORECASE)
     season_key = ""
     try:
         season_year, season_month, _season_day = (int(part) for part in board_date.split("-"))
@@ -646,12 +671,6 @@ def _team_names_agree(
             }
         ):
             return True, "season_scoped_alias"
-
-    if league_key == "NCAA_W":
-        # BetExplorer labels women's NCAA teams with a terminal W marker;
-        # ESPN's NCAA_W schedule lane is already gender-scoped.
-        candidate = re.sub(r"\s+W$", "", candidate, flags=re.IGNORECASE)
-        board = re.sub(r"\s+W$", "", board, flags=re.IGNORECASE)
 
     if (league_key, candidate_key, board_key) in _LEAGUE_NAME_PAIRS or (
         league_key,

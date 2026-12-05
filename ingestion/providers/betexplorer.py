@@ -115,22 +115,15 @@ FIXTURES_URLS = {
     # route only: the table is read for its two-way quotes, never for a slate.
     "EUROCUP": BASE + "/europe/eurocup/fixtures/",
     "EUROLEAGUE_W": BASE + "/europe/euroleague-women/fixtures/",
+    # Re-registered 2026-12-05: the 2026-11-24 "no market on host" probe was
+    # superseded by live priced fixtures (11 priced rows verified on 2026-12-05).
+    "NBA_G_LEAGUE": BASE + "/usa/nba-g-league/fixtures/",
 }
 #: ``BASKETBALL_AFRICA_LEAGUE`` is deliberately absent: its fixtures table serves
 #: ``No matches found`` for the whole season (verified 2026-11-23), so registering
 #: it would read as a healthy source that can never quote. Its RESULTS page does
 #: carry odds, but this adapter reads fixtures, so the lane stays unpriced by
 #: this provider rather than silently empty.
-#:
-#: ``NBA_G_LEAGUE`` is absent for the opposite reason, and it is not the slug:
-#: ``/usa/nba-g-league/fixtures/`` serves "NBA G League 2026/2027" and lists the
-#: whole slate. The competition simply has no market on this host. On
-#: 2026-11-24 the fixtures table showed an empty bookmaker count on every row --
-#: including games tipping that same day -- and the match page for Oklahoma City
-#: Blue vs Austin Toros Spurs (tip 24.11.2026 20:00) answered "Unfortunately
-#: there isn't any bookmaker offering odds for this match at the moment". A
-#: registered source that can only ever answer "no price" would make the lane
-#: look priced-and-empty instead of genuinely uncovered.
 SUPPORTED_LEAGUES = frozenset(FIXTURES_URLS)
 
 #: BetExplorer reports one representative price per market. It publishes the
@@ -401,6 +394,7 @@ def fetch_odds(
     observed_text = now_utc or now_utc_iso()
     observed = parse_utc(observed_text)
     local_now = observed.astimezone(ZoneInfo(SITE_TZ))
+    slate_tz = ZoneInfo(tz_name) if tz_name else ZoneInfo(SITE_TZ)
     target = date_yyyymmdd.replace("-", "")
     fetch_text = _text_fetch(fetch_factory, text_fetch)
     html = fetch_text(FIXTURES_URLS[league_key])
@@ -416,11 +410,11 @@ def fetch_odds(
             # target date (or has no round date context to rule it out), emit a
             # named price-side gap rather than skipping silently.
             if odds and match_id not in seen_undated:
-                if local_dt is None or local_dt.strftime("%Y%m%d") == target:
+                if local_dt is None or local_dt.astimezone(slate_tz).strftime("%Y%m%d") == target:
                     seen_undated.add(match_id)
                     matchup = f"{home.strip()} vs {away.strip()}"
                     if local_dt is not None:
-                        round_date = local_dt.strftime("%Y-%m-%d")
+                        round_date = local_dt.astimezone(slate_tz).strftime("%Y-%m-%d")
                         detail = (
                             f"{league_key}: priced row {match_id} ({matchup}, "
                             f"round context {round_date}) has no kickoff time "
@@ -443,7 +437,7 @@ def fetch_odds(
             continue
         if not odds:
             continue
-        if local_dt.strftime("%Y%m%d") != target:
+        if local_dt.astimezone(slate_tz).strftime("%Y%m%d") != target:
             continue
         if local_dt <= local_now:
             # A slate-date row already past on the fixtures page carries
