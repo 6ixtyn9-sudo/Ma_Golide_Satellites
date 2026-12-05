@@ -5048,13 +5048,54 @@ def _book_evidence(snapshot: Optional[BookSnapshot]) -> Optional[Dict[str, Any]]
     }
 
 
+def _book_board_date(snapshot: BookSnapshot, game: Game) -> str:
+    raw_utc = snapshot.scheduled_utc or game.scheduled_utc or ""
+    if not raw_utc:
+        return ""
+    try:
+        return parse_utc(raw_utc).astimezone(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return str(raw_utc)[:10]
+
+
+def _book_teams_match(
+    snapshot_team: str,
+    game_team: str,
+    *,
+    provider: str,
+    league: str,
+    board_date: str,
+) -> bool:
+    if canonical_team_key(snapshot_team) == canonical_team_key(game_team):
+        return True
+    if provider in {"betexplorer", "betexplorer_direct"} and league:
+        agreed, _method = betexplorer_direct._team_names_agree(
+            game_team,
+            snapshot_team,
+            league=league,
+            board_date=board_date,
+        )
+        return agreed
+    return False
+
+
 def _book_identity_mismatch(snapshot: BookSnapshot, game: Game) -> str:
-    if snapshot.home_name and canonical_team_key(snapshot.home_name) != canonical_team_key(
-        game.home_name
+    board_date = _book_board_date(snapshot, game)
+    league = game.league.value
+    if snapshot.home_name and not _book_teams_match(
+        snapshot.home_name,
+        game.home_name,
+        provider=snapshot.provider,
+        league=league,
+        board_date=board_date,
     ):
         return "home-team metadata contradicts the mapped game"
-    if snapshot.away_name and canonical_team_key(snapshot.away_name) != canonical_team_key(
-        game.away_name
+    if snapshot.away_name and not _book_teams_match(
+        snapshot.away_name,
+        game.away_name,
+        provider=snapshot.provider,
+        league=league,
+        board_date=board_date,
     ):
         return "away-team metadata contradicts the mapped game"
     if snapshot.scheduled_utc:
@@ -5083,19 +5124,28 @@ def _resolve_book_game(snapshot: BookSnapshot, games: Sequence[Game]) -> tuple[O
 
     if not (snapshot.home_name and snapshot.away_name and snapshot.scheduled_utc):
         return None, "unmapped provider event lacks home/away/start identity metadata"
-    candidates = []
+
+    exact_candidates: List[Game] = []
     for game in games:
-        if _book_identity_mismatch(snapshot, game):
-            continue
-        if canonical_team_key(snapshot.home_name) != canonical_team_key(game.home_name):
-            continue
-        if canonical_team_key(snapshot.away_name) != canonical_team_key(game.away_name):
-            continue
-        candidates.append(game)
-    if len(candidates) == 1:
-        return candidates[0], ""
-    if len(candidates) > 1:
+        if (
+            canonical_team_key(snapshot.home_name) == canonical_team_key(game.home_name)
+            and canonical_team_key(snapshot.away_name) == canonical_team_key(game.away_name)
+            and not _book_identity_mismatch(snapshot, game)
+        ):
+            exact_candidates.append(game)
+    if len(exact_candidates) == 1:
+        return exact_candidates[0], ""
+    if len(exact_candidates) > 1:
         return None, "ambiguous home/away/start match across multiple games"
+
+    if snapshot.provider in {"betexplorer", "betexplorer_direct"}:
+        board_candidates = [
+            game for game in games if not _book_identity_mismatch(snapshot, game)
+        ]
+        if len(board_candidates) == 1:
+            return board_candidates[0], ""
+        if len(board_candidates) > 1:
+            return None, "ambiguous home/away/start match across multiple games"
     return None, "no game matched the provider event's home/away/start identity"
 
 

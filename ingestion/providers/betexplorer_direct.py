@@ -597,6 +597,18 @@ _LEAGUE_NAME_PAIRS = {
     # FRANCE_LNB_PRO_A: the board abbreviates to the twin towns, the league feed
     # names the club. Neither token set contains the other.
     ("FRANCE_LNB_PRO_A", "elanchalon", "chalonsaone"),
+    # ISRAEL_PREMIER_LEAGUE (verified verbatim 2026-12-05 against BetExplorer):
+    # Nes vs Ness spelling difference and sponsor-word substitution keep
+    # ordered_token_subset from bridging these pairs.
+    ("ISRAEL_PREMIER_LEAGUE", "ironihaimotorsnessziona", "nesziona"),
+    ("ISRAEL_PREMIER_LEAGUE", "maccabicnaangroupramatgan", "maccabiironiramatgan"),
+    ("ISRAEL_PREMIER_LEAGUE", "hapoelalfibenedekgalilelion", "galilelyon"),
+    # ABA_LEAGUE (verified verbatim 2026-12-05 against the AdmiralBet ABA board):
+    # shared stems are <5 letters ("fmp", "krka") or sponsor/town labels differ.
+    ("ABA_LEAGUE", "fmpmrbit", "fmpbeograd"),
+    ("ABA_LEAGUE", "hkksirokittkabeli", "sirokibrijeg"),
+    ("ABA_LEAGUE", "krka", "kkkrkanovomesto"),
+    ("ABA_LEAGUE", "bcvienna", "viennabasket"),
 }
 
 

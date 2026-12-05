@@ -32,7 +32,7 @@ MATCH_ID = "AbCdEf12"
 # source capture or a claim that the route supplies named-book evidence.
 ABA_FIXTURES_HTML = f'''<table class="table-main table-main--leaguefixtures">
 <tr><td class="table-main__datetime">20.11.2026 20:00</td>
-<td class="h-text-left"><a href="/basketball/europe/aba-league/partizan-buducnost/{MATCH_ID}/" class="in-match"><span>Partizan</span> - <span>Buducnost</span></a></td>
+<td class="h-text-left"><a href="/basketball/europe/admiralbet-aba-league/partizan-buducnost/{MATCH_ID}/" class="in-match"><span>Partizan</span> - <span>Buducnost</span></a></td>
 <td class="table-main__odds"><button data-odd="1.55"></button></td>
 <td class="table-main__odds"><button data-odd="2.50"></button></td></tr>
 </table>'''
@@ -77,7 +77,7 @@ def test_aba_betexplorer_route_parses_only_prematch_aggregate_moneyline():
         text_fetch=lambda _url: ABA_FIXTURES_HTML,
     )
 
-    assert betexplorer.FIXTURES_URLS["ABA_LEAGUE"].endswith("/aba-league/fixtures/")
+    assert betexplorer.FIXTURES_URLS["ABA_LEAGUE"].endswith("/europe/admiralbet-aba-league/fixtures/")
     assert betexplorer.evidence_for("ABA_LEAGUE") == betexplorer.ABA_EVIDENCE
     assert len(snapshots) == 1
     snapshot = snapshots[0]
@@ -132,3 +132,117 @@ def test_aba_pipeline_maps_and_restamps_aggregate_evidence(monkeypatch):
     assert report["book_provider_status"]["betexplorer"]["status"] == "fetched"
     assert report["book_provider_status"]["betexplorer"]["snapshots_mapped"] == 1
     assert not any(gap["required_field"] == "official_schedule" for gap in report["gaps"])
+
+
+def test_aba_pipeline_attaches_board_spellings_across_first_and_repeat_runs(monkeypatch):
+    """Unmapped board spellings join via _team_names_agree and stay valid once provider_ids persist."""
+
+    store = InMemoryStore()
+    buducnost_game = Game(
+        game_id="aba-2026-12-05-buducnost-krka",
+        league=League.ABA_LEAGUE,
+        season="2026-27",
+        home_team_id="aba_liga:team:12",
+        away_team_id="aba_liga:team:21",
+        home_name="Budućnost VOLI",
+        away_name="Krka",
+        scheduled_utc="2026-12-05T17:00:00Z",  # 18:00 CET
+        status=GameStatus.SCHEDULED,
+    )
+    siroki_game = Game(
+        game_id="aba-2026-12-05-siroki-fmp",
+        league=League.ABA_LEAGUE,
+        season="2026-27",
+        home_team_id="aba_liga:team:31",
+        away_team_id="aba_liga:team:32",
+        home_name="HKK Široki TT Kabeli",
+        away_name="FMP MrBit",
+        scheduled_utc="2026-12-05T18:00:00Z",  # 19:00 CET
+        status=GameStatus.SCHEDULED,
+    )
+    games = [buducnost_game, siroki_game]
+    for g in games:
+        store.upsert_game(g)
+
+    html = '''<table class="table-main table-main--leaguefixtures">
+<tr><td class="table-main__datetime">05.12.2026 18:00</td>
+<td class="h-text-left"><a href="/basketball/europe/admiralbet-aba-league/buducnost-krka/AbCd1111/" class="in-match"><span>Buducnost</span> - <span>KK Krka Novo Mesto</span></a></td>
+<td class="table-main__odds"><button data-odd="1.15"></button></td>
+<td class="table-main__odds"><button data-odd="5.40"></button></td></tr>
+<tr><td class="table-main__datetime">05.12.2026 19:00</td>
+<td class="h-text-left"><a href="/basketball/europe/admiralbet-aba-league/siroki-fmp/AbCd2222/" class="in-match"><span>Siroki Brijeg</span> - <span>FMP Beograd</span></a></td>
+<td class="table-main__odds"><button data-odd="2.35"></button></td>
+<td class="table-main__odds"><button data-odd="1.60"></button></td></tr>
+</table>'''
+
+    monkeypatch.setattr(
+        betexplorer,
+        "_text_fetch",
+        lambda _factory, _text_fetch=None: (lambda _url: html),
+    )
+    monkeypatch.setattr(aba_liga, "discover_games", lambda *_args, **_kwargs: games)
+    monkeypatch.setattr(aba_liga, "last_gaps", lambda: [])
+
+    cfg = PipelineConfig(
+        league="ABA_LEAGUE",
+        date_yyyymmdd="20261205",
+        fixture_now_utc="2026-12-05T10:00:00Z",
+    )
+    # Run 1: unmapped name-resolution branch persists provider_ids["betexplorer"].
+    run1 = Pipeline(cfg, store, fetch=lambda _url: {}).pregame()
+    assert run1["book_provider_status"]["betexplorer"]["snapshots_mapped"] == 2
+    assert store.get_game(buducnost_game.game_id).provider_ids["betexplorer"] == "AbCd1111"
+    assert store.get_game(siroki_game.game_id).provider_ids["betexplorer"] == "AbCd2222"
+
+    # Run 2: primary provider-ID branch must still accept the same board spellings.
+    run2 = Pipeline(cfg, store, fetch=lambda _url: {}).pregame()
+    assert run2["book_provider_status"]["betexplorer"]["identity_rejections"] == 0
+    assert len(store.get_book_snapshots(buducnost_game.game_id)) == 1
+    assert len(store.get_book_snapshots(siroki_game.game_id)) == 1
+
+
+def test_aba_pipeline_refuses_reversed_teams_or_out_of_tolerance_tip():
+    from ingestion.models import BookSnapshot, Market, Period
+    from ingestion.pipeline import _resolve_book_game
+
+    game = Game(
+        game_id="aba-buducnost-krka",
+        league=League.ABA_LEAGUE,
+        season="2026-27",
+        home_team_id="1",
+        away_team_id="2",
+        home_name="Budućnost VOLI",
+        away_name="Krka",
+        scheduled_utc="2026-12-05T17:00:00Z",
+        status=GameStatus.SCHEDULED,
+    )
+    reversed_snap = BookSnapshot(
+        game_id="betexplorer:Rev11111",
+        provider="betexplorer",
+        book="average",
+        market=Market.MONEYLINE,
+        period=Period.FULL_GAME,
+        observed_utc="2026-12-05T10:00:00Z",
+        home_price_decimal=5.40,
+        away_price_decimal=1.15,
+        provider_event_id="Rev11111",
+        home_name="KK Krka Novo Mesto",
+        away_name="Buducnost",
+        scheduled_utc="2026-12-05T17:00:00Z",
+    )
+    late_snap = BookSnapshot(
+        game_id="betexplorer:Late1111",
+        provider="betexplorer",
+        book="average",
+        market=Market.MONEYLINE,
+        period=Period.FULL_GAME,
+        observed_utc="2026-12-05T10:00:00Z",
+        home_price_decimal=1.15,
+        away_price_decimal=5.40,
+        provider_event_id="Late1111",
+        home_name="Buducnost",
+        away_name="KK Krka Novo Mesto",
+        scheduled_utc="2026-12-05T18:00:00Z",  # 60m away > 30m tolerance
+    )
+    assert _resolve_book_game(reversed_snap, [game])[0] is None
+    assert _resolve_book_game(late_snap, [game])[0] is None

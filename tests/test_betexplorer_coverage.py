@@ -260,3 +260,50 @@ def test_folding_does_not_merge_different_clubs():
 
     assert normalize_team_name("Real Madrid") != normalize_team_name("Real Betis")
     assert normalize_team_name("Barcelona") != normalize_team_name("Barca")
+
+
+def test_redirected_homepage_without_basketball_links_raises_identity_error():
+    """A renamed/redirected slug serves a football table-main, not basketball."""
+
+    import pytest
+    from ingestion.providers import IdentityError, betexplorer_fixtures
+
+    redirected_homepage = (
+        '<table class="table-main"><tr><td class="table-main__datetime">05.12. 18:00</td>'
+        '<td><a href="/football/england/premier-league/arsenal-chelsea/AbCd1234/"'
+        ' class="in-match"><span>Arsenal</span> - <span>Chelsea</span></a></td>'
+        '<td data-odd="1.90"></td><td data-odd="1.90"></td></tr></table>'
+    )
+
+    with pytest.raises(IdentityError, match="no basketball match links"):
+        betexplorer.fetch_odds(
+            "ABA_LEAGUE",
+            "20261205",
+            now_utc="2026-12-05T10:00:00Z",
+            text_fetch=lambda _url: redirected_homepage,
+        )
+
+    with pytest.raises(IdentityError, match="no basketball match links"):
+        betexplorer_fixtures.fetch_slate(
+            "GREECE_BASKET_LEAGUE",
+            "20261205",
+            now_utc="2026-12-05T10:00:00Z",
+            text_fetch=lambda _url: redirected_homepage,
+        )
+
+
+def test_empty_offseason_basketball_table_with_no_matches_found_returns_empty():
+    empty_basketball_table = (
+        '<nav><a href="/football/">Football</a><a href="/tennis/">Tennis</a></nav>'
+        '<div class="wrap"><h1>CBA 2026/2027 Fixtures</h1>'
+        '<table class="table-main"><tr><td>No matches found</td></tr></table></div>'
+    )
+    assert (
+        betexplorer.fetch_odds(
+            "CBA",
+            "20261205",
+            now_utc="2026-12-05T10:00:00Z",
+            text_fetch=lambda _url: empty_basketball_table,
+        )
+        == []
+    )

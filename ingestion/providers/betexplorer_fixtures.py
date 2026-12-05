@@ -44,8 +44,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from ..identity import to_utc_iso
 from ..models import CoverageGap, CoverageState, Game, GameStatus, League
-from . import IdentityError
-from .betexplorer import FIXTURES_URLS, SITE_TZ, _rows, _text_fetch
+from .betexplorer import FIXTURES_URLS, SITE_TZ, _rows, _text_fetch, _validate_fixtures_html
 
 PROVIDER = "betexplorer_fixtures"
 SCHEDULE_SOURCE = "betexplorer_fixtures"
@@ -148,8 +147,7 @@ def fetch_slate(
     url = FIXTURES_URLS[key]
     read_text = _text_fetch(fetch_factory, text_fetch)
     html = read_text(url)
-    if not isinstance(html, str) or "table-main" not in html:
-        raise IdentityError(f"{PROVIDER} {key}: fixtures page did not return a results table")
+    _validate_fixtures_html(html, provider=PROVIDER, league_key=key)
 
     parsed = _rows(html, observed)
     raw_rows = html.count("<tr>")
