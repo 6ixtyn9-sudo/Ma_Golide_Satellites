@@ -44,6 +44,20 @@ REAL_PAIRS = [
     ("GREECE_BASKET_LEAGUE", "Promitheas Patras", "Promitheas"),
     ("GREECE_BASKET_LEAGUE", "PAOK", "PAOK"),
     ("ISRAEL_PREMIER_LEAGUE", "Hapoel Tel Aviv", "Hapoel Tel Aviv"),
+    ("ISRAEL_PREMIER_LEAGUE", "Ironi Hai Motors Ness Ziona", "Nes Ziona"),
+    ("ISRAEL_PREMIER_LEAGUE", "Maccabi Cnaan Group Ramat Gan", "Maccabi Ironi Ramat Gan"),
+    ("ISRAEL_PREMIER_LEAGUE", "Hapoel Alfi Benedek Galil Elion", "Galil Elyon"),
+    ("ISRAEL_PREMIER_LEAGUE", "Hapoel Maoz Daniel Holon", "Hapoel Holon"),
+    ("ISRAEL_PREMIER_LEAGUE", "Bnei Penlink Herzliya", "Bnei Herzliya"),
+    ("ISRAEL_PREMIER_LEAGUE", "Hapoel Midtown Jerusalem", "Hapoel Jerusalem"),
+    ("ISRAEL_PREMIER_LEAGUE", "Ironi Lati Kiryat Ata", "Kiryat Ata"),
+    ("ISRAEL_PREMIER_LEAGUE", "Hapoel Gilat Telecom Haemek", "Hapoel Haemek"),
+    ("ABA_LEAGUE", "Budućnost VOLI", "Buducnost"),
+    ("ABA_LEAGUE", "Perspektiva Ilirija", "Ilirija"),
+    ("ABA_LEAGUE", "FMP MrBit", "FMP Beograd"),
+    ("ABA_LEAGUE", "HKK Široki TT Kabeli", "Siroki Brijeg"),
+    ("ABA_LEAGUE", "Krka", "KK Krka Novo Mesto"),
+    ("ABA_LEAGUE", "BC Vienna", "Vienna Basket"),
     ("JAPAN_B_LEAGUE", "Levanga Hokkaido", "Hokkaido"),
     ("JAPAN_B_LEAGUE", "Koshigaya Alphas", "Koshigaya Alphas"),
     ("SOUTH_KOREA_KBL", "Goyang Sono Skygunners", "Goyang Sono"),
@@ -102,9 +116,25 @@ def test_unrelated_clubs_do_not_join():
         ("ITALY_LBA", "Virtus Bologna", "Olimpia Milano"),
         ("TURKEY_BSL", "Anadolu Efes", "Fenerbahce"),
         ("SOUTH_KOREA_KBL", "Seoul SK Knights", "Busan KCC Egis"),
+        ("ISRAEL_PREMIER_LEAGUE", "Ironi Hai Motors Ness Ziona", "Hapoel IBI Tel Aviv"),
+        ("ABA_LEAGUE", "Budućnost VOLI", "KK Krka Novo Mesto"),
     ]:
         ok, _ = _team_names_agree(left, right, league=league, board_date=BOARD_DATE)
         assert ok is False, f"{left!r} joined {right!r} in {league}"
+
+
+def test_israel_and_aba_structural_pairs_stay_league_scoped():
+    for league, left, right in [
+        ("ISRAEL_PREMIER_LEAGUE", "Ironi Hai Motors Ness Ziona", "Nes Ziona"),
+        ("ISRAEL_PREMIER_LEAGUE", "Maccabi Cnaan Group Ramat Gan", "Maccabi Ironi Ramat Gan"),
+        ("ISRAEL_PREMIER_LEAGUE", "Hapoel Alfi Benedek Galil Elion", "Galil Elyon"),
+        ("ABA_LEAGUE", "FMP MrBit", "FMP Beograd"),
+        ("ABA_LEAGUE", "HKK Široki TT Kabeli", "Siroki Brijeg"),
+        ("ABA_LEAGUE", "Krka", "KK Krka Novo Mesto"),
+        ("ABA_LEAGUE", "BC Vienna", "Vienna Basket"),
+    ]:
+        assert _team_names_agree(left, right, league=league, board_date=BOARD_DATE)[0] is True
+        assert _team_names_agree(left, right, league="EUROLEAGUE", board_date=BOARD_DATE)[0] is False
 
 
 def test_numeric_squad_markers_are_not_folded_away():

@@ -424,3 +424,88 @@ def test_history_backfill_is_disabled_without_a_request_budget():
 
     assert report["backfill"]["deep_history"]["status"] == "disabled_no_request_budget"
     assert store.list_games(league=League.ISRAEL_PREMIER_LEAGUE) == []
+
+
+def test_israel_pipeline_attaches_betexplorer_sponsor_variants_across_runs(monkeypatch):
+    from ingestion.models import BookSnapshot, Game, Market, Period
+    from ingestion.pipeline import _resolve_book_game
+    from ingestion.providers import betexplorer
+
+    ness_ziona_game = Game(
+        game_id="IBL-900001",
+        league=League.ISRAEL_PREMIER_LEAGUE,
+        season="2026-27",
+        home_team_id="ibl:1",
+        away_team_id="ibl:2",
+        home_name="Ironi Hai Motors Ness Ziona",
+        away_name="Hapoel IBI Tel Aviv",
+        scheduled_utc="2026-12-05T17:15:00Z",  # 19:15 IST = 18:15 CET
+        status=GameStatus.SCHEDULED,
+    )
+    ramat_gan_game = Game(
+        game_id="IBL-900002",
+        league=League.ISRAEL_PREMIER_LEAGUE,
+        season="2026-27",
+        home_team_id="ibl:3",
+        away_team_id="ibl:4",
+        home_name="Maccabi Cnaan Group Ramat Gan",
+        away_name="Hapoel Maoz Daniel Holon",
+        scheduled_utc="2026-12-05T18:15:00Z",  # 20:15 IST = 19:15 CET
+        status=GameStatus.SCHEDULED,
+    )
+    games = [ness_ziona_game, ramat_gan_game]
+
+    html = '''<table class="table-main table-main--leaguefixtures">
+<tr><td class="table-main__datetime">05.12.2026 18:15</td>
+<td class="h-text-left"><a href="/basketball/israel/super-league/nes-ziona-hapoel-tel-aviv/Isr11111/" class="in-match"><span>Nes Ziona</span> - <span>Hapoel Tel Aviv</span></a></td>
+<td class="table-main__odds"><button data-odd="3.10"></button></td>
+<td class="table-main__odds"><button data-odd="1.35"></button></td></tr>
+<tr><td class="table-main__datetime">05.12.2026 19:15</td>
+<td class="h-text-left"><a href="/basketball/israel/super-league/ramat-gan-holon/Isr22222/" class="in-match"><span>Maccabi Ironi Ramat Gan</span> - <span>Hapoel Holon</span></a></td>
+<td class="table-main__odds"><button data-odd="1.95"></button></td>
+<td class="table-main__odds"><button data-odd="1.85"></button></td></tr>
+</table>'''
+
+    monkeypatch.setattr(
+        betexplorer,
+        "_text_fetch",
+        lambda _factory, _text_fetch=None: (lambda _url: html),
+    )
+    monkeypatch.setattr(israel_ibl, "discover_games", lambda *_args, **_kwargs: games)
+    monkeypatch.setattr(israel_ibl, "last_gaps", lambda: [])
+
+    pipeline, store = _israel_pipeline(
+        _board_fetch({"games": []}),
+        date_yyyymmdd="20261205",
+        fixture_now_utc="2026-12-05T10:00:00Z",
+    )
+    for g in games:
+        store.upsert_game(g)
+
+    run1 = pipeline.pregame()
+    assert run1["book_provider_status"]["betexplorer"]["snapshots_mapped"] == 2
+    assert store.get_game(ness_ziona_game.game_id).provider_ids["betexplorer"] == "Isr11111"
+    assert store.get_game(ramat_gan_game.game_id).provider_ids["betexplorer"] == "Isr22222"
+
+    # Run 2: persisted provider_id branch still accepts the BetExplorer spellings.
+    run2 = pipeline.pregame()
+    assert run2["book_provider_status"]["betexplorer"]["identity_rejections"] == 0
+    assert len(store.get_book_snapshots(ness_ziona_game.game_id)) == 1
+    assert len(store.get_book_snapshots(ramat_gan_game.game_id)) == 1
+
+    # Negative check: mismatched time (>30m) or non-matching away team is refused.
+    bad_snap = BookSnapshot(
+        game_id="betexplorer:Bad11111",
+        provider="betexplorer",
+        book="average",
+        market=Market.MONEYLINE,
+        period=Period.FULL_GAME,
+        observed_utc="2026-12-05T10:00:00Z",
+        home_price_decimal=2.0,
+        away_price_decimal=1.8,
+        provider_event_id="Bad11111",
+        home_name="Nes Ziona",
+        away_name="Hapoel Holon",
+        scheduled_utc="2026-12-05T17:15:00Z",
+    )
+    assert _resolve_book_game(bad_snap, games)[0] is None

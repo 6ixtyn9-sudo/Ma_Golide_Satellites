@@ -79,7 +79,9 @@ BASE = "https://www.betexplorer.com/basketball"
 FIXTURES_URLS = {
     "EUROLEAGUE": BASE + "/europe/euroleague/fixtures/",
     "CBA": BASE + "/china/cba/fixtures/",
-    "ABA_LEAGUE": BASE + "/europe/aba-league/fixtures/",
+    # BetExplorer renamed this competition page from ``/europe/aba-league/``
+    # (the old slug redirects to the generic homepage; verified 2026-12-05).
+    "ABA_LEAGUE": BASE + "/europe/admiralbet-aba-league/fixtures/",
     "SPAIN_ACB": BASE + "/spain/acb/fixtures/",
     "ITALY_LBA": BASE + "/italy/lega-a/fixtures/",
     "TURKEY_BSL": BASE + "/turkey/super-lig/fixtures/",
@@ -152,6 +154,9 @@ _ROW_RE = re.compile(r"<tr>(?:(?!</tr>).)*?</tr>", re.S)
 _LINK_RE = re.compile(
     r'<a href="/basketball/[^"]+/(?P<slug>[a-z0-9-]+)/(?P<match_id>[A-Za-z0-9]{8})/"'
     r' class="in-match">'
+)
+_OTHER_SPORT_MATCH_RE = re.compile(
+    r'<a href="/(?:football|soccer|tennis|hockey)/[^"]+/[A-Za-z0-9]{8}/"'
 )
 _SPANS_RE = re.compile(r"<span>(?:<strong>)?(?P<name>[^<]+?)(?:</strong>)?</span>")
 _ODD_RE = re.compile(r'data-odd="(?P<odd>[0-9.]+)"')
@@ -351,6 +356,30 @@ def _rows(
     return output
 
 
+def _validate_fixtures_html(html: Any, *, provider: str, league_key: str) -> None:
+    """Verify a fetched fixtures response is a basketball competition table.
+
+    When a BetExplorer slug renames or redirects, the host often serves its
+    generic football homepage—which still contains ``table-main`` and would
+    otherwise parse as zero basketball rows with no error. Allow genuine
+    off-season empty basketball tables ("No matches found" without football
+    match links), and refuse pages that carry zero basketball match links.
+    """
+
+    if not isinstance(html, str) or "table-main" not in html:
+        raise IdentityError(
+            f"{provider} {league_key}: fixtures page did not return a results table"
+        )
+    if _LINK_RE.search(html):
+        return
+    if "no matches found" in html.lower() and not _OTHER_SPORT_MATCH_RE.search(html):
+        return
+    raise IdentityError(
+        f"{provider} {league_key}: fixtures page served no basketball match links "
+        "(slug may have renamed or redirected)"
+    )
+
+
 def fetch_odds(
     league: str,
     date_yyyymmdd: str,
@@ -375,10 +404,7 @@ def fetch_odds(
     target = date_yyyymmdd.replace("-", "")
     fetch_text = _text_fetch(fetch_factory, text_fetch)
     html = fetch_text(FIXTURES_URLS[league_key])
-    if not isinstance(html, str) or "table-main" not in html:
-        raise IdentityError(
-            f"{PROVIDER} {league_key}: fixtures page did not return a results table"
-        )
+    _validate_fixtures_html(html, provider=PROVIDER, league_key=league_key)
 
     snapshots: List[BookSnapshot] = []
     seen_undated: set[str] = set()
