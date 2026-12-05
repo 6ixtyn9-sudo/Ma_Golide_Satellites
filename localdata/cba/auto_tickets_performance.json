@@ -119,6 +119,10 @@
     {
       "awaiting_game_legs": 0,
       "bank_units": 101.35092,
+      "candidate_pool_outcomes": {
+        "e7df4eb73acb2c9fb3e4": "win",
+        "ff630ef860e9be334d87": "win"
+      },
       "date": "2026-12-05",
       "decision_id": "47505842956_cba_1_attempt_1",
       "frozen_at": "2026-12-05T09:46:58Z",
@@ -142,8 +146,8 @@
           "grade_status": "pending",
           "leg_count": 3,
           "leg_outcomes": [
-            null,
-            null,
+            "win",
+            "win",
             null
           ],
           "legs": [
@@ -153,12 +157,12 @@
               "book_provider": "betexplorer_direct",
               "forecast_id": "e7df4eb73acb2c9fb3e4",
               "game_id": "100111021",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Zhejiang Chouzhou",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "e7df4eb73acb2c9fb3e4",
-              "result_resolution_status": "result_unresolvable",
               "scheduled_utc": "2026-12-05T11:35:00Z",
               "selected_decimal_price": 1.22,
               "selection": "home"
@@ -169,12 +173,12 @@
               "book_provider": "betexplorer_direct",
               "forecast_id": "ff630ef860e9be334d87",
               "game_id": "100111024",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Qingdao",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "ff630ef860e9be334d87",
-              "result_resolution_status": "result_unresolvable",
               "scheduled_utc": "2026-12-05T11:35:00Z",
               "selected_decimal_price": 1.2,
               "selection": "home"
@@ -202,23 +206,23 @@
           "publication_index": 1,
           "push_legs": 0,
           "ranking_status": "paper_only_strict_gates_passed",
-          "result_unresolvable_legs": 3,
+          "result_unresolvable_legs": 1,
           "stake_units": 1.0,
           "ticket_id": "b7502bb461cdc95aebf5",
           "ticket_type": "acca",
-          "unresolved_legs": 3
+          "unresolved_legs": 1
         }
       ],
       "profit_units": null,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-05_decision.json",
-      "result_unresolvable_legs": 3,
+      "result_unresolvable_legs": 1,
       "returned_units": null,
       "settled_accas": 0,
       "settled_positions": 0,
       "settled_singles": 0,
       "staked_units": 0,
-      "unresolved_result_legs": 3,
+      "unresolved_result_legs": 1,
       "wins": 0
     }
   ],
@@ -235,17 +239,17 @@
   "pending_singles": 0,
   "profit_units": 1.3509200000000003,
   "pushes": 0,
-  "result_unresolvable_legs": 3,
+  "result_unresolvable_legs": 1,
   "roi": 1.3509200000000003,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.08908443003751843,
-  "selected_leg_brier_delta": 0.04498949588848158,
-  "selected_leg_brier_score": 0.134073925926,
+  "selected_leg_book_brier_score": 0.07425187937862737,
+  "selected_leg_brier_delta": 0.03201696741697265,
+  "selected_leg_brier_score": 0.10626884679560003,
   "settled_accas": 1,
   "settled_positions": 1,
   "settled_singles": 0,
   "settled_stake_units": 1.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 3,
+  "unresolved_result_legs": 1,
   "wins": 1
 }
