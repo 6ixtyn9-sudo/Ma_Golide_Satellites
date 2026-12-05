@@ -1,6 +1,6 @@
 Ma Golide Picks — ISRAEL_PREMIER_LEAGUE 2026-12-05
 ========================================================================
-Generated at: 2026-12-05 17:46 SAST
+Generated at: 2026-12-05 18:46 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -14,19 +14,16 @@ ELIGIBLE CLEAN PICKS
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T15:46:57Z
       calibration=no_history n=0 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=366.1h (b2b=false) · away_rest=336.8h (b2b=false) · diff=+29.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=6.3/8.0 away=5.5/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
-      PAPER SINGLE · COLD START (lane has settled nothing yet) · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=0 · recency ROI n/a / adjusted n/a
+      PAPER SINGLE · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=0 · recency ROI n/a / adjusted n/a
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Maccabi Cnaan Group Ramat Gan vs Hapoel Maoz Daniel Holon · KO 2026-12-05 20:15 SAST
-      MONEYLINE full_game -> HOME · p=51.9% (raw 51.9%) @1.720 BetMGM.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=51.9% (raw 51.9%) @1.690 bet365.us
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T16:46:45Z
       calibration=no_history n=0 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.3h (b2b=false) · away_rest=335.3h (b2b=false) · diff=-23.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       PAPER SINGLE · COLD START (lane has settled nothing yet) · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=0 · recency ROI n/a / adjusted n/a
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=2 · latest_evidence_utc=2026-12-05T15:46:49Z
 
 CAUTION PICKS
 ========================================================================
@@ -43,11 +40,9 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T15:46:57Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=366.1h (b2b=false) · away_rest=336.8h (b2b=false) · diff=+29.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=6.3/8.0 away=5.5/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Maccabi Cnaan Group Ramat Gan vs Hapoel Maoz Daniel Holon · KO 2026-12-05 20:15 SAST
       MONEYLINE H1 -> HOME · p=70.4% (raw 70.4%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T16:46:45Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.3h (b2b=false) · away_rest=335.3h (b2b=false) · diff=-23.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
@@ -57,11 +52,9 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T15:46:57Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=366.1h (b2b=false) · away_rest=336.8h (b2b=false) · diff=+29.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=6.3/8.0 away=5.5/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Maccabi Cnaan Group Ramat Gan vs Hapoel Maoz Daniel Holon · KO 2026-12-05 20:15 SAST
       HIGHEST QUARTER full_game -> Q2 · p=37.0% (raw 37.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T16:46:45Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.3h (b2b=false) · away_rest=335.3h (b2b=false) · diff=-23.0h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
@@ -86,7 +79,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=4 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 2
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 6 · superseded observations: 24 · book/model rows collapsed: 14
-Total archived pick evidence rows: 44
+Logical picks shown: 6 · superseded observations: 0 · book/model rows collapsed: 14
+Total archived pick evidence rows: 20
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
