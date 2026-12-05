@@ -58,10 +58,40 @@ REAL_PAIRS = [
     ("ABA_LEAGUE", "HKK Široki TT Kabeli", "Siroki Brijeg"),
     ("ABA_LEAGUE", "Krka", "KK Krka Novo Mesto"),
     ("ABA_LEAGUE", "BC Vienna", "Vienna Basket"),
+    ("ABA_LEAGUE", "Bosna BH Telecom", "KK Bosna"),
+    ("ABA_LEAGUE", "Mega Superbet", "Mega Basket"),
+    ("ABA_LEAGUE", "Spartak Office Shoes", "Spartak Subotica"),
+    ("EUROLEAGUE_W", "Basket Landes", "Landes W"),
+    ("EUROLEAGUE_W", "Casademont Zaragoza", "Zaragoza W"),
+    ("EUROLEAGUE_W", "Beretta Famila Schio", "Schio W"),
+    ("EUROLEAGUE_W", "Tango Bourges Basket", "Bourges W"),
+    ("EUROLEAGUE_W", "AZS UMCS Lublin", "Lublin W"),
+    ("EUROLEAGUE_W", "Emlak Konut Spor Kulübü", "Emlak Konut W"),
+    ("EUROLEAGUE_W", "Kibirkstis-TOKS Vilnius", "Kibirkstis Vilnius W"),
+    ("EUROLEAGUE_W", "KKZ Crvena Zvezda", "Crvena zvezda W"),
+    ("EUROLEAGUE_W", "Galatasaray Spor Kulübü", "Galatasaray W"),
+    ("EUROLEAGUE_W", "Athinaikos Qualco", "Athinaikos W"),
+    ("EUROLEAGUE_W", "CS Rapid Bucuresti", "Rapid Bucuresti W"),
+    ("EUROLEAGUE_W", "Valencia Basket Club", "Valencia W"),
+    ("EUROLEAGUE_W", "Flammes Carolo Basket Ardennes", "Flammes Carolo W"),
+    ("EUROLEAGUE_W", "Fenerbahçe Spor Kulübü", "Fenerbahce W"),
+    ("EUROLEAGUE_W", "Kangoeroes Basket Mechelen", "Mechelen W"),
+    ("EUROLEAGUE_W", "ZVVZ USK Praha", "USK Prague W"),
+    ("EUROCUP", "Aris Thessaloniki", "Aris"),
+    ("EUROCUP", "Roma Basketball", "BC Roma"),
+    ("EUROCUP", "Bahcesehir College Istanbul", "Bahcesehir Kol."),
+    ("EUROCUP", "Napoli Basketball", "Basket Napoli"),
+    ("EUROCUP", "BOSNA BH Telecom Sarajevo", "KK Bosna"),
+    ("EUROCUP", "PAOK Thessaloniki", "PAOK"),
+    ("EUROCUP", "Riga Zelli", "Rigas Zelli"),
+    ("EUROCUP", "ratiopharm ulm", "Ulm"),
+    ("EUROCUP", "Umana Reyer Venice", "Venezia"),
     ("JAPAN_B_LEAGUE", "Levanga Hokkaido", "Hokkaido"),
     ("JAPAN_B_LEAGUE", "Koshigaya Alphas", "Koshigaya Alphas"),
     ("SOUTH_KOREA_KBL", "Goyang Sono Skygunners", "Goyang Sono"),
     ("SOUTH_KOREA_KBL", "Seoul SK Knights", "Seoul Knights"),
+    ("SOUTH_KOREA_KBL", "Anyang Jung Kwan Jang Red Boosters", "Anyang JungKwanJang"),
+    ("SOUTH_KOREA_KBL", "Daegu KoreaGasCorporation Pegasus", "KoGas"),
     ("BRAZIL_NBB", "Caxias do Sul", "Caxias do Sul"),
     ("ARGENTINA_LIGA_NACIONAL", "Ferro Carril Oeste", "Ferro"),
     ("ARGENTINA_LIGA_NACIONAL", "Racing de Chivilcoy", "Racing de Chivilcoy"),
@@ -132,9 +162,38 @@ def test_israel_and_aba_structural_pairs_stay_league_scoped():
         ("ABA_LEAGUE", "HKK Široki TT Kabeli", "Siroki Brijeg"),
         ("ABA_LEAGUE", "Krka", "KK Krka Novo Mesto"),
         ("ABA_LEAGUE", "BC Vienna", "Vienna Basket"),
+        ("ABA_LEAGUE", "Bosna BH Telecom", "KK Bosna"),
+        ("ABA_LEAGUE", "Mega Superbet", "Mega Basket"),
+        ("ABA_LEAGUE", "Spartak Office Shoes", "Spartak Subotica"),
+        ("EUROLEAGUE_W", "ZVVZ USK Praha", "USK Prague W"),
+        ("EUROCUP", "Aris Thessaloniki", "Aris"),
+        ("EUROCUP", "Roma Basketball", "BC Roma"),
+        ("EUROCUP", "Bahcesehir College Istanbul", "Bahcesehir Kol."),
+        ("EUROCUP", "Napoli Basketball", "Basket Napoli"),
+        ("EUROCUP", "BOSNA BH Telecom Sarajevo", "KK Bosna"),
+        ("EUROCUP", "PAOK Thessaloniki", "PAOK"),
+        ("EUROCUP", "Riga Zelli", "Rigas Zelli"),
+        ("EUROCUP", "ratiopharm ulm", "Ulm"),
+        ("EUROCUP", "Umana Reyer Venice", "Venezia"),
+        ("SOUTH_KOREA_KBL", "Anyang Jung Kwan Jang Red Boosters", "Anyang JungKwanJang"),
+        ("SOUTH_KOREA_KBL", "Daegu KoreaGasCorporation Pegasus", "KoGas"),
     ]:
-        assert _team_names_agree(left, right, league=league, board_date=BOARD_DATE)[0] is True
-        assert _team_names_agree(left, right, league="EUROLEAGUE", board_date=BOARD_DATE)[0] is False
+        ok, method = _team_names_agree(left, right, league=league, board_date=BOARD_DATE)
+        assert (ok, method) == (True, "league_alias")
+        leak_league = "SPAIN_ACB" if league == "EUROLEAGUE" else "EUROLEAGUE"
+        assert _team_names_agree(left, right, league=leak_league, board_date=BOARD_DATE)[0] is False
+
+
+def test_elw_trailing_w_strip_does_not_leak_into_mens_leagues_or_global_keys():
+    from ingestion.identity import canonical_team_key
+
+    assert canonical_team_key("Mechelen W") != canonical_team_key("Kangoeroes Mechelen")
+    assert _team_names_agree(
+        "Kangoeroes Basket Mechelen", "Mechelen W", league="EUROLEAGUE_W", board_date=BOARD_DATE
+    )[0] is True
+    assert _team_names_agree(
+        "Kangoeroes Basket Mechelen", "Mechelen W", league="EUROLEAGUE", board_date=BOARD_DATE
+    )[0] is False
 
 
 def test_numeric_squad_markers_are_not_folded_away():

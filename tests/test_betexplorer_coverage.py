@@ -152,21 +152,17 @@ def test_verified_womens_alias_pairs_let_the_womens_price_join_happen():
     assert canonical_team_key("Schio W") != canonical_team_key("Famila Schio")
 
 
-def test_nba_g_league_stays_unregistered_because_the_host_has_no_market():
-    """The slug exists; the market does not.
+def test_nba_g_league_betexplorer_route_is_registered_for_aggregate_pricing():
+    """Re-registered 2026-12-05 after live fixtures carried priced markets."""
 
-    ``/usa/nba-g-league/fixtures/`` serves "NBA G League 2026/2027" and lists the
-    slate, but on 2026-11-24 every row carried an empty bookmaker count -- even
-    games tipping that day -- and the match page answered "Unfortunately there
-    isn't any bookmaker offering odds for this match at the moment". Registering
-    it would produce a source that can only ever report "no price".
-    """
+    from ingestion.models import PriceProvenance, SourcePermission
 
-    assert "NBA_G_LEAGUE" not in betexplorer.FIXTURES_URLS
+    assert betexplorer.FIXTURES_URLS["NBA_G_LEAGUE"].endswith("/usa/nba-g-league/fixtures/")
     spec = league_spec(League.NBA_G_LEAGUE)
-    assert all(policy.provider != "betexplorer" for policy in spec.price_sources)
-    # The only price route it does declare is ESPN's relayed named-book one.
-    assert [p.provider for p in spec.price_sources] == ["espn"]
+    assert [p.provider for p in spec.price_sources] == ["espn", "betexplorer"]
+    policy = [p for p in spec.price_sources if p.provider == "betexplorer"][0]
+    assert policy.price_provenance is PriceProvenance.AGGREGATE_CONSENSUS
+    assert policy.source_permission is SourcePermission.UNRESOLVED
 
 
 def test_new_lanes_are_aggregate_consensus_prices():
@@ -307,3 +303,59 @@ def test_empty_offseason_basketball_table_with_no_matches_found_returns_empty():
         )
         == []
     )
+
+
+def test_nba_g_league_evening_us_slate_joins_despite_paris_midnight_rollover(monkeypatch):
+    """A 20:00 EST tip on 2026-12-05 renders as 06.12. 02:00 CET on BetExplorer."""
+
+    from ingestion.models import Game, GameStatus, PriceProvenance
+    from ingestion.pipeline import Pipeline, PipelineConfig
+    from ingestion.providers import espn
+    from ingestion.store import InMemoryStore
+
+    game = Game(
+        game_id="espn:gleague-20261205-sf-mcc",
+        league=League.NBA_G_LEAGUE,
+        season="2026-27",
+        home_team_id="sf",
+        away_team_id="mcc",
+        home_name="Sioux Falls Skyforce",
+        away_name="Motor City Cruise",
+        scheduled_utc="2026-12-06T01:00:00Z",  # 2026-12-05 20:00 EST = 2026-12-06 02:00 CET
+        status=GameStatus.SCHEDULED,
+    )
+    html = (
+        '<table class="table-main table-main--leaguefixtures">'
+        '<tr><td class="table-main__datetime">06.12.2026 02:00</td>'
+        '<td class="h-text-left"><a href="/basketball/usa/nba-g-league/'
+        'sioux-falls-skyforce-motor-city-cruise/Gl123456/" class="in-match">'
+        '<span>Sioux Falls Skyforce</span> - <span>Motor City Cruise</span></a></td>'
+        '<td class="table-main__odds"><button data-odd="1.19"></button></td>'
+        '<td class="table-main__odds"><button data-odd="4.44"></button></td></tr>'
+        '</table>'
+    )
+
+    store = InMemoryStore()
+    store.upsert_game(game)
+    monkeypatch.setattr(espn, "discover_games_with_evidence", lambda *_a, **_k: ([game], {}))
+    monkeypatch.setattr(
+        betexplorer,
+        "_text_fetch",
+        lambda _factory, _text_fetch=None: (lambda _url: html),
+    )
+
+    report = Pipeline(
+        PipelineConfig(
+            league="NBA_G_LEAGUE",
+            date_yyyymmdd="20261205",
+            fixture_now_utc="2026-12-05T15:00:00Z",
+        ),
+        store,
+        fetch=lambda _url: {},
+    ).pregame()
+
+    snaps = store.get_book_snapshots(game.game_id)
+    assert len(snaps) == 1
+    assert snaps[0].price_provenance is PriceProvenance.AGGREGATE_CONSENSUS
+    assert (snaps[0].home_price_decimal, snaps[0].away_price_decimal) == (1.19, 4.44)
+    assert report["book_provider_status"]["betexplorer"]["snapshots_mapped"] == 1
