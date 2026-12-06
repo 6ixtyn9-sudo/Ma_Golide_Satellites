@@ -264,6 +264,9 @@ class Forecast:
     # neutral_site + per-side rest hours/back-to-back). Evidence only; never
     # hashed into forecast_id and never alters gates or probabilities.
     venue_rest_evidence: Optional[Dict[str, Any]] = None
+    # Earliest two-sided quote seen for this book/market/period ({observed_utc,
+    # line, prices}); the open side of the line. Evidence only; never prices.
+    early_book: Optional[Dict[str, Any]] = None
 
     def __post_init__(self) -> None:
         if self.calibration_version is not None and (
@@ -441,6 +444,10 @@ class Forecast:
                 "selected_decimal_price": self.decimal_price,
                 "side_prices": dict(self.book.prices),
             }
+            if self.early_book:
+                book["early_observed_utc"] = self.early_book.get("observed_utc")
+                book["early_line"] = self.early_book.get("line")
+                book["early_side_prices"] = dict(self.early_book.get("prices") or {})
         return {
             "forecast_id": self.forecast_id,
             "game_id": self.game_id,

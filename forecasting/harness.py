@@ -65,10 +65,18 @@ class CalibrationConfig:
     probability_ceiling: float = 0.99
     calibration_epoch_utc: Optional[str] = CALIBRATION_EPOCH_UTC
     use_platt: bool = True
+    # A three-parameter Platt map fitted on fewer settled legs than this
+    # over-fits segment noise. Over the 2,539 graded frozen rows the layer
+    # worsened out-of-sample Brier by ~0.007 in every n bin below 150 and
+    # was neutral above; the prior-shrunk additive adjustment covers
+    # ``min_samples <= n < platt_min_samples``.
+    platt_min_samples: int = 150
 
     def __post_init__(self) -> None:
         if self.prior_strength <= 0 or self.min_samples < 1:
             raise ValueError("calibration prior and sample minimum must be positive")
+        if self.platt_min_samples < self.min_samples:
+            raise ValueError("platt_min_samples must be at least min_samples")
         if not 0 <= self.min_probability <= 1:
             raise ValueError("minimum probability must be between zero and one")
         if not 0 <= self.max_push_probability < 1:
@@ -548,7 +556,7 @@ def _build_profile_from_stats(
     # correction approaches observed-minus-claimed only as evidence grows.
     weight = n / (n + cfg.prior_strength)
     adjustment = weight * (observed - raw_mean)
-    if cfg.use_platt and n >= cfg.min_samples:
+    if cfg.use_platt and n >= cfg.platt_min_samples:
         slope, intercept, dir_intercept, is_directional, is_mirrored = _fit_platt(
             samples, cfg.prior_strength
         )

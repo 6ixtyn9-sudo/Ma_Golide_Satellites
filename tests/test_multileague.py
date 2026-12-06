@@ -254,7 +254,7 @@ def test_forecast_generation_uses_ncaa_halves_and_skips_highest_quarter():
     service = MarketForecastService(store, League.NCAA_W)
     service.model.available_history = lambda *args, **kwargs: []
     service._predictions = lambda *args, **kwargs: []
-    service._books = lambda *args, **kwargs: books
+    service._visible_snapshots = lambda *args, **kwargs: books
     service.model.period_winner = lambda *args, **kwargs: []
     service.model.lines = lambda _game, _history, snapshots, *args: captured.extend(snapshots) or []
     service.model.highest_quarter = lambda *args: (_ for _ in ()).throw(

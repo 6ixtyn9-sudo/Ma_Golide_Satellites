@@ -59,6 +59,8 @@ def test_fields_from_a_two_sided_quote():
         "clv_pp": pytest.approx((0.62 - P_153_260) * 100, abs=1e-9),
         "clv_overround_pp": pytest.approx(HOLD_153_260 * 100, abs=1e-9),
         "clv_quote_age_h": 3.0,  # observed 17:00Z, tip 20:00Z
+        "clv_early_pp": None,
+        "price_move_pp": None,
     }
     # Falls back to the raw probability, like the pricing path.
     assert clv_shadow_fields({**_row(), "calibrated_probability": None})["clv_pp"] == pytest.approx(
@@ -101,4 +103,32 @@ def test_publisher_keeps_the_fields_in_the_compact_snapshot():
     row = _pick_row(_row(), "2026-11-07")
     compact = _compact_frozen_forecast(row)
     assert compact["evidence_schema"] == "magolide.frozen_forecast_evidence.v1"
+    assert all(compact[key] == row[key] for key in CLV_FIELDS)
+
+
+def test_earliest_quote_is_priced_when_the_line_is_unchanged():
+    """price_move_pp = devigged implied at freeze minus at the earliest quote (same line)."""
+    early = {"early_observed_utc": "2026-11-07T08:00:00Z", "early_line": None,
+             "early_side_prices": {"home": 1.48, "away": 2.75}}
+    fields = clv_shadow_fields(_row(**early))
+    p_open = 1.0 / 1.48 / (1.0 / 1.48 + 1.0 / 2.75)
+    assert fields["price_move_pp"] == pytest.approx((P_153_260 - p_open) * 100, abs=1e-9)
+    assert fields["price_move_pp"] < 0  # 1.48 -> 1.53: the market moved away from the pick
+    assert fields["clv_early_pp"] == pytest.approx((0.62 - p_open) * 100, abs=1e-9)
+    # A moved line makes the two quotes different wagers: no move is reported.
+    moved = clv_shadow_fields(_row(market="spread", line=-3.5, **{**early, "early_line": -2.5}))
+    assert moved["clv_p_market"] is not None
+    assert moved["price_move_pp"] is None and moved["clv_early_pp"] is None
+    # Only the selected side survives on a legacy row: no two-sided early quote.
+    partial = clv_shadow_fields(_row(**{**early, "early_side_prices": {"home": 1.48}}))
+    assert partial["price_move_pp"] is None
+
+
+def test_pick_row_and_publisher_keep_the_earliest_quote():
+    row = _pick_row(_row(early_observed_utc="2026-11-07T08:00:00Z", early_line=None,
+                         early_side_prices={"home": 1.48, "away": 2.75}), "2026-11-07")
+    assert row["clv_early_pp"] is not None and row["price_move_pp"] is not None
+    compact = _compact_frozen_forecast(row)
+    assert compact["book"]["early_observed_utc"] == "2026-11-07T08:00:00Z"
+    assert compact["book"]["early_side_prices"] == {"home": 1.48, "away": 2.75}
     assert all(compact[key] == row[key] for key in CLV_FIELDS)
