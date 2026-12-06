@@ -100,8 +100,10 @@ Useful options:
   table is no date-bounded source), and the sweep is the one backfill stage that
   still runs on a settle-only tick for them — bounded and paced, it cannot change
   a settled result; the tuner stays skipped. The lane job uploads its
-  `history_status.json` with its artifact, which is how the cross-league card's
-  `HISTORY` line sees it after the publish merge. A write-enabled run reads the
+  `history_status.json` with its artifact; the publish merge admits it for every
+  lane and it is Git-durable, so `localdata/<league>/history_status.json` on
+  `main` is where to watch `reconciled_finals` rise, and the merged file is how
+  the cross-league card's `HISTORY` line sees it. A write-enabled run reads the
   league's `results/` index once (same verified path as its fixtures table),
   then up to `deep_history_event_budget` match
   pages — 50 on the hourly tick, the `--deep-history-events` default — each
