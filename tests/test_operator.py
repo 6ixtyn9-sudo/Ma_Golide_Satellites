@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import time
 from pathlib import Path
 
 import pytest
@@ -3820,6 +3821,130 @@ def test_ncaa_w_waits_for_2100_sast_publication_cutoff_before_freezing_tickets(t
     assert receipt["decision_id"] == "ncaa-w-evening"
     assert receipt["ticket_decision"]["status"] == "due"
     assert len(receipt["accas"]) == 1
+
+
+def test_nba_g_league_waits_for_the_safety_cutoff_before_freezing_tickets(tmp_path):
+    """G League has no fixed publication hour. On 2026-12-05 the 12:00 SAST rule
+    froze a no-bet at 10:46Z with zero priced candidates; the lane's first
+    BetExplorer aggregate price joined at 19:47Z, inside the pre-tip window, and
+    the 01:45Z scan then found one ROI-qualified selection that the closed date
+    could no longer publish. The decision must wait for tip - 120m."""
+
+    g_league_games = [
+        Game(
+            game_id=f"g{number}",
+            league=League.NBA_G_LEAGUE,
+            season="2026-27",
+            scheduled_utc=f"2026-11-07T{20 + number:02d}:30:00Z",
+            home_team_id=f"h{number}",
+            away_team_id=f"a{number}",
+            home_name=f"Home {number}",
+            away_name=f"Away {number}",
+            status=GameStatus.SCHEDULED,
+        )
+        for number in (1, 2, 3)
+    ]
+    g_league_rows = [
+        {
+            **forecast(number, price=None, eligible=False, reasons=["no_exact_bookmaker_market"]),
+            "game_id": f"g{number}",
+            "league": "NBA_G_LEAGUE",
+            "scheduled_utc": f"2026-11-07T{20 + number:02d}:30:00Z",
+        }
+        for number in (1, 2, 3)
+    ]
+    # At 12:47 SAST (10:47Z) -- the exact minute the old rule locked the date --
+    # an unpriced G League slate must stay pending, not freeze a no-bet.
+    midday = publish_operator_reports(
+        Store(g_league_games),
+        League.NBA_G_LEAGUE,
+        {
+            **report(g_league_rows, []),
+            "league": "NBA_G_LEAGUE",
+            "generated_utc": "2026-11-07T10:47:00Z",
+        },
+        tmp_path,
+        target_date=DATE,
+        generated_utc="2026-11-07T10:47:00Z",
+        run_id="g-league-midday",
+        slate_timezone_name="America/New_York",
+    )
+    assert midday["ticket_receipt"] is None
+    decision = midday["ticket_decision"]
+    assert decision["status"] == "pending_cutoff"
+    assert decision["policy"] == "first_slate_tip_minus_120_minutes"
+    assert decision["publication_local_time"] is None
+    assert decision["publication_cutoff_utc"] is None
+    assert decision["pre_tip_safety_cutoff_utc"] == "2026-11-07T19:30:00Z"
+    assert decision["planned_cutoff_utc"] == "2026-11-07T19:30:00Z"
+    midday_text = Path(midday["ticket_text"]).read_text()
+    assert "pre-tip safety cutoff, no fixed publication hour:" in midday_text
+    assert "SAST publication:" not in midday_text
+    assert "frozen_no_bet" not in Path(midday["ticket_state"]).read_text()
+
+    # At 19:47Z (22:47 SAST), inside the pre-tip window, the first aggregate
+    # prices have joined and the decision is due: a qualifying acca freezes.
+    priced_rows = [
+        {
+            **forecast(number, price=1.83),
+            "game_id": f"g{number}",
+            "league": "NBA_G_LEAGUE",
+            "scheduled_utc": f"2026-11-07T{20 + number:02d}:30:00Z",
+        }
+        for number in (1, 2, 3)
+    ]
+    evening = publish_operator_reports(
+        Store(g_league_games),
+        League.NBA_G_LEAGUE,
+        {
+            **report(priced_rows, [acca(priced_rows, acca_id="g-league-evening")]),
+            "league": "NBA_G_LEAGUE",
+            "generated_utc": "2026-11-07T19:47:00Z",
+        },
+        tmp_path,
+        target_date=DATE,
+        generated_utc="2026-11-07T19:47:00Z",
+        run_id="g-league-evening",
+        slate_timezone_name="America/New_York",
+    )
+    receipt = json.loads(Path(evening["ticket_receipt"]).read_text())
+    assert receipt["decision_id"] == "g-league-evening"
+    assert receipt["ticket_decision"]["status"] == "due"
+    assert receipt["ticket_decision"]["planned_cutoff_utc"] == "2026-11-07T19:30:00Z"
+    assert len(receipt["accas"]) == 1
+
+
+def test_midday_leagues_keep_the_publication_cutoff_policy_labels():
+    from forecasting.operator import (
+        PRE_TIP_SAFETY_WINDOW_TICKET_DECISION_POLICY,
+        TICKET_DECISION_POLICY,
+        NCAA_W_TICKET_DECISION_POLICY,
+        _ticket_decision_policy,
+        _ticket_publication_local_time,
+    )
+    from ingestion.league_registry import league_spec
+
+    assert _ticket_publication_local_time(League.NBA) == time(hour=12)
+    assert _ticket_decision_policy(League.NBA) == TICKET_DECISION_POLICY
+    assert _ticket_publication_local_time(League.NCAA_W) == time(hour=21)
+    assert _ticket_decision_policy(League.NCAA_W) == NCAA_W_TICKET_DECISION_POLICY
+    assert _ticket_publication_local_time(League.NBA_G_LEAGUE) is None
+    assert (
+        _ticket_decision_policy(League.NBA_G_LEAGUE)
+        == PRE_TIP_SAFETY_WINDOW_TICKET_DECISION_POLICY
+    )
+    # The receipt label is derived from the registry, never from a second table.
+    for league in (League.NBA, League.NCAA_W, League.NBA_G_LEAGUE, League.CBA):
+        assert _ticket_decision_policy(league) == league_spec(league).ticket_decision_policy
+    assert league_spec(League.NBA).ticket_decision_policy == (
+        "1200_sast_or_first_slate_tip_minus_120_minutes"
+    )
+    assert league_spec(League.NCAA_W).ticket_decision_policy == (
+        "2100_sast_or_first_slate_tip_minus_120_minutes"
+    )
+    assert league_spec(League.NBA_G_LEAGUE).ticket_decision_policy == (
+        "first_slate_tip_minus_120_minutes"
+    )
 
 
 def test_compacted_spread_preserves_side_prices_for_derived_spread_history():

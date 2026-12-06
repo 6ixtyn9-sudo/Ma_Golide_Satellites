@@ -20,6 +20,7 @@ omitting evidence fields.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import time
 from enum import Enum
 import re
 from typing import Dict, Iterable, Optional, Tuple
@@ -132,6 +133,25 @@ class LeagueSpec:
     #: exist and be replayed against a served page, which is what keeps this
     #: field from becoming a licence nobody can audit.
     operator_acceptance: Optional[OperatorAcceptance] = None
+    #: Dated-ticket publication time in the ticket publication timezone
+    #: (Africa/Johannesburg).  ``None`` means the lane has no fixed publication
+    #: hour: its betting lines only materialise inside the pre-tip window, so the
+    #: immutable ticket-or-no-bet decision waits for the first-slate-tip-minus-
+    #: 120-minute safety cutoff instead of locking a no-bet on an unpriced slate.
+    #: ``ingestion.adaptive_gate`` and ``forecasting.operator`` both read this
+    #: field; the midday default lives here so the two consumers cannot drift.
+    ticket_publication_local_time: Optional[time] = time(hour=12)
+
+    @property
+    def ticket_decision_policy(self) -> str:
+        """Machine-readable label for the lane's dated-ticket decision rule."""
+
+        if self.ticket_publication_local_time is None:
+            return "first_slate_tip_minus_120_minutes"
+        return (
+            f"{self.ticket_publication_local_time.strftime('%H%M')}_sast"
+            "_or_first_slate_tip_minus_120_minutes"
+        )
 
     @property
     def is_schedulable(self) -> bool:
@@ -387,6 +407,12 @@ _SPECS: Tuple[LeagueSpec, ...] = (
         "espn",
         (_ESPN_RELAY_ONLY, _validated_named_book("theoddsapi")),
     ),
+    # NCAA women's named-book lines (DraftKings via ESPN, BetExplorer, The Odds
+    # API) routinely open late morning to early afternoon ET (18:00-21:30 SAST).
+    # Publishing at 12:00 or 16:00 SAST (09:00 ET) locked an immutable no-bet
+    # hours before spreads/totals existed; 21:00 SAST (14:00 ET) waits for
+    # pre-tip lines while still honoring first-tip minus 120 minutes for any
+    # earlier matinee.
     LeagueSpec(
         League.NCAA_W,
         "NCAA women",
@@ -397,6 +423,7 @@ _SPECS: Tuple[LeagueSpec, ...] = (
         "espn",
         "espn",
         (_ESPN_RELAY_ONLY, _validated_named_book("theoddsapi")),
+        ticket_publication_local_time=time(hour=21),
     ),
     # EuroCup shares the EuroLeague Basketball host and route shape with the
     # already-validated EuroLeague adapter; only the competition letter differs
@@ -438,8 +465,15 @@ _SPECS: Tuple[LeagueSpec, ...] = (
     # captured with stable event/team identity, UTC tips, terminal status, and
     # reconciled Q1–Q4 finals. This grants canonical schedule/result handling
     # only; ESPN BPI, deep core-index history, and named-book pricing remain
-    # separately unvalidated and fail closed.
-    LeagueSpec(League.NBA_G_LEAGUE, "NBA G League", "nba_g_league", "America/New_York", "America/New_York", "espn", "espn", "espn", (_ESPN_RELAY_ONLY, _aggregate_consensus_price("betexplorer")), "ESPN public basketball/nba-development scoreboard and summary are validated for date-bounded schedule/results; forecasts are empirical-history-only until an independent pre-tip prediction source is validated."),
+    # separately unvalidated and fail closed.  The lane's only book price is
+    # the BetExplorer aggregate, and on the lane's first priced slate
+    # (2026-12-05, after BetExplorer registration) every full-game quote joined
+    # only inside its own fixture's 120-minute pre-tip window while the
+    # 12:00 SAST publication had already locked the date as a no-bet at
+    # 10:46Z with zero priced candidates.  ``None`` therefore publishes at the
+    # first-tip safety cutoff: the decision tick is the same tick that first
+    # carries prices, instead of ten hours before any of them exist.
+    LeagueSpec(League.NBA_G_LEAGUE, "NBA G League", "nba_g_league", "America/New_York", "America/New_York", "espn", "espn", "espn", (_ESPN_RELAY_ONLY, _aggregate_consensus_price("betexplorer")), "ESPN public basketball/nba-development scoreboard and summary are validated for date-bounded schedule/results; forecasts are empirical-history-only until an independent pre-tip prediction source is validated.", ticket_publication_local_time=None),
     # BAL is not on the FIBA GDAP service (competition id 48286 answers an empty
     # array), but bal.nba.com server-renders the whole season inside its Next.js
     # __NEXT_DATA__ blob with UTC tips, arena and team ids. One captured game

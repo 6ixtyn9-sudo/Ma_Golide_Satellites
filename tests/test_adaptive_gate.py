@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -11,6 +12,7 @@ from ingestion.adaptive_gate import (
     HISTORICAL_PENDING_CARD_MAX_AGE_DAYS,
     LEAGUES,
     ScheduleGame,
+    TICKET_PUBLICATION_LOCAL_TIME,
     _espn_games,
     _ticket_decision_cutoff,
     evaluate_gate,
@@ -18,6 +20,7 @@ from ingestion.adaptive_gate import (
     fetch_schedule,
     report_for,
 )
+from ingestion.league_registry import SPECS
 
 NOW = datetime(2026, 11, 18, 12, 0, tzinfo=timezone.utc)
 
@@ -197,14 +200,82 @@ def test_gate_wakes_at_the_universal_midday_sast_ticket_cutoff(
 
 @pytest.mark.parametrize("league", LEAGUES)
 def test_every_league_uses_the_expected_ticket_cutoff(league):
+    tip = datetime(2026, 11, 18, 23, 0, tzinfo=timezone.utc)
     cutoff = _ticket_decision_cutoff(
-        league,
-        "2026-11-18",
-        [ScheduleGame(datetime(2026, 11, 18, 23, 0, tzinfo=timezone.utc), "scheduled")],
+        league, "2026-11-18", [ScheduleGame(tip, "scheduled")]
     )
 
-    expected_hour_utc = 19 if league.league_key == "NCAA_W" else 10
-    assert cutoff == datetime(2026, 11, 18, expected_hour_utc, 0, tzinfo=timezone.utc)
+    safety_cutoff = tip - timedelta(minutes=120)
+    publication_time = league.ticket_publication_local_time
+    if publication_time is None:
+        # No fixed publication hour: the safety cutoff is the decision point.
+        assert cutoff == safety_cutoff
+        return
+    publication = datetime.combine(
+        date(2026, 11, 18), publication_time, tzinfo=ZoneInfo("Africa/Johannesburg")
+    ).astimezone(timezone.utc)
+    assert cutoff == min(publication, safety_cutoff)
+    # Explicit anchors for the two lanes that do not publish at midday.
+    if league.league_key == "NCAA_W":
+        assert cutoff == datetime(2026, 11, 18, 19, 0, tzinfo=timezone.utc)
+    else:
+        assert cutoff == datetime(2026, 11, 18, 10, 0, tzinfo=timezone.utc)
+
+
+def test_nba_g_league_decides_at_the_safety_cutoff_not_at_midday(tmp_path: Path):
+    """G League's only book price joins inside the pre-tip window; the 12:00 SAST
+    publication locked a no-bet on an unpriced slate (2026-12-05: frozen 10:46Z
+    with zero priced candidates, first price joined 19:47Z)."""
+
+    g_league = next(config for config in LEAGUES if config.league_key == "NBA_G_LEAGUE")
+    assert g_league.ticket_publication_local_time is None
+    _operator_state(tmp_path, g_league, date="2026-11-18")
+    midday_cutoff = datetime(2026, 11, 18, 10, 0, tzinfo=timezone.utc)
+    evening_tip = datetime(2026, 11, 18, 21, 30, tzinfo=timezone.utc)
+    safety_window_open = evening_tip - timedelta(minutes=120)
+
+    # At 12:00 SAST (10:00Z) G League must NOT wake for tickets yet.
+    early = evaluate_league(
+        g_league,
+        state_root=tmp_path,
+        now=midday_cutoff,
+        schedule_fetcher=_schedule(ScheduleGame(evening_tip, "scheduled")),
+    )
+    assert "ticket_creation_or_acquisition_due" not in early.reasons
+
+    # One minute before the window opens it still waits ...
+    still_waiting = evaluate_league(
+        g_league,
+        state_root=tmp_path,
+        now=safety_window_open - timedelta(minutes=1),
+        schedule_fetcher=_schedule(ScheduleGame(evening_tip, "scheduled")),
+    )
+    assert "ticket_creation_or_acquisition_due" not in still_waiting.reasons
+
+    # ... and at tip - 120m it wakes for the ticket decision.
+    due = evaluate_league(
+        g_league,
+        state_root=tmp_path,
+        now=safety_window_open,
+        schedule_fetcher=_schedule(ScheduleGame(evening_tip, "scheduled")),
+    )
+    assert due.reasons == ("ticket_creation_or_acquisition_due",)
+
+    assert _ticket_decision_cutoff(
+        g_league, "2026-11-18", [ScheduleGame(evening_tip, "scheduled")]
+    ) == datetime(2026, 11, 18, 19, 30, tzinfo=timezone.utc)
+
+
+def test_registry_is_the_single_source_for_ticket_publication_hours():
+    by_key = {config.league_key: config for config in LEAGUES}
+    for spec in SPECS:
+        assert by_key[spec.league.value].ticket_publication_local_time == (
+            spec.ticket_publication_local_time
+        )
+    assert by_key["NCAA_W"].ticket_publication_local_time == time(hour=21)
+    assert by_key["NBA"].ticket_publication_local_time == time(hour=12)
+    assert by_key["NBA_G_LEAGUE"].ticket_publication_local_time is None
+    assert TICKET_PUBLICATION_LOCAL_TIME == time(hour=12)
 
 
 def test_ncaa_w_waits_until_2100_sast_for_ticket_window_and_respects_earlier_tip(

@@ -137,8 +137,10 @@ registry. A league without a compliant automated official schedule/result
 adapter still runs fail-closed: it reports an explicit unsupported-source gap
 and may use only already-canonical imported games/history; it never fabricates
 fixtures, results, or named-book prices. The gate also wakes a league for its
-first dated draft, the universal midday dated-ticket cutoff (12:00 SAST for
-every league, or earlier first-fixture safety), each fixture's independent
+first dated draft, the lane's dated-ticket cutoff (12:00 SAST for most
+leagues, 21:00 SAST for NCAA women, and the first-fixture safety cutoff alone
+for NBA G League — the hour lives in `LeagueSpec.ticket_publication_local_time`;
+an earlier first-fixture safety cutoff always wins), each fixture's independent
 120-minute pre-tip snapshot, and
 frozen-result reconciliation. One serialized publisher commits compact ticket
 and lifecycle state (including immutable inline per-fixture snapshots) and
@@ -352,14 +354,31 @@ Each matrix job has isolated state and artifacts:
 
 A current scan is candidate evidence, not a ticket publication. The
 **acquisition timezone** identifies the fixtures belonging to a league/date,
-while every dated-card decision is at **12:00 Africa/Johannesburg** on that
-named date. If the first fixture's ordinary 120-minute pre-tip safety cutoff is
-earlier, that earlier cutoff takes precedence. The first successful scan at the
-applicable pre-tip
-cutoff freezes all currently valid, exact-priced paper
-candidates into one immutable receipt. Every leg must still be strictly before
-its own tip. The actual receipt records the policy, planned cutoff, and the
-scan that made the decision.
+while every dated-card decision is at the lane's **publication hour in
+Africa/Johannesburg** on that named date: 12:00 SAST by default, 21:00 SAST
+for NCAA women (US sportsbooks open women's college lines late morning to
+early afternoon ET), and no fixed hour for NBA G League, whose decision is the
+first-fixture safety cutoff itself. The hour is registry data
+(`LeagueSpec.ticket_publication_local_time`; `None` means "safety cutoff only")
+read by both the gate and the operator, so the two cannot drift. If the first
+fixture's ordinary 120-minute pre-tip safety cutoff is earlier, that earlier
+cutoff takes precedence. The first successful scan at the applicable pre-tip
+cutoff freezes all currently valid, exact-priced paper candidates into one
+immutable receipt. Every leg must still be strictly before its own tip. The
+actual receipt records the policy, planned cutoff, and the scan that made the
+decision.
+
+Why the G League exception exists: the lane's only book price is the
+BetExplorer aggregate, and on its first priced slate (2026-12-05, after
+BetExplorer registration) every full-game quote joined only inside its own
+fixture's 120-minute pre-tip window. The 12:00 SAST rule had already frozen the
+date as a no-bet at 10:46Z with zero priced candidates; the 19:47Z scan then
+carried the first prices and the 01:45Z scan found one ROI-qualified selection
+that the closed date could no longer publish. A fixed publication hour cannot
+fix that for a slate whose prices arrive per fixture, so the lane decides when
+the first fixture's window opens — the same tick that first carries prices.
+Only fixtures priced by then can be decided on; later-joining prices remain
+audit evidence, exactly as for any lane.
 
 If no qualifying pre-tip candidate exists at the cutoff, the operator writes an
 immutable inline no-bet decision into that date's `auto_tickets_state.json` lock
