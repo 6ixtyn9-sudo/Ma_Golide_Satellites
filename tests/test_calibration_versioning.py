@@ -298,13 +298,20 @@ def test_legacy_calibration_math_is_unchanged():
     assert forecast.calibration["calibration_method"] == "additive"
     assert forecast.eligibility["acca_eligible"] is False
     assert "no_exact_bookmaker_market" in forecast.eligibility["reasons"]
-    # Default config enables Platt scaling once n >= min_samples, still lifting
-    # calibrated probability cleanly toward the observed 100% win rate.
-    platt_profiles = build_profiles(rows)
+    # Default config keeps the additive shrink below ``platt_min_samples`` ...
     platt_forecast = _record("f2", "2026-11-13T02:00:00Z", 0.7, None)
-    apply_profiles([platt_forecast], platt_profiles, CalibrationConfig())
+    apply_profiles([platt_forecast], build_profiles(rows), CalibrationConfig())
+    assert platt_forecast.calibration["calibration_method"] == "additive"
+    assert platt_forecast.calibration["sufficient_for_accas"] is True
+    # ... and enables Platt scaling once n >= platt_min_samples (150), still
+    # lifting the calibrated probability cleanly toward the observed rate.
+    big_rows = [_record(f"p{i}", "2026-11-12T20:00:00Z", 0.7, "win") for i in range(150)]
+    platt_forecast = _record("f3", "2026-11-13T02:00:00Z", 0.7, None)
+    apply_profiles([platt_forecast], build_profiles(big_rows), CalibrationConfig())
     assert platt_forecast.calibration["calibration_method"] == "platt"
     assert platt_forecast.calibrated_probability > 0.7
+    with pytest.raises(ValueError):
+        CalibrationConfig(min_samples=200, platt_min_samples=150)
 
 
 def test_diagnostic_pool_still_serialized_and_never_applied():

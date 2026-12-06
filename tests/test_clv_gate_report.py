@@ -71,3 +71,16 @@ def test_gate_requires_a_non_negative_realized_residual():
     assert cell["passes"] and cell["lower"] >= 1.0 and cell["realized"] > 0
     (cell,) = summarise(legs([1.0, 0.0, 0.0]), ("league", "market"), min_n=1, gate_pp=1.0)
     assert cell["lower"] >= 1.0 and cell["realized"] < 0 and not cell["passes"]
+
+
+def test_report_prices_movement_from_the_earliest_quote():
+    """price_move_pp = implied at freeze minus implied at the earliest quote (same line); toward = share > 0."""
+    leg_a = {"league": "nba", "date": "2026-12-01", "game": "g1", "market": "spread", "model": "m",
+             "p_market": 0.50, "clv": 2.0, "raw": 0.52, "move": 1.5, "clv_early": 2.5, "win": None}
+    leg_b = {**leg_a, "game": "g2", "move": -0.5, "clv_early": 1.0}
+    cells = summarise([leg_a, leg_b], ("league", "market"), min_n=1, gate_pp=1.0)
+    assert cells[0]["n_move"] == 2
+    assert cells[0]["move"] == pytest.approx(0.5)
+    assert cells[0]["toward"] == pytest.approx(50.0)
+    assert cells[0]["clv_early"] == pytest.approx(1.75)
+    assert "move" not in cells[0] or cells[0]["n_move"] >= 1

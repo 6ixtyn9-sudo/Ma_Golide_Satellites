@@ -356,6 +356,10 @@ def _compact_frozen_forecast(row: object) -> object:
                 "clv_pp",
                 "clv_overround_pp",
                 "clv_quote_age_h",
+                "clv_early_pp",
+                "price_move_pp",
+                "expected_margin",
+                "expected_total",
             ),
         ),
     }
@@ -379,6 +383,9 @@ def _compact_frozen_forecast(row: object) -> object:
             "market",
             "period",
             "line",
+            "early_observed_utc",
+            "early_line",
+            "early_side_prices",
         ),
     )
     if not compact["book"]:
@@ -391,7 +398,12 @@ def _compact_frozen_forecast(row: object) -> object:
         compact.pop("prediction")
     compact["calibration"] = _subset(
         row.get("calibration"),
-        ("status", "n", "minimum_samples", "sufficient_for_accas", "brier_score"),
+        (
+            "status", "n", "minimum_samples", "sufficient_for_accas", "brier_score",
+            "wins", "losses", "pushes", "observed_win_rate", "mean_raw_probability",
+            "calibration_method", "platt_slope", "platt_intercept", "platt_directional_intercept",
+            "paired_book_brier_n", "paired_book_brier_model", "paired_book_brier_book",
+        ),
     )
     compact["eligibility"] = _subset(
         row.get("eligibility"),

@@ -328,7 +328,9 @@ def test_platt_mirrored_two_way_preserves_complementarity_and_directional_bias()
     """Mirrored 2-way rows preserve p_home + p_away == 1.0, asymmetric selected-side
     rows separate home/away bias, and single-side rows avoid collinearity."""
     base = datetime(2026, 11, 12, 12, 0, tzinfo=UTC)
-    cfg = CalibrationConfig(calibration_epoch_utc="2026-11-10T00:00:00Z", min_samples=20)
+    cfg = CalibrationConfig(
+        calibration_epoch_utc="2026-11-10T00:00:00Z", min_samples=20, platt_min_samples=20
+    )
 
     # 1) Mirrored 2-way rows with systematic away/underdog penalty.
     mirrored_rows: list[Forecast] = []
@@ -918,3 +920,79 @@ def test_service_books_supersedes_stale_cross_provider_book_snapshots():
     assert [t.line for t in totals if t.line is not None] == [217.5]
 
 
+
+
+def test_service_attaches_earliest_quote_beside_the_priced_one():
+    """The earliest two-sided quote per canonical book/market rides beside the priced one.
+
+    Cross-provider captures of one book are one series; a different line at the
+    earliest quote still attaches (the move is then undefined by clv.py)."""
+    from dataclasses import replace
+
+    from forecasting.service import MarketForecastService
+    from ingestion.books import BookConfig
+    from ingestion.store import InMemoryStore
+
+    store = InMemoryStore()
+    tip = datetime(2026, 12, 2, 2, 0, tzinfo=timezone.utc)
+    game = replace(
+        _make_game("nba-early", tip, "Portland Trail Blazers", "Minnesota Timberwolves"),
+        league=League.NBA,
+    )
+    store.upsert_game(game)
+    obs_open, obs_mid, obs_late = (
+        _iso(tip - timedelta(hours=14)),
+        _iso(tip - timedelta(hours=6)),
+        _iso(tip - timedelta(hours=1)),
+    )
+
+    def snap(provider, book, observed, market, line, **prices):
+        return BookSnapshot(
+            game_id=game.game_id, provider=provider, book=book, observed_utc=observed,
+            market=market, period=Period.FULL_GAME, line=line,
+            price_provenance=PriceProvenance.NAMED_BOOK, main_line=True, **prices,
+        )
+
+    for item in [
+        snap("theoddsapi", "DraftKings", obs_open, Market.SPREAD, 2.5, home_price_decimal=1.95, away_price_decimal=1.91),
+        snap("espn", "Draft Kings", obs_mid, Market.SPREAD, 2.5, home_price_decimal=1.92, away_price_decimal=1.92),
+        snap("espn", "Draft Kings", obs_late, Market.SPREAD, 2.5, home_price_decimal=1.90, away_price_decimal=1.95),
+        snap("theoddsapi", "DraftKings", obs_open, Market.TOTAL, 222.5, over_price_decimal=1.91, under_price_decimal=1.91),
+        snap("espn", "Draft Kings", obs_late, Market.TOTAL, 220.5, over_price_decimal=1.90, under_price_decimal=1.95),
+        snap("theoddsapi", "FanDuel", obs_open, Market.SPREAD, 2.5, home_price_decimal=1.95, away_price_decimal=1.91),
+        # A later capture at a different line is the priced quote; the move is undefined there.
+        snap("espn", "FanDuel", obs_late, Market.SPREAD, 3.5, home_price_decimal=1.90, away_price_decimal=1.95),
+    ]:
+        store.upsert_book_snapshot(item)
+    svc = MarketForecastService(store, League.NBA, book_config=BookConfig(prefer_main_line=True))
+    visible = svc._visible_snapshots(game, as_of_utc=_iso(tip - timedelta(minutes=15)), historical=False)
+    earliest = svc._earliest_quotes(visible)
+    assert set(earliest) == {
+        (Market.SPREAD, Period.FULL_GAME, "draftkings"),
+        (Market.TOTAL, Period.FULL_GAME, "draftkings"),
+        (Market.SPREAD, Period.FULL_GAME, "fanduel"),
+    }
+    assert earliest[(Market.SPREAD, Period.FULL_GAME, "draftkings")].observed_utc == obs_open
+    assert earliest[(Market.SPREAD, Period.FULL_GAME, "fanduel")].observed_utc == obs_open
+
+    priced = _spread_forecast("nba-early", _iso(tip), selection="home", observed_utc=obs_late)
+    priced = replace(priced, league="NBA", book=replace(
+        priced.book, provider="espn", book="Draft Kings", market="spread", period="full_game", line=2.5,
+        prices={"home": 1.90, "away": 1.95},
+    ))
+    svc._attach_early_quotes([priced], earliest)
+    assert priced.early_book == {"observed_utc": obs_open, "line": 2.5, "prices": {"home": 1.95, "away": 1.91, "draw": None, "over": None, "under": None}}
+    serialized = priced.to_dict()["book"]
+    assert serialized["early_observed_utc"] == obs_open
+    assert serialized["early_line"] == 2.5
+    assert serialized["early_side_prices"]["home"] == 1.95
+    assert serialized["side_prices"]["home"] == 1.90
+
+    # No earlier quote for this exact book/market, or the forecast is already the
+    # earliest capture: nothing is attached and nothing is serialised.
+    only = replace(priced, early_book=None, book=replace(priced.book, provider="espn", book="BetMGM"))
+    svc._attach_early_quotes([only], earliest)
+    assert only.early_book is None and "early_side_prices" not in only.to_dict()["book"]
+    first = replace(priced, early_book=None, book=replace(priced.book, provider="theoddsapi", observed_utc=obs_open))
+    svc._attach_early_quotes([first], earliest)
+    assert first.early_book is None

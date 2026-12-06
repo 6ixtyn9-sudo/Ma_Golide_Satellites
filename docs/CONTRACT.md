@@ -208,6 +208,15 @@ loss. Raw and prequential-calibrated overall metrics are reported separately.
 These are diagnostics, not certification. The default minimum for acca use is
 30 graded non-push samples in the exact segment.
 
+Once a segment holds at least `platt_min_samples` (150) graded non-push
+samples, the additive rule is replaced by a regularised directional Platt
+map on the logit. Below that floor the three-parameter map over-fits segment
+noise: over the 2,539 graded frozen rows of 2026-11-20..12-05 the Platt layer
+worsened out-of-sample Brier by ≈0.007 in every segment-size bin under 150
+(raw 56 % vs 56 % realised, pulled to 51 %) and was neutral above, so the
+floor is a measured correction, not a tuning preference. `minimum_samples`
+(30) still governs acca sufficiency; the two floors are distinct.
+
 `walk_forward.replay_diagnostics` reports the replay funnel separately from the
 settled-pick audit: eligible final inventory, generated and ungradeable replay
 forecasts, forecasts withheld by the result-availability delay, and calibration
@@ -382,13 +391,21 @@ Every frozen pick row also carries shadow closing-line fields derived at
 freeze from the two-sided `book.side_prices` quote (`forecasting/clv.py`):
 `clv_p_market` (the selected side's devigged market probability), `clv_pp`
 (model probability minus that, in points), `clv_overround_pp` (book hold),
-and `clv_quote_age_h`. All are `None` without a two-sided quote. They price,
-grade, and rank nothing; the publisher keeps them in the compact Git snapshot.
+and `clv_quote_age_h`. When the service also saw an earlier two-sided quote
+for the same canonical book, market and line, the row carries that quote
+(`book.early_observed_utc`, `early_line`, `early_side_prices`) and two more
+fields: `price_move_pp` (devigged implied probability at the frozen quote
+minus at the earliest quote; positive = the market moved toward the pick)
+and `clv_early_pp` (model probability minus the earliest quote). All are
+`None` without a two-sided quote, or for a moved line. They price, grade,
+and rank nothing; the publisher keeps them in the compact Git snapshot.
 `scripts/clv_gate_report.py` summarizes them per league × market × surface
-with game-clustered standard errors, the realized outcome residual joined
-from the settled pick cards, the legs still needed for a verdict, and the
-pre-registered gate (`n >= 100`, `mean - 2 × SE >= +1pp`, realized not
-negative), which no pipeline path consumes.
+with game-clustered standard errors, the raw (pre-calibration) CLV and the
+calibration layer's shift, the realized outcome residual joined from the
+settled pick cards, the legs still needed for a verdict, the price movement
+table when earliest quotes exist, and the pre-registered gate
+(`n >= 100`, `mean - 2 × SE >= +1pp`, realized not negative), which no
+pipeline path consumes.
 
 The daily current-market report is generated from visible pre-tip evidence
 before the freeze stage. Tip-passed prediction/book rows are then frozen for

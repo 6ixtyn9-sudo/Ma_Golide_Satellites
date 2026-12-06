@@ -69,7 +69,7 @@ from .shadow import (
     build_recency_profiles,
     prequential_shadow_evaluation,
 )
-from .types import Forecast, MODEL_VERSION, grade_forecast
+from .types import BookEvidence, Forecast, MODEL_VERSION, grade_forecast
 
 _VENUE_REST_BACK_TO_BACK_MAX_HOURS = 26.0
 _UNSET: Any = object()
@@ -237,6 +237,10 @@ def _venue_rest_evidence(
         },
     }
 
+
+def _book_key(book_name: str, provider: str) -> str:
+    canonical = canonical_book_name(book_name)
+    return canonical.casefold() if canonical else f"provider:{provider.strip().casefold()}"
 
 class MarketForecastService:
     # Leagues whose ESPN evidence path can support the availability surface.
@@ -437,7 +441,10 @@ class MarketForecastService:
             )
         return True
 
-    def _books(self, game: Game, *, as_of_utc: str, historical: bool) -> List[BookSnapshot]:
+    def _visible_snapshots(
+        self, game: Game, *, as_of_utc: str, historical: bool
+    ) -> List[BookSnapshot]:
+        """Pre-match snapshots visible at ``as_of_utc`` under the book policy."""
         tip = parse_utc(game.scheduled_utc)
         as_of = parse_utc(as_of_utc)
         visible = []
@@ -452,6 +459,12 @@ class MarketForecastService:
             if historical and not self.store.is_book_snapshot_frozen(game.game_id, snapshot):
                 continue
             visible.append(snapshot)
+        return visible
+
+    @classmethod
+    def _latest_per_book(
+        cls, visible: List[BookSnapshot], *, historical: bool
+    ) -> List[BookSnapshot]:
         if not historical and visible:
             # Keep only the freshest usable capture per canonical sportsbook and
             # market/period so stale earlier-in-the-day quotes (e.g. 10:46Z
@@ -459,28 +472,26 @@ class MarketForecastService:
             # live moved lines as zombie candidates.
             latest_by_book: Dict[tuple[Market, Period, str], datetime] = {}
             for snapshot in visible:
-                if not self._book_snapshot_has_quote(snapshot):
+                if not cls._book_snapshot_has_quote(snapshot):
                     continue
-                book_name = canonical_book_name(snapshot.book)
-                book_key = (
-                    book_name.casefold()
-                    if book_name
-                    else f"provider:{snapshot.provider.strip().casefold()}"
+                group_key = (
+                    snapshot.market,
+                    snapshot.period,
+                    _book_key(snapshot.book, snapshot.provider),
                 )
-                group_key = (snapshot.market, snapshot.period, book_key)
                 obs = parse_utc(snapshot.observed_utc)
                 prev = latest_by_book.get(group_key)
                 if prev is None or obs > prev:
                     latest_by_book[group_key] = obs
             filtered: List[BookSnapshot] = []
             for snapshot in visible:
-                book_name = canonical_book_name(snapshot.book)
-                book_key = (
-                    book_name.casefold()
-                    if book_name
-                    else f"provider:{snapshot.provider.strip().casefold()}"
+                latest_obs = latest_by_book.get(
+                    (
+                        snapshot.market,
+                        snapshot.period,
+                        _book_key(snapshot.book, snapshot.provider),
+                    )
                 )
-                latest_obs = latest_by_book.get((snapshot.market, snapshot.period, book_key))
                 if latest_obs is not None and parse_utc(snapshot.observed_utc) < latest_obs:
                     continue
                 filtered.append(snapshot)
@@ -495,6 +506,48 @@ class MarketForecastService:
                 parse_utc(snapshot.observed_utc),
             ),
         )
+
+    def _books(self, game: Game, *, as_of_utc: str, historical: bool) -> List[BookSnapshot]:
+        return self._latest_per_book(
+            self._visible_snapshots(game, as_of_utc=as_of_utc, historical=historical),
+            historical=historical,
+        )
+
+    def _earliest_quotes(
+        self, visible: List[BookSnapshot]
+    ) -> Dict[tuple[Market, Period, str], BookSnapshot]:
+        """Earliest quoted capture per (market, period, canonical book): the open side of the line."""
+        earliest: Dict[tuple[Market, Period, str], BookSnapshot] = {}
+        for snapshot in visible:
+            if not self._book_snapshot_has_quote(snapshot):
+                continue
+            if self.book_config.prefer_main_line and not snapshot.main_line:
+                continue
+            key = (snapshot.market, snapshot.period, _book_key(snapshot.book, snapshot.provider))
+            current = earliest.get(key)
+            if current is None or parse_utc(snapshot.observed_utc) < parse_utc(current.observed_utc):
+                earliest[key] = snapshot
+        return earliest
+
+    @staticmethod
+    def _attach_early_quotes(
+        forecasts: List[Forecast], earliest: Dict[tuple[Market, Period, str], BookSnapshot]
+    ) -> None:
+        """Evidence only: carry each forecast's earliest two-sided quote beside the priced one."""
+        for forecast in forecasts:
+            book = forecast.book
+            if book is None or not book.market or not book.period:
+                continue
+            early = earliest.get(
+                (Market(book.market), Period(book.period), _book_key(book.book, book.provider))
+            )
+            if early is None or early.observed_utc == book.observed_utc:
+                continue
+            forecast.early_book = {
+                "observed_utc": early.observed_utc,
+                "line": early.line,
+                "prices": BookEvidence.from_snapshot(early, frozen=False).prices,
+            }
 
     def _context_adjustment(
         self, game: Game, finals: Sequence[Game], *, as_of_utc: str
@@ -530,7 +583,8 @@ class MarketForecastService:
             finals, scheduled_utc=game.scheduled_utc, as_of_utc=as_of_utc
         )
         predictions = self._predictions(game, as_of_utc=as_of_utc, historical=historical)
-        snapshots = self._books(game, as_of_utc=as_of_utc, historical=historical)
+        visible = self._visible_snapshots(game, as_of_utc=as_of_utc, historical=historical)
+        snapshots = self._latest_per_book(visible, historical=historical)
         context = self._context_adjustment(game, finals, as_of_utc=as_of_utc)
         frozen_books = {
             (
@@ -652,6 +706,7 @@ class MarketForecastService:
             )
         if supports_highest_quarter(game.league):
             forecasts.extend(self.model.highest_quarter(game, history))
+        self._attach_early_quotes(forecasts, self._earliest_quotes(visible))
         return sorted(
             forecasts,
             key=lambda forecast: (

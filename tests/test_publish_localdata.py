@@ -420,11 +420,20 @@ def test_publisher_compacts_frozen_fixture_and_ticket_evidence_without_changing_
             "selected_decimal_price": 1.8,
             "selected_opposite_decimal_price": 2.1,
             "side_prices": {"home": 1.8, "away": 2.1},
+            "early_observed_utc": "2026-11-18T08:00:00Z",
+            "early_line": None,
+            "early_side_prices": {"home": 1.85, "away": 2.05},
             "price_provenance": "named_book",
             "source_permission": "unresolved",
             "operational_validation": "unverified",
             "verbose": "x" * 1_000,
         },
+        "clv_p_market": 0.538,
+        "clv_pp": 8.2,
+        "clv_overround_pp": 4.1,
+        "clv_quote_age_h": 2.0,
+        "clv_early_pp": 7.4,
+        "price_move_pp": 0.8,
         "paper_roi_band": {
             "market": "moneyline",
             "period": "full_game",
@@ -516,6 +525,13 @@ def test_publisher_compacts_frozen_fixture_and_ticket_evidence_without_changing_
     assert compact_row["book"]["selected_decimal_price"] == 1.8
     assert compact_row["book"]["side_prices"] == {"home": 1.8, "away": 2.1}
     assert compact_row["book"]["source_permission"] == "unresolved"
+    assert compact_row["book"]["early_side_prices"] == {"home": 1.85, "away": 2.05}
+    assert compact_row["book"]["early_observed_utc"] == "2026-11-18T08:00:00Z"
+    assert compact_row["clv_early_pp"] == 7.4
+    assert compact_row["price_move_pp"] == 0.8
+    assert compact_row["calibration"] == {
+        "status": "calibrated", "n": 40, "minimum_samples": 30, "sufficient_for_accas": True,
+    }
     assert compact_row["eligibility"] == {"acca_eligible": True, "reasons": []}
     assert "explanation" not in compact_row
     assert "team_history" not in compact_row
