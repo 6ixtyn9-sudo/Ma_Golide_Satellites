@@ -46,6 +46,7 @@ def test_gitignore_allows_every_git_durable_operator_artifact():
         "localdata/nba/archive_manifest.json",
         "localdata/nba/auto_tickets_2026-11-18_decision.json",
         "localdata/aba_league/history_receipts.json",
+        "localdata/greece_basket_league/history_status.json",
     )
     for relative_path in durable_paths:
         result = subprocess.run(
@@ -212,6 +213,12 @@ def test_successful_lanes_publish_despite_a_failed_matrix_sibling():
         )[0]
         assert "if: success()" in artifact
         assert "${{ env.LOCALDATA }}/history_receipts.json" in text
+        # The lane's count-only history standing rides the same artifact; the
+        # cross-league card's HISTORY footer and Git both read the merged file.
+        upload = text.split("name: Upload successful league reports and recovery evidence", 1)[1].split(
+            "name: Preserve durable pick lifecycle evidence from an interrupted lane", 1
+        )[0]
+        assert "${{ env.LOCALDATA }}/history_status.json" in upload
         recovery = text.split(
             "name: Preserve durable pick lifecycle evidence from an interrupted lane", 1
         )[1].split("\n\n  publish-localdata:", 1)[0]
@@ -222,6 +229,7 @@ def test_successful_lanes_publish_despite_a_failed_matrix_sibling():
         assert "picks_*.json" in recovery
         assert "auto_tickets_" not in recovery
         assert "euroleague_consensus_paper" not in recovery
+        assert "history_status" not in recovery
         publish = text.split("publish-localdata:", 1)[1].split("runs-on:", 1)[0]
         assert "needs: [gate, preflight, odds-budget, league]" in text
         assert "needs.preflight.result == 'success'" in publish
