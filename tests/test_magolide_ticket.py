@@ -5,7 +5,7 @@ import pytest
 
 from scripts.magolide_ticket import (
     CARDS, Rule, adjusted_value, cell_stats, compose, controller_multiplier, lanes_short_of_history, leg_profit, load_pool,
-    render, settle, walk_forward,
+    remark_existing, render, settle, walk_forward,
 )
 
 SPEC = {card.key: card for card in CARDS}
@@ -515,3 +515,80 @@ def test_legs_and_tickets_carry_the_lane_cards_grade_marks(tmp_path):
         "⏳ pending",       # a winner beside an unsettled leg stays open
         "✅ WON +1.325u",   # 1.50 x 1.55
     ]
+
+
+#: A card as the tool wrote it before the marks existed: one ticket per card, no freeze labels.
+OLD_CARD = """MA GOLIDE AUTO TICKETS · 2026-12-01
+===================================
+
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  3 legs @ 4.329 · 1.000u · RESULT LOST -1.000u
+  tl      Home A vs Away A        SPREAD -3.5 HOME    @1.950  DraftKings
+  tl      Home B vs Away B        MONEYLINE HOME      @1.300  DraftKings
+  tl      Home C vs Away C        MONEYLINE HOME      @1.760  DraftKings
+  RECORD  1 day · 1 ticket · 0 won, 1 lost, 0 open · bank 99.000u
+
+BANKER · the day's 3 strongest favourites (market 60%+), one per game
+  2 legs @ 1.740 · 1.000u · RESULT WON +0.740u
+  nba_g_leagueMemphis Hustle vs Laketown Squadron    MONEYLINE HOME      @1.380  average
+  nba_g_leagueTexas Legends vs Salt Lake City Stars  MONEYLINE HOME      @1.261  average
+  RECORD  1 day · 1 ticket · 1 won, 0 lost, 0 open · bank 100.740u
+
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  2 legs @ 3.000 · 1.000u · RESULT pending
+  tl      Home D vs Away D        MONEYLINE HOME      @1.500  DraftKings
+  tl      Home E vs Away E        MONEYLINE HOME      @2.000  DraftKings
+  RECORD  1 day · 1 ticket · 0 won, 0 lost, 1 open · bank 100.000u
+"""
+
+
+def test_remark_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
+    """Older cards are never re-composed, so their marks are appended: each leg its lane card's badge,
+    each ticket the mark for the result it already prints. A leg no lane card settles stays as it is,
+    a lane name longer than its 8-column field still parses, and a second pass changes nothing."""
+    from scripts.clv_gate_report import card_badges
+
+    localdata = tmp_path / "localdata"
+    for lane in ("tl", "nba_g_league"):
+        (localdata / lane).mkdir(parents=True)
+    (localdata / "tl" / "picks_2026-12-01.txt").write_text(
+        "# picks\n"
+        "  [m] Home A vs Away A · KO 2026-12-01 01:00 SAST\n"
+        "      SPREAD full_game -3.5 -> HOME · p=58.0% (raw 58.0%) @1.95 DraftKings\n"
+        "      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED\n"
+        "  [m] Home B vs Away B · KO 2026-12-01 03:00 SAST\n"
+        "      MONEYLINE full_game -> HOME · p=72.0% (raw 72.0%) @1.30 DraftKings\n"
+        "      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED\n", encoding="utf-8")
+    (localdata / "nba_g_league" / "picks_2026-12-01.txt").write_text(
+        "# picks\n"
+        "  [m] Memphis Hustle vs Laketown Squadron · KO 2026-12-01 01:00 SAST\n"
+        "      MONEYLINE full_game -> HOME · p=70.0% (raw 70.0%) @1.38 DraftKings\n"
+        "      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED\n"
+        "  [m] Texas Legends vs Salt Lake City Stars · KO 2026-12-01 03:00 SAST\n"
+        "      MONEYLINE full_game -> HOME · p=76.0% (raw 76.0%) @1.261 DraftKings\n"
+        "      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED\n", encoding="utf-8")
+    cards = localdata / "magolide"
+    cards.mkdir()
+    card = cards / "auto_ticket_2026-12-01.txt"
+    card.write_text(OLD_CARD, encoding="utf-8")
+    badges = card_badges(localdata)
+
+    assert remark_existing(localdata, badges) == ["auto_ticket_2026-12-01.txt"]
+    expected = OLD_CARD
+    for before, after in [
+        ("RESULT LOST -1.000u", "RESULT ❌ LOST -1.000u"),
+        ("RESULT WON +0.740u", "RESULT ✅ WON +0.740u"),
+        ("RESULT pending", "RESULT ⏳ pending"),
+        ("SPREAD -3.5 HOME    @1.950  DraftKings", "SPREAD -3.5 HOME    @1.950  DraftKings  · ✅ WIN"),
+        ("Home B vs Away B        MONEYLINE HOME      @1.300  DraftKings",
+         "Home B vs Away B        MONEYLINE HOME      @1.300  DraftKings  · ❌ LOSS"),
+        ("Laketown Squadron    MONEYLINE HOME      @1.380  average",
+         "Laketown Squadron    MONEYLINE HOME      @1.380  average  · ✅ WIN"),
+        ("Salt Lake City Stars  MONEYLINE HOME      @1.261  average",
+         "Salt Lake City Stars  MONEYLINE HOME      @1.261  average  · ❌ LOSS"),
+    ]:
+        assert expected.count(before) == 1, before
+        expected = expected.replace(before, after)
+    # Home C, D and E are on no lane card: their lines, and every other line, are exactly as they were.
+    assert card.read_text(encoding="utf-8") == expected
+    assert remark_existing(localdata, badges) == [] and card.read_text(encoding="utf-8") == expected
