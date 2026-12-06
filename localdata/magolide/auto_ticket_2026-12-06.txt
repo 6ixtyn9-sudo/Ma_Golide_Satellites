@@ -1,0 +1,39 @@
+MA GOLIDE AUTO TICKETS · 2026-12-06
+===================================
+
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  midday · no bet — nothing proven yet
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  7 days · no tickets · bank 100.000u
+
+CONSENSUS · our moneyline or spread pick where ESPN's own moneyline view also has our side as the value side, strongest agreement first
+  midday · no bet — fewer than 2 picks with ESPN's view on our side left
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  7 days · 11 tickets · 0 won, 11 lost, 0 open · bank 89.000u
+
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  midday · 3 legs @ 2.959 · 1.000u · RESULT pending
+  cba     Liaoning vs Guangdong              MONEYLINE HOME      @1.450  BetMGM.us
+  cba     Jiangsu Dragons vs Ningbo Rockets  MONEYLINE HOME      @1.300  Stake.com
+  cba     Shandong vs Jilin                  MONEYLINE HOME      @1.570  Stake.com
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  7 days · 14 tickets · 4 won, 9 lost, 1 open · bank 101.460u
+
+BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
+  midday · no bet — fewer than 2 favourites at 60%+ left
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  7 days · 8 tickets · 3 won, 5 lost, 0 open · bank 99.163u
+
+CLOSEST TO PROVING AN EDGE
+  ncaa_m / moneyline     103 games  hit 67.0% vs market 62.4% ±4.8   ~899 games to go
+  ncaa_w / total          34 games  hit 53.7% vs market 50.1% ±8.6   ~1,739 games to go
+  ncaa_m / spread        130 games  hit 52.2% vs market 50.1% ±4.4   ~5,102 games to go
+
+CLOSING LINE  no closing prices captured yet
+
+TODAY    3 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+RULES    three freezes a day, 10:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places one acca per freeze from the legs frozen by that hour and still to tip after it; one game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is re-composed at every tick; a placed acca never changes, its result does
