@@ -380,15 +380,18 @@ audit evidence, exactly as for any lane.
 
 The cross-league file has **no lock**: it is re-composed at every tick from
 the legs frozen so far. Each card places **one acca per freeze** — a midday
-freeze at 10:00 UTC and an evening freeze at 23:00 UTC (`Rule` fields,
-`--midday-freeze-hour` / `--evening-freeze-hour` on the CLI) — from the legs
+freeze at 10:00 UTC, an evening freeze at 23:00 UTC and a late freeze at
+00:00 UTC the next day (`Rule` fields, `--midday-freeze-hour` /
+`--evening-freeze-hour` / `--late-freeze-hour` on the CLI) — from the legs
 frozen by that hour and still to tip after it; the acca is fixed from that
 hour, and no game is on two tickets in a day. A game tipping between the
-freezes, or frozen after the evening one, is in neither acca. The card
-prints both freeze lines for every card, a placed acca with its legs and a
-`no bet — <reason>` line otherwise, and the same file shows each card's
-walk-forward record. The file is paper research only: it never creates a
-stake, grade, bank entry, or real-money instruction, and keeps its
+freezes, or frozen after the last one, is in no acca. The late acca is
+composed by the first hourly tick after midnight UTC, which still names the
+slate date because no later date has frozen legs before about 08:00 UTC. The
+card prints all three freeze lines for every card, a placed acca with its
+legs and a `no bet — <reason>` line otherwise, and the same file shows each
+card's walk-forward record. The file is paper research only: it never creates
+a stake, grade, bank entry, or real-money instruction, and keeps its
 source-permission and operational-validation blockers. Per-lane
 `auto_tickets_state.json` receipts are unchanged and remain immutable.
 

@@ -86,11 +86,13 @@ _VERDICT_Z = 3.0
 _OUTCOME_SD_PP = 50.0
 #: Fewer graded legs than this and a cell has no read at all.
 _MIN_CELL_LEGS = 10
-#: The two freezes a day, by name and the ``Rule`` field holding their hour
-#: (hours after 00:00 UTC of the slate date). A card places one acca per
-#: freeze, from the legs frozen by that hour and still to tip after it, so
-#: the acca was genuinely placeable at that hour and never changes after it.
-FREEZES: Tuple[Tuple[str, str], ...] = (("midday", "midday_freeze_hour"), ("evening", "evening_freeze_hour"))
+#: The three freezes a day, by name and the ``Rule`` field holding their hour
+#: (hours after 00:00 UTC of the slate date; 24 is 00:00 UTC next day). A card
+#: places one acca per freeze, from the legs frozen by that hour and still to
+#: tip after it, so the acca was genuinely placeable at that hour and never
+#: changes after it.
+FREEZES: Tuple[Tuple[str, str], ...] = (
+    ("midday", "midday_freeze_hour"), ("evening", "evening_freeze_hour"), ("late", "late_freeze_hour"))
 
 
 @dataclass(frozen=True)
@@ -115,13 +117,15 @@ class Rule:
     # Off by default: a lone early leg must not lock the day before the
     # evening slates have frozen. ``--allow-singles`` admits a 1-leg ticket.
     allow_singles: bool = False
-    # The two freezes, in hours after 00:00 UTC of the slate date. Midday is
+    # The three freezes, in hours after 00:00 UTC of the slate date. Midday is
     # the Asian/Oceanian slate (it tips around 11:00-13:00 UTC); evening is
     # the first wave of the US night slate (lines post two hours before a
-    # 00:00-01:00 UTC tip). A game tipping between the two, or frozen after
-    # the evening hour, belongs to neither acca.
+    # 00:00-01:00 UTC tip); late is its second wave, the games tipping
+    # 02:00-04:00 UTC, frozen by 00:00 UTC next day (24). A game tipping
+    # between freezes, or frozen after the last one, belongs to no acca.
     midday_freeze_hour: int = 10
     evening_freeze_hour: int = 23
+    late_freeze_hour: int = 24
 
     def freeze_at(self, name: str, date: str) -> datetime:
         """The freeze's instant: its hour after 00:00 UTC on the slate date."""
@@ -394,14 +398,24 @@ def _frozen_before_and_tipping_after(leg: dict, at: datetime) -> bool:
     return cutoff is not None and tip is not None and cutoff <= at and tip > at
 
 
+def _number_word(n: int) -> str:
+    return {2: "two", 3: "three"}.get(n, str(n))
+
+
+def _freeze_label(hour: int) -> str:
+    """A freeze hour after 00:00 UTC of the slate date as text, marking a next-day hour."""
+    clock = f"{hour % 24:02d}:00"
+    return f"{clock} UTC next day" if hour >= 24 else f"{clock} UTC"
+
+
 def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
-    """Compose every card at both freezes for every date in order; the cell statistics
+    """Compose every card at every freeze for every date in order; the cell statistics
     and the controller see only graded legs of earlier dates.
 
     A freeze at hour H takes only legs frozen by H and still to tip after it,
     so each acca was placeable at H and is fixed from H on. Within a date no
-    game is on two tickets: the cards pick in ``CARDS`` order at the midday
-    freeze, then again at the evening freeze from the games midday left.
+    game is on two tickets: the cards pick in ``CARDS`` order at each freeze,
+    from the games the earlier freezes left.
     """
     leg_profits: List[float] = []
     prior: List[dict] = []
@@ -415,7 +429,7 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
         for freeze, _field in FREEZES:
             at = rule.freeze_at(freeze, date)
             open_at = [leg for leg in pool[date] if leg["game"] not in used_games and _frozen_before_and_tipping_after(leg, at)]
-            freezes[freeze] = {"utc": at.strftime("%H:%M"), "legs": len(open_at)}
+            freezes[freeze] = {"utc": _freeze_label(getattr(rule, _field)), "legs": len(open_at)}
             for spec in CARDS:
                 chosen, combined, _ = compose(open_at, stats, rule, spec, a)
                 if len(chosen) == 1 and not rule.allow_singles:
@@ -475,7 +489,7 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
         at = today["freezes"][freeze]
         if ticket is None:
             if at["legs"] == 0:
-                why = f"nothing frozen by {at['utc']} UTC was still to tip"
+                why = f"nothing frozen by {at['utc']} was still to tip"
             elif spec.key == "banker":
                 why = f"fewer than 2 favourites at {BANKER_MIN_P:.0%}+ left"
             elif spec.key == "edge":
@@ -602,7 +616,8 @@ def render(record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]]
     prior_text = f"τ {rule.edge_prior_sd:.1f} pts is a stated prior (cells so far say ≈{prior:.1f})" if prior is not None else f"τ {rule.edge_prior_sd:.1f} pts is a stated prior"
     out.append(f"TODAY    {today['pool']} eligible leg(s): odds ≥ {rule.min_leg_odds:.2f}, claimed value ≤ "
                f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f}) · {prior_text}")
-    out.append(f"RULES    two freezes a day, {today['freezes']['midday']['utc']} and {today['freezes']['evening']['utc']} UTC: "
+    clocks = [today["freezes"][freeze]["utc"] for freeze, _field in FREEZES]
+    out.append(f"RULES    {_number_word(len(FREEZES))} freezes a day, {', '.join(clocks[:-1])} and {clocks[-1]}: "
                f"each card places one acca per freeze from the legs frozen by that hour and still to tip after it; "
                f"one game on one ticket, cards picking in order {' → '.join(spec.title for spec in CARDS)} · "
                f"this file is re-composed at every tick; a placed acca never changes, its result does")
@@ -630,6 +645,8 @@ def main() -> None:
                         help="hours after 00:00 UTC of the slate date (default 10)")
     parser.add_argument("--evening-freeze-hour", type=int, default=Rule.evening_freeze_hour,
                         help="hours after 00:00 UTC of the slate date (default 23)")
+    parser.add_argument("--late-freeze-hour", type=int, default=Rule.late_freeze_hour,
+                        help="hours after 00:00 UTC of the slate date (default 24 = 00:00 UTC next day)")
     parser.add_argument("--backfill", action="store_true", help="print the walk-forward record for every date")
     parser.add_argument("--write", action="store_true", help="write localdata/magolide/auto_ticket_<date>.txt")
     args = parser.parse_args()
@@ -637,7 +654,7 @@ def main() -> None:
                 window=args.window, feedback_min=args.feedback_min, max_legs=args.max_legs,
                 max_combined=args.max_combined, min_leg_odds=args.min_leg_odds, max_claimed_ev=args.max_claimed_ev,
                 allow_singles=args.allow_singles, midday_freeze_hour=args.midday_freeze_hour,
-                evening_freeze_hour=args.evening_freeze_hour)
+                evening_freeze_hour=args.evening_freeze_hour, late_freeze_hour=args.late_freeze_hour)
     localdata = Path(args.localdata)
     pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
                         closes=card_closes(localdata))
