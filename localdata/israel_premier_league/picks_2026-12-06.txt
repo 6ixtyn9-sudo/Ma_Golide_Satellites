@@ -1,6 +1,6 @@
 Ma Golide Picks — ISRAEL_PREMIER_LEAGUE 2026-12-06
 ========================================================================
-Generated at: 2026-12-06 10:46 SAST
+Generated at: 2026-12-06 12:46 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,14 +10,14 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [provider:history_model/team_history_empirical] Bnei Penlink Herzliya vs Hapoel Midtown Jerusalem · KO 2026-12-06 20:15 SAST
-      MONEYLINE full_game -> AWAY · p=51.9% (raw 55.2%) @1.300 BetMGM.us
+      MONEYLINE full_game -> AWAY · p=51.9% (raw 55.2%) @1.290 bet365.us
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=provisional n=2 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=336.2h (b2b=false) · away_rest=391.2h (b2b=false) · diff=-55.1h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       ROI-BAND BLOCKED · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 1.20-<1.50 · n=0 · recency ROI n/a / adjusted n/a
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2026-12-06T08:46:46Z
+      archived_revisions=12 · latest_evidence_utc=2026-12-06T10:46:49Z
 
 CAUTION PICKS
 ========================================================================
@@ -71,7 +71,7 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=unknown · home_rest=334.8h (b2b=false) · away_rest=334.9h (b2b=false) · diff=-0.2h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=9 · latest_evidence_utc=2026-12-06T08:46:46Z
+      archived_revisions=10 · latest_evidence_utc=2026-12-06T10:46:49Z
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
@@ -84,7 +84,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=1 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=4 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=1
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 6 · superseded observations: 95 · book/model rows collapsed: 14
-Total archived pick evidence rows: 115
+Logical picks shown: 6 · superseded observations: 105 · book/model rows collapsed: 14
+Total archived pick evidence rows: 125
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
