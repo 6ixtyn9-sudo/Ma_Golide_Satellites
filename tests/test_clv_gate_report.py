@@ -1,0 +1,73 @@
+"""CLV gate report: the card-grade join, the realized column, and the gate."""
+import json
+
+import pytest
+
+from scripts.clv_gate_report import _pick_line, collect_legs, summarise
+
+CARD = """# picks
+  [team_history_empirical] Home Team vs Away Team · KO 2026-12-01 01:00 SAST
+      SPREAD full_game +5.5 -> AWAY · p=55.0% (raw 55.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+      TOTAL full_game 150.5 -> OVER · p=51.0% (raw 51.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED
+      MONEYLINE full_game -> HOME · p=60.0% (raw 60.0%) @1.60 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=⏳ PENDING · lifecycle=FROZEN
+  [team_history_empirical] Home Team vs Other Team · KO 2026-12-01 03:00 SAST
+      SPREAD full_game +5.5 -> AWAY · p=55.0% (raw 55.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+"""
+
+
+def _row(market, selection, line, probability, away="Away Team"):
+    return {
+        "home": "Home Team", "away": away, "market": market, "period": "full_game",
+        "selection": selection, "line": line, "calibrated_probability": probability,
+        "book": {"selected_decimal_price": 1.909,
+                 "side_prices": {"home": 1.909, "away": 1.909, "over": 1.909, "under": 1.909}},
+    }
+
+
+def test_pick_line_follows_the_card_convention():
+    assert _pick_line(-5.5, "spread", "away") == 5.5
+    assert _pick_line(-5.5, "spread", "home") == -5.5
+    assert _pick_line(150.5, "total", "under") == 150.5
+    assert _pick_line(None, "moneyline", "home") is None
+
+
+def test_collect_legs_joins_card_grades_by_game_market_side_and_line(tmp_path):
+    localdata = tmp_path / "localdata"
+    (localdata / "test_league").mkdir(parents=True)
+    (localdata / "test_league" / "picks_2026-11-30.txt").write_text(CARD, encoding="utf-8")
+    state = {"frozen_by_date": {"2026-11-30": {
+        "game-1": {"rows": [
+            _row("spread", "away", -5.5, 0.55),      # card line +5.5 -> WIN
+            _row("total", "over", 151.5, 0.51),      # card line is 150.5 -> no grade
+            _row("moneyline", "home", None, 0.60),   # card still pending -> no grade
+        ]},
+        "game-2": {"rows": [_row("spread", "away", -5.5, 0.55, away="Other Team")]},
+    }}}
+    (localdata / "test_league" / "pick_lifecycle_state.json").write_text(json.dumps(state))
+
+    legs = collect_legs(localdata)
+    assert sorted((leg["market"], leg["game"], leg["win"]) for leg in legs) == [
+        ("moneyline", "game-1", None), ("spread", "game-1", 1.0), ("spread", "game-2", 1.0),
+        ("total", "game-1", None),
+    ]
+    cells = {c["cell"]: c for c in summarise(legs, ("league", "market"), min_n=1, gate_pp=1.0)}
+    spread = cells["test_league / spread"]
+    assert (spread["n"], spread["games"], spread["n_realized"]) == (2, 2, 2)
+    assert spread["mean"] == pytest.approx(5.0) and spread["realized"] == pytest.approx(50.0)
+    assert spread["hit"] == 100.0 and spread["lower"] == pytest.approx(5.0) and spread["passes"]
+    assert cells["test_league / total"]["n_realized"] == 0 and not cells["test_league / total"]["passes"]
+
+
+def test_gate_requires_a_non_negative_realized_residual():
+    def legs(wins):
+        return [{"league": "L", "date": "2026-11-30", "game": f"g{i}", "market": "moneyline",
+                 "model": "m", "p_market": 0.5, "clv": 5.0, "win": win} for i, win in enumerate(wins)]
+
+    (cell,) = summarise(legs([1.0, 1.0, 0.0]), ("league", "market"), min_n=1, gate_pp=1.0)
+    assert cell["passes"] and cell["lower"] >= 1.0 and cell["realized"] > 0
+    (cell,) = summarise(legs([1.0, 0.0, 0.0]), ("league", "market"), min_n=1, gate_pp=1.0)
+    assert cell["lower"] >= 1.0 and cell["realized"] < 0 and not cell["passes"]
