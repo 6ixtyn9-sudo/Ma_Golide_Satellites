@@ -425,32 +425,43 @@ the threshold. **MODEL** is the model's most confident calls by claimed
 edge, up to 5 legs. **BANKER** is favourites at 60 %+ market chance, 3 per
 ticket — a market baseline, not a model: it pays the vig on favourites by
 construction, so its expected return is negative and its record measures the
-ledger's noise. **One card, one acca per freeze.** A day has two freezes,
-a **midday** freeze at 10:00 UTC and an **evening** freeze at 23:00 UTC
-(`Rule.midday_freeze_hour` / `evening_freeze_hour`, hours after 00:00 UTC of
-the slate date; `--midday-freeze-hour` / `--evening-freeze-hour` on the
-CLI). At each freeze every card composes one acca from the legs that freeze
-had: frozen by that hour and still to tip after it, and not on a card's
-midday acca. The acca is fixed from that hour — no leg that freezes later
-joins it — and the cards pick in order at each freeze, so no game is on two
-tickets all day. A game tipping between the two freezes, or frozen after the
-evening one, belongs to neither acca: the cross-league acca is composed at
-its freeze, never chased into a later slate. One leg is no ticket unless
-`--allow-singles`. MODEL and BANKER place an acca at a freeze whenever two
-such legs exist; CONSENSUS when ESPN's view agrees with two picks; EDGE never
-without evidence, and the controller counts EDGE legs only, so the other
-cards cannot move the evidence bar.
+ledger's noise. **One card, one acca per freeze.** A day has three freezes,
+by the slates they serve: a **midday** freeze at 10:00 UTC (the Asian slate,
+tipping 11:00–13:00 UTC), an **evening** freeze at 23:00 UTC (the first wave
+of the US night slate, tipping 00:00–01:00 UTC) and a **late** freeze at
+00:00 UTC the next day (its second wave, tipping 02:00–04:00 UTC). The hours
+are `Rule.midday_freeze_hour` / `evening_freeze_hour` / `late_freeze_hour`,
+hours after 00:00 UTC of the slate date (24 = midnight next day), and
+`--midday-freeze-hour` / `--evening-freeze-hour` / `--late-freeze-hour` on
+the CLI. They were chosen from the pool: the late freeze adds about two
+accas a day on the six days checked (MODEL every day, CONSENSUS on five,
+BANKER on three), where any afternoon hour adds a quarter of that, because
+the late slate is a dense, fully priced night slate and the afternoon one is
+spread across seven hours. At each freeze
+every card composes one acca from the legs that freeze had: frozen by that
+hour and still to tip after it, and not on an earlier freeze's acca. The
+acca is fixed from that hour — no leg that freezes later joins it — and the
+cards pick in order at each freeze, so no game is on two tickets all day. A
+game tipping between freezes, or frozen after the last one, belongs to no
+acca: the cross-league acca is composed at its freeze, never chased into a
+later slate. One leg is no ticket unless `--allow-singles`. MODEL and BANKER
+place an acca at a freeze whenever two such legs exist; CONSENSUS when
+ESPN's view agrees with two picks; EDGE never without evidence, and the
+controller counts EDGE legs only, so the other cards cannot move the
+evidence bar.
 
 There is no lock. The day's file under `localdata/magolide/` is re-composed
 at every tick from the legs frozen so far — before the midday freeze it holds
 nothing placed, by the evening it holds the midday accas and the evening
-slate's frozen legs — and stops changing with the last tick that names the
-date. What keeps an acca honest is the freeze, not the file's timestamp:
-every acca is drawn only from legs frozen by its freeze hour and still to
-tip after it, from inputs (probabilities, prices) frozen with them, so no
-result can steer a choice. History and the controller are recomputed from
-committed evidence on every run, so the file and `--backfill` show the same
-walk-forward of the same rule.
+slate's frozen legs, and the late acca lands with the first tick after
+midnight UTC, while the slate date is still the latest date with frozen legs
+— and stops changing with the last tick that names the date. What keeps an
+acca honest is the freeze, not the file's timestamp: every acca is drawn only
+from legs frozen by its freeze hour and still to tip after it, from inputs
+(probabilities, prices) frozen with them, so no result can steer a choice.
+History and the controller are recomputed from committed evidence on every
+run, so the file and `--backfill` show the same walk-forward of the same
+rule.
 
 A card's record is accountability, not evidence: detecting a 2 % edge on
 tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
