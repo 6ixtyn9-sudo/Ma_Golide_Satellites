@@ -158,7 +158,10 @@ claiming exhaustive coverage. NBA G League is deliberately excluded from that
 index route; its bounded 56-day normal-run bootstrap uses only the separately
 validated date scoreboard/results path. A versioned one-time NCAAW reparse
 repairs rows previously stored as two halves plus fake overtime. See
-[ESPN acquisition and history](docs/ESPN-ACQUISITION.md).
+[ESPN acquisition and history](docs/ESPN-ACQUISITION.md). Greece, WCBA and WNBL
+have no index route: their write-enabled runs sweep the aggregator's results
+index instead, a bounded number of match pages per run, storing only finals
+whose stated quarters reconcile (OPERATIONS, "BetExplorer results-index sweep").
 
 CBA schedule/result acquisition uses the public CBA data service; its aggregate
 book observations remain research-only and cannot create a ticket. NCAA book

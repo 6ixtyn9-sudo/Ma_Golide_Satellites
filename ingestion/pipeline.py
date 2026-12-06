@@ -62,6 +62,7 @@ from .leagues import native_periods
 from .providers import (
     aba_liga,
     betexplorer_results,
+    betexplorer_sweep,
     acb,
     bcl,
     bal,
@@ -4027,6 +4028,166 @@ class Pipeline:
         base["ledger_dates"] = sorted(set(base["ledger_dates"]))
         return base
 
+    def _backfill_betexplorer_results_sweep(self) -> Dict[str, Any]:
+        """Sweep the lane's BetExplorer results index into reconciled finals.
+
+        One index read per run, then one paced match-page read per row the store
+        does not already hold as a reconciled final. Every fetched page pays
+        against ``deep_history_event_budget``, whatever its disposition. Identity
+        is the 8-character match code; a stored fixture is settled in place, so
+        its slug, evidence and tip time survive. The cursor is the set of match
+        ids dispositioned (written, already a final, or a page with no
+        reconcilable split); a page with no readable kickoff is not marked and
+        retries next run, and a streak of them aborts the run before the host is
+        asked for the rest of the index. A gone page (404) or a malformed
+        identity is permanent and cursor-marked so the rows behind it are still
+        swept; any other refused request (429, 5xx, transport) stops the run --
+        the host has just named the interval, and the answer is to take it.
+        """
+        league = self.config.league_enum
+        budget = max(0, int(self.config.deep_history_event_budget))
+        base: Dict[str, Any] = {
+            "status": "disabled",
+            "index_rows": 0,
+            "match_pages_read": 0,
+            "events_acquired": 0,
+            "final_scores_written": 0,
+            "already_stored": 0,
+            "skipped_rows": [],
+            "ledger_dates": [],
+            "learning_or_calibration_claimed": False,
+        }
+        if not budget:
+            return base
+        if not (self.allow_writes and getattr(self.store, "persist", False)):
+            return {
+                **base,
+                "status": "disabled_canonical_write_required",
+                "detail": "dry runs cannot advance a sweep cursor past unpersisted history",
+            }
+        processed: set = set(
+            self._history_cursor(betexplorer_sweep.PROVIDER).get("processed_match_ids") or []
+        )
+        base["processed_before_run"] = len(processed)
+        # HTML transport: the same one settlement uses (an injected page in
+        # hermetic runs, a bounded text client live).
+        read = self._betexplorer_text_fetch() or HttpClient().get_text
+        try:
+            page = betexplorer_results.parse_results(read(betexplorer_sweep.results_index_url(league)))
+        except Exception as exc:
+            self.gaps.append(
+                CoverageGap(
+                    game_id=None,
+                    required_field="betexplorer_results_index",
+                    reason=CoverageState.PROVIDER_ERROR,
+                    provider=betexplorer_sweep.PROVIDER,
+                    detail=str(exc)[:200],
+                    observed_utc=self._now_iso(),
+                )
+            )
+            return {**base, "status": "provider_error", "detail": str(exc)[:200]}
+        base["index_rows"] = len(page.rows)
+        if not page.rows:
+            # No readable row is a page that was not read (a soft block, a redesign,
+            # a consent gate), not a season without finals: the parser's own rule.
+            counts = ", ".join(f"{key}={value}" for key, value in sorted(page.counts.items()))
+            self.gaps.append(
+                CoverageGap(
+                    game_id=None,
+                    required_field="betexplorer_results_index",
+                    reason=CoverageState.PROVIDER_ERROR,
+                    provider=betexplorer_sweep.PROVIDER,
+                    detail=f"index yielded no match rows ({counts})",
+                    observed_utc=self._now_iso(),
+                )
+            )
+            return {**base, "status": "provider_error", "detail": f"index yielded no match rows ({counts})"}
+        pages_read = written = streak = permanent_skips = 0
+        status = "acquired"
+        ledger_dates: set = set()
+        for row in page.rows:
+            if pages_read >= budget:
+                status = "event_budget_exhausted_rows_retained"
+                break
+            if row.match_id in processed:
+                continue
+            stored = self.store.get_game(f"betexplorer:{row.match_id}")
+            if betexplorer_sweep.settled_final(stored):
+                base["already_stored"] += 1
+                processed.add(row.match_id)
+                continue
+            # Every match-page fetch is preceded by the pause, the first one too:
+            # it follows the index read against the same host.
+            self._pause(betexplorer_sweep.PACING_SECONDS)
+            pages_read += 1  # the request is spent whether or not the host answers
+            try:
+                outcome = betexplorer_sweep.sweep_row(
+                    league, row.match_id, row.slug, row.home, row.away, read, stored
+                )
+            except Exception as exc:
+                # Permanent: the page is gone (404) or the row's identity is malformed
+                # (our own refusal). Asking again is pointless, so the row is marked
+                # and the rows behind it are still swept. Anything else -- 429, 5xx,
+                # a transport failure -- is the host naming the interval: stop.
+                permanent = (isinstance(exc, HttpError) and exc.status == 404) or isinstance(
+                    exc, ValueError
+                )
+                self.gaps.append(
+                    CoverageGap(
+                        game_id=f"betexplorer:{row.match_id}",
+                        required_field="aggregator_match_result",
+                        reason=CoverageState.MISSING if permanent else CoverageState.PROVIDER_ERROR,
+                        provider=betexplorer_sweep.PROVIDER,
+                        detail=str(exc)[:200],
+                        observed_utc=self._now_iso(),
+                    )
+                )
+                if permanent:
+                    permanent_skips += 1
+                    processed.add(row.match_id)
+                    base["skipped_rows"].append(
+                        {"match_id": row.match_id, "status": "permanent_refusal", "detail": str(exc)[:160]}
+                    )
+                    continue
+                status = "provider_error_progress_kept"
+                break
+            if outcome.status == "no_start":
+                # Not cursor-marked: the page may be mid-render or changed shape;
+                # it is asked again next run, unless the streak says stop asking.
+                streak += 1
+                base["skipped_rows"].append(
+                    {"match_id": row.match_id, "status": outcome.status, "detail": outcome.detail[:160]}
+                )
+                if streak >= betexplorer_sweep.MAX_CONSECUTIVE_NO_START:
+                    status = "no_start_streak_aborted"
+                    break
+                continue
+            streak = 0
+            processed.add(row.match_id)
+            if outcome.game is None:
+                base["skipped_rows"].append(
+                    {"match_id": row.match_id, "status": outcome.status, "detail": outcome.detail[:160]}
+                )
+                continue
+            self.store.upsert_game(outcome.game)
+            written += 1
+            ledger_dates.add(self._ledger_date_for(outcome.game))
+        self._record_history_cursor(
+            betexplorer_sweep.PROVIDER, {"processed_match_ids": sorted(processed)}
+        )
+        if permanent_skips and status == "acquired":
+            status = "acquired_with_permanent_skips"
+        base.update(
+            status=status,
+            match_pages_read=pages_read,
+            permanent_skips=permanent_skips,
+            events_acquired=written,
+            final_scores_written=written,
+            finals_written=written,
+            ledger_dates=sorted(ledger_dates),
+        )
+        return base
+
     def backfill(self) -> Dict[str, Any]:
         """Acquire recent scoreboards plus a bounded durable deep-history batch.
 
@@ -4035,7 +4196,7 @@ class Pipeline:
         """
 
         self._reset_stage()
-        if self.config.league_enum not in ESPN_LEAGUES | {
+        if self.config.league_enum not in ESPN_LEAGUES | AGGREGATOR_MATCH_LEAGUES | {
             League.ABA_LEAGUE,
             League.EUROLEAGUE,
             League.EUROCUP,
@@ -4199,6 +4360,8 @@ class Pipeline:
             deep = self._backfill_cba_history()
         elif self.config.league_enum is League.ISRAEL_PREMIER_LEAGUE:
             deep = self._backfill_israel_history()
+        elif self.config.league_enum in AGGREGATOR_MATCH_LEAGUES:
+            deep = self._backfill_betexplorer_results_sweep()
         else:
             deep = {"status": "unsupported_league", "ledger_dates": []}
         ledger_dates.update(deep.get("ledger_dates") or [])

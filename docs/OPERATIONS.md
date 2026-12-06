@@ -92,6 +92,34 @@ Useful options:
      floor working, not a fault.
   4. Optional: lower the floor to the probe's `suggested_floor` for more
      residual samples. One NBL season already clears the 40-game floor.
+- **BetExplorer results-index sweep** (Greece, WCBA, WNBL — the three
+  `betexplorer_results` lanes, `AGGREGATOR_MATCH_LEAGUES`). Operator decision
+  2026-12-06: read the aggregator's per-game pages for *history* at the bounded
+  volume below, where the 2026-11-24 decision covered settlement only. A
+  write-enabled run reads the league's `results/` index once (same verified
+  path as its fixtures table), then up to `deep_history_event_budget` match
+  pages — 50 on the hourly tick, the `--deep-history-events` default — each
+  preceded by a 10 s pause. An index that yields no readable row is a
+  `provider_error` gap carrying the parser's counts, never a quiet `acquired`.
+  Games are keyed by the match code (`betexplorer:<code>`): a fixture already in
+  the store is settled in place (status and actual only), a reconciled final
+  already in the store is not read at all. The kickoff comes from the match page
+  (JSON-LD `SportsEvent.startDate`, else the page's single `DD.MM.YYYY - HH:MM`
+  line in the site zone), the result from the settlement parser, so nothing is
+  stored that does not reconcile and nothing is inferred. Every fetched page
+  pays against the budget whatever its disposition. A page with no readable
+  kickoff is not cursor-marked (it retries) and three in a row abort the run
+  (`no_start_streak_aborted`); a page with no reconcilable split is reported
+  once and cursor-marked. A gone page (404) or a malformed row identity is
+  permanent: gap, cursor-mark, keep sweeping the rows behind it
+  (`acquired_with_permanent_skips`). Any other refused request — 429, 5xx,
+  transport — stops the run at once with the progress kept
+  (`provider_error_progress_kept`): the host has named the interval. The cursor
+  is `provider_health` `betexplorer-sweep` → `coverage.processed_match_ids`.
+  The plain-HTML index covers the current season only; season navigation is
+  robots-disallowed and is not used. A first full pass is roughly 160 pages
+  across the three lanes: about 4 hourly ticks, or one manual run per lane with
+  `--deep-history-events 200`.
 - The **history repair** pass (`PipelineConfig.history_repair_budget`, default
   25 detail reads) runs at the start of a write-enabled `pregame` for lanes in
   `DETAIL_RESULT_REFRESH` — today no lane; it was built for KBL, whose list
