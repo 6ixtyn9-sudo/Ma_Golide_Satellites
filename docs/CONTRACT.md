@@ -385,8 +385,10 @@ freeze from the two-sided `book.side_prices` quote (`forecasting/clv.py`):
 and `clv_quote_age_h`. All are `None` without a two-sided quote. They price,
 grade, and rank nothing; the publisher keeps them in the compact Git snapshot.
 `scripts/clv_gate_report.py` summarizes them per league × market × surface
-with game-clustered standard errors and the pre-registered gate
-(`n >= 100` and `mean - 2 × SE >= +1pp`), which no pipeline path consumes.
+with game-clustered standard errors, the realized outcome residual joined
+from the settled pick cards, the legs still needed for a verdict, and the
+pre-registered gate (`n >= 100`, `mean - 2 × SE >= +1pp`, realized not
+negative), which no pipeline path consumes.
 
 The daily current-market report is generated from visible pre-tip evidence
 before the freeze stage. Tip-passed prediction/book rows are then frozen for
