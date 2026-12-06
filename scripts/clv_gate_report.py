@@ -41,6 +41,11 @@ from forecasting.clv import CLV_FIELDS, clv_shadow_fields  # noqa: E402
 _HEADER = re.compile(r"^\s*\[.*?\]\s+(.+?)\s+vs\s+(.+?)\s+·\s+KO\s")
 _PICK = re.compile(r"^\s+(MONEYLINE|SPREAD|TOTAL)\s+full_game(?:\s+([+-]?\d+(?:\.\d+)?))?\s+->\s+(HOME|AWAY|OVER|UNDER)\s+·")
 _GRADE = re.compile(r"grade=(✅ WIN|❌ LOSS)\s+·")
+#: The pick's closing two-way price from the same book (``close=1.850/2.050``,
+#: ours first), or the number the line closed at when it moved off the pick's
+#: own line (``close=line-moved:+2.5``, pick-referenced like the pick line);
+#: rendered beside the grade.
+_CLOSE = re.compile(r"close=(\d+\.\d{2,3})(?:/(\d+\.\d{2,3}))?|close=line-moved(?::([+-]?\d+(?:\.\d+)?))?")
 
 
 def _pick_line(line, market: str, selection: str):
@@ -55,7 +60,28 @@ def card_grades(localdata: Path) -> dict[tuple, float]:
 
     Repeat cards of one pick must agree; otherwise the pick is dropped.
     """
-    seen: dict[tuple, set[float]] = defaultdict(set)
+    return {key: grade for key, (grade, _close) in _card_results(localdata).items()}
+
+
+def card_closes(localdata: Path) -> dict[tuple, dict]:
+    """The same keys -> ``{"price", "opposite_price", "same_line", "line"}`` for settled picks that have a close.
+
+    ``price`` is the pick's closing price at the same book and ``opposite_price``
+    the other side's, so the close can be devigged like any quote. When the line
+    moved (``same_line`` False) both prices are None and ``line`` is the closing
+    number, pick-referenced (positive = more points to the picked side).
+    """
+    out: dict[tuple, dict] = {}
+    for key, (_grade, close) in _card_results(localdata).items():
+        if close is None:
+            continue
+        out[key] = close
+    return out
+
+
+def _card_results(localdata: Path) -> dict[tuple, tuple[float, dict | None]]:
+    """One pass over every published card: pick -> (grade, close). Repeat cards must agree."""
+    seen: dict[tuple, list[tuple[float, dict | None]]] = defaultdict(list)
     for path in glob.glob(str(localdata / "*" / "picks_*.txt")):
         league = Path(path).parent.name
         game = pick = None
@@ -71,9 +97,19 @@ def card_grades(localdata: Path) -> dict[tuple, float]:
                 continue
             grade = _GRADE.search(text)
             if grade and pick:
-                seen[pick].add(1.0 if grade.group(1) == "✅ WIN" else 0.0)
+                close = _CLOSE.search(text)
+                close_value = None
+                if close:
+                    if close.group(1):
+                        close_value = {"price": float(close.group(1)), "opposite_price": None, "same_line": True, "line": None}
+                        if close.group(2):
+                            close_value["opposite_price"] = float(close.group(2))
+                    else:
+                        close_value = {"price": None, "opposite_price": None, "same_line": False,
+                                       "line": float(close.group(3)) if close.group(3) else None}
+                seen[pick].append((1.0 if grade.group(1) == "✅ WIN" else 0.0, close_value))
                 pick = None
-    return {key: next(iter(values)) for key, values in seen.items() if len(values) == 1}
+    return {key: values[0] for key, values in seen.items() if all(v == values[0] for v in values)}
 
 
 def collect_legs(localdata: Path) -> list[dict]:

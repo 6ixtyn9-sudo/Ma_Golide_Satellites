@@ -259,3 +259,35 @@ def test_walk_forward_cards_controller_and_lock(tmp_path, monkeypatch, capsys):
     locked = target.read_text(encoding="utf-8")
     m.main()
     assert "locked:" in capsys.readouterr().out and target.read_text(encoding="utf-8") == locked
+
+
+def test_closing_line_reads_every_settled_leg_by_game_and_names_line_moves():
+    from scripts.magolide_ticket import render, walk_forward
+
+    def leg(game, grade, p_market, close, market="moneyline", selection="home", line=None):
+        return {"league": "L", "date": "2026-12-05", "game": game, "home": "H", "away": "A", "market": market,
+                "selection": selection, "line": line, "price": 1.91, "book": "B", "p": 0.55, "p_market": p_market,
+                "edge": 0.0, "n": 100, "cutoff": "2026-12-05T00:00:00Z", "tip": "2026-12-05T01:00:00Z",
+                "grade": grade, "close": close}
+
+    pool = {"2026-12-05": [
+        # Two games with a close on our line: +4.4 and -2.0 points of devigged price -> mean +1.2, games +-3.2.
+        leg("g1", 1.0, 0.55, {"price": 1.95, "opposite_price": 2.00, "same_line": True, "line": None}),
+        leg("g2", 0.0, 0.50, {"price": 1.85, "opposite_price": 2.00, "same_line": True, "line": None}),
+        # The line moved: more points to the picked side is toward us; a higher total for UNDER is against us.
+        leg("g3", 1.0, 0.50, {"price": None, "opposite_price": None, "same_line": False, "line": 2.5},
+            market="spread", selection="away", line=-1.5),
+        leg("g4", 0.0, 0.50, {"price": None, "opposite_price": None, "same_line": False, "line": 152.5},
+            market="total", selection="under", line=150.5),
+        # Settled without a close, and still pending: neither counts anywhere.
+        leg("g5", 1.0, 0.50, None),
+        leg("g6", None, 0.50, {"price": 1.95, "opposite_price": 2.00, "same_line": True, "line": None}),
+    ]}
+    lines = render(walk_forward(pool, Rule()), Rule(), pool).splitlines()
+    assert "CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +1.2 ±3.2 · beat it on 1 of 2" in lines
+    assert "              line moved toward us on 1 leg, against us on 1" in lines
+    assert lines.index("CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +1.2 ±3.2 · beat it on 1 of 2") < lines.index("TODAY    6 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior")
+    # Without any close the block says so in one line, and with no pool at all it is silent.
+    bare = render(walk_forward({"2026-12-05": [leg("g7", 1.0, 0.5, None)]}, Rule()), Rule(), {"2026-12-05": [leg("g7", 1.0, 0.5, None)]}).splitlines()
+    assert "CLOSING LINE  no closing prices captured yet" in bare
+    assert not any(ln.startswith("CLOSING LINE") for ln in render(walk_forward(pool, Rule()), Rule()).splitlines())

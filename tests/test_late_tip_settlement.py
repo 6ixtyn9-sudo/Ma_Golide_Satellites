@@ -66,7 +66,7 @@ def test_next_day_run_requeries_the_games_own_ledger_date(monkeypatch):
     store.upsert_game(_game())
     asked: list[str] = []
 
-    def fetch_recent_results(date, fetch, league, observed_utc=None):
+    def fetch_recent_results(date, fetch, league, observed_utc=None, books=None):
         asked.append(date)
         return [_final()]
 

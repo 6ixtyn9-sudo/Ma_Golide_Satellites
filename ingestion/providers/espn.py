@@ -1530,6 +1530,7 @@ def fetch_recent_results(
     fetch: FetchFn,
     league: League = League.NBA,
     observed_utc: Optional[Any] = None,
+    books: Optional[Dict[str, List[BookSnapshot]]] = None,
 ) -> List[Game]:
     """Completed games (state 'post') from a past-date scoreboard.
 
@@ -1539,6 +1540,12 @@ def fetch_recent_results(
     them. Records are returned even when period sums contradict the final
     score — the caller/smoke flags those with a ``reconciliation`` gap
     instead of folding a residual into OT.
+
+    A finished game's scoreboard still carries each book's closing price. When
+    ``books`` is given it is filled ``game_id -> snapshots`` for the same
+    events, stamped ``pre_match=False``: this is the only read a game that
+    finished after its own slate day's last tick will ever get, so it is
+    where that game's closing line is captured.
     """
     payload = fetch(_scoreboard_url(date_yyyymmdd, league)) or {}
     observed_value = observed_utc() if callable(observed_utc) else observed_utc
@@ -1551,6 +1558,16 @@ def fetch_recent_results(
         home, away = _home_away_competitors(comp)
         actual, period_note = _actual_for_history(home, away, comp, league)
         game = _game_from_event(event, comp, league)
+        if books is not None:
+            snapshots: List[BookSnapshot] = []
+            for offer in comp.get("odds") or []:
+                if isinstance(offer, dict):
+                    found, _ = _book_snapshots_for_offer(
+                        str(event.get("id") or game.game_id), game, offer, observed, False
+                    )
+                    snapshots.extend(found)
+            if snapshots:
+                books[game.game_id] = snapshots
         coverage = (
             "final_score_only"
             if actual.period_kind is PeriodKind.UNKNOWN

@@ -74,8 +74,8 @@ from typing import Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from forecasting.clv import clv_shadow_fields  # noqa: E402
-from scripts.clv_gate_report import _pick_line, card_grades  # noqa: E402
+from forecasting.clv import clv_shadow_fields, devig_two_way  # noqa: E402
+from scripts.clv_gate_report import _pick_line, card_closes, card_grades  # noqa: E402
 
 TICKET_DIR = "magolide"
 #: A cell is read as "proven" only at z >= 3 (one-sided, ~p 0.001). Twenty
@@ -176,9 +176,14 @@ def adjusted_value(leg: dict, stat: Optional[CellStat]) -> Tuple[float, float]:
     return p_adj, p_adj * leg["price"] - 1.0
 
 
-def load_pool(localdata: Path, grades: dict, *, probability: str, rule: Rule) -> Tuple[Dict[str, List[dict]], int]:
-    """date -> eligible legs with card grades attached. Legs claiming more value
-    than ``rule.max_claimed_ev`` are dropped (counted)."""
+def load_pool(
+    localdata: Path, grades: dict, *, probability: str, rule: Rule, closes: Optional[dict] = None
+) -> Tuple[Dict[str, List[dict]], int]:
+    """date -> eligible legs with card grades (and closing quotes, when given) attached.
+
+    Legs claiming more value than ``rule.max_claimed_ev`` are dropped (counted).
+    """
+    closes = closes or {}
     pool: Dict[str, List[dict]] = defaultdict(list)
     implausible = 0
     for path in sorted(glob.glob(str(localdata / "*" / "pick_lifecycle_state.json"))):
@@ -207,6 +212,8 @@ def load_pool(localdata: Path, grades: dict, *, probability: str, rule: Rule) ->
                     if fields["clv_p_market"] is None:
                         continue
                     market, selection = str(row.get("market") or ""), str(row.get("selection") or "")
+                    key = (league, row.get("home"), row.get("away"), market, selection,
+                           _pick_line(row.get("line"), market, selection))
                     pool[date].append({
                         "league": league, "date": date, "game": game_id,
                         "home": row.get("home"), "away": row.get("away"),
@@ -216,8 +223,8 @@ def load_pool(localdata: Path, grades: dict, *, probability: str, rule: Rule) ->
                         "n": int((row.get("calibration") or {}).get("n") or 0),
                         "cutoff": str(game.get("decision_cutoff_utc") or ""),
                         "tip": str(game.get("scheduled_utc") or ""),
-                        "grade": grades.get((league, row.get("home"), row.get("away"), market, selection,
-                                             _pick_line(row.get("line"), market, selection))),
+                        "grade": grades.get(key),
+                        "close": closes.get(key),
                     })
     return {date: legs for date, legs in pool.items()}, implausible
 
@@ -387,6 +394,71 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
     return out
 
 
+def _close_moved_toward_us(leg: dict, close_line: float) -> Optional[bool]:
+    """Direction of a line move in the pick's favour, pick-referenced.
+
+    More points to a picked side, or a higher number for OVER and a lower one
+    for UNDER, is the market coming to us. None when the direction is unknown.
+    """
+    ours = _pick_line(leg.get("line"), leg["market"], leg["selection"])
+    if ours is None:
+        return None
+    if leg["selection"] == "under":
+        return close_line < ours
+    return close_line > ours
+
+
+def _closing_lines(pool: Dict[str, List[dict]]) -> List[str]:
+    """Did the frozen price beat the close? The pick-level read, over every settled leg.
+
+    Where the close sits on the pick's own line the two devigged prices compare
+    directly (positive = the market came to the pick). Where the line moved, the
+    move's direction is the fact. Both are counted over the whole pool, by game.
+    """
+    priced: List[dict] = []
+    toward = against = 0
+    settled = 0
+    for legs in pool.values():
+        for leg in legs:
+            if leg["grade"] is None:
+                continue
+            settled += 1
+            close = leg.get("close")
+            if not close:
+                continue
+            if close.get("same_line") and close.get("opposite_price"):
+                p_close, _ = devig_two_way(close.get("price"), close.get("opposite_price"))
+                if p_close is not None:
+                    leg["clv_close_pp"] = (leg["p_market"] - p_close) * 100.0
+                    priced.append(leg)
+            elif close.get("line") is not None:
+                moved = _close_moved_toward_us(leg, float(close["line"]))
+                if moved is True:
+                    toward += 1
+                elif moved is False:
+                    against += 1
+    if not priced and not (toward or against):
+        return ["CLOSING LINE  no closing prices captured yet"] if settled else []
+    out = []
+    if priced:
+        per_game: Dict[str, List[float]] = defaultdict(list)
+        for leg in priced:
+            per_game[leg["game"]].append(leg["clv_close_pp"])
+        game_means = [sum(v) / len(v) for v in per_game.values()]
+        mean = sum(game_means) / len(game_means)
+        se = (math.sqrt(sum((x - mean) ** 2 for x in game_means) / (len(game_means) - 1) / len(game_means))
+              if len(game_means) > 1 else float("nan"))
+        beat = sum(1 for leg in priced if leg["clv_close_pp"] > 0)
+        out.append(f"CLOSING LINE  {len(priced)} settled legs with a close on our line · frozen price vs close "
+                   f"{mean:+.1f} ±{se:.1f} · beat it on {beat} of {len(priced)}")
+    else:
+        out.append("CLOSING LINE  no settled leg with a close on our line yet")
+    if toward or against:
+        out.append(f"              line moved toward us on {toward} leg{'s' if toward != 1 else ''}, "
+                   f"against us on {against}")
+    return out
+
+
 def _measured_prior_sd(stats: Dict[Tuple[str, str], CellStat]) -> Optional[float]:
     """""What the cells themselves say τ is: between-cell SD net of sampling noise.
 
@@ -404,7 +476,7 @@ def _measured_prior_sd(stats: Dict[Tuple[str, str], CellStat]) -> Optional[float
     return math.sqrt(max(0.0, between - noise))
 
 
-def render(record: List[dict], rule: Rule) -> str:
+def render(record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]] = None) -> str:
     today = record[-1]
     title = f"MA GOLIDE AUTO TICKETS · {today['date']}"
     out = [title, "=" * len(title), ""]
@@ -414,6 +486,10 @@ def render(record: List[dict], rule: Rule) -> str:
     if today["stats"]:
         out.append("CLOSEST TO PROVING AN EDGE")
         out.extend(_closest_lines(today["stats"]))
+        out.append("")
+    closing = _closing_lines(pool) if pool else []
+    if closing:
+        out.extend(closing)
         out.append("")
     prior = _measured_prior_sd(today["stats"])
     prior_text = f"τ {rule.edge_prior_sd:.1f} pts is a stated prior (cells so far say ≈{prior:.1f})" if prior is not None else f"τ {rule.edge_prior_sd:.1f} pts is a stated prior"
@@ -448,7 +524,8 @@ def main() -> None:
                 max_combined=args.max_combined, min_leg_odds=args.min_leg_odds, max_claimed_ev=args.max_claimed_ev,
                 allow_singles=args.allow_singles)
     localdata = Path(args.localdata)
-    pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule)
+    pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
+                        closes=card_closes(localdata))
     if not pool:
         print("no eligible frozen legs found")
         return
@@ -478,7 +555,7 @@ def main() -> None:
         if not record:
             print(f"no eligible frozen legs on {args.date}")
             return
-    card = render(record, rule)
+    card = render(record, rule, pool)
     print(card)
     if args.write:
         if os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":

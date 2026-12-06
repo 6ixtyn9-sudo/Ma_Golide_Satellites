@@ -4229,12 +4229,16 @@ class Pipeline:
     def _fetch_finals(self) -> List[Game]:
         league = self.config.league_enum
         if league in ESPN_LEAGUES:
-            return espn.fetch_recent_results(
+            books: Dict[str, List[BookSnapshot]] = {}
+            finals = espn.fetch_recent_results(
                 self.config.date_yyyymmdd,
                 self.espn_fetch,
                 league,
                 observed_utc=self._now_iso(),
+                books=books,
             )
+            self._store_closing_snapshots(books)
+            return finals
         if league is League.ABA_LEAGUE:
             finals = aba_liga.fetch_recent_results(
                 self.config.date_yyyymmdd, text_fetch=self._aba_text_fetch()
@@ -4746,6 +4750,30 @@ class Pipeline:
                 )
         return finals
 
+    def _store_closing_snapshots(self, books: Dict[str, List[BookSnapshot]]) -> None:
+        """Keep each finished game's closing quote beside its frozen pre-match one.
+
+        The snapshots are ``pre_match=False`` and so land in the store's post
+        slot; the frozen pre-match quote is never touched. A failed write is a
+        coverage gap on the close, never on the result.
+        """
+        for game_id, snapshots in books.items():
+            for snapshot in snapshots:
+                try:
+                    self.store.upsert_book_snapshot(self._stamp_book_evidence(snapshot))
+                except Exception as exc:
+                    logger.warning("closing snapshot store failed for %s: %s", game_id, exc)
+                    self.gaps.append(
+                        CoverageGap(
+                            game_id=game_id,
+                            required_field="closing_price",
+                            reason=CoverageState.PROVIDER_ERROR,
+                            provider="espn",
+                            detail=str(exc)[:200],
+                            observed_utc=self._now_iso(),
+                        )
+                    )
+
     def _recheck_pending_finals(self, already: set) -> List[Game]:
         """Finals for earlier-day games that tipped but never got a result.
 
@@ -4847,9 +4875,11 @@ class Pipeline:
                         [g for g in season_games if g.game_id in pending]
                     )
                 elif league in ESPN_LEAGUES:
+                    books: Dict[str, List[BookSnapshot]] = {}
                     day = espn.fetch_recent_results(
-                        date, self.espn_fetch, league, observed_utc=self._now_iso()
+                        date, self.espn_fetch, league, observed_utc=self._now_iso(), books=books
                     )
+                    self._store_closing_snapshots(books)
                 elif league in AGGREGATOR_MATCH_LEAGUES:
                     day = self._betexplorer_match_settle(
                         {

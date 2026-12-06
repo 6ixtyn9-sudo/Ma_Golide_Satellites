@@ -420,8 +420,8 @@ only, so the other cards cannot move the evidence bar. Each card: one leg
 per game, combined odds ≤ 5.00; one leg: no ticket unless `--allow-singles`.
 A card's record is accountability, not evidence: detecting a 2 % edge on
 tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
-runs on picks — the cell reads — not on tickets. "Proven" means z ≥ 3
-one-sided: twenty cells are read every day and the best of twenty noise
+runs on picks — the cell reads, and the closing line below — not on
+tickets. "Proven" means z ≥ 3 one-sided: twenty cells are read every day and the best of twenty noise
 reads sits near z 1.9 on its own, so a 95 % bar would prove an edge to
 order. The file is written once per date under `localdata/magolide/` and
 then locked; history and the controller are recomputed from committed
@@ -432,8 +432,17 @@ after ≈220 games (≈580 legs), an 8-point edge after ≈110 games, a 4-point
 edge after ≈900 games; 2–3-point edges never qualify (≈1–2 % return at
 1.91). EDGE's silence therefore rules out edges of 4 points and more in
 every cell, and says nothing about smaller ones — nor can any ticket record
-at this volume (±1 point needs ≈17,000 legs). Nothing here places a real bet
-or feeds a gate.
+at this volume (±1 point needs ≈17,000 legs).
+
+**Closing line.** Every settled leg with a close is read against it, over the
+whole pool and by game: where the close sits on the pick's line, the devigged
+frozen price minus the devigged close (positive = the market came to the
+pick, the standard CLV sign), with a game-clustered error and the count that
+beat it; where the line moved, the number of legs it moved toward and
+against. It is the fastest honest read the ticket has — a quarter-point of
+mean CLV is decidable in hundreds of picks, where a point of outcome edge
+needs tens of thousands — and it is reported, never used to select a leg.
+Nothing here places a real bet or feeds a gate.
 
 ## 7. Freezing, reports, and writes
 
@@ -462,6 +471,25 @@ settled pick cards, the legs still needed for a verdict, the price movement
 table when earliest quotes exist, and the pre-registered gate
 (`n >= 100`, `mean - 2 × SE >= +1pp`, realized not negative), which no
 pipeline path consumes.
+
+**The closing price.** ESPN's scoreboard keeps each book's closing price on a
+game after tip, under the same `close` key that carries the live quote
+before it. Every post-tip read of a slate therefore yields `pre_match=False`
+snapshots of the same provider, book, market, period and line as the frozen
+pre-match quote, and the store keeps the two in separate pre/post slots, so
+the frozen quote is never displaced. Two reads produce them: the scan of a
+slate on any tick after a game is final, and the pending-final recheck,
+which re-reads a game's own slate date when it finished after that date's
+last tick — the only read a late game ever gets. When a dated pick settles,
+`publish_operator_reports` matches the latest post-match snapshot of the
+row's own book market onto the row as `close` (`provider`, `book`,
+`observed_utc`, `line`, `selected_decimal_price`, `opposite_decimal_price`,
+`same_line`) and renders it on the card beside the grade: `close=1.750/2.150`
+when the close sits on the pick's line, `close=line-moved:+2.5` (the closing
+number, pick-referenced like the pick line) when it does not. It is a
+measurement, not a price the lane took: it prices and ranks nothing, the
+frozen `book` quote is untouched, and `card_closes()` reads it back from the
+published card exactly as `card_grades()` reads the grade.
 
 The daily current-market report is generated from visible pre-tip evidence
 before the freeze stage. Tip-passed prediction/book rows are then frozen for

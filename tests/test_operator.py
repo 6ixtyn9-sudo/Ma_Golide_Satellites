@@ -41,11 +41,15 @@ FIXTURE_FREEZE_AS_OF = "2026-11-07T18:00:00Z"
 
 
 class Store:
-    def __init__(self, games):
+    def __init__(self, games, books=None):
         self.games = list(games)
+        self.books = books or {}
 
     def list_games(self, league=None):
         return [game for game in self.games if game.league is league]
+
+    def get_book_snapshots(self, game_id):
+        return list(self.books.get(game_id, []))  # warehouse quotes, closing ones included
 
 
 def game(
@@ -2952,6 +2956,45 @@ def test_prior_dated_picks_are_graded_without_changing_frozen_evidence(tmp_path)
     assert "Price: **1.800 · Test Book**" in audit_text
     assert "Calibration: **n=40**" in audit_text
     assert "p=62.0% (raw 60.0%)" not in audit_text
+
+
+def test_settled_pick_carries_its_closing_price_without_touching_the_frozen_one(tmp_path):
+    """The close arrives with the result, from the store's post-match read of the same book market."""
+    row = forecast(1)
+    first = publish(tmp_path, Store([game(1)]), report([row]))
+    dated_path = Path(first["dated_picks"])
+    frozen = json.loads(dated_path.read_text())[0]
+    assert "close" not in frozen and frozen["grade_status"] == "pending"
+
+    def closing(home, away, *, pre_match=False, book="Test Book", provider="test-books"):
+        return BookSnapshot(
+            game_id="game-1", provider=provider, book=book, market=Market.MONEYLINE, period=Period.FULL_GAME,
+            observed_utc="2026-11-07T23:50:00Z", pre_match=pre_match, main_line=True,
+            home_price_decimal=home, away_price_decimal=away,
+        )
+
+    settled = Store(
+        [game(1, home_score=105, away_score=100)],
+        books={"game-1": [
+            closing(1.95, 1.95, pre_match=True),            # a pre-match read is never a close
+            closing(1.72, 2.20, provider="some-other-feed"),  # another provider's quote is not ours
+            closing(1.75, 2.15),
+        ]},
+    )
+    second = publish(tmp_path, settled, report([]), run_id="results-only")
+
+    graded = json.loads(dated_path.read_text())[0]
+    assert graded["grade_status"] == "win"
+    assert graded["book"] == frozen["book"]  # the frozen quote is untouched; the close sits beside it
+    assert graded["close"] == {
+        "provider": "test-books", "book": "Test Book", "observed_utc": "2026-11-07T23:50:00Z",
+        "line": None, "selected_decimal_price": 1.75, "opposite_decimal_price": 2.15, "same_line": True,
+    }
+    card = Path(second["dated_picks"]).with_suffix(".txt").read_text()
+    assert "grade=✅ WIN · close=1.750/2.150 · lifecycle=" in card
+    # The close is a post-match measurement: it lives on the ledger row and the card,
+    # beside the grade, never inside the frozen quote.
+    assert set(graded) - set(frozen) == {"close", "outcome", "grade_status"} - set(frozen)
 
 
 def test_audit_uses_local_day_cutoff_for_previous_slate_pending_rows(tmp_path):
