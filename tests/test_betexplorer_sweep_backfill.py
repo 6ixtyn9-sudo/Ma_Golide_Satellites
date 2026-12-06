@@ -323,13 +323,14 @@ def test_a_throttled_request_stops_the_run_keeps_its_progress_and_is_asked_again
     assert set(_games(pipeline)) == {"betexplorer:OvSdvFVh", "betexplorer:bHSUwbrn", "betexplorer:cCCCCCC1"}
 
 
-def test_a_gone_page_or_a_malformed_row_is_permanent_and_never_wedges_the_rows_behind_it(tmp_path):
-    """A 404 and an identity our own URL builder refuses are permanent: gap, cursor-mark,
+@pytest.mark.parametrize("gone", sorted(betexplorer_sweep.GONE_PAGE_STATUSES))
+def test_a_gone_page_or_a_malformed_row_is_permanent_and_never_wedges_the_rows_behind_it(tmp_path, gone):
+    """A 404/410 and an identity our own URL builder refuses are permanent: gap, cursor-mark,
     keep sweeping. The repo's FIBA cursor docstring already names the wedge this avoids."""
     odd = ("Bad_Slug", "dDDDDDD1", "PAOK", "Aris", "68:66")
     pages = Pages(
         _index([ROW_A, odd, ROW_C, ROW_B]),
-        {PAGE_URL["OvSdvFVh"]: PAGE_A, PAGE_URL["cCCCCCC1"]: HttpError(404, PAGE_URL["cCCCCCC1"]), PAGE_URL["bHSUwbrn"]: PAGE_B},
+        {PAGE_URL["OvSdvFVh"]: PAGE_A, PAGE_URL["cCCCCCC1"]: HttpError(gone, PAGE_URL["cCCCCCC1"]), PAGE_URL["bHSUwbrn"]: PAGE_B},
     )
     pipeline = _pipeline(tmp_path, pages)
     report = pipeline._backfill_betexplorer_results_sweep()
@@ -347,6 +348,21 @@ def test_a_gone_page_or_a_malformed_row_is_permanent_and_never_wedges_the_rows_b
     pages.reads.clear()
     again = pipeline._backfill_betexplorer_results_sweep()
     assert again["processed_before_run"] == 4 and again["match_pages_read"] == 0 and pages.reads == []
+
+
+def test_a_blocked_page_stops_the_run_instead_of_retiring_rows(tmp_path):
+    """403 is raised without retry like a 404, but it is a block, not a dead page: stop."""
+    assert 403 not in betexplorer_sweep.GONE_PAGE_STATUSES
+    pages = Pages(
+        _index([ROW_A, ROW_C, ROW_B]),
+        {PAGE_URL["OvSdvFVh"]: PAGE_A, PAGE_URL["cCCCCCC1"]: HttpError(403, PAGE_URL["cCCCCCC1"]), PAGE_URL["bHSUwbrn"]: PAGE_B},
+    )
+    pipeline = _pipeline(tmp_path, pages)
+    report = pipeline._backfill_betexplorer_results_sweep()
+    assert report["status"] == "provider_error_progress_kept" and report["permanent_skips"] == 0
+    assert pipeline.store.get_provider_health(betexplorer_sweep.PROVIDER, LEAGUE).coverage == {
+        "processed_match_ids": ["OvSdvFVh"]
+    }
 
 
 def test_an_index_with_no_readable_row_is_a_provider_error_not_a_quiet_success(tmp_path):

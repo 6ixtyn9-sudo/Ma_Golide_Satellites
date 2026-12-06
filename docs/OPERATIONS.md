@@ -110,10 +110,10 @@ Useful options:
   pays against the budget whatever its disposition. A page with no readable
   kickoff is not cursor-marked (it retries) and three in a row abort the run
   (`no_start_streak_aborted`); a page with no reconcilable split is reported
-  once and cursor-marked. A gone page (404) or a malformed row identity is
-  permanent: gap, cursor-mark, keep sweeping the rows behind it
-  (`acquired_with_permanent_skips`). Any other refused request — 429, 5xx,
-  transport — stops the run at once with the progress kept
+  once and cursor-marked. A gone page (404 or 410) or a malformed row identity
+  is permanent: gap, cursor-mark, keep sweeping the rows behind it
+  (`acquired_with_permanent_skips`). Any other refused request — 403, 429,
+  5xx, transport — stops the run at once with the progress kept
   (`provider_error_progress_kept`): the host has named the interval. The cursor
   is `provider_health` `betexplorer-sweep` → `coverage.processed_match_ids`.
   The plain-HTML index covers the current season only; season navigation is

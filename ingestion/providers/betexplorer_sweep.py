@@ -69,6 +69,13 @@ PACING_SECONDS = 10.0
 #: asking, not to ask for the rest of the index.
 MAX_CONSECUTIVE_NO_START = 3
 
+#: Match-page answers that mean the page is gone for good: asking again is
+#: pointless, so the row is cursor-marked and the rows behind it are swept. Every
+#: other refusal the transport raises without retry (403, 451, request-level 4xx)
+#: would hit each row alike -- a block or a changed contract, not a dead page --
+#: so the run stops instead of retiring a season one row at a time.
+GONE_PAGE_STATUSES = frozenset({404, 410})
+
 _START_RE_FAIL = "match page states no JSON-LD SportsEvent startDate and no single clock line"
 _START_RE_MANY = "match page states more than one SportsEvent startDate or clock line"
 
@@ -217,6 +224,7 @@ def settled_final(game: Optional[Game]) -> bool:
 
 
 __all__ = [
+    "GONE_PAGE_STATUSES",
     "MAX_CONSECUTIVE_NO_START",
     "PACING_SECONDS",
     "PROVIDER",

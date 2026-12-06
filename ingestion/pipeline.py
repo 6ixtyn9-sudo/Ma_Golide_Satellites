@@ -4039,10 +4039,11 @@ class Pipeline:
         ids dispositioned (written, already a final, or a page with no
         reconcilable split); a page with no readable kickoff is not marked and
         retries next run, and a streak of them aborts the run before the host is
-        asked for the rest of the index. A gone page (404) or a malformed
+        asked for the rest of the index. A gone page (404, 410) or a malformed
         identity is permanent and cursor-marked so the rows behind it are still
-        swept; any other refused request (429, 5xx, transport) stops the run --
-        the host has just named the interval, and the answer is to take it.
+        swept; any other refused request (403, 429, 5xx, transport) stops the
+        run -- a block or a changed contract hits every row alike, and the host
+        has just named the interval; the answer is to take it.
         """
         league = self.config.league_enum
         budget = max(0, int(self.config.deep_history_event_budget))
@@ -4125,13 +4126,13 @@ class Pipeline:
                     league, row.match_id, row.slug, row.home, row.away, read, stored
                 )
             except Exception as exc:
-                # Permanent: the page is gone (404) or the row's identity is malformed
+                # Permanent: the page is gone (404/410) or the row's identity is malformed
                 # (our own refusal). Asking again is pointless, so the row is marked
-                # and the rows behind it are still swept. Anything else -- 429, 5xx,
-                # a transport failure -- is the host naming the interval: stop.
-                permanent = (isinstance(exc, HttpError) and exc.status == 404) or isinstance(
-                    exc, ValueError
-                )
+                # and the rows behind it are still swept. Anything else -- 403, 429,
+                # 5xx, a transport failure -- is the host refusing us: stop.
+                permanent = (
+                    isinstance(exc, HttpError) and exc.status in betexplorer_sweep.GONE_PAGE_STATUSES
+                ) or isinstance(exc, ValueError)
                 self.gaps.append(
                     CoverageGap(
                         game_id=f"betexplorer:{row.match_id}",
