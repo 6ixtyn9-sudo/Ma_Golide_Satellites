@@ -206,9 +206,7 @@ jobs:
   league:
     needs: [gate, preflight, odds-budget]
     if: >-
-      needs.gate.outputs.run_any == 'true' &&
-      needs.preflight.result == 'success' &&
-      needs.odds-budget.result == 'success'
+      needs.gate.outputs.run_any == 'true' && needs.preflight.result == 'success' && needs.odds-budget.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -675,6 +673,15 @@ jobs:
           python scripts/publish_localdata.py \
             --artifacts "${{ runner.temp }}/magolide-artifacts" \
             --repo .
+
+      - name: Compose the cross-league Magolide Auto Ticket (paper)
+        # One card per date from every league's frozen eligible legs; written
+        # once (a placed ticket is immutable), then committed with the rest.
+        env:
+          ALLOW_MAGOLIDE_WRITES: "true"
+        run: |
+          set -euo pipefail
+          python scripts/magolide_ticket.py --localdata localdata --write
 
       - name: Build compact canonical release checkpoints
         env:
