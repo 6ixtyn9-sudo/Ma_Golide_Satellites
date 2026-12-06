@@ -73,15 +73,60 @@ Useful options:
   does not loosen forecast, calibration, price, or ticket gates.
 - `--deep-history-events 50` bounds indexed historical summaries per
   write-enabled league run; dry runs never advance that cursor.
+- **ESPN index route validation** (Australia NBL, added 2026-12-06 with a
+  provisional floor of 2026 — the completed 2025/26 season only). The sandbox
+  has no egress, so the lane's index has never been read live; run this from a
+  host that has it, in order, and stop at the first failed step:
+  1. `python scripts/probe_espn_history.py --league AUSTRALIA_NBL --seasons 2026-2020`
+     — the receipt must show season 2026 with `index_count > 0`, `reconciled > 0`
+     and no index error. Finals with `reconciled = 0` mean the summaries carry
+     no quarter splits: remove NBL from `HISTORY_FLOORS` (the lane stays
+     scoreboard-only) rather than store finals that cannot count.
+  2. One write-enabled run — the step summary's `backfill.deep_history` shows
+     `status acquired`, `floor_season 2026`, `coverage` with
+     `reconciled_periods`, and `final_scores_written > 0`.
+  3. The lane's `history_status.json` `reconciled_finals` rises on successive
+     ticks; from 40 the picks header's `History:` line reads "N reconciled
+     finals on file (first-forecast floor 40)" and forecasts follow once those
+     finals are available before tip. Before that, empty sections are the
+     floor working, not a fault.
+  4. Optional: lower the floor to the probe's `suggested_floor` for more
+     residual samples. One NBL season already clears the 40-game floor.
+- **BetExplorer results-index sweep** (Greece, WCBA, WNBL — the three
+  `betexplorer_results` lanes, `AGGREGATOR_MATCH_LEAGUES`). Operator decision
+  2026-12-06: read the aggregator's per-game pages for *history* at the bounded
+  volume below, where the 2026-11-24 decision covered settlement only. A
+  write-enabled run reads the league's `results/` index once (same verified
+  path as its fixtures table), then up to `deep_history_event_budget` match
+  pages — 50 on the hourly tick, the `--deep-history-events` default — each
+  preceded by a 10 s pause. An index that yields no readable row is a
+  `provider_error` gap carrying the parser's counts, never a quiet `acquired`.
+  Games are keyed by the match code (`betexplorer:<code>`): a fixture already in
+  the store is settled in place (status and actual only), a reconciled final
+  already in the store is not read at all. The kickoff comes from the match page
+  (JSON-LD `SportsEvent.startDate`, else the page's single `DD.MM.YYYY - HH:MM`
+  line in the site zone), the result from the settlement parser, so nothing is
+  stored that does not reconcile and nothing is inferred. Every fetched page
+  pays against the budget whatever its disposition. A page with no readable
+  kickoff is not cursor-marked (it retries) and three in a row abort the run
+  (`no_start_streak_aborted`); a page with no reconcilable split is reported
+  once and cursor-marked. A gone page (404) or a malformed row identity is
+  permanent: gap, cursor-mark, keep sweeping the rows behind it
+  (`acquired_with_permanent_skips`). Any other refused request — 429, 5xx,
+  transport — stops the run at once with the progress kept
+  (`provider_error_progress_kept`): the host has named the interval. The cursor
+  is `provider_health` `betexplorer-sweep` → `coverage.processed_match_ids`.
+  The plain-HTML index covers the current season only; season navigation is
+  robots-disallowed and is not used. A first full pass is roughly 160 pages
+  across the three lanes: about 4 hourly ticks, or one manual run per lane with
+  `--deep-history-events 200`.
 - The **history repair** pass (`PipelineConfig.history_repair_budget`, default
   25 detail reads) runs at the start of a write-enabled `pregame` for lanes in
-  `DETAIL_RESULT_REFRESH` — today only KBL, whose list route settles a final
-  with no period split. Newest-first, it re-reads the detail route for settled
-  games whose stored final cannot reconcile, replacing the totals-only record
-  with reconciled quarters. `min_history_games` and `min_residual_games` are
-  both 20, so a lane starts with an empty corpus: the first repaired run crosses
-  the baseline floor and a second crosses the residual floor before the
-  empirical model emits a forecast. A row whose detail is missing, misidentified,
+  `DETAIL_RESULT_REFRESH` — today no lane; it was built for KBL, whose list
+  route settles a final with no period split, and KBL retired on 2026-12-06
+  after 738 runs acquired 0 games. Newest-first, it re-reads the detail route
+  for settled games whose stored final cannot reconcile, replacing the
+  totals-only record with reconciled quarters. A row whose detail is missing, misidentified,
   or still unreconcilable is left untouched and named in a
   `historical_reconciliation` gap; the pass never upgrades a final on faith.
 - `--book draftkings` and `--book-provider theoddsapi` restrict book evidence.
@@ -391,7 +436,9 @@ composed by the first hourly tick after midnight UTC, which still names the
 slate date because no later date has frozen legs before about 08:00 UTC. The
 card prints all four freeze lines for every card, a placed acca with its
 legs and a `no bet — <reason>` line otherwise, and the same file shows each
-card's walk-forward record. The file is paper research only: it never creates
+card's walk-forward record. Its last line, `HISTORY`, lists the lanes whose
+`history_status.json` is still short of the 40-reconciled-finals floor (see
+each lane's picks header) — the lanes that cannot appear on any card yet. The file is paper research only: it never creates
 a stake, grade, bank entry, or real-money instruction, and keeps its
 source-permission and operational-validation blockers. Per-lane
 `auto_tickets_state.json` receipts are unchanged and remain immutable.

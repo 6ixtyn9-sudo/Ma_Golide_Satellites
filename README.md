@@ -52,7 +52,7 @@ forecasts and reconciled results before any ticket path exists.
 The canonical registry also includes Basketball Champions League,
 Basketball Africa League, Australia NBL, Spain ACB, France LNB Pro A, Germany
 BBL, Italy LBA, Turkey BSL, Greece Basket League, ABA League, Israel Premier
-League, Japan B.League, South Korea KBL, Brazil NBB, and Argentina Liga
+League, Japan B.League, Brazil NBB, and Argentina Liga
 Nacional. They have typed four-quarter contracts, independent local state, and
 normal forecast/freeze/settlement handling for already-canonical imported games.
 Until a compliant schedule/result adapter is validated for a lane, its automated
@@ -147,16 +147,21 @@ python scripts/daily.py --auto-once --date 2026-11-07 --league CBA
 python scripts/daily.py --auto-once --date 2026-11-07 --league NCAA_W
 ```
 
-Write-enabled NBA, WNBA, NCAA_M, and NCAA_W runs also ingest a bounded
-deep-history batch from ESPN's season/event indexes. Durable per-league cursors
-currently begin at conservative acquisition floors (NBA and NCAA 2001, WNBA
-1997; the sparse pre-2001 NBA index is reported complete rather than crawled),
+Write-enabled NBA, WNBA, NCAA_M, NCAA_W, and Australia NBL runs also ingest a
+bounded deep-history batch from ESPN's season/event indexes. Durable per-league
+cursors currently begin at conservative acquisition floors (NBA and NCAA 2001,
+WNBA 1997; the sparse pre-2001 NBA index is reported complete rather than
+crawled; NBL 2026 — the one completed season the scoreboard route already
+proves, provisional until `scripts/probe_espn_history.py` has been run live),
 while preserving old final-only scores and event-declared halves without
 claiming exhaustive coverage. NBA G League is deliberately excluded from that
 index route; its bounded 56-day normal-run bootstrap uses only the separately
 validated date scoreboard/results path. A versioned one-time NCAAW reparse
 repairs rows previously stored as two halves plus fake overtime. See
-[ESPN acquisition and history](docs/ESPN-ACQUISITION.md).
+[ESPN acquisition and history](docs/ESPN-ACQUISITION.md). Greece, WCBA and WNBL
+have no index route: their write-enabled runs sweep the aggregator's results
+index instead, a bounded number of match pages per run, storing only finals
+whose stated quarters reconcile (OPERATIONS, "BetExplorer results-index sweep").
 
 CBA schedule/result acquisition uses the public CBA data service; its aggregate
 book observations remain research-only and cannot create a ticket. NCAA book
@@ -196,7 +201,9 @@ per freeze** — a midday freeze at **10:00 UTC**, an afternoon freeze at
 tip after it, so the acca is fixed
 from that hour and no game is on two tickets in a day. The file is paper
 research: it creates no receipt, stake, grade, bank impact, or real-money
-instruction.
+instruction. A closing `HISTORY` line names the lanes still short of the
+40-reconciled-finals first-forecast floor, so an absent league is explained
+rather than silent.
 
 Generate a report directly from an existing warehouse with:
 

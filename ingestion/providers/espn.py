@@ -130,6 +130,12 @@ HISTORY_FLOORS = {
     League.WNBA: 1997,
     League.NCAA_M: 2001,
     League.NCAA_W: 2001,
+    # Provisional (2026-12-06): the one completed season (2025/26) that the
+    # scoreboard route already proves ESPN serves. Not yet read live through
+    # the core index; lower it only to a season that
+    # ``scripts/probe_espn_history.py`` shows with summaries whose quarters
+    # reconcile (see docs/OPERATIONS.md, "ESPN index route validation").
+    League.AUSTRALIA_NBL: 2026,
 }
 _EVENT_REF_RE = re.compile(r"/events/(\d+)(?:[?/]|$)")
 # ESPN's event UID carries the sport/league path (for example

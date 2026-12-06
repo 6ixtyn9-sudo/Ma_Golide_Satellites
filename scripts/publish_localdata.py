@@ -96,6 +96,9 @@ ALLOWED_NAMES = tuple(
         # Compact ABA season-count attestations are the only non-ticket
         # evidence summary admitted to Git. Raw source pages remain excluded.
         r"history_receipts\.json",
+        # Each lane's history standing against the first-forecast floor, read by
+        # the cross-league card's HISTORY line after all lanes have published.
+        r"history_status\.json",
     )
 )
 IMMUTABLE_NAMES = re.compile(

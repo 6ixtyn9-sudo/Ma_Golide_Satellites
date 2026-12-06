@@ -147,3 +147,52 @@ def test_nba_history_floor_is_capped_at_2001(tmp_path):
     assert deep["cursor"] == {"season": 1994, "event_index": 0}
     assert deep["events_acquired"] == 0
     store.close()
+
+
+def test_australia_nbl_is_on_the_index_route_behind_a_one_season_floor(tmp_path):
+    """NBL joined HISTORY_FLOORS on 2026-12-06 with the one completed season (2025/26)
+    the scoreboard route already proves ESPN serves. The floor is provisional:
+    only the live probe (scripts/probe_espn_history.py) may lower it."""
+    assert espn.HISTORY_FLOORS[League.AUSTRALIA_NBL] == 2026
+    with open("tests/fixtures/espn/summary_401909936.json") as handle:  # four quarters that reconcile
+        quarters = json.load(handle)
+
+    def fetch(url):
+        if "leagues/nbl/events?dates=2026" in url:
+            return _index_payload(["401909936"])
+        if "summary?event=401909936" in url:
+            return quarters
+        raise AssertionError(url)  # pragma: no cover - defensive route assertion
+
+    store = DuckDBStore(str(tmp_path / "nbl" / "warehouse.duckdb"), persist=True)
+    config = PipelineConfig(
+        league="AUSTRALIA_NBL",
+        date_yyyymmdd="20261206",
+        history_days=0,
+        deep_history_event_budget=4,
+        deep_history_start_season=2026,
+        fixture_now_utc="2026-12-06T00:00:00Z",
+    )
+    deep = Pipeline(config, store, fetch=fetch, allow_writes=True).backfill()["backfill"]["deep_history"]
+    assert deep["status"] == "acquired"
+    assert deep["floor_season"] == 2026
+    assert deep["events_acquired"] == 1 and deep["final_scores_written"] == 1
+    assert deep["coverage"] == {"reconciled_periods": 1}
+    # the season is exhausted: the cursor sits one below the floor, so the next
+    # run reports completion without a single request
+    assert deep["cursor"] == {"season": 2025, "event_index": 0}
+    resumed = PipelineConfig(
+        league="AUSTRALIA_NBL",
+        date_yyyymmdd="20261206",
+        history_days=0,
+        deep_history_event_budget=4,
+        fixture_now_utc="2026-12-06T00:00:00Z",
+    )
+
+    def refused(_url):  # pragma: no cover - must not be called
+        raise AssertionError("below-floor re-run unexpectedly requested the index")
+
+    second = Pipeline(resumed, store, fetch=refused, allow_writes=True).backfill()["backfill"]["deep_history"]
+    assert second["status"] == "complete_to_verified_index_floor"
+    assert second["floor_season"] == 2026
+    store.close()

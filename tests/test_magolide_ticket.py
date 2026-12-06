@@ -4,8 +4,8 @@ import json
 import pytest
 
 from scripts.magolide_ticket import (
-    CARDS, Rule, adjusted_value, cell_stats, compose, controller_multiplier, leg_profit, load_pool, render, settle,
-    walk_forward,
+    CARDS, Rule, adjusted_value, cell_stats, compose, controller_multiplier, lanes_short_of_history, leg_profit, load_pool,
+    render, settle, walk_forward,
 )
 
 SPEC = {card.key: card for card in CARDS}
@@ -285,6 +285,15 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     pending = render([{**fired[1], "cards": {**fired[1]["cards"], "edge": {"tickets": [{**edge, "profit": None}]}}}],
                      Rule(feedback_min=1, edge_prior_sd=1000.0))
     assert "  evening · 2 legs @ 3.648 · 1.000u · RESULT pending" in pending.splitlines() and "1 open" in pending
+    # The card's last line names the lanes still short of a first forecast, from the status file each
+    # lane writes beside its picks; a lane at or past the floor, or without a file, is not listed.
+    for lane, have in (("australia_nbl", 23), ("cba", 124), ("japan_b_one", 33)):
+        (localdata / lane).mkdir()
+        (localdata / lane / "history_status.json").write_text(json.dumps({"reconciled_finals": have, "first_forecast_floor": 40}))
+    assert lanes_short_of_history(localdata) == ["australia_nbl 23/40", "japan_b_one 33/40"]
+    assert render(quiet, Rule()).splitlines()[-1].startswith("RULES    ")
+    assert render(quiet, Rule(), waiting=lanes_short_of_history(localdata)).splitlines()[-1] == (
+        "HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): australia_nbl 23/40 · japan_b_one 33/40")
 
     # Card and CLI: the write guard, then the file is written on every run. There is no lock: a later
     # tick with more frozen legs re-composes the same date instead of refusing.

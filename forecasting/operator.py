@@ -46,7 +46,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
-from ingestion.identity import parse_utc, team_names_agree
+from ingestion.identity import canonical_team_key, parse_utc, team_names_agree
 from ingestion.league_registry import league_spec
 from ingestion.models import (
     BookSnapshot,
@@ -69,6 +69,7 @@ from .accas import (
 )
 from .clv import clv_shadow_fields
 from .harness import TWIN_SUPERSEDED_REASON
+from .model import league_forecast_config
 from .service import CALIBRATED_VALUE_PAPER_LEAGUES
 from .types import (
     TICKET_PRICE_PROVENANCE,
@@ -1833,6 +1834,71 @@ def _pick_lifecycle_rows(
     return display_rows, pending_frozen_games
 
 
+def _history_status(
+    games: Dict[str, Any], league: League, generated_utc: str
+) -> Dict[str, Any]:
+    """Where the lane stands against the model's first-forecast floor.
+
+    The model answers a fixture only once the league holds ``min_history_games``
+    finals for the baseline and as many again for residual samples, so the floor
+    is their sum. Only reconciled finals count (period splits that add up to the
+    final). A pick is acca-eligible only once each team has ``team_prior_games``
+    effective games; the per-team figure here is raw finished games, an upper
+    bound on the recency-weighted number the model uses.
+    """
+    config = league_forecast_config(league)
+    now = parse_utc(generated_utc)
+    finals = [
+        game for game in games.values() if game.actual is not None and game.actual.reconciles()[0]
+    ]
+    ahead = [
+        game
+        for game in games.values()
+        if game.actual is None and parse_utc(game.scheduled_utc) > now
+    ]
+    # Teams are keyed the way the model keys them (canonical name): the
+    # aggregator-scheduled lanes store no club identifier at all.
+    def sides(game: Any) -> Any:
+        return (canonical_team_key(game.home_name), canonical_team_key(game.away_name))
+
+    played: Counter = Counter()
+    seen: set = set()
+    for game in games.values():
+        seen.update(sides(game))
+    for game in finals:
+        played.update(sides(game))
+    required = float(config.team_prior_games)
+    return {
+        "league": league.value,
+        "generated_utc": generated_utc,
+        "reconciled_finals": len(finals),
+        "min_history_games": config.min_history_games,
+        "min_residual_games": config.min_residual_games,
+        "first_forecast_floor": config.min_history_games + config.min_residual_games,
+        "fixtures_known_ahead": len(ahead),
+        "team_prior_games": required,
+        "teams_seen": len(seen),
+        "teams_with_prior_games": sum(1 for team in seen if played[team] >= required),
+        "team_games_basis": "finished_games_per_team_raw",
+        "team_key": "canonical_name",
+    }
+
+
+def _history_line(status: Dict[str, Any]) -> str:
+    floor = int(status["first_forecast_floor"])
+    have = int(status["reconciled_finals"])
+    standing = (
+        f"{have} reconciled finals on file (first-forecast floor {floor})"
+        if have >= floor
+        else f"{have} of {floor} reconciled finals needed before a first forecast"
+    )
+    return (
+        f"History: {standing} · fixtures known ahead: {int(status['fixtures_known_ahead'])} · "
+        f"teams with {int(status['team_prior_games'])}+ finished games: "
+        f"{int(status['teams_with_prior_games'])}/{int(status['teams_seen'])}"
+    )
+
+
 def _render_picks(
     rows: List[Dict[str, Any]],
     *,
@@ -1842,6 +1908,7 @@ def _render_picks(
     timezone_name: str,
     preview_rows: Optional[List[Dict[str, Any]]] = None,
     slate_window: Optional[Dict[str, Any]] = None,
+    history_status: Optional[Dict[str, Any]] = None,
 ) -> str:
     logical_rows = _latest_logical_rows(rows)
     # What the reader counts is bets, not evidence rows: one line per modelled
@@ -1911,6 +1978,8 @@ def _render_picks(
             f"preview of {preview_date} ({preview_fixture_count} preview fixture(s) "
             "— not frozen, not ticket-eligible)"
         )
+    if history_status:
+        lines.append(_history_line(history_status))
     lines.extend(
         [
             "PAPER ONLY · eligibility labels are evidence states, not profit guarantees.",
@@ -2177,6 +2246,7 @@ def _refresh_dated_pick_reports(
     preview_rows: Optional[List[Dict[str, Any]]] = None,
     slate_window: Optional[Dict[str, Any]] = None,
     closes: Optional[Dict[str, List[BookSnapshot]]] = None,
+    history_status: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Regrade cards and render drafts/frozen evidence as one lifecycle view."""
 
@@ -2222,6 +2292,7 @@ def _refresh_dated_pick_reports(
                 timezone_name=timezone_name,
                 preview_rows=preview_rows if is_current_card else None,
                 slate_window=slate_window if is_current_card else None,
+                history_status=history_status if is_current_card else None,
             ),
         )
         # ``logical_picks`` counts bets, so it uses the same collapse the card
@@ -6406,6 +6477,8 @@ def publish_operator_reports(
             post = [s for s in store.get_book_snapshots(game_id) if not s.pre_match]
             if post:
                 closes[game_id] = post
+    history_status = _history_status(games, league, generated_utc)
+    _write_json(localdata / "history_status.json", history_status)
     _refresh_dated_pick_reports(
         localdata,
         games=games,
@@ -6416,6 +6489,7 @@ def publish_operator_reports(
         preview_rows=preview_rows,
         slate_window=(market_report or {}).get("slate_window"),
         closes=closes,
+        history_status=history_status,
     )
     audit = _write_pick_audit(
         localdata,
