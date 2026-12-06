@@ -19,22 +19,25 @@ CONSENSUS · our moneyline or spread pick where ESPN's own moneyline view also h
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 3 legs @ 2.959 · 1.000u · RESULT WON +1.959u
-  cba     Liaoning vs Guangdong                      MONEYLINE HOME      @1.450  BetMGM.us
-  cba     Jiangsu Dragons vs Ningbo Rockets          MONEYLINE HOME      @1.300  Stake.com
-  cba     Shandong vs Jilin                          MONEYLINE HOME      @1.570  Stake.com
-  afternoon · 2 legs @ 3.599 · 1.000u · RESULT pending
-  ncaa_m  UCF Knights vs American University Eagles  SPREAD +14.5 AWAY   @1.917  DraftKings
-  ncaa_m  Merrimack Warriors vs Fairfield Stags      SPREAD +7.5 AWAY    @1.877  DraftKings
+  cba     Liaoning vs Guangdong                                       MONEYLINE HOME      @1.450  BetMGM.us
+  cba     Jiangsu Dragons vs Ningbo Rockets                           MONEYLINE HOME      @1.300  Stake.com
+  cba     Shandong vs Jilin                                           MONEYLINE HOME      @1.570  Stake.com
+  afternoon · 2 legs @ 3.849 · 1.000u · RESULT pending
+  ncaa_m  Saint Louis Billikens vs Southeast Missouri State Redhawks  SPREAD +23.5 AWAY   @1.943  DraftKings
+  ncaa_m  Charlotte 49ers vs North Alabama Lions                      SPREAD +15.5 AWAY   @1.980  DraftKings
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  7 days · 18 tickets · 5 won, 12 lost, 1 open · bank 100.420u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — fewer than 2 favourites at 60%+ left
-  afternoon · no bet — fewer than 2 favourites at 60%+ left
+  afternoon · 3 legs @ 2.610 · 1.000u · RESULT pending
+  ncaa_m  Merrimack Warriors vs Fairfield Stags  MONEYLINE HOME      @1.351  DraftKings
+  ncaa_m  Niagara Purple Eagles vs Rider Broncs  MONEYLINE HOME      @1.400  DraftKings
+  nba_g_leagueMemphis Hustle vs Laketown Squadron    MONEYLINE HOME      @1.380  average
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  7 days · 9 tickets · 4 won, 5 lost, 0 open · bank 100.666u
+  RECORD  7 days · 10 tickets · 4 won, 5 lost, 1 open · bank 100.666u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_m / moneyline     103 games  hit 67.0% vs market 62.4% ±4.8   ~899 games to go
@@ -44,5 +47,5 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +6.3 ±nan · beat it on 1 of 1
               line moved toward us on 0 legs, against us on 1
 
-TODAY    30 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    60 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 17:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places one acca per freeze from the legs frozen by that hour and still to tip after it; one game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is re-composed at every tick; a placed acca never changes, its result does
