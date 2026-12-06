@@ -4,7 +4,7 @@ MA GOLIDE AUTO TICKETS · 2026-12-06
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
-  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  evening · no bet — nothing proven yet
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  7 days · no tickets · bank 100.000u
 
@@ -13,9 +13,12 @@ CONSENSUS · our moneyline or spread pick where ESPN's own moneyline view also h
   afternoon · 2 legs @ 3.601 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Canisius Golden Griffins vs Mount St. Mary's Mountaineers  SPREAD +4.5 HOME    @1.926  DraftKings  · ✅ WIN
   ncaa_m  Northeastern Huskies vs Princeton Tigers                   MONEYLINE AWAY      @1.870  DraftKings  · ❌ LOSS
-  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  evening · 3 legs @ 3.804 · 1.000u · RESULT ⏳ pending
+  nba     Minnesota Timberwolves vs Los Angeles Clippers             MONEYLINE HOME      @1.400  DraftKings  · ⏳ PENDING
+  ncaa_m  Tennessee Volunteers vs NC State Wolfpack                  MONEYLINE HOME      @1.488  DraftKings  · ⏳ PENDING
+  nba     Oklahoma City Thunder vs Los Angeles Lakers                MONEYLINE HOME      @1.826  DraftKings  · ⏳ PENDING
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  7 days · 13 tickets · 0 won, 13 lost, 0 open · bank 87.000u
+  RECORD  7 days · 14 tickets · 0 won, 13 lost, 1 open · bank 87.000u
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 3 legs @ 2.959 · 1.000u · RESULT ✅ WON +1.959u
@@ -25,7 +28,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   afternoon · 2 legs @ 3.849 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Saint Louis Billikens vs Southeast Missouri State Redhawks  SPREAD +23.5 AWAY   @1.943  DraftKings  · ❌ LOSS
   ncaa_m  Charlotte 49ers vs North Alabama Lions                      SPREAD +15.5 AWAY   @1.980  DraftKings  · ✅ WIN
-  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  evening · no bet — fewer than 2 eligible legs left
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  7 days · 18 tickets · 5 won, 13 lost, 0 open · bank 99.420u
 
@@ -35,7 +38,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Merrimack Warriors vs Fairfield Stags  MONEYLINE HOME      @1.351  DraftKings  · ✅ WIN
   ncaa_m  Niagara Purple Eagles vs Rider Broncs  MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN
   nba_g_leagueMemphis Hustle vs Laketown Squadron    MONEYLINE HOME      @1.380  average  · ✅ WIN
-  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  evening · no bet — fewer than 2 favourites at 60%+ left
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  7 days · 10 tickets · 5 won, 5 lost, 0 open · bank 102.276u
 
@@ -47,6 +50,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +6.3 ±nan · beat it on 1 of 1
               line moved toward us on 0 legs, against us on 1
 
-TODAY    121 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    136 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 17:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places one acca per freeze from the legs frozen by that hour and still to tip after it; one game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is re-composed at every tick; a placed acca never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · lithuania_nkl 19/40

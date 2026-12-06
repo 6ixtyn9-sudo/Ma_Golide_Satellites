@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_M 2026-12-06
 ========================================================================
-Generated at: 2026-12-06 23:58 SAST
-History: 16765 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 108 · teams with 8+ finished games: 370/701
+Generated at: 2026-12-07 00:57 SAST
+History: 16819 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 106 · teams with 8+ finished games: 370/702
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -11,71 +11,45 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [provider:espn/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
-      MONEYLINE full_game -> AWAY · p=87.9% (raw 86.6%) @1.154 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=913 · reasons=none · prediction=espn
+      MONEYLINE full_game -> AWAY · p=87.8% (raw 86.6%) @1.154 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=921 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=10 · latest_evidence_utc=2026-12-06T21:48:41Z
   [provider:espn/team_history_empirical] California Golden Bears vs Vanderbilt Commodores · KO 2026-12-07 03:00 SAST
-      MONEYLINE full_game -> AWAY · p=86.6% (raw 85.3%) @1.213 DraftKings
+      MONEYLINE full_game -> AWAY · p=86.4% (raw 85.3%) @1.213 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=913 · reasons=none · prediction=espn
+      calibration=calibrated n=921 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=96.8h (b2b=false) · diff=-1.8h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=10 · latest_evidence_utc=2026-12-06T21:48:41Z
-  [provider:espn/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      MONEYLINE full_game -> AWAY · p=67.0% (raw 68.3%) @1.400 BetMGM.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=910 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      collapsed_observations=10 · books_quoted=5: BetMGM.us, DraftKings, FanDuel, Stake.com, bet365.us · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2026-12-06T22:49:06Z
   [provider:espn/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
-      MONEYLINE full_game -> HOME · p=63.6% (raw 69.5%) @1.459 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=913 · reasons=none · prediction=espn
+      MONEYLINE full_game -> HOME · p=63.5% (raw 69.5%) @1.488 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=921 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=10 · latest_evidence_utc=2026-12-06T21:48:41Z
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      TOTAL full_game 153.5 -> UNDER · p=52.4% (raw 56.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=747 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
-      TOTAL full_game 146.5 -> UNDER · p=52.2% (raw 55.5%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=751 · reasons=none · prediction=history
+      TOTAL full_game 146.5 -> UNDER · p=52.5% (raw 55.5%) @1.943 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=759 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2026-12-06T21:48:36Z
+  [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
+      TOTAL full_game 141.5 -> UNDER · p=52.0% (raw 54.5%) @1.926 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=759 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
       TOTAL full_game 145.5 -> UNDER · p=51.4% (raw 54.0%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
       calibration=calibrated n=747 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2026-12-06T07:48:27Z
-  [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
-      TOTAL full_game 141.5 -> UNDER · p=51.3% (raw 53.5%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=751 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
-      archived_revisions=10 · latest_evidence_utc=2026-12-06T21:48:36Z
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      TOTAL full_game 152.5 -> UNDER · p=51.2% (raw 54.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      TOTAL full_game 151.5 -> UNDER · p=50.7% (raw 53.0%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] California Golden Bears vs Vanderbilt Commodores · KO 2026-12-07 03:00 SAST
-      TOTAL full_game 151.5 -> UNDER · p=50.4% (raw 51.5%) @1.862 DraftKings
+      TOTAL full_game 151.5 -> UNDER · p=51.3% (raw 53.0%) @1.862 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=751 · reasons=none · prediction=history
+      calibration=calibrated n=759 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=96.8h (b2b=false) · diff=-1.8h · any_b2b=false
-      archived_revisions=6 · latest_evidence_utc=2026-12-06T21:48:36Z
+      archived_revisions=7 · latest_evidence_utc=2026-12-06T22:49:05Z
 
 CAUTION PICKS
 ========================================================================
@@ -87,12 +61,6 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
-  [provider:espn/team_history_empirical] New Haven Chargers vs Medgar Evers Cougars · KO 2026-12-07 00:00 SAST
-      MONEYLINE full_game -> HOME · p=99.0% (raw 99.4%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=910 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] West Georgia Wolves vs Life University Running Eagles · KO 2026-12-07 01:00 SAST
       MONEYLINE full_game -> HOME · p=99.0% (raw 99.3%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T21:00:08Z
@@ -104,31 +72,21 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T21:00:08Z
       calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=127.0h (b2b=false) · away_rest=454.0h (b2b=false) · diff=-327.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] New Haven Chargers vs Medgar Evers Cougars · KO 2026-12-07 00:00 SAST
-      MONEYLINE H1 -> HOME · p=56.2% (raw 66.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-  [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
-      MONEYLINE H1 -> HOME · p=51.7% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1126 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] California Golden Bears vs Vanderbilt Commodores · KO 2026-12-07 03:00 SAST
-      MONEYLINE H1 -> AWAY · p=47.4% (raw 54.0%) @n/a no matched book
+      MONEYLINE H1 -> AWAY · p=53.1% (raw 60.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1126 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      calibration=calibrated n=1135 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=96.8h (b2b=false) · diff=-1.8h · any_b2b=false
   [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
-      MONEYLINE H1 -> AWAY · p=47.4% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1126 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      MONEYLINE H1 -> AWAY · p=53.1% (raw 60.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=1135 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      MONEYLINE H1 -> AWAY · p=44.7% (raw 51.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
+      MONEYLINE H1 -> HOME · p=51.3% (raw 60.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=1135 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -136,46 +94,32 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
-  [team_history_empirical/team_history_empirical] California Golden Bears vs Vanderbilt Commodores · KO 2026-12-07 03:00 SAST
-      SPREAD full_game +9.5 -> HOME · p=48.3% (raw 55.5%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=748 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=96.8h (b2b=false) · diff=-1.8h · any_b2b=false
-      archived_revisions=10 · latest_evidence_utc=2026-12-06T21:48:36Z
-  [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
-      SPREAD full_game +11.5 -> HOME · p=47.9% (raw 55.0%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2026-12-06T15:48:49Z
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      SPREAD full_game +6.5 -> HOME · p=47.9% (raw 55.0%) @1.847 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
       SPREAD full_game +10.5 -> HOME · p=46.8% (raw 54.0%) @1.962 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
       calibration=calibrated n=748 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2026-12-06T21:48:36Z
-  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
-      SPREAD full_game +5.5 -> HOME · p=46.5% (raw 53.5%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
-      SPREAD full_game -4.5 -> HOME · p=46.0% (raw 53.0%) @1.870 DraftKings
+  [team_history_empirical/team_history_empirical] California Golden Bears vs Vanderbilt Commodores · KO 2026-12-07 03:00 SAST
+      SPREAD full_game +9.5 -> HOME · p=45.9% (raw 53.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
+      calibration=calibrated n=755 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=96.8h (b2b=false) · diff=-1.8h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2026-12-06T22:49:05Z
+  [team_history_empirical/team_history_empirical] Missouri State Bears vs Tulsa Golden Hurricane · KO 2026-12-07 02:00 SAST
+      SPREAD full_game +11.5 -> HOME · p=45.9% (raw 53.0%) @1.855 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=755 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=95.0h (b2b=false) · diff=-24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
+      SPREAD full_game -4.5 -> HOME · p=45.9% (raw 53.0%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
+      calibration=calibrated n=755 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2026-12-06T20:47:59Z
   [team_history_empirical/team_history_empirical] Tennessee Volunteers vs NC State Wolfpack · KO 2026-12-07 02:00 SAST
       SPREAD full_game -5.5 -> HOME · p=44.9% (raw 52.0%) @1.952 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T22:57:34Z
       calibration=calibrated n=748 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=120.0h (b2b=false) · away_rest=120.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2026-12-06T21:48:36Z
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
@@ -185,6 +129,12 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       calibration=calibrated n=910 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=93.0h (b2b=false) · diff=+24.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] New Haven Chargers vs Medgar Evers Cougars · KO 2026-12-07 00:00 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 99.4%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=910 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Texas A&M Aggies vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-06 23:00 SAST
       MONEYLINE full_game -> HOME · p=99.0% (raw 99.8%) @1.010 Stake.com
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -220,23 +170,11 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       calibration=calibrated n=910 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=68.0h (b2b=false) · diff=+0.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [provider:espn/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
-      MONEYLINE full_game -> HOME · p=77.2% (raw 80.0%) @1.351 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=910 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Georgia Tech Yellow Jackets vs Murray State Racers · KO 2026-12-06 23:00 SAST
       MONEYLINE full_game -> AWAY · p=77.1% (raw 76.8%) @1.206 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=910 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [provider:espn/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
-      MONEYLINE full_game -> HOME · p=75.4% (raw 78.6%) @1.160 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=910 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] North Texas Mean Green vs Mississippi Valley State Delta Devils · KO 2026-12-06 23:00 SAST
       MONEYLINE H1 -> HOME · p=73.2% (raw 82.0%) @n/a no matched book
@@ -253,6 +191,12 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=745 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=93.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      MONEYLINE full_game -> AWAY · p=67.0% (raw 68.3%) @1.400 BetMGM.us
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=910 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
+      collapsed_observations=10 · books_quoted=5: BetMGM.us, DraftKings, FanDuel, Stake.com, bet365.us · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Texas A&M Aggies vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-06 23:00 SAST
       SPREAD full_game +50.5 -> AWAY · p=60.6% (raw 56.5%) @1.862 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -271,12 +215,6 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       calibration=calibrated n=745 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
       ROI-BAND BLOCKED · NCAA_M spread full_game · p all · odds all · n=144 · recency ROI -4.2% / adjusted -4.2%
-  [provider:espn/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      MONEYLINE full_game -> AWAY · p=59.6% (raw 62.1%) @1.505 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=910 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Texas A&M Aggies vs Arkansas-Pine Bluff Golden Lions · KO 2026-12-06 23:00 SAST
       SPREAD full_game +47.5 -> AWAY · p=59.1% (raw 55.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -297,6 +235,11 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=745 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.8h (b2b=false) · away_rest=90.0h (b2b=false) · diff=+0.8h · any_b2b=false
+  [team_history_empirical/team_history_empirical] New Haven Chargers vs Medgar Evers Cougars · KO 2026-12-07 00:00 SAST
+      MONEYLINE H1 -> HOME · p=56.2% (raw 66.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
   [team_history_empirical/team_history_empirical] Georgia Tech Yellow Jackets vs Murray State Racers · KO 2026-12-06 23:00 SAST
       MONEYLINE H1 -> AWAY · p=55.6% (raw 63.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -322,11 +265,6 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      MONEYLINE H1 -> AWAY · p=54.6% (raw 62.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Auburn Tigers vs Eastern Kentucky Colonels · KO 2026-12-06 23:00 SAST
       MONEYLINE H1 -> HOME · p=54.3% (raw 64.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -347,16 +285,16 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
-      MONEYLINE H1 -> HOME · p=53.3% (raw 63.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Stanford Cardinal vs Pacific Tigers · KO 2026-12-06 23:00 SAST
       TOTAL full_game 135.5 -> UNDER · p=52.9% (raw 57.5%) @1.917 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.8h (b2b=false) · away_rest=90.0h (b2b=false) · diff=+0.8h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      TOTAL full_game 153.5 -> UNDER · p=52.4% (raw 56.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=747 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] James Madison Dukes vs Longwood Lancers · KO 2026-12-06 23:00 SAST
       MONEYLINE H1 -> HOME · p=52.4% (raw 62.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -387,107 +325,66 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=68.0h (b2b=false) · diff=+0.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
-      TOTAL full_game 156.5 -> UNDER · p=51.4% (raw 54.5%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
-      MONEYLINE H1 -> HOME · p=51.4% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Auburn Tigers vs Eastern Kentucky Colonels · KO 2026-12-06 23:00 SAST
       TOTAL full_game 152.5 -> UNDER · p=51.2% (raw 54.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=93.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      TOTAL full_game 152.5 -> UNDER · p=51.2% (raw 54.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] North Texas Mean Green vs Mississippi Valley State Delta Devils · KO 2026-12-06 23:00 SAST
       TOTAL full_game 142.5 -> UNDER · p=51.0% (raw 53.5%) @1.901 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=44.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=-73.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      TOTAL full_game 129.5 -> UNDER · p=50.8% (raw 53.0%) @1.952 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=742 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
-      TOTAL full_game 170.5 -> UNDER · p=50.7% (raw 53.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      TOTAL full_game 151.5 -> UNDER · p=50.7% (raw 53.0%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      TOTAL full_game 131.5 -> UNDER · p=50.7% (raw 53.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] North Texas Mean Green vs Mississippi Valley State Delta Devils · KO 2026-12-06 23:00 SAST
       TOTAL full_game 141.5 -> UNDER · p=50.7% (raw 53.0%) @1.935 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=44.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=-73.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
-      TOTAL full_game 169.5 -> UNDER · p=50.2% (raw 52.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      TOTAL full_game 130.5 -> UNDER · p=50.2% (raw 52.0%) @1.943 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] James Madison Dukes vs Longwood Lancers · KO 2026-12-06 23:00 SAST
       TOTAL full_game 158.5 -> UNDER · p=50.2% (raw 52.0%) @1.917 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.0h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
-      TOTAL full_game 133.5 -> OVER · p=50.1% (raw 51.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=748 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
-      MONEYLINE H1 -> HOME · p=49.6% (raw 59.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] James Madison Dukes vs Longwood Lancers · KO 2026-12-06 23:00 SAST
       TOTAL full_game 157.5 -> UNDER · p=49.5% (raw 50.5%) @1.935 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=748 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.0h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
-      SPREAD full_game +4.5 -> HOME · p=48.4% (raw 55.5%) @1.901 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
-  [provider:espn/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
-      MONEYLINE full_game -> HOME · p=47.7% (raw 56.5%) @1.741 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
-      calibration=calibrated n=910 · reasons=below_calibrated_probability_floor · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
-      SPREAD full_game -2.5 -> HOME · p=47.4% (raw 54.5%) @1.971 DraftKings
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      SPREAD full_game +6.5 -> HOME · p=47.9% (raw 55.0%) @1.847 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Stanford Cardinal vs Pacific Tigers · KO 2026-12-06 23:00 SAST
       MONEYLINE H1 -> HOME · p=46.9% (raw 56.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.8h (b2b=false) · away_rest=90.0h (b2b=false) · diff=+0.8h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      SPREAD full_game +5.5 -> HOME · p=46.5% (raw 53.5%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Georgia Tech Yellow Jackets vs Murray State Racers · KO 2026-12-06 23:00 SAST
       SPREAD full_game +10.5 -> HOME · p=45.0% (raw 52.0%) @1.901 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
-  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
-      SPREAD full_game -6.5 -> HOME · p=45.0% (raw 52.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Missouri Tigers vs Kansas Jayhawks · KO 2026-12-07 00:00 SAST
+      MONEYLINE H1 -> AWAY · p=44.7% (raw 51.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=118.0h (b2b=false) · away_rest=117.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Georgia Tech Yellow Jackets vs Murray State Racers · KO 2026-12-06 23:00 SAST
       SPREAD full_game +9.5 -> HOME · p=44.5% (raw 51.5%) @1.943 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
@@ -513,11 +410,6 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T20:01:04Z
       calibration=calibrated n=743 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=90.8h (b2b=false) · away_rest=92.0h (b2b=false) · diff=-1.2h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
-      SPREAD full_game -10.5 -> HOME · p=43.5% (raw 50.5%) @1.943 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T18:59:27Z
-      calibration=calibrated n=744 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -603,6 +495,18 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=910 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=90.5h (b2b=false) · away_rest=112.0h (b2b=false) · diff=-21.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
+      MONEYLINE full_game -> HOME · p=77.2% (raw 80.0%) @1.351 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=910 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
+      MONEYLINE full_game -> HOME · p=75.4% (raw 78.6%) @1.160 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=910 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Ohio State Buckeyes vs Maryland Terrapins · KO 2026-12-06 19:00 SAST
       MONEYLINE full_game -> HOME · p=74.8% (raw 78.1%) @1.308 DraftKings
@@ -716,6 +620,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=744 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+23.5h · any_b2b=false
+  [provider:espn/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      MONEYLINE full_game -> AWAY · p=59.6% (raw 62.1%) @1.505 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=910 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Saint Louis Billikens vs Southeast Missouri State Redhawks · KO 2026-12-06 21:00 SAST
       SPREAD full_game +23.5 -> AWAY · p=59.1% (raw 55.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -767,6 +677,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=745 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=42.0h (b2b=false) · away_rest=42.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      MONEYLINE H1 -> AWAY · p=54.6% (raw 62.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Saint Peter's Peacocks vs Sacred Heart Pioneers · KO 2026-12-06 21:00 SAST
       MONEYLINE H1 -> AWAY · p=54.6% (raw 62.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -792,6 +707,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=110.5h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+44.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
+      MONEYLINE H1 -> HOME · p=53.3% (raw 63.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Canisius Golden Griffins vs Mount St. Mary's Mountaineers · KO 2026-12-06 20:00 SAST
       SPREAD full_game +4.5 -> HOME · p=53.0% (raw 60.0%) @1.926 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
@@ -862,6 +782,16 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=742 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=90.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+23.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
+      TOTAL full_game 156.5 -> UNDER · p=51.4% (raw 54.5%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
+      MONEYLINE H1 -> HOME · p=51.4% (raw 61.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Iona Gaels vs Marist Red Foxes · KO 2026-12-06 20:00 SAST
       TOTAL full_game 125.5 -> UNDER · p=51.2% (raw 54.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
@@ -893,6 +823,21 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=910 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=113.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+22.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      TOTAL full_game 129.5 -> UNDER · p=50.8% (raw 53.0%) @1.952 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=742 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
+      TOTAL full_game 170.5 -> UNDER · p=50.7% (raw 53.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      TOTAL full_game 131.5 -> UNDER · p=50.7% (raw 53.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Charleston Cougars vs Davidson Wildcats · KO 2026-12-06 21:00 SAST
       TOTAL full_game 148.5 -> UNDER · p=50.7% (raw 53.0%) @1.901 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -943,11 +888,21 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=746 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=43.0h (b2b=false) · away_rest=43.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
+      TOTAL full_game 169.5 -> UNDER · p=50.2% (raw 52.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Canisius Golden Griffins vs Mount St. Mary's Mountaineers · KO 2026-12-06 20:00 SAST
       TOTAL full_game 141.5 -> UNDER · p=50.2% (raw 52.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=42.0h (b2b=false) · away_rest=42.5h (b2b=false) · diff=-0.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      TOTAL full_game 130.5 -> UNDER · p=50.2% (raw 52.0%) @1.943 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Charlotte 49ers vs North Alabama Lions · KO 2026-12-06 21:00 SAST
       TOTAL full_game 145.5 -> UNDER · p=50.2% (raw 52.0%) @1.943 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -958,6 +913,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=748 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=113.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+22.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
+      TOTAL full_game 133.5 -> OVER · p=50.1% (raw 51.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=748 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Saint Peter's Peacocks vs Sacred Heart Pioneers · KO 2026-12-06 21:00 SAST
       TOTAL full_game 134.5 -> OVER · p=50.1% (raw 51.0%) @1.917 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -983,6 +943,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=748 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=114.0h (b2b=false) · away_rest=90.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
+      MONEYLINE H1 -> HOME · p=49.6% (raw 59.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Indiana State Sycamores vs Southern Indiana Screaming Eagles · KO 2026-12-06 20:00 SAST
       TOTAL full_game 142.5 -> UNDER · p=49.5% (raw 50.5%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
@@ -1003,6 +968,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=90.5h (b2b=false) · away_rest=112.0h (b2b=false) · diff=-21.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Central Connecticut Blue Devils vs Brown Bears · KO 2026-12-06 22:30 SAST
+      SPREAD full_game +4.5 -> HOME · p=48.4% (raw 55.5%) @1.901 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=68.5h (b2b=false) · away_rest=45.5h (b2b=false) · diff=+23.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Siena Saints · KO 2026-12-06 21:00 SAST
       MONEYLINE H1 -> AWAY · p=48.2% (raw 55.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -1013,11 +983,22 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=43.0h (b2b=false) · away_rest=43.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
+      MONEYLINE full_game -> HOME · p=47.7% (raw 56.5%) @1.741 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=910 · reasons=below_calibrated_probability_floor · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Air Force Falcons vs Navy Midshipmen · KO 2026-12-06 21:00 SAST
       SPREAD full_game -5.5 -> HOME · p=47.4% (raw 54.5%) @1.901 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=113.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+22.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Jacksonville State Gamecocks vs Louisiana Tech Bulldogs · KO 2026-12-06 23:00 SAST
+      SPREAD full_game -2.5 -> HOME · p=47.4% (raw 54.5%) @1.971 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T20:01:04Z
+      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+25.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Siena Saints · KO 2026-12-06 21:00 SAST
       SPREAD full_game +3.5 -> HOME · p=47.4% (raw 54.5%) @1.901 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
@@ -1064,6 +1045,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
       calibration=calibrated n=1123 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=113.0h (b2b=false) · away_rest=89.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] North Carolina Tar Heels vs Butler Bulldogs · KO 2026-12-06 22:00 SAST
+      SPREAD full_game -6.5 -> HOME · p=45.0% (raw 52.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=745 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=92.0h (b2b=false) · diff=+23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Ohio State Buckeyes vs Maryland Terrapins · KO 2026-12-06 19:00 SAST
       SPREAD full_game -7.5 -> HOME · p=45.0% (raw 52.0%) @1.935 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
@@ -1094,6 +1080,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T17:59:17Z
       calibration=calibrated n=910 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=43.0h (b2b=false) · away_rest=43.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Arkansas State Red Wolves vs Little Rock Trojans · KO 2026-12-06 22:00 SAST
+      SPREAD full_game -10.5 -> HOME · p=43.5% (raw 50.5%) @1.943 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T18:59:27Z
+      calibration=calibrated n=744 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=116.0h (b2b=false) · diff=-49.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Iona Gaels vs Marist Red Foxes · KO 2026-12-06 20:00 SAST
       SPREAD full_game -4.5 -> HOME · p=43.5% (raw 50.5%) @1.877 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T16:01:24Z
@@ -1115,10 +1106,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=910 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=42.0h (b2b=false) · away_rest=42.5h (b2b=false) · diff=-0.5h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=11 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=8 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=7
+Active summary: ELIGIBLE_CLEAN=7 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=5 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=5
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=65 SETTLED=114
-Logical picks shown: 205 · superseded observations: 101 · book/model rows collapsed: 48
-Total archived pick evidence rows: 354
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=55 SETTLED=133
+Logical picks shown: 205 · superseded observations: 36 · book/model rows collapsed: 48
+Total archived pick evidence rows: 289
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
