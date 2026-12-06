@@ -385,20 +385,30 @@ or the global optimum of a validated dependence model.
 **eligible** legs of every league: frozen full-game rows a lane marked
 `ELIGIBLE_CLEAN`, with a two-sided named-book price at or above 1.30 and a
 claimed value (`p × price − 1`) within the lane's own 15 % plausibility cap.
-The per-league ROI-band gate is not applied; the ticket has its own rule,
-printed on every card. A leg's edge is its model probability minus the
-devigged market probability in points; it must clear a bar
-`a × (2.0 + 10/√n)` where `n` is the leg's calibration segment size (thin
-evidence must claim more). `a` is the self-adjusting part: 1.0 until 30
-ticket legs have settled, then `clip(1 − 2 × recent leg ROI, 0.75, 1.5)`
-over the last 50 settled legs. Legs that clear the bar are ranked by edge
-and added while combined odds stay ≤ 5.00, at most 5 legs, and every leg's
-freeze precedes the earliest tip (an acca must be placeable before its
-first game). Two or more legs: a 1u acca; one leg: no bet unless
-`--allow-singles`. The card is written once per date under
-`localdata/magolide/` and then locked; history and the controller are
-recomputed from committed evidence on every run, so `--backfill` is a
-walk-forward of the same rule. Nothing here places a bet or feeds a gate.
+The per-league ROI-band gate is not applied.
+
+The claimed edge over the market does **not** select legs: across the 321
+graded eligible legs it has no relationship with outcomes (realised-on-claimed
+slope 0.33 ± 0.62 pooled, negative inside every NCAA_M cell), so ranking by it
+selects the model's most overconfident legs. What is estimable is each
+(league × market) cell's **class edge** — the residual its legs realise over
+the devigged market on average — from graded legs of earlier dates only. It
+is believed in proportion to its own binomial error: `believed = edge ×
+τ² / (τ² + se²)`, `se ≈ 50/√n` points, `τ = 4` points (`--edge-prior-sd`),
+and not at all under 10 legs. A +9 ± 10.8 pp read on 118 legs counts for
+about 1 pp. Each leg is priced `p_adj = p_market + believed`, `ev = p_adj ×
+price − 1`, and qualifies when `ev ≥ a × 2 %`. `a` is the self-adjusting
+part: 1.0 until 30 ticket legs have settled, then `clip(1 − 2 × recent leg
+ROI, 0.75, 1.5)` over the last 50 settled legs. Qualifying legs are ranked by
+value, one per game, added while combined odds stay ≤ 5.00, at most 5 legs,
+and every leg's freeze precedes the earliest tip. Two or more legs: a 1u
+acca; one leg: no bet unless `--allow-singles`. The card is written once per
+date under `localdata/magolide/` and then locked; history and the controller
+are recomputed from committed evidence on every run, so `--backfill` is a
+walk-forward of the same rule. Sensitivity: a real 6-point class edge makes
+the ticket act after ≈400 legs, an 8-point edge after ≈200, a 4-point edge
+after ≈1,000; 2–3-point edges are never bet (≈1–2 % return at 1.91). Nothing
+here places a bet or feeds a gate.
 
 ## 7. Freezing, reports, and writes
 
