@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_M 2026-12-05
 ========================================================================
-Generated at: 2026-12-06 08:58 SAST
+Generated at: 2026-12-06 09:54 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,27 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
-      SPREAD full_game +1.5 -> AWAY · p=56.9% (raw 53.0%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T02:59:17Z
-      calibration=calibrated n=713 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
-      TOTAL full_game 151.5 -> UNDER · p=51.6% (raw 56.5%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T02:59:17Z
-      calibration=calibrated n=717 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
-  [provider:espn/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
-      MONEYLINE full_game -> HOME · p=46.2% (raw 55.3%) @1.769 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T02:59:17Z
-      calibration=calibrated n=877 · reasons=below_calibrated_probability_floor · prediction=espn
-      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
-      MONEYLINE H1 -> HOME · p=45.1% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T02:59:17Z
-      calibration=calibrated n=1090 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -1203,6 +1183,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T23:00:29Z
       calibration=calibrated n=1029 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=97.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
+      SPREAD full_game +1.5 -> AWAY · p=56.9% (raw 53.0%) @1.935 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T02:59:17Z
+      calibration=calibrated n=713 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Southern Utah Thunderbirds vs Weber State Wildcats · KO 2026-12-06 03:30 SAST
       MONEYLINE H1 -> HOME · p=56.7% (raw 66.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T23:56:46Z
@@ -2133,6 +2118,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T21:01:09Z
       calibration=calibrated n=634 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=93.5h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
+      TOTAL full_game 151.5 -> UNDER · p=51.6% (raw 56.5%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-06T02:59:17Z
+      calibration=calibrated n=717 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Florida A&M Rattlers vs Tennessee State Tigers · KO 2026-12-06 01:00 SAST
       TOTAL full_game 150.5 -> OVER · p=51.5% (raw 51.5%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T21:01:09Z
@@ -3135,6 +3125,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T21:01:09Z
       calibration=calibrated n=632 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.5h (b2b=false) · away_rest=93.5h (b2b=false) · diff=+0.0h · any_b2b=false
+  [provider:espn/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
+      MONEYLINE full_game -> HOME · p=46.2% (raw 55.3%) @1.769 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T02:59:17Z
+      calibration=calibrated n=877 · reasons=below_calibrated_probability_floor · prediction=espn
+      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Belmont Bruins vs Middle Tennessee Blue Raiders · KO 2026-12-06 03:00 SAST
       SPREAD full_game -6.5 -> HOME · p=45.9% (raw 54.0%) @1.962 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T23:00:29Z
@@ -3181,6 +3177,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T17:09:04Z
       calibration=calibrated n=631 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=66.2h (b2b=false) · away_rest=67.0h (b2b=false) · diff=-0.8h · any_b2b=false
+  [team_history_empirical/team_history_empirical] UCLA Bruins vs Gonzaga Bulldogs · KO 2026-12-06 06:30 SAST
+      MONEYLINE H1 -> HOME · p=45.1% (raw 54.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-06T02:59:17Z
+      calibration=calibrated n=1090 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=97.5h (b2b=false) · away_rest=73.5h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Notre Dame Fighting Irish vs TCU Horned Frogs · KO 2026-12-05 21:00 SAST
       MONEYLINE full_game -> HOME · p=44.9% (raw 55.0%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T17:09:04Z
@@ -3464,7 +3465,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=4 SETTLED=656
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=660
 Logical picks shown: 660 · superseded observations: 0 · book/model rows collapsed: 114
 Total archived pick evidence rows: 774
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
