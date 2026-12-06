@@ -73,6 +73,25 @@ Useful options:
   does not loosen forecast, calibration, price, or ticket gates.
 - `--deep-history-events 50` bounds indexed historical summaries per
   write-enabled league run; dry runs never advance that cursor.
+- **ESPN index route validation** (Australia NBL, added 2026-12-06 with a
+  provisional floor of 2026 — the completed 2025/26 season only). The sandbox
+  has no egress, so the lane's index has never been read live; run this from a
+  host that has it, in order, and stop at the first failed step:
+  1. `python scripts/probe_espn_history.py --league AUSTRALIA_NBL --seasons 2026-2020`
+     — the receipt must show season 2026 with `index_count > 0`, `reconciled > 0`
+     and no index error. Finals with `reconciled = 0` mean the summaries carry
+     no quarter splits: remove NBL from `HISTORY_FLOORS` (the lane stays
+     scoreboard-only) rather than store finals that cannot count.
+  2. One write-enabled run — the step summary's `backfill.deep_history` shows
+     `status acquired`, `floor_season 2026`, `coverage` with
+     `reconciled_periods`, and `final_scores_written > 0`.
+  3. The lane's `history_status.json` `reconciled_finals` rises on successive
+     ticks; from 40 the picks header's `History:` line reads "N reconciled
+     finals on file (first-forecast floor 40)" and forecasts follow once those
+     finals are available before tip. Before that, empty sections are the
+     floor working, not a fault.
+  4. Optional: lower the floor to the probe's `suggested_floor` for more
+     residual samples. One NBL season already clears the 40-game floor.
 - The **history repair** pass (`PipelineConfig.history_repair_budget`, default
   25 detail reads) runs at the start of a write-enabled `pregame` for lanes in
   `DETAIL_RESULT_REFRESH` — today no lane; it was built for KBL, whose list
