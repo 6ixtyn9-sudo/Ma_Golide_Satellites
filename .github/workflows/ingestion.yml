@@ -598,6 +598,7 @@ jobs:
             ${{ env.LOCALDATA }}/pick_lifecycle_state.json
             ${{ env.LOCALDATA }}/coverage_gap_*.json
             ${{ env.LOCALDATA }}/history_receipts.json
+            ${{ env.LOCALDATA }}/history_status.json
             ${{ env.LOCALDATA }}/auto_tickets_*.json
             ${{ env.LOCALDATA }}/auto_tickets_*.txt
             ${{ env.LOCALDATA }}/csv/*.csv.gz
