@@ -65,6 +65,7 @@ import glob
 import json
 import math
 import os
+import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
@@ -481,6 +482,55 @@ def _leg_line(leg: dict, width: int) -> str:
             f"@{leg['price']:.3f}  {leg['book']}  · {_grade_badge(leg)}")
 
 
+#: The result word a ticket line prints -> the mark that goes before it.
+_RESULT_MARKS = {"WON": "✅", "LOST": "❌", "pending": "⏳"}
+_MARKED_RESULT = re.compile(r"RESULT (✅|❌|⏳) ")
+_MARKED_LEG = re.compile(r"\s{2}· (✅ WIN|❌ LOSS|➖ PUSH|⚪ VOID|⏳ PENDING)$")
+#: The matchup-and-pick tail of a rendered leg line, once the lane field is taken off the front.
+_MATCHUP_PICK = re.compile(
+    r"^(?P<home>.+?) vs (?P<away>.+?)\s{2,}(?P<market>MONEYLINE|SPREAD|TOTAL)(?: (?P<line>[+-]?\d+(?:\.\d+)?))?"
+    r" (?P<sel>HOME|AWAY|OVER|UNDER)\s+@\d+\.\d{3}\s{2}(?P<book>.+)$"
+)
+
+
+def remark_existing(localdata: Path, badges: dict) -> List[str]:
+    """Append the grade marks to every dated card under ``localdata/magolide``, in place and idempotently.
+
+    Older cards were composed before the marks existed and are never re-composed (a placed acca
+    never changes), so each leg takes its lane card's badge and each ticket the mark for the result
+    it already prints. Nothing else on a card changes: a leg with no badge on any lane card is left
+    as it is. Returns the cards that changed.
+    """
+    lanes = sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
+                   key=len, reverse=True)  # longest first: "nba_g_league" before "nba"
+    changed = []
+    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_*.txt")):
+        out, touched = [], False
+        for text in path.read_text(encoding="utf-8").splitlines():
+            line = text
+            if "RESULT " in line and not _MARKED_RESULT.search(line):
+                line = re.sub(r"RESULT (WON|LOST|pending)\b",
+                              lambda m: f"RESULT {_RESULT_MARKS[m.group(1)]} {m.group(1)}", line, count=1)
+            elif text.startswith("  ") and " vs " in text and "@" in text and not _MARKED_LEG.search(text):
+                body = text[2:]
+                lane = next((name for name in lanes if body.startswith(name)), None)
+                found = _MATCHUP_PICK.match(body[len(lane):].lstrip()) if lane else None
+                if found:
+                    market, sel = found["market"].lower(), found["sel"].lower()
+                    # The card prints the line pick-referenced already, which is the key's convention too.
+                    key = (lane, found["home"].strip(), found["away"].strip(), market, sel,
+                           float(found["line"]) if found["line"] else None)
+                    badge = badges.get(key)
+                    if badge:
+                        line = f"{text}  · {badge}"
+            touched = touched or line != text
+            out.append(line)
+        if touched:
+            path.write_text("\n".join(out) + "\n", encoding="utf-8")
+            changed.append(path.name)
+    return changed
+
+
 def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
     """The cells nearest to a proven edge. Everything else is noise until it gets there."""
     ahead = [(key, s) for key, s in stats.items() if s.n >= _MIN_CELL_LEGS and s.raw_class_edge_pp > 0]
@@ -699,6 +749,8 @@ def main() -> None:
                         help="hours after 00:00 UTC of the slate date (default 24 = 00:00 UTC next day)")
     parser.add_argument("--backfill", action="store_true", help="print the walk-forward record for every date")
     parser.add_argument("--write", action="store_true", help="write localdata/magolide/auto_ticket_<date>.txt")
+    parser.add_argument("--remark-existing", action="store_true",
+                        help="with --write: append the grade marks to the older dated cards in place")
     args = parser.parse_args()
     rule = Rule(min_ev=args.min_ev, edge_prior_sd=args.edge_prior_sd, gain=args.gain, a_min=args.a_min, a_max=args.a_max,
                 window=args.window, feedback_min=args.feedback_min, max_legs=args.max_legs,
@@ -707,6 +759,12 @@ def main() -> None:
                 afternoon_freeze_hour=args.afternoon_freeze_hour, evening_freeze_hour=args.evening_freeze_hour,
                 late_freeze_hour=args.late_freeze_hour)
     localdata = Path(args.localdata)
+    if args.remark_existing:
+        if not args.write or os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
+            sys.exit("refusing to write: --remark-existing needs --write and ALLOW_MAGOLIDE_WRITES=true")
+        changed = remark_existing(localdata, card_badges(localdata))
+        print(f"remarked {len(changed)} card(s): {', '.join(changed)}" if changed else "no card needed a mark")
+        return
     pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
                         closes=card_closes(localdata), badges=card_badges(localdata))
     if not pool:
