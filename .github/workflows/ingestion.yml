@@ -675,8 +675,9 @@ jobs:
             --repo .
 
       - name: Compose the cross-league Magolide Auto Ticket (paper)
-        # One card per date from every league's frozen eligible legs; written
-        # once (a placed ticket is immutable), then committed with the rest.
+        # One ticket file per date (MODEL, BANKER and EDGE cards) from every
+        # league's frozen eligible legs; written once (a placed ticket is
+        # immutable), then committed with the rest.
         env:
           ALLOW_MAGOLIDE_WRITES: "true"
         run: |
