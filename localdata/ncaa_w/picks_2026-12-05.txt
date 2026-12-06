@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_W 2026-12-05
 ========================================================================
-Generated at: 2026-12-06 02:52 SAST
+Generated at: 2026-12-06 03:57 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -9,7 +9,17 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
-  (none)
+  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
+      MONEYLINE full_game -> AWAY · p=60.1% (raw 57.5%) @1.645 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T01:57:40Z
+      calibration=calibrated n=1037 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
+      SPREAD full_game +2.5 -> HOME · p=52.4% (raw 54.5%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T01:57:40Z
+      calibration=calibrated n=101 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
 
 CAUTION PICKS
 ========================================================================
@@ -20,6 +30,31 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
   (none)
 
 WATCHLIST — NO MATCHED ODDS
+========================================================================
+  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
+      MONEYLINE H1 -> HOME · p=58.0% (raw 70.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T01:57:40Z
+      calibration=calibrated n=1043 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
+      MONEYLINE full_game -> HOME · p=51.8% (raw 55.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T01:57:40Z
+      calibration=calibrated n=1027 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
+      TOTAL full_game 132.5 -> UNDER · p=48.9% (raw 51.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-06T01:57:40Z
+      calibration=calibrated n=96 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
   [team_history_empirical/team_history_empirical] Montana State Bobcats vs Northern Arizona Lumberjacks · KO 2026-12-06 03:00 SAST
       MONEYLINE full_game -> HOME · p=82.4% (raw 90.0%) @n/a no matched book
@@ -32,54 +67,6 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T23:57:56Z
       calibration=calibrated n=1019 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=244.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+197.0h · any_b2b=false
-  [provider:espn/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
-      MONEYLINE full_game -> AWAY · p=58.9% (raw 71.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=826 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
-      archived_revisions=12 · latest_evidence_utc=2026-12-06T00:48:04Z
-  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
-      MONEYLINE H1 -> HOME · p=58.0% (raw 70.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1034 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] New Mexico Lobos vs Arizona Wildcats · KO 2026-12-06 05:30 SAST
-      MONEYLINE full_game -> HOME · p=51.8% (raw 55.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1027 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=73.5h (b2b=false) · away_rest=150.5h (b2b=false) · diff=-77.0h · any_b2b=false
-
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  (none)
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
-      MONEYLINE full_game -> HOME · p=67.0% (raw 74.0%) @1.435 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T21:55:42Z
-      calibration=calibrated n=992 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
-      MONEYLINE H1 -> HOME · p=53.7% (raw 66.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T21:55:42Z
-      calibration=calibrated n=999 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
-      TOTAL full_game 141.5 -> UNDER · p=53.1% (raw 53.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T21:55:42Z
-      calibration=calibrated n=90 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
-      SPREAD full_game -5.5 -> HOME · p=48.1% (raw 51.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T21:55:42Z
-      calibration=calibrated n=95 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -421,6 +408,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T19:58:14Z
       calibration=calibrated n=788 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=146.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+76.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
+      MONEYLINE full_game -> HOME · p=67.0% (raw 74.0%) @1.435 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T21:55:42Z
+      calibration=calibrated n=992 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Brown Bears vs George Washington Revolutionaries · KO 2026-12-05 20:00 SAST
       MONEYLINE full_game -> AWAY · p=66.8% (raw 67.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T16:02:25Z
@@ -665,6 +658,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T20:53:54Z
       calibration=calibrated n=997 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=44.0h (b2b=false) · away_rest=45.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
+      MONEYLINE H1 -> HOME · p=53.7% (raw 66.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T21:55:42Z
+      calibration=calibrated n=999 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Weber State Wildcats vs Southern Utah Thunderbirds · KO 2026-12-05 23:00 SAST
       MONEYLINE H1 -> AWAY · p=53.7% (raw 51.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T19:58:14Z
@@ -685,6 +683,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T17:04:47Z
       calibration=calibrated n=788 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=67.0h (b2b=false) · diff=+3.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
+      TOTAL full_game 141.5 -> UNDER · p=53.1% (raw 53.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T21:55:42Z
+      calibration=calibrated n=90 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Washington Huskies vs USC Trojans · KO 2026-12-06 01:00 SAST
       TOTAL full_game 139.5 -> UNDER · p=53.1% (raw 53.0%) @1.870 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T21:55:42Z
@@ -796,6 +799,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T19:58:14Z
       calibration=calibrated n=93 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=115.5h (b2b=false) · away_rest=170.0h (b2b=false) · diff=-54.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa Hawkeyes vs Nebraska Cornhuskers · KO 2026-12-06 01:00 SAST
+      SPREAD full_game -5.5 -> HOME · p=48.1% (raw 51.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-05T21:55:42Z
+      calibration=calibrated n=95 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=94.0h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] South Carolina State Lady Bulldogs vs UNC Asheville Bulldogs · KO 2026-12-05 23:00 SAST
       MONEYLINE H1 -> HOME · p=47.9% (raw 60.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-05T19:58:14Z
@@ -887,10 +895,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=995 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=93.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+21.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=5 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=2 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=1
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=4 SETTLED=150
-Logical picks shown: 159 · superseded observations: 11 · book/model rows collapsed: 55
-Total archived pick evidence rows: 225
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=2 SETTLED=154
+Logical picks shown: 161 · superseded observations: 0 · book/model rows collapsed: 56
+Total archived pick evidence rows: 217
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
