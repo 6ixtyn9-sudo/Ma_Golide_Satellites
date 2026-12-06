@@ -44,6 +44,7 @@ from ingestion.league_registry import (  # noqa: E402
 from ingestion.mining import mine_prediction_assay, write_assay  # noqa: E402
 from ingestion.pipeline import (  # noqa: E402
     ACQUISITION_TZ,
+    AGGREGATOR_MATCH_LEAGUES,
     Pipeline,
     PipelineConfig,
     default_history_backfill_plan,
@@ -588,7 +589,16 @@ def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
         stage_seconds["store_open"] = round(time.perf_counter() - store_open_started, 3)
 
         backfill_started = time.perf_counter()
-        if getattr(args, "skip_backfill", False):
+        # A settle-only tick skips history replay because it cannot change a
+        # settled result -- except that for the aggregator-match lanes the gate
+        # answers settle_only on *every* tick (a season-wide fixtures table is no
+        # date-bounded source), and their only history stage is the bounded,
+        # paced results sweep. Skipping it here would make the sweep unreachable,
+        # so it still runs for them; the tuner stays skipped.
+        skip_backfill = getattr(args, "skip_backfill", False) and (
+            config.league_enum not in AGGREGATOR_MATCH_LEAGUES
+        )
+        if skip_backfill:
             backfill_report = _skipped_backfill_report()
         else:
             backfill_report = pipeline.backfill()
@@ -622,7 +632,7 @@ def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
                     )
         stage_seconds["backfill"] = (
             0.0
-            if getattr(args, "skip_backfill", False) and history_receipts_path is None
+            if skip_backfill and history_receipts_path is None
             else round(time.perf_counter() - backfill_started, 3)
         )
 

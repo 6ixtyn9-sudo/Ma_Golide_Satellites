@@ -95,9 +95,15 @@ Useful options:
 - **BetExplorer results-index sweep** (Greece, WCBA, WNBL — the three
   `betexplorer_results` lanes, `AGGREGATOR_MATCH_LEAGUES`). Operator decision
   2026-12-06: read the aggregator's per-game pages for *history* at the bounded
-  volume below, where the 2026-11-24 decision covered settlement only. A
-  write-enabled run reads the league's `results/` index once (same verified
-  path as its fixtures table), then up to `deep_history_event_budget` match
+  volume below, where the 2026-11-24 decision covered settlement only. The gate
+  answers `settle_only` for these lanes on every tick (a season-wide fixtures
+  table is no date-bounded source), and the sweep is the one backfill stage that
+  still runs on a settle-only tick for them — bounded and paced, it cannot change
+  a settled result; the tuner stays skipped. The lane job uploads its
+  `history_status.json` with its artifact, which is how the cross-league card's
+  `HISTORY` line sees it after the publish merge. A write-enabled run reads the
+  league's `results/` index once (same verified path as its fixtures table),
+  then up to `deep_history_event_budget` match
   pages — 50 on the hourly tick, the `--deep-history-events` default — each
   preceded by a 10 s pause. An index that yields no readable row is a
   `provider_error` gap carrying the parser's counts, never a quiet `acquired`.
