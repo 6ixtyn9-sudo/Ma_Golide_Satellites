@@ -392,31 +392,48 @@ graded eligible legs it has no relationship with outcomes (realised-on-claimed
 slope 0.33 ± 0.62 pooled, negative inside every NCAA_M cell), so ranking by it
 selects the model's most overconfident legs. What is estimable is each
 (league × market) cell's **class edge** — the residual its legs realise over
-the devigged market on average — from graded legs of earlier dates only. It
-is believed in proportion to its own binomial error: `believed = edge ×
-τ² / (τ² + se²)`, `se ≈ 50/√n` points, `τ = 4` points (`--edge-prior-sd`),
-and not at all under 10 legs. A +9 ± 10.8 pp read on 118 legs counts for
-about 1 pp. Each leg is priced `p_adj = p_market + believed`, `ev = p_adj ×
-price − 1`, and qualifies when `ev ≥ a × 2 %`. `a` is the self-adjusting
-part: 1.0 until 30 edge-bet legs have settled, then `clip(1 − 2 × recent leg
-ROI, 0.75, 1.5)` over the last 50 of them. Qualifying legs are ranked by
-value, one per game, added while combined odds stay ≤ 5.00, at most 5 legs,
-and every leg's freeze precedes the earliest tip. The script writes three
-cards a day to one file, each a different hypothesis with its own record:
-**MODEL** (the model's most confident calls by claimed edge, up to 5 legs),
-**BANKER** (the day's 3 strongest favourites, market 60 % and up — the cut
-that has lost least) and **EDGE** (only the legs qualifying above; no bet
-until a cell has proven an edge). MODEL and BANKER place a ticket every day
-there are two legs; EDGE never bets without evidence, and the controller
-counts EDGE legs only, so the other cards cannot move the evidence bar.
-Each card: one leg per game, combined odds ≤ 5.00; one leg: no ticket
-unless `--allow-singles`. The file is written once per date under
-`localdata/magolide/` and then locked; history and the controller are
-recomputed from committed evidence on every run, so `--backfill` is a
-walk-forward of the same rule. Sensitivity: a real 6-point class edge makes a
-cell's legs qualify after ≈400 legs, an 8-point edge after ≈200, a 4-point
-edge after ≈1,000; 2–3-point edges never qualify (≈1–2 % return at 1.91).
-Nothing here places a real bet or feeds a gate.
+the devigged market on average, in points of win probability — from graded
+legs of earlier dates only. It is believed in proportion to its own binomial
+error: `believed = edge × τ² / (τ² + se²)`, `se ≈ 50/√games` points, and not
+at all under 10 legs. Legs of one game share a result (2.6 per game), so
+games, not legs, are the error unit: counted by leg the error is ×1.36 too
+narrow. A +6.2 ± 9.8 pt read on 32 legs in 26 games counts for about 0.9.
+`τ = 4` points (`--edge-prior-sd`) is a stated prior, not a measurement; the
+card's footer prints what the cells themselves say it is (between-cell SD net
+of sampling noise), which at the current n is ≈0 — the cells are
+indistinguishable from one another. Each leg is priced `p_adj = p_market +
+believed`, `ev = p_adj × price − 1`, and qualifies when `ev ≥ a × 2 %`. `a`
+is the self-adjusting part: 1.0 until 30 edge-bet legs have settled, then
+`clip(1 − 2 × recent leg ROI, 0.75, 1.5)` over the last 200 of them (at 50
+the window's own ROI noise moved the bar ±35 % on nothing). Qualifying legs
+are ranked by value, one per game, added while combined odds stay ≤ 5.00, at
+most 5 legs, and every leg's freeze precedes the earliest tip. The script
+writes three cards a day to one file, each a different hypothesis with its
+own record: **MODEL** (the model's most confident calls by claimed edge, up
+to 5 legs), **BANKER** (the day's 3 favourites at 60 %+ market chance — a
+market baseline, not a model: it pays the vig on favourites by construction,
+so its expected return is negative and its record measures the ledger's
+noise) and **EDGE** (only the legs qualifying above; no bet until a cell has
+proven an edge). MODEL and BANKER place a ticket every day there are two
+legs; EDGE never bets without evidence, and the controller counts EDGE legs
+only, so the other cards cannot move the evidence bar. Each card: one leg
+per game, combined odds ≤ 5.00; one leg: no ticket unless `--allow-singles`.
+A card's record is accountability, not evidence: detecting a 2 % edge on
+tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
+runs on picks — the cell reads — not on tickets. "Proven" means z ≥ 3
+one-sided: twenty cells are read every day and the best of twenty noise
+reads sits near z 1.9 on its own, so a 95 % bar would prove an edge to
+order. The file is written once per date under `localdata/magolide/` and
+then locked; history and the controller are recomputed from committed
+evidence on every run, so `--backfill` is a walk-forward of the same rule.
+Sensitivity, for a 50 % pick at 1.91 (it needs a believed edge of 3.4
+points to clear 2 %): a real 6-point class edge makes a cell's legs qualify
+after ≈220 games (≈580 legs), an 8-point edge after ≈110 games, a 4-point
+edge after ≈900 games; 2–3-point edges never qualify (≈1–2 % return at
+1.91). EDGE's silence therefore rules out edges of 4 points and more in
+every cell, and says nothing about smaller ones — nor can any ticket record
+at this volume (±1 point needs ≈17,000 legs). Nothing here places a real bet
+or feeds a gate.
 
 ## 7. Freezing, reports, and writes
 

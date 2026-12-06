@@ -36,10 +36,13 @@ def _row(market, selection, line, p, price, bucket="ELIGIBLE_CLEAN", n=100, home
     }
 
 
-def _legs(n, win_rate, p_market=0.5, league="L", market="m"):
-    """n graded legs of one cell with the given hit rate: the raw material of a class edge."""
+def _legs(n, win_rate, p_market=0.5, league="L", market="m", per_game=1):
+    """n graded legs of one cell with the given hit rate: the raw material of a class edge.
+
+    ``per_game`` legs share a game, so the cell's error is counted on n / per_game games.
+    """
     wins = round(win_rate * n)
-    return [{"league": league, "market": market, "p_market": p_market, "edge": 3.0,
+    return [{"league": league, "market": market, "p_market": p_market, "edge": 3.0, "game": f"g{i // per_game}",
              "grade": 1.0 if i < wins else 0.0} for i in range(n)]
 
 
@@ -54,19 +57,30 @@ def test_cell_stats_believes_only_what_survives_its_own_error():
     # Five identical winners are not +40pp of edge: too few legs, no read at all.
     tiny = cell_stats(_legs(5, 1.0), rule.edge_prior_sd)[("L", "m")]
     assert tiny.class_edge_pp == 0.0 and tiny.raw_class_edge_pp == pytest.approx(50.0)
-    # A real +6pp edge over 400 legs: raw ~+6, binomial error ~2.5pp, believed ~4.3pp, decided.
+    # A +6pp edge over 400 legs in 400 games: raw ~+6, binomial error ~2.5pp, believed ~4.3pp.
+    # z = 2.4 is short of the 3 the look policy demands ((3 × 50 / 6)² = 625 games), so ~225 to go.
     real = cell_stats(_legs(400, 0.56), rule.edge_prior_sd)[("L", "m")]
     assert real.raw_class_edge_pp == pytest.approx(6.0, abs=0.3)
     assert real.raw_class_edge_se == pytest.approx(2.5, abs=0.1)
     assert real.class_edge_pp == pytest.approx(6.0 * 16 / (16 + 6.25), abs=0.4)
-    assert real.lower_bound_pp > 0 and real.legs_to_verdict == 0
+    assert real.lower_bound_pp < 0 and real.games_to_verdict == 225
+    # The same 400 legs packed two to a game: the same mean, the error of 200 games, less believed.
+    packed = cell_stats(_legs(400, 0.56, per_game=2), rule.edge_prior_sd)[("L", "m")]
+    assert packed.n == 400 and packed.games == 200
+    assert packed.raw_class_edge_pp == pytest.approx(6.0, abs=0.3)
+    assert packed.raw_class_edge_se == pytest.approx(3.54, abs=0.1)
+    assert packed.class_edge_pp == pytest.approx(6.0 * 16 / (16 + 12.5), abs=0.4)
+    assert packed.games_to_verdict == 425
+    # 700 games at +6pp clears z = 3 and is proven.
+    proven = cell_stats(_legs(700, 0.56), rule.edge_prior_sd)[("L", "m")]
+    assert proven.lower_bound_pp > 0 and proven.games_to_verdict == 0
     # The same edge over 100 legs is believed at ~2.3pp and is not decided.
     thin = cell_stats(_legs(100, 0.56), rule.edge_prior_sd)[("L", "m")]
     assert thin.class_edge_pp == pytest.approx(2.3, abs=0.2)
-    assert thin.lower_bound_pp < 0 and thin.legs_to_verdict > 0
+    assert thin.lower_bound_pp < 0 and thin.games_to_verdict == 525
     # No edge: believed ~0; a negative edge has no verdict to wait for.
     assert abs(cell_stats(_legs(400, 0.50), rule.edge_prior_sd)[("L", "m")].class_edge_pp) < 0.5
-    assert cell_stats(_legs(400, 0.46), rule.edge_prior_sd)[("L", "m")].legs_to_verdict is None
+    assert cell_stats(_legs(400, 0.46), rule.edge_prior_sd)[("L", "m")].games_to_verdict is None
     assert cell_stats([], rule.edge_prior_sd) == {}
 
 
@@ -207,8 +221,8 @@ def test_walk_forward_cards_controller_and_lock(tmp_path, monkeypatch, capsys):
     assert lines[13].startswith("EDGE · ") and lines[14] == "  2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
     assert lines[17] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
     assert lines[19] == "CLOSEST TO PROVING AN EDGE"
-    assert lines[20].startswith("  L / m ") and " 12 legs   hit 83.3% vs market 50.0% " in lines[20]
-    assert lines[20].endswith("proven") and len(lines) == 23
+    assert lines[20].startswith("  L / m ") and " 12 games  hit 83.3% vs market 50.0% " in lines[20]
+    assert lines[20].endswith("~9 games to go") and len(lines) == 23
     assert not any("pp" in ln or "clip(" in ln for ln in lines), "no formulas on the card"
     # Under the default prior EDGE says so instead of faking a ticket; MODEL still places one every day.
     qlines = render(quiet, Rule()).splitlines()

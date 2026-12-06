@@ -78,9 +78,10 @@ from forecasting.clv import clv_shadow_fields  # noqa: E402
 from scripts.clv_gate_report import _pick_line, card_grades  # noqa: E402
 
 TICKET_DIR = "magolide"
-#: One leg's outcome residual has SD ~ sqrt(p(1-p)) ~ 0.5; a class edge is
-#: "decided" at one-sided 95% once n >= (1.645 * 50 / edge_pp)^2.
-_VERDICT_Z = 1.645
+#: A cell is read as "proven" only at z >= 3 (one-sided, ~p 0.001). Twenty
+#: cells are looked at every day, and the best of twenty noise reads sits
+#: around z 1.9 on its own, so a 95 % bar would "prove" an edge to order.
+_VERDICT_Z = 3.0
 _OUTCOME_SD_PP = 50.0
 #: Fewer graded legs than this and a cell has no read at all.
 _MIN_CELL_LEGS = 10
@@ -95,7 +96,9 @@ class Rule:
     gain: float = 2.0
     a_min: float = 0.75
     a_max: float = 1.5
-    window: int = 50
+    # 200 EDGE legs: at 50 the window's own ROI noise (±13 pp) moved the bar
+    # ±35 % on nothing; at 200 it is ±6.5 pp.
+    window: int = 200
     feedback_min: int = 30
     max_legs: int = 5
     max_combined: float = 5.0
@@ -111,6 +114,7 @@ class Rule:
 @dataclass(frozen=True)
 class CellStat:
     n: int
+    games: int                # distinct games the n legs sit in; the error unit
     class_edge_pp: float      # posterior mean: what the evidence supports
     raw_class_edge_pp: float
     raw_class_edge_se: float
@@ -122,11 +126,18 @@ class CellStat:
         return self.raw_class_edge_pp - _VERDICT_Z * self.raw_class_edge_se
 
     @property
-    def legs_to_verdict(self) -> Optional[int]:
-        """Legs still needed before a positive class edge of this size is decided."""
-        if self.raw_class_edge_pp <= 0 or self.n == 0:
+    def games_to_verdict(self) -> Optional[int]:
+        """Games still needed before a positive class edge of this size is decided.
+
+        Legs in one game share a result, so games, not legs, buy precision: the
+        per-game error is ``se × √games``, and the cell needs ``(z × that / edge)²``
+        games in all.
+        """
+        if self.raw_class_edge_pp <= 0 or self.games < 2:
             return None
-        return max(0, math.ceil((_VERDICT_Z * _OUTCOME_SD_PP / self.raw_class_edge_pp) ** 2) - self.n)
+        sd_game = self.raw_class_edge_se * math.sqrt(self.games)
+        need_games = (_VERDICT_Z * sd_game / self.raw_class_edge_pp) ** 2
+        return max(0, math.ceil(need_games - 1e-9) - self.games)
 
 
 def cell_stats(prior_legs: List[dict], prior_sd: float) -> Dict[Tuple[str, str], CellStat]:
@@ -141,16 +152,18 @@ def cell_stats(prior_legs: List[dict], prior_sd: float) -> Dict[Tuple[str, str],
         xs = [leg["edge"] for leg in legs]
         ys = [100.0 * (leg["grade"] - leg["p_market"]) for leg in legs]
         mean = sum(ys) / n
-        # The residual's variance is the binary outcome's, so its error is
-        # binomial: ~50/sqrt(n) points. The sample SD would call five identical
-        # winners "+44 +/- 3" and believe them.
+        # Legs of one game share a result (2.6 per game on average), so the
+        # error is binomial on the game count, not the leg count: counted by
+        # leg it is x1.36 too narrow on the pooled sample. The sample SD
+        # would call five identical winners "+44 +/- 3" and believe them.
         p_bar = sum(leg["p_market"] for leg in legs) / n
-        se = 100.0 * math.sqrt(max(p_bar * (1.0 - p_bar), 0.25 * 0.75) / n)
+        games = len({leg["game"] for leg in legs})
+        se = 100.0 * math.sqrt(max(p_bar * (1.0 - p_bar), 0.25 * 0.75) / games)
         mx = sum(xs) / n
         sxx = sum((x - mx) ** 2 for x in xs)
         slope = sum((x - mx) * (y - mean) for x, y in zip(xs, ys)) / sxx if n >= 3 and sxx > 1e-9 else 0.0
         believed = mean * prior_sd ** 2 / (prior_sd ** 2 + se ** 2) if n >= _MIN_CELL_LEGS else 0.0
-        stats[key] = CellStat(n=n, class_edge_pp=believed, raw_class_edge_pp=mean,
+        stats[key] = CellStat(n=n, games=games, class_edge_pp=believed, raw_class_edge_pp=mean,
                               raw_class_edge_se=se, raw_slope=slope, market_p=p_bar)
     return stats
 
@@ -221,12 +234,15 @@ class CardSpec:
     max_legs: Optional[int] = None  # None: the rule's cap
 
 
-#: One card per hypothesis, each with its own record: the model's confidence,
-#: the favourite-longshot bias, and proven edge. The product places a ticket
-#: every day through the first two; the third never bets without evidence.
+#: One card per hypothesis, each with its own record. MODEL and BANKER place a
+#: ticket every day; EDGE never bets without evidence. None of the three is
+#: evidence of anything yet: a ticket's record needs tens of thousands of
+#: tickets to detect a 2 % edge, so the ledgers are accountability, and the
+#: search for an edge runs on picks (the cell reads below) and on closing
+#: prices, not on tickets.
 CARDS = (
     CardSpec("model", "MODEL", "the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00"),
-    CardSpec("banker", "BANKER", f"the day's 3 strongest favourites (market {BANKER_MIN_P:.0%}+), one per game", max_legs=3),
+    CardSpec("banker", "BANKER", f"a market baseline, not a model: the day's 3 favourites at {BANKER_MIN_P:.0%}+ market chance, expected to lose the vig", max_legs=3),
     CardSpec("edge", "EDGE", "only legs whose league/market has proven an edge over the market; otherwise no bet"),
 )
 
@@ -327,15 +343,15 @@ def _leg_line(leg: dict, width: int) -> str:
 def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
     """The cells nearest to a proven edge. Everything else is noise until it gets there."""
     ahead = [(key, s) for key, s in stats.items() if s.n >= _MIN_CELL_LEGS and s.raw_class_edge_pp > 0]
-    ahead.sort(key=lambda ks: ks[1].legs_to_verdict or 0)
+    ahead.sort(key=lambda ks: ks[1].games_to_verdict or 0)
     if not ahead:
         return [f"  none yet: no league/market with {_MIN_CELL_LEGS}+ settled legs is beating the market"]
     lines = []
     for key, s in ahead[:limit]:
-        todo = s.legs_to_verdict
-        verdict = "proven" if todo == 0 else f"~{todo:,} legs to go"
+        todo = s.games_to_verdict
+        verdict = "proven" if todo == 0 else f"~{todo:,} games to go"
         market = 100.0 * s.market_p
-        lines.append(f"  {' / '.join(key):<22}{s.n:>4} legs   hit {market + s.raw_class_edge_pp:.1f}% vs market "
+        lines.append(f"  {' / '.join(key):<22}{s.games:>4} games  hit {market + s.raw_class_edge_pp:.1f}% vs market "
                      f"{market:.1f}% ±{s.raw_class_edge_se:.1f}   {verdict}")
     return lines
 
@@ -371,6 +387,23 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
     return out
 
 
+def _measured_prior_sd(stats: Dict[Tuple[str, str], CellStat]) -> Optional[float]:
+    """""What the cells themselves say τ is: between-cell SD net of sampling noise.
+
+    Method of moments: var(raw edges) − mean(se²), floored at zero. Zero means
+    the cells are indistinguishable from one another at the current n, so the
+    τ the rule uses is a stated prior and not a measurement.
+    """
+    cells = [s for s in stats.values() if s.n >= _MIN_CELL_LEGS]
+    if len(cells) < 3:
+        return None
+    edges = [s.raw_class_edge_pp for s in cells]
+    mean = sum(edges) / len(edges)
+    between = sum((e - mean) ** 2 for e in edges) / (len(edges) - 1)
+    noise = sum(s.raw_class_edge_se ** 2 for s in cells) / len(cells)
+    return math.sqrt(max(0.0, between - noise))
+
+
 def render(record: List[dict], rule: Rule) -> str:
     today = record[-1]
     title = f"MA GOLIDE AUTO TICKETS · {today['date']}"
@@ -382,8 +415,10 @@ def render(record: List[dict], rule: Rule) -> str:
         out.append("CLOSEST TO PROVING AN EDGE")
         out.extend(_closest_lines(today["stats"]))
         out.append("")
+    prior = _measured_prior_sd(today["stats"])
+    prior_text = f"τ {rule.edge_prior_sd:.1f} pts is a stated prior (cells so far say ≈{prior:.1f})" if prior is not None else f"τ {rule.edge_prior_sd:.1f} pts is a stated prior"
     out.append(f"TODAY    {today['pool']} eligible leg(s): odds ≥ {rule.min_leg_odds:.2f}, claimed value ≤ "
-               f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f})")
+               f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f}) · {prior_text}")
     return "\n".join(out) + "\n"
 
 
