@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA 2026-12-05
 ========================================================================
-Generated at: 2026-12-06 00:48 SAST
+Generated at: 2026-12-06 02:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -15,23 +15,19 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=95 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+  [context_availability+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
+      TOTAL full_game 222.5 -> UNDER · p=58.9% (raw 58.0%) @1.935 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=95 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:espn/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
-      MONEYLINE full_game -> HOME · p=55.5% (raw 60.7%) @1.588 DraftKings
+      MONEYLINE full_game -> HOME · p=57.1% (raw 62.5%) @1.588 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=105 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
-  [provider:hardwood/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
-      MONEYLINE full_game -> HOME · p=53.8% (raw 57.0%) @2.710 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
-      calibration=calibrated n=97 · reasons=none · prediction=hardwood
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
-  [provider:espn/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
-      MONEYLINE full_game -> AWAY · p=51.2% (raw 58.2%) @1.488 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
-      calibration=calibrated n=105 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
-      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-06T00:47:00Z
 
 CAUTION PICKS
 ========================================================================
@@ -43,11 +39,6 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
-  [team_history_empirical/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
-      MONEYLINE H1 -> AWAY · p=51.4% (raw 62.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
-      calibration=calibrated n=175 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
       MONEYLINE H1 -> HOME · p=48.1% (raw 56.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -65,6 +56,35 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
+      TOTAL full_game 222.5 -> OVER · p=37.5% (raw 53.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=103 · reasons=below_calibrated_probability_floor · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
+  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
+      TOTAL full_game 223.5 -> OVER · p=37.0% (raw 52.5%) @1.926 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=103 · reasons=below_calibrated_probability_floor · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
+  [provider:hardwood/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
+      MONEYLINE full_game -> HOME · p=53.8% (raw 57.0%) @2.710 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
+      calibration=calibrated n=97 · reasons=none · prediction=hardwood
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
+      MONEYLINE H1 -> AWAY · p=51.4% (raw 62.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
+      calibration=calibrated n=175 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
+  [provider:espn/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
+      MONEYLINE full_game -> AWAY · p=51.2% (raw 58.2%) @1.488 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
+      calibration=calibrated n=105 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
+      collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, team_history_empirical
   [context_availability+team_history_empirical/team_history_empirical] Detroit Pistons vs Boston Celtics · KO 2026-12-06 02:30 SAST
       TOTAL full_game 205.5 -> OVER · p=49.3% (raw 52.0%) @1.870 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-05T22:48:32Z
@@ -77,24 +97,15 @@ SKIPPED — INELIGIBLE
       calibration=calibrated n=104 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.5h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
-  [provider:espn+team_history_empirical/team_history_empirical] Portland Trail Blazers vs Memphis Grizzlies · KO 2026-12-06 05:00 SAST
-      TOTAL full_game 223.5 -> OVER · p=37.0% (raw 52.5%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=103 · reasons=below_calibrated_probability_floor · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=-27.0h · any_b2b=false
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   (none)
 
-Active summary: ELIGIBLE_CLEAN=4 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=3 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=3
+Active summary: ELIGIBLE_CLEAN=3 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=2 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=2
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 10 · superseded observations: 0 · book/model rows collapsed: 12
-Total archived pick evidence rows: 22
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=5 SETTLED=0
+Logical picks shown: 12 · superseded observations: 4 · book/model rows collapsed: 14
+Total archived pick evidence rows: 30
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.

@@ -1,6 +1,6 @@
 Ma Golide Picks — ABA_LEAGUE 2026-12-06
 ========================================================================
-Generated at: 2026-12-06 01:46 SAST
+Generated at: 2026-12-06 02:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -16,7 +16,8 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=unknown · home_rest=384.0h (b2b=false) · away_rest=339.5h (b2b=false) · diff=+44.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       PAPER SINGLE · ABA_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=1 · recency ROI +55.0% / adjusted +20.1%
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
+      collapsed_observations=4 · books_quoted=2: Stake.com, average · surfaces=provider:history_model, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-06T00:46:42Z
   [team_history_empirical/team_history_empirical] Cedevita Olimpija vs Crvena Zvezda Meridianbet Belgrade · KO 2026-12-06 18:00 SAST
       MONEYLINE full_game -> HOME · p=59.3% (raw 56.0%) @2.820 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
@@ -24,14 +25,16 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=unknown · home_rest=359.5h (b2b=false) · away_rest=340.0h (b2b=false) · diff=+19.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
       ROI-BAND BLOCKED · ABA_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=0 · recency ROI n/a / adjusted n/a
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
+      collapsed_observations=4 · books_quoted=2: Stake.com, average · surfaces=provider:history_model, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-06T00:46:42Z
   [team_history_empirical/team_history_empirical] Spartak Office Shoes vs Dubai Basketball · KO 2026-12-06 20:00 SAST
-      MONEYLINE full_game -> HOME · p=55.3% (raw 52.0%) @3.250 average
+      MONEYLINE full_game -> HOME · p=55.3% (raw 52.0%) @3.240 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=provisional n=23 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=360.0h (b2b=false) · away_rest=335.5h (b2b=false) · diff=+24.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
+      collapsed_observations=4 · books_quoted=2: Stake.com, average · surfaces=provider:history_model, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-06T00:46:42Z
 
 CAUTION PICKS
 ========================================================================
@@ -93,7 +96,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=3 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=5 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 1
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 8 · superseded observations: 0 · book/model rows collapsed: 3
-Total archived pick evidence rows: 11
+Logical picks shown: 8 · superseded observations: 6 · book/model rows collapsed: 9
+Total archived pick evidence rows: 23
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
