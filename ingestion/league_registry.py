@@ -955,8 +955,28 @@ _OFFSEASON_ON_2026_11_24: Dict[League, str] = {
     ),
 }
 
+#: Dark on 2026-12-06, on the lane's own archive manifest and the model's floor.
+#: Unlike the 11-24 retirements this lane never failed loudly: 738 scheduled runs
+#: acquired 0 games and 0 price snapshots, so it produced no forecast, no pick and
+#: no gap a heartbeat would notice. Its list route carries no quarter splits either,
+#: so revival is a route fix plus the per-game result fetch plus a season backfill,
+#: not a status flip.
+_RETIRED_ON_2026_12_06: Dict[League, str] = {
+    League.SOUTH_KOREA_KBL: (
+        "738 runs, 0 games ever acquired and 0 price snapshots: the /match/list "
+        "route returned no rows on the live host, and it carries no quarter splits, "
+        "so no final could reconcile without the per-game result fetch"
+    ),
+}
+
 
 def _with_lane_status(spec: LeagueSpec) -> LeagueSpec:
+    if spec.league in _RETIRED_ON_2026_12_06:
+        return replace(
+            spec,
+            status=LaneStatus.RETIRED,
+            status_detail=_RETIRED_ON_2026_12_06[spec.league],
+        )
     if spec.league in _RETIRED_ON_2026_11_24:
         return replace(
             spec,

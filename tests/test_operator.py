@@ -4393,10 +4393,66 @@ def test_eligible_blocked_ev_shadow_renders_and_refreshes_audit_only(tmp_path):
     assert "[✅ WIN]" in refreshed_card
 
 
+def test_publish_states_the_lane_s_history_against_the_first_forecast_floor(tmp_path):
+    """The picks file and history_status.json say how far the lane is from a first forecast."""
+    finals = [game(number, home_score=100 + number, away_score=90) for number in range(1, 24)]
+    unreconciled = Game(
+        game_id="broken",
+        league=League.NBA,
+        season="2026-27",
+        home_team_id="home-broken",
+        away_team_id="away-broken",
+        home_name="Home",
+        away_name="Away",
+        scheduled_utc="2026-11-01T20:00:00Z",
+        status=GameStatus.FINAL,
+        actual=ActualResult(
+            period_kind=PeriodKind.QUARTERS,
+            home_quarters=[30.0, 30.0, 30.0, 30.0],
+            away_quarters=[20.0, 20.0, 20.0, 20.0],
+            home_final=121.0,
+            away_final=80.0,
+        ),
+    )
+    ahead = [game(number, scheduled_utc="2026-12-20T08:00:00Z") for number in range(30, 44)]
+    publish(tmp_path, Store(finals + [unreconciled] + ahead), report([]))
+
+    status = json.loads((tmp_path / "history_status.json").read_text())
+    assert status["reconciled_finals"] == 23  # the totals-only final does not count
+    assert (status["min_history_games"], status["min_residual_games"], status["first_forecast_floor"]) == (20, 20, 40)
+    assert status["fixtures_known_ahead"] == 14
+    assert status["teams_seen"] == 2 * (23 + 1 + 14) and status["teams_with_prior_games"] == 0
+    assert "History: 23 of 40 reconciled finals needed before a first forecast · fixtures known ahead: 14 · " in (
+        tmp_path / f"picks_{DATE}.txt"
+    ).read_text()
 
 
+def test_history_status_keys_teams_by_name_when_the_lane_stores_no_club_ids():
+    """Aggregator-scheduled lanes (Greece, WCBA, WNBL, KBL) store empty team ids; the
+    count must follow the model's own team key (canonical name), not collapse to one team."""
+    from dataclasses import replace
 
+    from forecasting.operator import _history_status
 
-
-
-
+    clubs = [f"Club {index}" for index in range(1, 11)]
+    games = {}
+    for number in range(1, 41):  # ten clubs, each home four times and away four times
+        played = game(
+            number,
+            home_score=100 + number,
+            away_score=90,
+            game_id=f"betexplorer:{number}",
+            scheduled_utc=f"2026-10-{(number % 28) + 1:02d}T18:00:00Z",
+        )
+        played = replace(
+            played,
+            home_team_id="",
+            away_team_id="",
+            home_name=clubs[(number - 1) % 10],
+            away_name=clubs[number % 10],
+        )
+        games[played.game_id] = played
+    status = _history_status(games, League.GREECE_BASKET_LEAGUE, "2026-12-06T00:00:00Z")
+    assert status["reconciled_finals"] == 40 and status["first_forecast_floor"] == 40
+    assert status["teams_seen"] == 10 and status["teams_with_prior_games"] == 10
+    assert status["team_key"] == "canonical_name"

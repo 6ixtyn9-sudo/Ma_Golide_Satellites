@@ -1761,6 +1761,25 @@ def test_compact_ticket_receipt_and_state_strip_segment_book_brier_and_keep_coun
     assert "segment_book_brier" not in persisted_filter
 
 
-
-
-
+def test_history_status_is_published_for_every_lane_and_stable_on_repeat(tmp_path):
+    """The cross-league card's HISTORY line reads every lane's history_status.json,
+    so unlike the ABA receipts this file is admitted for all lanes, byte for byte."""
+    status = {
+        "league": "AUSTRALIA_NBL",
+        "reconciled_finals": 24,
+        "min_history_games": 20,
+        "min_residual_games": 20,
+        "first_forecast_floor": 40,
+    }
+    raw = json.dumps(status, sort_keys=True).encode()
+    artifact_file(tmp_path, "nbl-artifact", "australia_nbl", "history_status.json", raw)
+    artifact_file(tmp_path, "kbl-artifact", "south_korea_kbl", "history_status.json", raw)
+    repo = tmp_path / "repo"
+    first = merge_downloaded_localdata(tmp_path / "artifacts", repo)
+    assert sorted(first["copied"]) == [
+        "localdata/australia_nbl/history_status.json",
+        "localdata/south_korea_kbl/history_status.json",
+    ]
+    assert (repo / "localdata" / "australia_nbl" / "history_status.json").read_bytes() == raw
+    repeated = merge_downloaded_localdata(tmp_path / "artifacts", repo)
+    assert sorted(repeated["unchanged"]) == sorted(first["copied"])

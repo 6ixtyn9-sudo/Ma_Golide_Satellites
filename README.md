@@ -52,7 +52,7 @@ forecasts and reconciled results before any ticket path exists.
 The canonical registry also includes Basketball Champions League,
 Basketball Africa League, Australia NBL, Spain ACB, France LNB Pro A, Germany
 BBL, Italy LBA, Turkey BSL, Greece Basket League, ABA League, Israel Premier
-League, Japan B.League, South Korea KBL, Brazil NBB, and Argentina Liga
+League, Japan B.League, Brazil NBB, and Argentina Liga
 Nacional. They have typed four-quarter contracts, independent local state, and
 normal forecast/freeze/settlement handling for already-canonical imported games.
 Until a compliant schedule/result adapter is validated for a lane, its automated
@@ -196,7 +196,9 @@ per freeze** — a midday freeze at **10:00 UTC**, an afternoon freeze at
 tip after it, so the acca is fixed
 from that hour and no game is on two tickets in a day. The file is paper
 research: it creates no receipt, stake, grade, bank impact, or real-money
-instruction.
+instruction. A closing `HISTORY` line names the lanes still short of the
+40-reconciled-finals first-forecast floor, so an absent league is explained
+rather than silent.
 
 Generate a report directly from an existing warehouse with:
 

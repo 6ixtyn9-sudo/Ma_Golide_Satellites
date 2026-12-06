@@ -75,13 +75,11 @@ Useful options:
   write-enabled league run; dry runs never advance that cursor.
 - The **history repair** pass (`PipelineConfig.history_repair_budget`, default
   25 detail reads) runs at the start of a write-enabled `pregame` for lanes in
-  `DETAIL_RESULT_REFRESH` — today only KBL, whose list route settles a final
-  with no period split. Newest-first, it re-reads the detail route for settled
-  games whose stored final cannot reconcile, replacing the totals-only record
-  with reconciled quarters. `min_history_games` and `min_residual_games` are
-  both 20, so a lane starts with an empty corpus: the first repaired run crosses
-  the baseline floor and a second crosses the residual floor before the
-  empirical model emits a forecast. A row whose detail is missing, misidentified,
+  `DETAIL_RESULT_REFRESH` — today no lane; it was built for KBL, whose list
+  route settles a final with no period split, and KBL retired on 2026-12-06
+  after 738 runs acquired 0 games. Newest-first, it re-reads the detail route
+  for settled games whose stored final cannot reconcile, replacing the
+  totals-only record with reconciled quarters. A row whose detail is missing, misidentified,
   or still unreconcilable is left untouched and named in a
   `historical_reconciliation` gap; the pass never upgrades a final on faith.
 - `--book draftkings` and `--book-provider theoddsapi` restrict book evidence.
@@ -391,7 +389,9 @@ composed by the first hourly tick after midnight UTC, which still names the
 slate date because no later date has frozen legs before about 08:00 UTC. The
 card prints all four freeze lines for every card, a placed acca with its
 legs and a `no bet — <reason>` line otherwise, and the same file shows each
-card's walk-forward record. The file is paper research only: it never creates
+card's walk-forward record. Its last line, `HISTORY`, lists the lanes whose
+`history_status.json` is still short of the 40-reconciled-finals floor (see
+each lane's picks header) — the lanes that cannot appear on any card yet. The file is paper research only: it never creates
 a stake, grade, bank entry, or real-money instruction, and keeps its
 source-permission and operational-validation blockers. Per-lane
 `auto_tickets_state.json` receipts are unchanged and remain immutable.

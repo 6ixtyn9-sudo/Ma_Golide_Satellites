@@ -64,6 +64,7 @@ def test_dark_lane_population_is_exactly_the_measured_one():
         "GERMANY_BBL",
         "ISRAEL_LIGA_LEUMIT",
         "ITALY_LBA",
+        "SOUTH_KOREA_KBL",
         "SPAIN_ACB",
         "TURKEY_BSL",
     }

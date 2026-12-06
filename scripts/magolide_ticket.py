@@ -601,7 +601,28 @@ def _measured_prior_sd(stats: Dict[Tuple[str, str], CellStat]) -> Optional[float
     return math.sqrt(max(0.0, between - noise))
 
 
-def render(record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]] = None) -> str:
+def lanes_short_of_history(localdata: Path) -> List[str]:
+    """Lanes whose own ``history_status.json`` says they are below the first-forecast floor.
+
+    Each lane writes that file when it publishes its picks: reconciled finals on
+    file against the model's floor. A lane with no file (never published, or
+    retired before the field existed) is not listed.
+    """
+    out: List[str] = []
+    for path in sorted(localdata.glob("*/history_status.json")):
+        try:
+            status = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        have, floor = int(status.get("reconciled_finals", 0)), int(status.get("first_forecast_floor", 0))
+        if 0 < floor and have < floor:
+            out.append(f"{path.parent.name} {have}/{floor}")
+    return out
+
+
+def render(
+    record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]] = None, waiting: Optional[List[str]] = None
+) -> str:
     today = record[-1]
     title = f"MA GOLIDE AUTO TICKETS · {today['date']}"
     out = [title, "=" * len(title), ""]
@@ -625,6 +646,8 @@ def render(record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]]
                f"each card places one acca per freeze from the legs frozen by that hour and still to tip after it; "
                f"one game on one ticket, cards picking in order {' → '.join(spec.title for spec in CARDS)} · "
                f"this file is re-composed at every tick; a placed acca never changes, its result does")
+    if waiting:
+        out.append("HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): " + " · ".join(waiting))
     return "\n".join(out) + "\n"
 
 
@@ -697,7 +720,7 @@ def main() -> None:
         if not record:
             print(f"no eligible frozen legs on {args.date}")
             return
-    card = render(record, rule, pool)
+    card = render(record, rule, pool, waiting=lanes_short_of_history(localdata))
     print(card)
     if args.write:
         if os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
