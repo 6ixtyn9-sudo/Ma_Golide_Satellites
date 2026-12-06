@@ -45,7 +45,7 @@ profitability.
 | --- | --- |
 | `picks_today.json` | Current scan of every forecast; cache/artifact only, not Git |
 | `picks_YYYY-MM-DD.json` | Structured dated draft evidence; cache/Actions-artifact only for every league, never Git-published |
-| `pick_lifecycle_state.json` | Git-published lifecycle state with immutable per-fixture evidence nested by date and fixture, captured at the 120-minute cutoff: selections, prices/lines, source/evidence timestamps, scheduled tip, and freeze timestamp; no per-fixture sidecar is published |
+| `pick_lifecycle_state.json` | Git-published lifecycle state with immutable per-fixture evidence nested by date and fixture, captured at the 120-minute cutoff: selections, prices/lines, source/evidence timestamps, scheduled tip, and freeze timestamp; plus the shadow closing-line fields `clv_p_market`, `clv_pp`, `clv_overround_pp`, `clv_quote_age_h` derived at freeze from the two-sided quote (see `docs/CONTRACT.md` §7; `scripts/clv_gate_report.py` reports them per cell); no per-fixture sidecar is published |
 | `picks_YYYY-MM-DD_lifecycle.json` | Detailed mutable lifecycle view; grades frozen evidence against reconciled official finals and labels draft/frozen/settled state. Cache/Actions-artifact only for every league, never Git-published. |
 | `picks_YYYY-MM-DD.txt` | Git-published human-readable pick card rendered from the lifecycle view |
 | `picks_audit_rolling.json` | Thirty-day logical and settled ledgers; cache/artifact only, not Git |

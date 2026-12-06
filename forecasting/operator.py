@@ -66,6 +66,7 @@ from .accas import (
     RANKING_METRIC_BLEND,
     TICKET_RANKING_PRICE_WEIGHT,
 )
+from .clv import clv_shadow_fields
 from .harness import TWIN_SUPERSEDED_REASON
 from .service import CALIBRATED_VALUE_PAPER_LEAGUES
 from .types import (
@@ -844,6 +845,8 @@ def _pick_row(forecast: Dict[str, Any], target_date: str) -> Dict[str, Any]:
     row["grade_status"] = "pending"
     row["outcome"] = None
     row["paper_only"] = True
+    # Shadow closing-line evidence (forecasting/clv.py); never prices, grades, or ranks.
+    row.update(clv_shadow_fields(row))
     return row
 
 

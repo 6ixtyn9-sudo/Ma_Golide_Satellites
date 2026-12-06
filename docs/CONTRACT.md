@@ -378,6 +378,16 @@ provider and the latest exact pre-match book market slots. Attempts to change
 a frozen value raise `FrozenWriteError`; idempotent replay of identical bytes
 is allowed.
 
+Every frozen pick row also carries shadow closing-line fields derived at
+freeze from the two-sided `book.side_prices` quote (`forecasting/clv.py`):
+`clv_p_market` (the selected side's devigged market probability), `clv_pp`
+(model probability minus that, in points), `clv_overround_pp` (book hold),
+and `clv_quote_age_h`. All are `None` without a two-sided quote. They price,
+grade, and rank nothing; the publisher keeps them in the compact Git snapshot.
+`scripts/clv_gate_report.py` summarizes them per league × market × surface
+with game-clustered standard errors and the pre-registered gate
+(`n >= 100` and `mean - 2 × SE >= +1pp`), which no pipeline path consumes.
+
 The daily current-market report is generated from visible pre-tip evidence
 before the freeze stage. Tip-passed prediction/book rows are then frozen for
 future historical replay. Current forecasts report their freeze state; being
