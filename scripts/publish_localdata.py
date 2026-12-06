@@ -352,6 +352,10 @@ def _compact_frozen_forecast(row: object) -> object:
                 "edge_implausible",
                 "outcome",
                 "grade_status",
+                "clv_p_market",
+                "clv_pp",
+                "clv_overround_pp",
+                "clv_quote_age_h",
             ),
         ),
     }
