@@ -84,3 +84,45 @@ def test_report_prices_movement_from_the_earliest_quote():
     assert cells[0]["toward"] == pytest.approx(50.0)
     assert cells[0]["clv_early"] == pytest.approx(1.75)
     assert "move" not in cells[0] or cells[0]["n_move"] >= 1
+
+
+BADGED_CARD = """# picks
+  [m] Home A vs Away A · KO 2026-12-01 01:00 SAST
+      MONEYLINE full_game -> HOME · p=60.0% (raw 60.0%) @1.60 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+      SPREAD full_game -3.5 -> HOME · p=58.0% (raw 58.0%) @1.95 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=➖ PUSH · lifecycle=SETTLED
+  [m] Home B vs Away B · KO 2026-12-01 03:00 SAST
+      MONEYLINE full_game -> HOME · p=60.0% (raw 60.0%) @1.60 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED
+      TOTAL full_game 150.5 -> OVER · p=51.0% (raw 51.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=⚪ VOID · lifecycle=SETTLED
+      SPREAD full_game +5.5 -> AWAY · p=55.0% (raw 55.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=⏳ PENDING · lifecycle=FROZEN
+"""
+
+
+def test_card_badges_carry_the_lane_cards_grade_verbatim_and_a_push_or_void_is_no_grade(tmp_path):
+    """What the cross-league card shows beside a leg is the lane card's own badge, not a re-derivation.
+
+    A push or a void is settled (it has a badge) but is neither a win nor a loss (no grade); a pending
+    pick has neither. The lane renderer prints no void on a picks card today; should that change, the
+    parser reads it rather than leaving the pick pending forever.
+    """
+    from scripts.clv_gate_report import card_badges, card_grades
+
+    localdata = tmp_path / "localdata"
+    (localdata / "test_league").mkdir(parents=True)
+    (localdata / "test_league" / "picks_2026-12-01.txt").write_text(BADGED_CARD, encoding="utf-8")
+    assert card_badges(localdata) == {
+        ("test_league", "Home A", "Away A", "moneyline", "home", None): "✅ WIN",
+        ("test_league", "Home A", "Away A", "spread", "home", -3.5): "➖ PUSH",
+        ("test_league", "Home B", "Away B", "moneyline", "home", None): "❌ LOSS",
+        ("test_league", "Home B", "Away B", "total", "over", 150.5): "⚪ VOID",
+    }
+    assert card_grades(localdata) == {
+        ("test_league", "Home A", "Away A", "moneyline", "home", None): 1.0,
+        ("test_league", "Home A", "Away A", "spread", "home", -3.5): None,
+        ("test_league", "Home B", "Away B", "moneyline", "home", None): 0.0,
+        ("test_league", "Home B", "Away B", "total", "over", 150.5): None,
+    }
