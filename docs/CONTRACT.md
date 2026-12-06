@@ -398,17 +398,25 @@ is believed in proportion to its own binomial error: `believed = edge ×
 and not at all under 10 legs. A +9 ± 10.8 pp read on 118 legs counts for
 about 1 pp. Each leg is priced `p_adj = p_market + believed`, `ev = p_adj ×
 price − 1`, and qualifies when `ev ≥ a × 2 %`. `a` is the self-adjusting
-part: 1.0 until 30 ticket legs have settled, then `clip(1 − 2 × recent leg
-ROI, 0.75, 1.5)` over the last 50 settled legs. Qualifying legs are ranked by
+part: 1.0 until 30 edge-bet legs have settled, then `clip(1 − 2 × recent leg
+ROI, 0.75, 1.5)` over the last 50 of them. Qualifying legs are ranked by
 value, one per game, added while combined odds stay ≤ 5.00, at most 5 legs,
-and every leg's freeze precedes the earliest tip. Two or more legs: a 1u
-acca; one leg: no bet unless `--allow-singles`. The card is written once per
-date under `localdata/magolide/` and then locked; history and the controller
-are recomputed from committed evidence on every run, so `--backfill` is a
-walk-forward of the same rule. Sensitivity: a real 6-point class edge makes
-the ticket act after ≈400 legs, an 8-point edge after ≈200, a 4-point edge
-after ≈1,000; 2–3-point edges are never bet (≈1–2 % return at 1.91). Nothing
-here places a bet or feeds a gate.
+and every leg's freeze precedes the earliest tip. The script writes three
+cards a day to one file, each a different hypothesis with its own record:
+**MODEL** (the model's most confident calls by claimed edge, up to 5 legs),
+**BANKER** (the day's 3 strongest favourites, market 60 % and up — the cut
+that has lost least) and **EDGE** (only the legs qualifying above; no bet
+until a cell has proven an edge). MODEL and BANKER place a ticket every day
+there are two legs; EDGE never bets without evidence, and the controller
+counts EDGE legs only, so the other cards cannot move the evidence bar.
+Each card: one leg per game, combined odds ≤ 5.00; one leg: no ticket
+unless `--allow-singles`. The file is written once per date under
+`localdata/magolide/` and then locked; history and the controller are
+recomputed from committed evidence on every run, so `--backfill` is a
+walk-forward of the same rule. Sensitivity: a real 6-point class edge makes a
+cell's legs qualify after ≈400 legs, an 8-point edge after ≈200, a 4-point
+edge after ≈1,000; 2–3-point edges never qualify (≈1–2 % return at 1.91).
+Nothing here places a real bet or feeds a gate.
 
 ## 7. Freezing, reports, and writes
 

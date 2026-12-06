@@ -1,12 +1,14 @@
-"""Magolide Auto Ticket: the evidence detector, the placement rule, the controller, the lock."""
+"""Magolide Auto Ticket: the evidence detector, the three cards, the controller, the lock."""
 import json
 
 import pytest
 
 from scripts.magolide_ticket import (
-    Rule, adjusted_value, cell_stats, compose, controller_multiplier, leg_profit, load_pool, render, settle,
+    CARDS, Rule, adjusted_value, cell_stats, compose, controller_multiplier, leg_profit, load_pool, render, settle,
     walk_forward,
 )
+
+SPEC = {card.key: card for card in CARDS}
 
 CARD = """# picks
   [m] Home A vs Away A · KO 2026-12-01 01:00 SAST
@@ -39,6 +41,12 @@ def _legs(n, win_rate, p_market=0.5, league="L", market="m"):
     wins = round(win_rate * n)
     return [{"league": league, "market": market, "p_market": p_market, "edge": 3.0,
              "grade": 1.0 if i < wins else 0.0} for i in range(n)]
+
+
+def _leg(league, game, edge, price, cutoff, tip, p_market=0.5):
+    return {"league": league, "game": game, "market": "m", "price": price, "p_market": p_market, "edge": edge,
+            "cutoff": cutoff, "tip": tip, "grade": None, "home": "H", "away": "A", "selection": "home",
+            "line": None, "book": "B", "p": p_market + edge / 100.0, "n": 100}
 
 
 def test_cell_stats_believes_only_what_survives_its_own_error():
@@ -75,33 +83,38 @@ def test_a_leg_is_priced_by_its_cells_believed_edge_not_its_claim():
     assert adjusted_value({**leg, "edge": 30.0}, cell_stats(_legs(5, 1.0), rule.edge_prior_sd)[("L", "m")])[1] < 0
 
 
-def _leg(league, game, edge, price, cutoff, tip, p_market=0.5):
-    return {"league": league, "game": game, "market": "m", "price": price, "p_market": p_market, "edge": edge,
-            "cutoff": cutoff, "tip": tip, "grade": None, "home": "H", "away": "A", "selection": "home",
-            "line": None, "book": "B", "p": p_market + edge / 100.0, "n": 100}
-
-
-def test_compose_ranks_by_value_one_per_game_and_enforces_caps_and_timing():
+def test_each_card_picks_by_its_own_rule_under_the_same_caps_and_timing():
     rule = Rule(max_legs=5, max_combined=5.0)
     stats = {("X", "m"): cell_stats(_legs(400, 0.56), rule.edge_prior_sd)[("L", "m")]}  # X has a real edge
+    cut, tip = "2026-12-01T21:00:00Z", "2026-12-01T23:00:00Z"
     legs = [
-        _leg("X", "g1", 9.0, 1.91, "2026-12-01T21:00:00Z", "2026-12-01T23:00:00Z"),
-        _leg("X", "g1", 2.0, 1.91, "2026-12-01T21:00:00Z", "2026-12-01T23:00:00Z"),   # same game, smaller claim
+        _leg("X", "g1", 9.0, 1.91, cut, tip),
+        _leg("X", "g1", 2.0, 1.91, cut, tip),                                     # same game, smaller claim
         _leg("X", "g2", 3.0, 1.91, "2026-12-01T21:30:00Z", "2026-12-01T23:30:00Z"),
-        _leg("X", "g3", 3.0, 1.91, "2026-12-01T22:00:00Z", "2026-12-01T20:00:00Z"),   # frozen after g1 tips
-        _leg("X", "g4", 3.0, 9.00, "2026-12-01T21:00:00Z", "2026-12-01T23:00:00Z"),   # combined odds cap
-        _leg("Y", "g5", 12.0, 1.91, "2026-12-01T21:00:00Z", "2026-12-01T23:00:00Z"),  # no read: market minus hold
+        _leg("X", "g3", 3.0, 1.91, "2026-12-01T22:00:00Z", "2026-12-01T20:00:00Z"),  # frozen after g1 tips
+        _leg("X", "g4", 3.0, 9.00, cut, tip),                                     # combined odds cap
+        _leg("Y", "g5", 12.0, 1.91, cut, tip),                                    # no read: market minus hold
     ]
-    chosen, combined, positive = compose(legs, stats, 1.0, rule)
+    # EDGE: value only. The size of the claim changes nothing: both g1 legs carry the same
+    # adjusted probability, which is the cell's believed edge over the market.
+    chosen, combined, positive = compose(legs, stats, rule, SPEC["edge"], a=1.0)
     assert [leg["game"] for leg in chosen] == ["g1", "g2"]
-    # The size of the claim changes nothing: both g1 legs carry the same adjusted
-    # probability, which is the cell's believed edge over the market.
     assert legs[0]["p_adj"] == legs[1]["p_adj"] == pytest.approx(0.5 + stats[("X", "m")].class_edge_pp / 100.0)
     assert combined == pytest.approx(1.91 * 1.91)
     assert all(leg["league"] == "X" for leg in positive)
+    # MODEL: the biggest claims first, whatever the cell says; g3 and g4 still fall to timing and the odds cap.
+    chosen, combined, _ = compose(legs, stats, rule, SPEC["model"])
+    assert [leg["game"] for leg in chosen] == ["g5", "g1"] and combined == pytest.approx(1.91 * 1.91)
+    # BANKER: favourites only, the strongest three, whatever the model claims; 50/50 legs never qualify.
+    assert compose(legs, stats, rule, SPEC["banker"])[0] == []
+    favs = [_leg("X", f"f{i}", 0.0, price, cut, tip, p_market=p) for i, (p, price) in enumerate(
+        [(0.72, 1.30), (0.66, 1.45), (0.62, 1.55), (0.61, 1.58), (0.59, 1.65)])]
+    chosen, combined, _ = compose(favs, {}, rule, SPEC["banker"])
+    assert [leg["game"] for leg in chosen] == ["f0", "f1", "f2"] and combined == pytest.approx(1.30 * 1.45 * 1.55)
+    assert compose([favs[4]], {}, rule, SPEC["banker"])[0] == []  # 59% is not a banker
 
 
-def test_walk_forward_fires_on_decided_evidence_and_never_before(tmp_path, monkeypatch, capsys):
+def test_walk_forward_cards_controller_and_lock(tmp_path, monkeypatch, capsys):
     localdata = tmp_path / "localdata"
     league = localdata / "test_league"
     league.mkdir(parents=True)
@@ -127,50 +140,50 @@ def test_walk_forward_fires_on_decided_evidence_and_never_before(tmp_path, monke
     from scripts.clv_gate_report import card_grades
 
     grades = card_grades(localdata)
-    # Default prior: one day of history cannot make a cell believed, so no ticket on day 2.
+    # Day 1: MODEL takes both legs, biggest claim first; BANKER finds one favourite, which is not an acca;
+    # nothing is proven, so EDGE is silent. Day 2 has one leg, which cannot form an acca either.
     rule = Rule(feedback_min=2)
     pool, implausible = load_pool(localdata, grades, probability="calibrated", rule=rule)
     assert implausible == 1 and set(pool) == {"2026-12-01", "2026-12-02"}
     record = walk_forward(pool, rule)
-    assert [len(r["legs"]) for r in record] == [0, 0]
+    assert [{k: len(v["legs"]) for k, v in r["cards"].items()} for r in record] == [
+        {"model": 2, "banker": 0, "edge": 0}, {"model": 0, "banker": 0, "edge": 0}]
+    assert [leg["home"] for leg in record[0]["cards"]["model"]["legs"]] == ["Home B", "Home A"]
+    assert record[0]["cards"]["model"]["profit"] == -1.0  # the Home B moneyline leg lost
     assert record[1]["stats"][("test_league", "moneyline")].n == 1  # only earlier dates feed the read
 
     # Fewer than ten graded legs is no read at all, whatever the prior says.
     open_rule = Rule(feedback_min=1, edge_prior_sd=1000.0)
     pool_open, _ = load_pool(localdata, grades, probability="calibrated", rule=open_rule)
-    assert walk_forward(pool_open, open_rule)[1]["legs"] == []
+    assert walk_forward(pool_open, open_rule)[1]["cards"]["edge"]["legs"] == []
     assert walk_forward(pool_open, open_rule)[1]["stats"][("test_league", "moneyline")].class_edge_pp == 0.0
 
-    # Wiring from cell read -> value -> ticket -> controller -> settlement, on a
-    # synthetic cell: day 1 settles 12 legs (10 won, p_market 50%); day 2 offers
-    # two legs of that cell. Under the default prior the read is ~+2.4pp and the
-    # value bar is not cleared; with the prior opened wide it is, the acca wins,
-    # and the controller reacts to the settled legs.
+    # Wiring from cell read -> EDGE ticket -> controller -> settlement, on a synthetic cell: day 1 settles
+    # 12 legs (10 won, p_market 50%); day 2 offers two legs of that cell. Under the default prior the read is
+    # ~2.4pp and nothing clears the bar; with the prior opened wide the EDGE acca wins and the controller reacts.
     def dated(date, games, wins):
-        legs = []
-        for index in range(games):
-            legs.append({"league": "L", "market": "m", "game": f"{date}-g{index}", "date": date, "p_market": 0.5,
-                         "edge": 3.0, "p": 0.53, "price": 1.91, "n": 100, "home": "H", "away": "A", "selection": "home",
-                         "line": None, "book": "B", "cutoff": f"{date}T21:00:00Z", "tip": f"{date}T23:00:00Z",
-                         "grade": (1.0 if index < wins else 0.0) if games != 2 else 1.0})
-        return legs
+        return [{"league": "L", "market": "m", "game": f"{date}-g{index}", "date": date, "p_market": 0.5,
+                 "edge": 3.0, "p": 0.53, "price": 1.91, "n": 100, "home": "H", "away": "A", "selection": "home",
+                 "line": None, "book": "B", "cutoff": f"{date}T21:00:00Z", "tip": f"{date}T23:00:00Z",
+                 "grade": (1.0 if index < wins else 0.0) if games != 2 else 1.0} for index in range(games)]
     synthetic = {"2026-12-01": dated("2026-12-01", 12, 10), "2026-12-02": dated("2026-12-02", 2, 2)}
     quiet = walk_forward(synthetic, Rule())
-    assert [len(r["legs"]) for r in quiet] == [0, 0]
+    assert [len(r["cards"]["model"]["legs"]) for r in quiet] == [2, 2]  # a ticket every day
+    assert [len(r["cards"]["edge"]["legs"]) for r in quiet] == [0, 0]   # ...but not from EDGE without evidence
+    assert all(len(r["cards"]["banker"]["legs"]) == 0 for r in quiet)   # 50/50 legs are not bankers
+    assert all(r["a"] == 1.0 for r in walk_forward(synthetic, Rule(feedback_min=1)))  # MODEL legs never reach the controller
     assert quiet[1]["stats"][("L", "m")].class_edge_pp == pytest.approx(100 * (10 / 12 - 0.5) * 16 / (16 + 100 ** 2 * 0.25 / 12), abs=0.05)
     fired = walk_forward(synthetic, Rule(feedback_min=1, edge_prior_sd=1000.0))
-    assert fired[0]["legs"] == [] and fired[0]["a"] == 1.0
-    assert [leg["game"] for leg in fired[1]["legs"]] == ["2026-12-02-g0", "2026-12-02-g1"]
-    assert fired[1]["combined"] == pytest.approx(1.91 * 1.91)
-    assert fired[1]["profit"] == pytest.approx(1.91 * 1.91 - 1.0)  # both won
+    assert fired[0]["cards"]["edge"]["legs"] == [] and fired[0]["a"] == 1.0
+    edge = fired[1]["cards"]["edge"]
+    assert [leg["game"] for leg in edge["legs"]] == ["2026-12-02-g0", "2026-12-02-g1"]
+    assert edge["combined"] == pytest.approx(1.91 * 1.91) and edge["profit"] == pytest.approx(1.91 * 1.91 - 1.0)
     assert fired[1]["a"] == 1.0
-    record = fired
-    chosen = fired[1]["legs"]
-    combined = fired[1]["combined"]
+    chosen, combined = edge["legs"], edge["combined"]
     assert settle([chosen[0], {**chosen[1], "grade": 0.0}], combined) == -1.0   # a loss settles at -1
     assert settle([chosen[0], {**chosen[1], "grade": None}], combined) is None  # undecided stays open
     assert leg_profit({"grade": None, "price": 1.5}) is None and leg_profit({"grade": 1.0, "price": 1.5}) == pytest.approx(0.5)
-    # A third date inherits the controller: two winning legs -> a at its floor.
+    # A third date inherits the controller: two winning EDGE legs -> a at its floor.
     third = walk_forward({**synthetic, "2026-12-03": dated("2026-12-03", 2, 2)}, Rule(feedback_min=1, edge_prior_sd=1000.0))
     assert third[2]["a"] == pytest.approx(Rule().a_min)
 
@@ -181,32 +194,44 @@ def test_walk_forward_fires_on_decided_evidence_and_never_before(tmp_path, monke
     assert controller_multiplier([1.0] * 50, rule) == pytest.approx(rule.a_min)
     assert controller_multiplier([-1.0, 1.0] * 25, rule) == pytest.approx(1.0)
 
-    # Card and CLI: write guard, then write-once lock.
-    card = render(record, Rule(feedback_min=1, edge_prior_sd=1000.0))
+    # The file: three cards, each with its ticket and its own record, then the evidence footer.
+    card = render(fired, Rule(feedback_min=1, edge_prior_sd=1000.0))
     lines = card.splitlines()
-    assert lines[3] == "PAPER BET · 2 legs @ 3.648 · 1.000u" and lines[4] == ""
-    assert lines[5] == "  L       H vs A  M HOME              @1.910  B" and lines[6] == lines[5]  # one per game: g0 and g1
-    assert lines[7] == "" and lines[8] == "  RESULT   WON +2.648u"
-    assert lines[10] == "CLOSEST TO PROVING AN EDGE"
-    assert lines[11].startswith("  L / m ") and " 12 legs   hit 83.3% vs market 50.0% " in lines[11] and lines[11].endswith("proven")
-    assert "RECORD   2 days · 1 bet: 1 won, 0 lost, 0 open · 2 legs · bank 102.648u" in lines
-    assert sum(1 for ln in lines if ln.startswith("RULE")) == 1 and len(lines) == 18  # one screen, no table
-    assert not any(("pp" in ln or "a = " in ln and "clip" in ln) for ln in lines), "no formulas on the card"
-    quiet_card = render(quiet, Rule())
-    assert quiet_card.splitlines()[3] == "NO BET · 0 of 2 eligible leg(s) clear the 2.0% bar"
-    # Day 2: the cell's lower bound is above zero, yet shrinkage leaves too little to bet on.
-    assert "An edge is proven, but no leg today is priced high enough to clear the bar." in quiet_card
-    # Day 1: nothing to learn from yet.
+    assert lines[0] == "MA GOLIDE AUTO TICKETS · 2026-12-02" and lines[1] == "=" * len(lines[0])
+    assert lines[3].startswith("MODEL · the model's most confident calls")
+    assert lines[4] == "  2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
+    assert lines[5] == "  L       H vs A  M HOME              @1.910  B" and lines[6] == lines[5]
+    assert lines[7] == "  RECORD  2 days · 2 tickets · 2 won, 0 lost, 0 open · bank 105.296u"
+    assert lines[9].startswith("BANKER · ") and lines[10] == "  no bet — fewer than 2 favourites at 60%+ today"
+    assert lines[11] == "  RECORD  2 days · no tickets · bank 100.000u"
+    assert lines[13].startswith("EDGE · ") and lines[14] == "  2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
+    assert lines[17] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
+    assert lines[19] == "CLOSEST TO PROVING AN EDGE"
+    assert lines[20].startswith("  L / m ") and " 12 legs   hit 83.3% vs market 50.0% " in lines[20]
+    assert lines[20].endswith("proven") and len(lines) == 23
+    assert not any("pp" in ln or "clip(" in ln for ln in lines), "no formulas on the card"
+    # Under the default prior EDGE says so instead of faking a ticket; MODEL still places one every day.
+    qlines = render(quiet, Rule()).splitlines()
+    assert qlines[4] == "  2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
+    assert qlines[14] == "  no bet — nothing proven yet" and qlines[17] == "CLOSEST TO PROVING AN EDGE"
     first = render(quiet[:1], Rule())
-    assert "No settled legs to learn from yet." in first and "CLOSEST" not in first and "1 day ·" in first
-    # A cell sitting exactly on the market: nothing proven.
+    assert "CLOSEST" not in first and "1 day ·" in first
+    # A cell sitting exactly on the market: nothing ahead, and the card says so.
     flat = {("L", "m"): cell_stats(_legs(400, 0.50), Rule().edge_prior_sd)[("L", "m")]}
-    flat_card = render([{**quiet[1], "stats": flat}], Rule())
-    assert "No league and market has proven an edge over the market yet." in flat_card
-    assert "none yet: no league/market with 10+ settled legs is beating the market" in flat_card
-    # A pending bet says so.
-    pending = render([{**record[1], "profit": None}], Rule(feedback_min=1, edge_prior_sd=1000.0))
-    assert "  RESULT   pending" in pending.splitlines() and "1 open" in pending
+    assert "none yet: no league/market with 10+ settled legs is beating the market" in render([{**quiet[1], "stats": flat}], Rule())
+    # Every card can be empty: each says why, in its own words, and the record stays honest.
+    empty = {k: {"legs": [], "combined": 1.0, "profit": None} for k in SPEC}
+    tlines = render([{**quiet[1], "cards": empty}], Rule()).splitlines()
+    assert [ln for ln in tlines if ln.startswith("  no bet — ")] == [
+        "  no bet — fewer than 2 eligible legs today", "  no bet — fewer than 2 favourites at 60%+ today",
+        "  no bet — nothing proven yet"]
+    assert tlines.count("  RECORD  1 day · no tickets · bank 100.000u") == 3
+    # A pending ticket says so.
+    pending = render([{**fired[1], "cards": {**fired[1]["cards"], "edge": {**edge, "profit": None}}}],
+                     Rule(feedback_min=1, edge_prior_sd=1000.0))
+    assert "  2 legs @ 3.648 · 1.000u · RESULT pending" in pending.splitlines() and "1 open" in pending
+
+    # Card and CLI: write guard, then write-once lock.
     import scripts.magolide_ticket as m
     monkeypatch.delenv("ALLOW_MAGOLIDE_WRITES", raising=False)
     monkeypatch.setattr("sys.argv", ["magolide_ticket.py", "--localdata", str(localdata), "--write"])

@@ -30,13 +30,25 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   Qualifying legs are ranked by ev, one per game, and added while combined
   odds <= MAX_COMBINED, legs < MAX_LEGS and every leg's freeze precedes the
   earliest tip (an acca must be placeable before its first game).
-  >= 2 legs: 1u acca.  1 leg: no bet unless ``--allow-singles``.  0: no bet.
-  A date's card is written once and then locked.
+  Three cards a day, each a different hypothesis with its own record, so the
+  ledger can tell them apart:
 
-  Today this places no bet, which is the correct output: no cell's class
-  edge is distinguishable from zero. The card states the decision, the
-  legs (if any), the three cells closest to a proven edge and how many legs
-  each still needs, the record, and the rule in three lines.
+    MODEL   the model's most confident calls (claimed edge), up to 5 legs;
+    BANKER  the day's 3 strongest favourites (market 60%+): the cut that
+            has lost least (favourite-longshot bias);
+    EDGE    only legs clearing the bar above; no bet until a cell has
+            proven an edge.
+
+  The product places a ticket every day through MODEL and BANKER; EDGE
+  never bets without evidence, and the controller counts EDGE legs only,
+  so the other cards' results cannot move the evidence bar. Each card:
+  one leg per game, combined odds <= MAX_COMBINED, every leg frozen before
+  the earliest tip; two or more legs: a 1u acca; one leg: no ticket unless
+  ``--allow-singles``. A date's card file is written once and then locked.
+
+  Today no cell's class edge is distinguishable from zero, so EDGE is
+  silent. The file states each card's ticket and record, and the three
+  cells closest to a proven edge with how many legs each still needs.
 
 History is recomputed from committed evidence on every run (no state file);
 ``--backfill`` is a walk-forward of this exact rule. Stdlib only; never
@@ -197,23 +209,52 @@ def load_pool(localdata: Path, grades: dict, *, probability: str, rule: Rule) ->
     return {date: legs for date, legs in pool.items()}, implausible
 
 
-def compose(legs: List[dict], stats: Dict[Tuple[str, str], CellStat], a: float, rule: Rule):
-    """Pick the ticket under the rule. Returns (chosen, combined_odds, positive_value_legs)."""
+#: A "banker" is a favourite the market prices at this or more.
+BANKER_MIN_P = 0.60
+
+
+@dataclass(frozen=True)
+class CardSpec:
+    key: str
+    title: str
+    rule: str  # the one line the card prints under its title
+    max_legs: Optional[int] = None  # None: the rule's cap
+
+
+#: One card per hypothesis, each with its own record: the model's confidence,
+#: the favourite-longshot bias, and proven edge. The product places a ticket
+#: every day through the first two; the third never bets without evidence.
+CARDS = (
+    CardSpec("model", "MODEL", "the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00"),
+    CardSpec("banker", "BANKER", f"the day's 3 strongest favourites (market {BANKER_MIN_P:.0%}+), one per game", max_legs=3),
+    CardSpec("edge", "EDGE", "only legs whose league/market has proven an edge over the market; otherwise no bet"),
+)
+
+
+def compose(legs: List[dict], stats: Dict[Tuple[str, str], CellStat], rule: Rule, spec: CardSpec, a: float = 1.0):
+    """Pick one card's ticket: keep the eligible legs, rank them, best per game, add in
+    order while the caps hold. Returns (chosen, combined_odds, positive_value_legs)."""
     for leg in legs:
         leg["p_adj"], leg["ev"] = adjusted_value(leg, stats.get((leg["league"], leg["market"])))
     positive = [leg for leg in legs if leg["ev"] > 0.0]
+    if spec.key == "edge":
+        threshold, rank, keep = a * rule.min_ev, (lambda leg: -leg["ev"]), (lambda leg: True)
+    elif spec.key == "model":
+        threshold, rank, keep = None, (lambda leg: -leg["edge"]), (lambda leg: True)
+    else:
+        threshold, rank, keep = None, (lambda leg: -leg["p_market"]), (lambda leg: leg["p_market"] >= BANKER_MIN_P)
     best_per_game: Dict[str, dict] = {}
     for leg in legs:
-        if leg["ev"] < a * rule.min_ev:
+        if not keep(leg) or (threshold is not None and leg["ev"] < threshold):
             continue
         current = best_per_game.get(leg["game"])
-        if current is None or leg["ev"] > current["ev"]:
+        if current is None or rank(leg) < rank(current):
             best_per_game[leg["game"]] = leg
-    ranked = sorted(best_per_game.values(), key=lambda leg: -leg["ev"])
+    ranked = sorted(best_per_game.values(), key=rank)
     chosen: List[dict] = []
     combined = 1.0
     for leg in ranked:
-        if len(chosen) >= rule.max_legs:
+        if len(chosen) >= (spec.max_legs or rule.max_legs):
             break
         if combined * leg["price"] > rule.max_combined:
             continue
@@ -255,24 +296,24 @@ def controller_multiplier(leg_profits: List[float], rule: Rule) -> float:
 
 
 def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
-    """Compose every date in order; the cell statistics and the controller see
-    only graded legs of earlier dates."""
+    """Compose every card for every date in order; the cell statistics and the
+    controller see only graded legs of earlier dates."""
     leg_profits: List[float] = []
     prior: List[dict] = []
     record: List[dict] = []
     for date in sorted(pool):
         stats = cell_stats(prior, rule.edge_prior_sd)
         a = controller_multiplier(leg_profits, rule)
-        chosen, combined, positive = compose(pool[date], stats, a, rule)
-        if len(chosen) == 1 and not rule.allow_singles:
-            chosen, combined = [], 1.0
-        profit = settle(chosen, combined)
-        record.append({"date": date, "a": a, "legs": chosen, "combined": combined, "profit": profit,
-                       "positive": len(positive), "pool": len(pool[date]), "stats": stats,
-                       "threshold": a * rule.min_ev})
-        if profit is not None:
-            for leg in chosen:
-                leg_profits.append(leg_profit(leg))
+        cards: Dict[str, dict] = {}
+        for spec in CARDS:
+            chosen, combined, positive = compose(pool[date], stats, rule, spec, a)
+            if len(chosen) == 1 and not rule.allow_singles:
+                chosen, combined = [], 1.0
+            cards[spec.key] = {"legs": chosen, "combined": combined, "profit": settle(chosen, combined)}
+        if cards["edge"]["profit"] is not None:
+            leg_profits.extend(leg_profit(leg) for leg in cards["edge"]["legs"])
+        record.append({"date": date, "a": a, "cards": cards, "positive": len(positive), "pool": len(pool[date]),
+                       "stats": stats, "threshold": a * rule.min_ev})
         prior.extend(leg for leg in pool[date] if leg["grade"] is not None)
     return record
 
@@ -299,55 +340,50 @@ def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> Li
     return lines
 
 
-def render(record: List[dict], rule: Rule) -> str:
+def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
     today = record[-1]
-    legs, combined, a = today["legs"], today["combined"], today["a"]
-    settled = [r for r in record if r["profit"] is not None]
-    bets = [r for r in record if r["legs"]]
-    wins = sum(1 for r in settled if r["profit"] > 0)
-    bank = 100.0 + sum(r["profit"] for r in settled)
-    title = f"MA GOLIDE AUTO TICKET · {today['date']}"
-    out = [title, "=" * len(title), ""]
-
-    # The decision, then in one sentence why.
+    legs, combined = today["cards"][spec.key]["legs"], today["cards"][spec.key]["combined"]
+    settled = [r for r in record if r["cards"][spec.key]["profit"] is not None]
+    bets = [r for r in record if r["cards"][spec.key]["legs"]]
+    wins = sum(1 for r in settled if r["cards"][spec.key]["profit"] > 0)
+    out = [f"{spec.title} · {spec.rule}"]
     if legs:
-        out.append(f"PAPER BET · {len(legs)} leg{'s' if len(legs) > 1 else ''} @ {combined:.3f} · 1.000u")
-    else:
-        out.append(f"NO BET · 0 of {today['pool']} eligible leg(s) clear the {today['threshold'] * 100:.1f}% bar")
-        proven = any(s.lower_bound_pp > 0 for s in today["stats"].values() if s.n >= _MIN_CELL_LEGS)
-        if not today["stats"]:
-            out.append("No settled legs to learn from yet.")
-        elif proven:
-            out.append("An edge is proven, but no leg today is priced high enough to clear the bar.")
-        else:
-            out.append("No league and market has proven an edge over the market yet.")
-    if legs:
-        out.append("")
+        profit = today["cards"][spec.key]["profit"]
+        result = "pending" if profit is None else f"{'WON' if profit > 0 else 'LOST'} {profit:+.3f}u"
+        out.append(f"  {len(legs)} leg{'s' if len(legs) > 1 else ''} @ {combined:.3f} · 1.000u · RESULT {result}")
         width = max(len(f"{leg['home']} vs {leg['away']}") for leg in legs)
         out.extend(_leg_line(leg, width) for leg in legs)
+    else:
+        if spec.key == "banker":
+            why = f"fewer than 2 favourites at {BANKER_MIN_P:.0%}+ today"
+        elif spec.key == "edge":
+            why = "nothing proven yet"
+        else:
+            why = "fewer than 2 eligible legs today"
+        out.append(f"  no bet — {why}")
+    days = f"{len(record)} day{'s' if len(record) != 1 else ''}"
+    if bets:
+        rec = (f"  RECORD  {days} · {len(bets)} ticket{'s' if len(bets) != 1 else ''} · {wins} won, "
+               f"{len(settled) - wins} lost, {len(bets) - len(settled)} open · bank {100 + sum(r['cards'][spec.key]['profit'] for r in settled):.3f}u")
+    else:
+        rec = f"  RECORD  {days} · no tickets · bank 100.000u"
+    out.append(rec)
+    return out
+
+
+def render(record: List[dict], rule: Rule) -> str:
+    today = record[-1]
+    title = f"MA GOLIDE AUTO TICKETS · {today['date']}"
+    out = [title, "=" * len(title), ""]
+    for spec in CARDS:
+        out.extend(_card_block(record, rule, spec))
         out.append("")
-        result = "pending" if today["profit"] is None else f"{'WON' if today['profit'] > 0 else 'LOST'} {today['profit']:+.3f}u"
-        out.append(f"  RESULT   {result}")
     if today["stats"]:
-        out.append("")
         out.append("CLOSEST TO PROVING AN EDGE")
         out.extend(_closest_lines(today["stats"]))
-    out.append("")
-    if bets:
-        rec = (f"RECORD   {len(record)} day{'s' if len(record) != 1 else ''} · {len(bets)} bet{'s' if len(bets) != 1 else ''}: "
-               f"{wins} won, "
-               f"{len(settled) - wins} lost, {len(bets) - len(settled)} open · {sum(len(r['legs']) for r in bets)} legs · "
-               f"bank {bank:.3f}u")
-    else:
-        rec = f"RECORD   {len(record)} day{'s' if len(record) != 1 else ''} · no bets yet · bank {bank:.3f}u"
-    out.append(rec)
+        out.append("")
     out.append(f"TODAY    {today['pool']} eligible leg(s): odds ≥ {rule.min_leg_odds:.2f}, claimed value ≤ "
-               f"{rule.max_claimed_ev * 100:.0f}%")
-    out.append("RULE     A league/market is trusted only for what its past legs returned over the market, shrunk by its own error.")
-    out.append(f"         A leg is bet when its expected return is ≥ {rule.min_ev * 100:.1f}% × a; a = {a:.2f} now "
-               f"({rule.a_min:g}–{rule.a_max:g} with recent results, once {rule.feedback_min} legs have settled).")
-    out.append(f"         2–{rule.max_legs} legs, combined odds ≤ {rule.max_combined:.2f}, every leg frozen before the "
-               f"first tip. Paper only.")
+               f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f})")
     return "\n".join(out) + "\n"
 
 
@@ -383,19 +419,25 @@ def main() -> None:
         return
     record = walk_forward(pool, rule)
     if args.backfill:
-        print(f"{'date':12s}{'a':>5s}{'pool':>6s}{'+value':>8s}{'legs':>5s}{'combined':>9s}  result")
+        print(f"{'date':12s}{'card':7s}{'pool':>6s}{'legs':>5s}{'combined':>9s}  result")
         for r in record:
-            result = "pending" if r["profit"] is None else f"{r['profit']:+.3f}u"
-            print(f"{r['date']:12s}{r['a']:5.2f}{r['pool']:6d}{r['positive']:8d}{len(r['legs']):5d}{r['combined']:9.3f}  {result}")
-        settled = [r for r in record if r["profit"] is not None]
-        legs = [leg for r in settled for leg in r["legs"]]
-        summary = f"\n{len(record)} dates · {len(settled)} ticket(s) settled ({sum(1 for r in settled if r['profit'] > 0)} won)"
-        if legs:
-            hit = sum(1 for leg in legs if leg["grade"] == 1.0) / len(legs)
-            roi = sum(leg_profit(leg) for leg in legs) / len(legs)
-            summary += f" · {len(legs)} legs · leg hit {hit * 100:.1f}% · leg ROI {roi * 100:+.1f}%"
-        summary += f" · bank {100 + sum(r['profit'] for r in settled):.3f}u"
-        print(summary + "\n")
+            for spec in CARDS:
+                c = r["cards"][spec.key]
+                result = "no bet" if not c["legs"] else ("pending" if c["profit"] is None else f"{c['profit']:+.3f}u")
+                print(f"{r['date']:12s}{spec.key:7s}{r['pool']:6d}{len(c['legs']):5d}{c['combined']:9.3f}  {result}")
+        print()
+        for spec in CARDS:
+            settled = [r for r in record if r["cards"][spec.key]["profit"] is not None]
+            legs = [leg for r in settled for leg in r["cards"][spec.key]["legs"]]
+            summary = (f"{spec.key:<6} {len(record)} days · {len(settled)} ticket(s) settled "
+                       f"({sum(1 for r in settled if r['cards'][spec.key]['profit'] > 0)} won)")
+            if legs:
+                hit = sum(1 for leg in legs if leg["grade"] == 1.0) / len(legs)
+                roi = sum(leg_profit(leg) for leg in legs) / len(legs)
+                summary += f" · {len(legs)} legs · leg hit {hit * 100:.1f}% · leg ROI {roi * 100:+.1f}%"
+            summary += f" · bank {100 + sum(r['cards'][spec.key]['profit'] for r in settled):.3f}u"
+            print(summary)
+        print()
     if args.date is not None:
         record = [r for r in record if r["date"] <= args.date]  # the record as of that date
         if not record:
