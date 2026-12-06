@@ -120,12 +120,10 @@ every window:
 
 ## Automatic registry-driven basketball workflow
 
-`workflows/ingestion.yml` is the reviewed workflow source. Install its **entire
-file** unchanged as `.github/workflows/ingestion.yml` with a GitHub credential
-that has the `workflows` permission; merely editing the local source does not
-activate it. The hermetic suite requires the two files to be byte-identical, so
-manual installation must replace the full YAML rather than applying a partial
-snippet.
+`.github/workflows/ingestion.yml` is the one copy of the workflow. It needs a
+GitHub credential with the `workflows` permission to update, so changes are
+applied by hand as the **entire file**, never as a partial snippet;
+`tests/test_workflow_sync.py` pins its contract.
 It has a durable named external trigger and a manual dispatch with **no
 league/date/mode/write inputs**; it deliberately has no GitHub Actions cron
 trigger. An adaptive, read-only gate runs first. It reads the latest
