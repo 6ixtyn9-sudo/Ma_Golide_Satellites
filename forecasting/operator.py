@@ -49,6 +49,7 @@ from zoneinfo import ZoneInfo
 from ingestion.identity import parse_utc, team_names_agree
 from ingestion.league_registry import league_spec
 from ingestion.models import (
+    BookSnapshot,
     Game,
     GameStatus,
     League,
@@ -1099,6 +1100,77 @@ def _set_grade(row: Dict[str, Any], games: Dict[str, Game]) -> None:
         row.pop("result_side_identity", None)
 
 
+_SNAPSHOT_PRICE_FOR_SELECTION = {
+    "home": "home_price_decimal",
+    "away": "away_price_decimal",
+    "over": "over_price_decimal",
+    "under": "under_price_decimal",
+}
+
+
+def _close_quote(
+    row: Dict[str, Any], closes: Dict[str, List[BookSnapshot]]
+) -> Optional[Dict[str, Any]]:
+    """The closing quote of a settled row's own book market, from post-match snapshots.
+
+    ESPN's scoreboard keeps each book's closing price on a game after tip, and
+    the scan stores that read as a ``pre_match=False`` snapshot beside the
+    frozen pre-match one. The close is matched on provider, book, market and
+    period and the latest such read wins. ``same_line`` says whether it sits
+    on the pick's own line -- the only case where the two prices compare
+    directly; a close at another number means the line moved, which is
+    recorded as such rather than priced.
+    """
+    book = row.get("book") or {}
+    best: Optional[BookSnapshot] = None
+    for snapshot in closes.get(str(row.get("game_id"))) or []:
+        if (
+            snapshot.pre_match
+            or snapshot.provider != book.get("provider")
+            or snapshot.book != book.get("book")
+            or snapshot.market.value != str(row.get("market"))
+            or snapshot.period.value != str(row.get("period"))
+        ):
+            continue
+        if best is None or parse_utc(snapshot.observed_utc) > parse_utc(best.observed_utc):
+            best = snapshot
+    if best is None:
+        return None
+    selection = str(row.get("selection"))
+    price = getattr(best, _SNAPSHOT_PRICE_FOR_SELECTION.get(selection, ""), None)
+    if price is None:
+        return None
+    book = row.get("book") or {}
+    side_prices = book.get("side_prices") if isinstance(book.get("side_prices"), dict) else {}
+    opposite = opposite_selection(
+        str(row.get("market") or ""), str(row.get("period") or ""), selection,
+        has_draw=side_prices.get("draw") is not None,
+    )
+    opposite_price = getattr(best, _SNAPSHOT_PRICE_FOR_SELECTION.get(opposite, ""), None)
+    row_line, close_line = row.get("line"), best.line
+    if row_line is None or close_line is None:
+        same_line = row_line is None and close_line is None
+    else:
+        same_line = abs(float(row_line) - float(close_line)) < 1e-9
+    return {
+        "provider": best.provider,
+        "book": best.book,
+        "observed_utc": best.observed_utc,
+        "line": close_line,
+        "selected_decimal_price": price,
+        "opposite_decimal_price": opposite_price,
+        "same_line": same_line,
+    }
+
+
+def _set_close(row: Dict[str, Any], closes: Dict[str, List[BookSnapshot]]) -> None:
+    """Attach the closing quote to a settled row; a pending row has no close yet."""
+    if row.get("grade_status") in {"win", "loss", "push", "void"}:
+        close = _close_quote(row, closes)
+        if close is not None:
+            row["close"] = close
+
+
 def _spread_line_for_selection(
     row: Dict[str, Any], selection: Optional[str] = None
 ) -> Optional[float]:
@@ -1703,8 +1775,10 @@ def _pick_lifecycle_rows(
     freezes: Dict[str, Dict[str, Any]],
     games: Dict[str, Game],
     generated_utc: str,
+    closes: Optional[Dict[str, List[BookSnapshot]]] = None,
 ) -> tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
     """Render frozen evidence in preference to mutable draft observations."""
+    closes = closes or {}
 
     now = parse_utc(generated_utc)
     frozen_game_ids = set(freezes)
@@ -1718,6 +1792,7 @@ def _pick_lifecycle_rows(
         fixture_pending = False
         for row in fixture_rows:
             _set_grade(row, games)
+            _set_close(row, closes)
             game = games.get(game_id)
             if row["grade_status"] in {"win", "loss", "push", "void"}:
                 lifecycle = "SETTLED"
@@ -1748,6 +1823,7 @@ def _pick_lifecycle_rows(
         if str(row.get("game_id")) in frozen_game_ids:
             continue
         _set_grade(row, games)
+        _set_close(row, closes)
         if row["grade_status"] in {"win", "loss", "push", "void"}:
             row["lifecycle_status"] = "SETTLED_UNFROZEN"
         elif parse_utc(row["scheduled_utc"]) <= now:
@@ -1875,10 +1951,34 @@ def _render_picks(
         lifecycle_detail = f"lifecycle={lifecycle}"
         if row.get("frozen_at"):
             lifecycle_detail += f" · frozen_at={row['frozen_at']}"
+        close = row.get("close") or {}
+        close_detail = ""
+        if close.get("selected_decimal_price") is not None:
+            # The book's closing two-way price (ours first) when it sits on the
+            # pick's own line; otherwise the number it closed at, in the same
+            # pick-referenced orientation as the pick line above -- a line move
+            # is the closing-line fact for spreads and totals, not a price.
+            if close.get("same_line"):
+                opposite = close.get("opposite_decimal_price")
+                close_detail = f"close={float(close['selected_decimal_price']):.3f}" + (
+                    f"/{float(opposite):.3f}" if opposite else ""
+                ) + " · "
+            else:
+                market = str(row.get("market") or "")
+                close_line = (
+                    _spread_line_for_selection({"line": close.get("line")}, str(row.get("selection") or ""))
+                    if market == "spread"
+                    else close.get("line") if isinstance(close.get("line"), (int, float)) else None
+                )
+                if close_line is None:
+                    close_detail = "close=line-moved · "
+                else:
+                    shown = f"{close_line:+g}" if market == "spread" else f"{close_line:g}"
+                    close_detail = f"close=line-moved:{shown} · "
         lines.append(
             f"      bucket={bucket} · price_evidence={row['price_evidence']} "
             f"· acca_eligible={bool(eligibility.get('acca_eligible'))} "
-            f"· grade={_grade_badge(row['grade_status'])} · {lifecycle_detail}"
+            f"· grade={_grade_badge(row['grade_status'])} · {close_detail}{lifecycle_detail}"
         )
         lines.append(
             f"      calibration={calibration.get('status', 'unknown')} "
@@ -2076,9 +2176,11 @@ def _refresh_dated_pick_reports(
     current_target_date: Optional[str] = None,
     preview_rows: Optional[List[Dict[str, Any]]] = None,
     slate_window: Optional[Dict[str, Any]] = None,
+    closes: Optional[Dict[str, List[BookSnapshot]]] = None,
 ) -> Dict[str, Any]:
     """Regrade cards and render drafts/frozen evidence as one lifecycle view."""
 
+    closes = closes or {}
     lifecycle_state = _load_pick_lifecycle_state(localdata, league=league)
     pending_frozen_games: List[Dict[str, str]] = []
     dated_reports: Dict[str, Dict[str, int]] = {}
@@ -2088,6 +2190,7 @@ def _refresh_dated_pick_reports(
             raise ValueError(f"dated pick ledger must be a list: {path}")
         for row in rows:
             _set_grade(row, games)
+            _set_close(row, closes)
         _write_json(path, rows)
         target_date = path.stem.removeprefix("picks_")
         freezes = _load_pick_freezes(
@@ -2098,6 +2201,7 @@ def _refresh_dated_pick_reports(
             freezes=freezes,
             games=games,
             generated_utc=generated_utc,
+            closes=closes,
         )
         pending_frozen_games.extend(pending)
         lifecycle = {
@@ -6293,6 +6397,15 @@ def publish_operator_reports(
         rows=archived,
         generated_utc=generated_utc,
     )
+    # The closing quotes: every post-match book snapshot of a settled game,
+    # read from the same store the scan just refreshed. Nothing is fetched
+    # for it; the close arrives with the result.
+    closes: Dict[str, List[BookSnapshot]] = {}
+    for game_id, game in games.items():
+        if game.status is GameStatus.FINAL:
+            post = [s for s in store.get_book_snapshots(game_id) if not s.pre_match]
+            if post:
+                closes[game_id] = post
     _refresh_dated_pick_reports(
         localdata,
         games=games,
@@ -6302,6 +6415,7 @@ def publish_operator_reports(
         current_target_date=target_date,
         preview_rows=preview_rows,
         slate_window=(market_report or {}).get("slate_window"),
+        closes=closes,
     )
     audit = _write_pick_audit(
         localdata,

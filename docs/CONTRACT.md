@@ -381,7 +381,7 @@ or the global optimum of a validated dependence model.
 
 ### Magolide Auto Ticket (cross-league, paper)
 
-`scripts/magolide_ticket.py` composes one daily paper ticket from the
+`scripts/magolide_ticket.py` composes the day's paper tickets from the
 **eligible** legs of every league: frozen full-game rows a lane marked
 `ELIGIBLE_CLEAN`, with a two-sided named-book price at or above 1.30 and a
 claimed value (`p × price − 1`) within the lane's own 15 % plausibility cap.
@@ -392,30 +392,88 @@ graded eligible legs it has no relationship with outcomes (realised-on-claimed
 slope 0.33 ± 0.62 pooled, negative inside every NCAA_M cell), so ranking by it
 selects the model's most overconfident legs. What is estimable is each
 (league × market) cell's **class edge** — the residual its legs realise over
-the devigged market on average — from graded legs of earlier dates only. It
-is believed in proportion to its own binomial error: `believed = edge ×
-τ² / (τ² + se²)`, `se ≈ 50/√n` points, `τ = 4` points (`--edge-prior-sd`),
-and not at all under 10 legs. A +9 ± 10.8 pp read on 118 legs counts for
-about 1 pp. Each leg is priced `p_adj = p_market + believed`, `ev = p_adj ×
-price − 1`, and qualifies when `ev ≥ a × 2 %`. `a` is the self-adjusting
-part: 1.0 until 30 edge-bet legs have settled, then `clip(1 − 2 × recent leg
-ROI, 0.75, 1.5)` over the last 50 of them. Qualifying legs are ranked by
-value, one per game, added while combined odds stay ≤ 5.00, at most 5 legs,
-and every leg's freeze precedes the earliest tip. The script writes three
-cards a day to one file, each a different hypothesis with its own record:
-**MODEL** (the model's most confident calls by claimed edge, up to 5 legs),
-**BANKER** (the day's 3 strongest favourites, market 60 % and up — the cut
-that has lost least) and **EDGE** (only the legs qualifying above; no bet
-until a cell has proven an edge). MODEL and BANKER place a ticket every day
-there are two legs; EDGE never bets without evidence, and the controller
-counts EDGE legs only, so the other cards cannot move the evidence bar.
-Each card: one leg per game, combined odds ≤ 5.00; one leg: no ticket
-unless `--allow-singles`. The file is written once per date under
-`localdata/magolide/` and then locked; history and the controller are
-recomputed from committed evidence on every run, so `--backfill` is a
-walk-forward of the same rule. Sensitivity: a real 6-point class edge makes a
-cell's legs qualify after ≈400 legs, an 8-point edge after ≈200, a 4-point
-edge after ≈1,000; 2–3-point edges never qualify (≈1–2 % return at 1.91).
+the devigged market on average, in points of win probability — from graded
+legs of earlier dates only. It is believed in proportion to its own binomial
+error: `believed = edge × τ² / (τ² + se²)`, `se ≈ 50/√games` points, and not
+at all under 10 legs. Legs of one game share a result (2.6 per game), so
+games, not legs, are the error unit: counted by leg the error is ×1.36 too
+narrow. A +6.2 ± 9.8 pt read on 32 legs in 26 games counts for about 0.9.
+`τ = 4` points (`--edge-prior-sd`) is a stated prior, not a measurement; the
+card's footer prints what the cells themselves say it is (between-cell SD net
+of sampling noise), which at the current n is ≈0 — the cells are
+indistinguishable from one another. Each leg is priced `p_adj = p_market +
+believed`, `ev = p_adj × price − 1`, and qualifies when `ev ≥ a × 2 %`. `a`
+is the self-adjusting part: 1.0 until 30 edge-bet legs have settled, then
+`clip(1 − 2 × recent leg ROI, 0.75, 1.5)` over the last 200 of them (at 50
+the window's own ROI noise moved the bar ±35 % on nothing). Qualifying legs
+are ranked by value, one per game, added while combined odds stay ≤ 5.00, at
+most 5 legs, and every leg's freeze precedes the earliest tip.
+
+The script writes four cards a day to one file, each a different hypothesis
+with its own record. The cards pick in a fixed order — **EDGE**, then
+**CONSENSUS**, then **MODEL**, then **BANKER** — and **no game appears on two
+tickets**: a card composes only from the games the cards before it left, so
+each rule reads "among the games not yet taken". **EDGE** is the legs
+qualifying above (no bet until a cell has proven an edge). **CONSENSUS** is
+our moneyline or spread pick where ESPN's own moneyline view also has our
+side as the value side — ESPN's full-game moneyline probability for that
+side above the devigged price on its own quote, no fitted bar — ranked by
+strength of agreement; totals have no ESPN view and never qualify. It is the
+card form of the one exploratory cut that pointed the right way (92 legs at
+>+3 points, +2.6 ± 6.6 over the market), testing the mechanism rather than
+the threshold. **MODEL** is the model's most confident calls by claimed
+edge, up to 5 legs. **BANKER** is favourites at 60 %+ market chance, 3 per
+ticket — a market baseline, not a model: it pays the vig on favourites by
+construction, so its expected return is negative and its record measures the
+ledger's noise. **One card, one acca per freeze.** A day has two freezes,
+a **midday** freeze at 10:00 UTC and an **evening** freeze at 23:00 UTC
+(`Rule.midday_freeze_hour` / `evening_freeze_hour`, hours after 00:00 UTC of
+the slate date; `--midday-freeze-hour` / `--evening-freeze-hour` on the
+CLI). At each freeze every card composes one acca from the legs that freeze
+had: frozen by that hour and still to tip after it, and not on a card's
+midday acca. The acca is fixed from that hour — no leg that freezes later
+joins it — and the cards pick in order at each freeze, so no game is on two
+tickets all day. A game tipping between the two freezes, or frozen after the
+evening one, belongs to neither acca: the cross-league acca is composed at
+its freeze, never chased into a later slate. One leg is no ticket unless
+`--allow-singles`. MODEL and BANKER place an acca at a freeze whenever two
+such legs exist; CONSENSUS when ESPN's view agrees with two picks; EDGE never
+without evidence, and the controller counts EDGE legs only, so the other
+cards cannot move the evidence bar.
+
+There is no lock. The day's file under `localdata/magolide/` is re-composed
+at every tick from the legs frozen so far — before the midday freeze it holds
+nothing placed, by the evening it holds the midday accas and the evening
+slate's frozen legs — and stops changing with the last tick that names the
+date. What keeps an acca honest is the freeze, not the file's timestamp:
+every acca is drawn only from legs frozen by its freeze hour and still to
+tip after it, from inputs (probabilities, prices) frozen with them, so no
+result can steer a choice. History and the controller are recomputed from
+committed evidence on every run, so the file and `--backfill` show the same
+walk-forward of the same rule.
+
+A card's record is accountability, not evidence: detecting a 2 % edge on
+tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
+runs on picks — the cell reads, and the closing line below — not on
+tickets. "Proven" means z ≥ 3 one-sided: twenty cells are read every day
+and the best of twenty noise reads sits near z 1.9 on its own, so a 95 %
+bar would prove an edge to order.
+Sensitivity, for a 50 % pick at 1.91 (it needs a believed edge of 3.4
+points to clear 2 %): a real 6-point class edge makes a cell's legs qualify
+after ≈220 games (≈580 legs), an 8-point edge after ≈110 games, a 4-point
+edge after ≈900 games; 2–3-point edges never qualify (≈1–2 % return at
+1.91). EDGE's silence therefore rules out edges of 4 points and more in
+every cell, and says nothing about smaller ones — nor can any ticket record
+at this volume (±1 point needs ≈17,000 legs).
+
+**Closing line.** Every settled leg with a close is read against it, over the
+whole pool and by game: where the close sits on the pick's line, the devigged
+frozen price minus the devigged close (positive = the market came to the
+pick, the standard CLV sign), with a game-clustered error and the count that
+beat it; where the line moved, the number of legs it moved toward and
+against. It is the fastest honest read the ticket has — a quarter-point of
+mean CLV is decidable in hundreds of picks, where a point of outcome edge
+needs tens of thousands — and it is reported, never used to select a leg.
 Nothing here places a real bet or feeds a gate.
 
 ## 7. Freezing, reports, and writes
@@ -445,6 +503,25 @@ settled pick cards, the legs still needed for a verdict, the price movement
 table when earliest quotes exist, and the pre-registered gate
 (`n >= 100`, `mean - 2 × SE >= +1pp`, realized not negative), which no
 pipeline path consumes.
+
+**The closing price.** ESPN's scoreboard keeps each book's closing price on a
+game after tip, under the same `close` key that carries the live quote
+before it. Every post-tip read of a slate therefore yields `pre_match=False`
+snapshots of the same provider, book, market, period and line as the frozen
+pre-match quote, and the store keeps the two in separate pre/post slots, so
+the frozen quote is never displaced. Two reads produce them: the scan of a
+slate on any tick after a game is final, and the pending-final recheck,
+which re-reads a game's own slate date when it finished after that date's
+last tick — the only read a late game ever gets. When a dated pick settles,
+`publish_operator_reports` matches the latest post-match snapshot of the
+row's own book market onto the row as `close` (`provider`, `book`,
+`observed_utc`, `line`, `selected_decimal_price`, `opposite_decimal_price`,
+`same_line`) and renders it on the card beside the grade: `close=1.750/2.150`
+when the close sits on the pick's line, `close=line-moved:+2.5` (the closing
+number, pick-referenced like the pick line) when it does not. It is a
+measurement, not a price the lane took: it prices and ranks nothing, the
+frozen `book` quote is untouched, and `card_closes()` reads it back from the
+published card exactly as `card_grades()` reads the grade.
 
 The daily current-market report is generated from visible pre-tip evidence
 before the freeze stage. Tip-passed prediction/book rows are then frozen for

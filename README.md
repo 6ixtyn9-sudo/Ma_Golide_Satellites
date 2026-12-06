@@ -187,14 +187,14 @@ acquisition, current market generation, immutable pre-tip freezing, and (unless
 skipped) result reconciliation. Idle external ticks perform only a read-only
 schedule/state check; unavailable state or schedule data fails open to the full
 league run. Paper positions are not selected on the first usable scan: each
-All dated cards are decided at **12:00 Africa/Johannesburg** on their named
-date. An earlier first fixture's 120-minute pre-tip safety cutoff always takes
-precedence. At that point, either a strictly evidenced pre-tip ticket or an
-immutable no-bet decision is
-recorded. Before then, the single `auto_tickets_YYYY-MM-DD.txt` card carries a
-clearly labelled `DRAFT ONLY` / `PRE-CUTOFF` section showing current named-price
-draft candidates, but that section is explicitly non-execution research: it
-creates no receipt, stake, grade, bank impact, or real-money instruction.
+lane freezes its own receipts at its own cutoff, as `docs/OPERATIONS.md`
+describes. The cross-league `auto_tickets_YYYY-MM-DD.txt` card is different:
+it has no lock and is re-composed at every tick. Each card places **one acca
+per freeze** — a midday freeze at **10:00 UTC** and an evening freeze at
+**23:00 UTC** — from the legs frozen by that hour and still to tip after it,
+so the acca is fixed from that hour and no game is on two tickets in a day.
+The file is paper research: it creates no receipt, stake, grade, bank impact,
+or real-money instruction.
 Generate a report directly from an existing warehouse with:
 
 ```bash
