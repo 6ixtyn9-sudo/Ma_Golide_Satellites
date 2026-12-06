@@ -151,7 +151,7 @@ def test_the_card_shows_the_close_beside_the_grade():
 
 def test_the_rendered_close_reads_back_through_the_card_parser(tmp_path):
     """What the card prints is what the ticket parses: one token, both ends."""
-    from scripts.clv_gate_report import card_closes, card_grades
+    from scripts.clv_gate_report import card_badges, card_closes, card_grades
 
     localdata = tmp_path / "localdata" / "NBA"
     localdata.mkdir(parents=True)
@@ -162,6 +162,7 @@ def test_the_rendered_close_reads_back_through_the_card_parser(tmp_path):
              close={"provider": "espn", "book": "DraftKings", "observed_utc": "2026-12-05T05:00:00Z",
                     "line": -2.5, "selected_decimal_price": 1.92, "opposite_decimal_price": 1.9, "same_line": False}),
         _row(pick_id="p3", game_id="g2", home="Other", grade_status="pending", lifecycle_status="FROZEN"),
+        _row(pick_id="p4", game_id="g3", home="Pushed", grade_status="push"),  # a void row is never printed
     ]
     card = _render_picks(rows, league="NBA", target_date="2026-12-05", generated_utc="2026-12-05T09:00:00Z",
                          timezone_name="Africa/Johannesburg")
@@ -174,9 +175,17 @@ def test_the_rendered_close_reads_back_through_the_card_parser(tmp_path):
     moved = closes[("NBA", "Home", "Away", "spread", "away", 1.5)]
     assert moved == {"price": None, "opposite_price": None, "same_line": False, "line": 2.5}
     assert ("NBA", "Other", "Away", "moneyline", "home", None) not in closes  # pending: no close, no grade
+    # The cross-league card shows the badge beside the leg, read back verbatim. A push is settled on
+    # the card, so it has a badge, but is no win or loss, so it carries no grade.
+    assert card_badges(tmp_path / "localdata") == {
+        ("NBA", "Home", "Away", "moneyline", "home", None): "✅ WIN",
+        ("NBA", "Home", "Away", "spread", "away", 1.5): "❌ LOSS",
+        ("NBA", "Pushed", "Away", "moneyline", "home", None): "➖ PUSH",
+    }
     assert card_grades(tmp_path / "localdata") == {
         ("NBA", "Home", "Away", "moneyline", "home", None): 1.0,
         ("NBA", "Home", "Away", "spread", "away", 1.5): 0.0,
+        ("NBA", "Pushed", "Away", "moneyline", "home", None): None,
     }
 
 

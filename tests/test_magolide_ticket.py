@@ -235,8 +235,9 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     assert lines[0] == "MA GOLIDE AUTO TICKETS · 2026-12-02" and lines[1] == "=" * len(lines[0])
     assert lines[3].startswith("EDGE · only legs whose league/market has proven") and lines[4] == nothing
     assert lines[5] == nothing_afternoon
-    assert lines[6] == "  evening · 2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
-    assert lines[7] == "  L       H vs A  M HOME              @1.910  B" and lines[8] == lines[7]
+    assert lines[6] == "  evening · 2 legs @ 3.648 · 1.000u · RESULT ✅ WON +2.648u"
+    # Each leg carries the lane cards' mark: here the float grade alone (no badge was read back).
+    assert lines[7] == "  L       H vs A  M HOME              @1.910  B  · ✅ WIN" and lines[8] == lines[7]
     assert lines[9] == nothing_late
     assert lines[10] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
     assert lines[12].startswith("CONSENSUS · our moneyline or spread pick") and lines[13] == nothing
@@ -264,7 +265,7 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     # Under the default prior EDGE says so instead of faking a ticket; MODEL still places one every day.
     qlines = render(quiet, Rule()).splitlines()
     assert qlines[6] == "  evening · no bet — nothing proven yet"
-    assert qlines[20] == "  evening · 2 legs @ 3.648 · 1.000u · RESULT WON +2.648u"
+    assert qlines[20] == "  evening · 2 legs @ 3.648 · 1.000u · RESULT ✅ WON +2.648u"
     assert qlines[24] == "  RECORD  2 days · 2 tickets · 2 won, 0 lost, 0 open · bank 105.296u"
     assert qlines[33] == "CLOSEST TO PROVING AN EDGE"
     first = render(quiet[:1], Rule())
@@ -284,7 +285,8 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     # A pending ticket says so.
     pending = render([{**fired[1], "cards": {**fired[1]["cards"], "edge": {"tickets": [{**edge, "profit": None}]}}}],
                      Rule(feedback_min=1, edge_prior_sd=1000.0))
-    assert "  evening · 2 legs @ 3.648 · 1.000u · RESULT pending" in pending.splitlines() and "1 open" in pending
+    # A pending ticket says so, with the lane cards' open mark.
+    assert "  evening · 2 legs @ 3.648 · 1.000u · RESULT ⏳ pending" in pending.splitlines() and "1 open" in pending
     # The card's last line names the lanes still short of a first forecast, from the status file each
     # lane writes beside its picks; a lane at or past the floor, or without a file, is not listed.
     for lane, have in (("australia_nbl", 23), ("cba", 124), ("japan_b_one", 33)):
@@ -378,11 +380,14 @@ def test_each_card_places_one_acca_per_freeze_and_no_game_is_on_two():
     assert accas("banker") == []
     lines = render([day], rule).splitlines()
     # Every card shows four freeze lines, one acca each where placed, no numbering.
-    assert lines.count("  midday · 2 legs @ 3.648 · 1.000u · RESULT pending") == 2       # CONSENSUS + MODEL
-    assert lines.count("  afternoon · 2 legs @ 3.648 · 1.000u · RESULT pending") == 2     # CONSENSUS + MODEL
-    assert lines.count("  evening · 2 legs @ 3.648 · 1.000u · RESULT pending") == 1       # MODEL (x1 and e3)
-    assert lines.count("  late · 2 legs @ 3.648 · 1.000u · RESULT pending") == 2          # CONSENSUS + MODEL
+    assert lines.count("  midday · 2 legs @ 3.648 · 1.000u · RESULT ⏳ pending") == 2       # CONSENSUS + MODEL
+    assert lines.count("  afternoon · 2 legs @ 3.648 · 1.000u · RESULT ⏳ pending") == 2     # CONSENSUS + MODEL
+    assert lines.count("  evening · 2 legs @ 3.648 · 1.000u · RESULT ⏳ pending") == 1       # MODEL (x1 and e3)
+    assert lines.count("  late · 2 legs @ 3.648 · 1.000u · RESULT ⏳ pending") == 2          # CONSENSUS + MODEL
     assert not any(ln.startswith("  ticket ") for ln in lines)
+    # Every leg of those open accas carries the lane cards' pending mark beside its price.
+    leg_lines = [ln for ln in lines if " vs " in ln and "@1." in ln]
+    assert len(leg_lines) == 14 and all(ln.endswith("  · ⏳ PENDING") for ln in leg_lines)
     assert "  RECORD  1 day · 4 tickets · 0 won, 0 lost, 4 open · bank 100.000u" in lines  # MODEL: every freeze
     assert "  RECORD  1 day · 3 tickets · 0 won, 0 lost, 3 open · bank 100.000u" in lines  # CONSENSUS: all but evening
     assert lines.count("  RECORD  1 day · no tickets · bank 100.000u") == 2  # EDGE + BANKER
@@ -439,3 +444,74 @@ def test_closing_line_reads_every_settled_leg_by_game_and_names_line_moves():
     bare = render(walk_forward({"2026-12-05": [leg("g7", 1.0, 0.5, None)]}, Rule()), Rule(), {"2026-12-05": [leg("g7", 1.0, 0.5, None)]}).splitlines()
     assert "CLOSING LINE  no closing prices captured yet" in bare
     assert not any(ln.startswith("CLOSING LINE") for ln in render(walk_forward(pool, Rule()), Rule()).splitlines())
+
+
+def test_legs_and_tickets_carry_the_lane_cards_grade_marks(tmp_path):
+    """Each leg shows its lane card's grade badge verbatim; each ticket's mark follows its profit.
+
+    Badges are read back from the lane cards, never re-derived here, so the two cards cannot disagree
+    about a settled pick. A pushed leg is settled on its card but is neither a win nor a loss for the
+    acca, so ``settle`` keeps that ticket open; the leg line still says why.
+    """
+    localdata = tmp_path / "localdata"
+    league = localdata / "tl"
+    league.mkdir(parents=True)
+
+    def pick(date, home, market, selection, line, p, price, badge):
+        number = f" {line}" if line is not None else ""
+        lifecycle = "FROZEN" if "PENDING" in badge else "SETTLED"
+        return (f"  [m] {home} vs Away {home[-1]} · KO {date} 01:00 SAST\n"
+                f"      {market.upper()} full_game{number} -> {selection.upper()} · p={p:.1%} (raw {p:.1%}) "
+                f"@{price:.2f} DraftKings\n"
+                f"      bucket=ELIGIBLE_CLEAN · grade={badge} · lifecycle={lifecycle}\n")
+
+    # Day 1: a pushed spread beside a lost moneyline. Day 2: a winner beside an unsettled leg.
+    # Day 3: two winners.
+    slate = {
+        "2026-12-01": [("Home A", "spread", "home", -3.5, 0.58, 1.95, "➖ PUSH"),
+                       ("Home B", "moneyline", "home", None, 0.72, 1.30, "❌ LOSS")],
+        "2026-12-02": [("Home C", "moneyline", "home", None, 0.70, 1.60, "⏳ PENDING"),
+                       ("Home D", "moneyline", "home", None, 0.65, 1.50, "✅ WIN")],
+        "2026-12-03": [("Home E", "moneyline", "home", None, 0.66, 1.50, "✅ WIN"),
+                       ("Home F", "moneyline", "home", None, 0.64, 1.55, "✅ WIN")],
+    }
+    state = {"frozen_by_date": {}}
+    for date, rows in slate.items():
+        (league / f"picks_{date}.txt").write_text(
+            "# picks\n" + "".join(pick(date, *row) for row in rows), encoding="utf-8")
+        state["frozen_by_date"][date] = {
+            home: {"scheduled_utc": f"{date}T23:30:00Z", "decision_cutoff_utc": f"{date}T21:00:00Z",
+                   "rows": [_row(market, selection, line, p, price, home=home, away=f"Away {home[-1]}")]}
+            for home, market, selection, line, p, price, _badge in rows}
+
+    (league / "pick_lifecycle_state.json").write_text(json.dumps(state), encoding="utf-8")
+    from scripts.clv_gate_report import card_badges, card_grades
+
+    grades, badges = card_grades(localdata), card_badges(localdata)
+    push = ("tl", "Home A", "Away A", "spread", "home", -3.5)
+    assert badges[push] == "➖ PUSH" and grades[push] is None  # settled on the card, no win/loss for the statistics
+    assert badges[("tl", "Home B", "Away B", "moneyline", "home", None)] == "❌ LOSS"
+    assert ("tl", "Home C", "Away C", "moneyline", "home", None) not in badges  # pending: nothing yet
+
+    rule = Rule(feedback_min=1)
+    pool, _ = load_pool(localdata, grades, probability="calibrated", rule=rule, badges=badges)
+
+    def model_block(day):
+        lines = render([day], rule).splitlines()  # the card shows one day's accas; history is the RECORD line
+        return lines[next(i for i, ln in enumerate(lines) if ln.startswith("MODEL ·")):
+                    next(i for i, ln in enumerate(lines) if ln.startswith("BANKER ·"))]
+
+    def marks(block):
+        # The lane field is 8 wide, so the matchup that follows it splits cleanly off the home name.
+        return {" ".join(ln.split(" vs ")[0].split()[-2:]): ln.rsplit("· ", 1)[1]
+                for ln in block if " vs " in ln and "@1." in ln}
+
+    first, second, third = (model_block(day) for day in walk_forward(pool, rule))
+    assert marks(first) == {"Home A": "➖ PUSH", "Home B": "❌ LOSS"}
+    assert marks(second) == {"Home C": "⏳ PENDING", "Home D": "✅ WIN"}
+    assert marks(third) == {"Home E": "✅ WIN", "Home F": "✅ WIN"}
+    assert [ln.split("RESULT ")[1] for ln in first + second + third if "RESULT" in ln] == [
+        "❌ LOST -1.000u",  # a lost leg settles the acca whatever the pushed one does
+        "⏳ pending",       # a winner beside an unsettled leg stays open
+        "✅ WON +1.325u",   # 1.50 x 1.55
+    ]

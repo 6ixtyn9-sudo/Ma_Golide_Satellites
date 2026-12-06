@@ -40,7 +40,10 @@ from forecasting.clv import CLV_FIELDS, clv_shadow_fields  # noqa: E402
 
 _HEADER = re.compile(r"^\s*\[.*?\]\s+(.+?)\s+vs\s+(.+?)\s+·\s+KO\s")
 _PICK = re.compile(r"^\s+(MONEYLINE|SPREAD|TOTAL)\s+full_game(?:\s+([+-]?\d+(?:\.\d+)?))?\s+->\s+(HOME|AWAY|OVER|UNDER)\s+·")
-_GRADE = re.compile(r"grade=(✅ WIN|❌ LOSS)\s+·")
+_GRADE = re.compile(r"grade=(✅ WIN|❌ LOSS|➖ PUSH|⚪ VOID)\s+·")
+#: A lane card settles a push or a void too, but neither is a win or a loss for
+#: the edge and ticket statistics: such a pick carries no grade (None).
+_GRADE_VALUE = {"✅ WIN": 1.0, "❌ LOSS": 0.0}
 #: The pick's closing two-way price from the same book (``close=1.850/2.050``,
 #: ours first), or the number the line closed at when it moved off the pick's
 #: own line (``close=line-moved:+2.5``, pick-referenced like the pick line);
@@ -55,12 +58,23 @@ def _pick_line(line, market: str, selection: str):
     return -float(line) if market == "spread" and selection == "away" else float(line)
 
 
-def card_grades(localdata: Path) -> dict[tuple, float]:
+def card_grades(localdata: Path) -> dict[tuple, float | None]:
     """(league, home, away, market, selection, pick_line) -> 1/0 from settled full-game card lines.
 
-    Repeat cards of one pick must agree; otherwise the pick is dropped.
+    A pushed or voided pick is settled on its card but is neither: it maps to
+    None, like an ungraded pick. Repeat cards of one pick must agree; otherwise
+    the pick is dropped.
     """
-    return {key: grade for key, (grade, _close) in _card_results(localdata).items()}
+    return {key: _GRADE_VALUE.get(badge) for key, (badge, _close) in _card_results(localdata).items()}
+
+
+def card_badges(localdata: Path) -> dict[tuple, str]:
+    """The same keys -> the lane card's grade badge verbatim ("✅ WIN", "❌ LOSS", "➖ PUSH", "⚪ VOID").
+
+    What one card prints is what the cross-league card shows beside the leg, so
+    the two never disagree about a settled pick.
+    """
+    return {key: badge for key, (badge, _close) in _card_results(localdata).items()}
 
 
 def card_closes(localdata: Path) -> dict[tuple, dict]:
@@ -79,8 +93,8 @@ def card_closes(localdata: Path) -> dict[tuple, dict]:
     return out
 
 
-def _card_results(localdata: Path) -> dict[tuple, tuple[float, dict | None]]:
-    """One pass over every published card: pick -> (grade, close). Repeat cards must agree."""
+def _card_results(localdata: Path) -> dict[tuple, tuple[str, dict | None]]:
+    """One pass over every published card: pick -> (grade badge, close). Repeat cards must agree."""
     seen: dict[tuple, list[tuple[float, dict | None]]] = defaultdict(list)
     for path in glob.glob(str(localdata / "*" / "picks_*.txt")):
         league = Path(path).parent.name
@@ -107,7 +121,7 @@ def _card_results(localdata: Path) -> dict[tuple, tuple[float, dict | None]]:
                     else:
                         close_value = {"price": None, "opposite_price": None, "same_line": False,
                                        "line": float(close.group(3)) if close.group(3) else None}
-                seen[pick].append((1.0 if grade.group(1) == "✅ WIN" else 0.0, close_value))
+                seen[pick].append((grade.group(1), close_value))
                 pick = None
     return {key: values[0] for key, values in seen.items() if all(v == values[0] for v in values)}
 

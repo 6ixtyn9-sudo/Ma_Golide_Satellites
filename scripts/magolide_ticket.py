@@ -76,7 +76,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from forecasting.clv import clv_shadow_fields, devig_two_way  # noqa: E402
-from scripts.clv_gate_report import _pick_line, card_closes, card_grades  # noqa: E402
+from scripts.clv_gate_report import _pick_line, card_badges, card_closes, card_grades  # noqa: E402
 
 TICKET_DIR = "magolide"
 #: A cell is read as "proven" only at z >= 3 (one-sided, ~p 0.001). Twenty
@@ -230,16 +230,19 @@ def _espn_moneyline_view(rows: List[dict]) -> Dict[str, Tuple[float, float]]:
 
 
 def load_pool(
-    localdata: Path, grades: dict, *, probability: str, rule: Rule, closes: Optional[dict] = None
+    localdata: Path, grades: dict, *, probability: str, rule: Rule, closes: Optional[dict] = None,
+    badges: Optional[dict] = None,
 ) -> Tuple[Dict[str, List[dict]], int]:
     """date -> eligible legs with card grades (and closing quotes, when given) attached.
 
     Each leg also carries ``espn_pp``: how far ESPN's own moneyline view has
     our side above its market price, in points, when ESPN priced the game and
     the pick is on a side; None otherwise. Legs claiming more value than
-    ``rule.max_claimed_ev`` are dropped (counted).
+    ``rule.max_claimed_ev`` are dropped (counted). With ``badges``, each leg
+    carries its lane card's grade badge verbatim, for display only.
     """
     closes = closes or {}
+    badges = badges or {}
     pool: Dict[str, List[dict]] = defaultdict(list)
     implausible = 0
     for path in sorted(glob.glob(str(localdata / "*" / "pick_lifecycle_state.json"))):
@@ -283,6 +286,7 @@ def load_pool(
                         "cutoff": str(game.get("decision_cutoff_utc") or ""),
                         "tip": str(game.get("scheduled_utc") or ""),
                         "grade": grades.get(key),
+                        "badge": badges.get(key),
                         "close": closes.get(key),
                         "espn_pp": (side[0] - side[1]) * 100.0 if side else None,
                     })
@@ -457,10 +461,24 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
     return record
 
 
+#: The lane card's badge for a pick it has not settled yet (forecasting.operator._grade_badge).
+PENDING_BADGE = "⏳ PENDING"
+
+
+def _grade_badge(leg: dict) -> str:
+    """The leg's grade exactly as its lane card shows it; pending until the lane settles it.
+
+    The badge is read back from the lane card itself, so the two cards cannot
+    disagree; the float grade is the fallback for a leg built without one.
+    """
+    return leg.get("badge") or {1.0: "✅ WIN", 0.0: "❌ LOSS"}.get(leg["grade"], PENDING_BADGE)
+
+
 def _leg_line(leg: dict, width: int) -> str:
     line = _pick_line(leg["line"], leg["market"], leg["selection"])
     pick = leg["market"].upper() + (f" {line:+g}" if line is not None else "") + f" {leg['selection'].upper()}"
-    return f"  {leg['league']:<8}{leg['home'] + ' vs ' + leg['away']:<{width}}  {pick:<20}@{leg['price']:.3f}  {leg['book']}"
+    return (f"  {leg['league']:<8}{leg['home'] + ' vs ' + leg['away']:<{width}}  {pick:<20}"
+            f"@{leg['price']:.3f}  {leg['book']}  · {_grade_badge(leg)}")
 
 
 def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
@@ -506,7 +524,10 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
             continue
         legs, profit = ticket["legs"], ticket["profit"]
         result = "pending" if profit is None else f"{'WON' if profit > 0 else 'LOST'} {profit:+.3f}u"
-        out.append(f"  {freeze} · {len(legs)} leg{'s' if len(legs) > 1 else ''} @ {ticket['combined']:.3f} · 1.000u · RESULT {result}")
+        # The lane cards' mark on the ticket itself: ✅ won, ❌ lost, ⏳ still open.
+        mark = "⏳" if profit is None else ("✅" if profit > 0 else "❌")
+        count = f"{len(legs)} leg{'s' if len(legs) > 1 else ''}"
+        out.append(f"  {freeze} · {count} @ {ticket['combined']:.3f} · 1.000u · RESULT {mark} {result}")
         out.extend(_leg_line(leg, width) for leg in legs)
     days = f"{len(record)} day{'s' if len(record) != 1 else ''}"
     if every:
@@ -687,7 +708,7 @@ def main() -> None:
                 late_freeze_hour=args.late_freeze_hour)
     localdata = Path(args.localdata)
     pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
-                        closes=card_closes(localdata))
+                        closes=card_closes(localdata), badges=card_badges(localdata))
     if not pool:
         print("no eligible frozen legs found")
         return
