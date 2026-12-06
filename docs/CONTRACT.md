@@ -425,19 +425,24 @@ the threshold. **MODEL** is the model's most confident calls by claimed
 edge, up to 5 legs. **BANKER** is favourites at 60 %+ market chance, 3 per
 ticket — a market baseline, not a model: it pays the vig on favourites by
 construction, so its expected return is negative and its record measures the
-ledger's noise. **One card, one acca per freeze.** A day has three freezes,
+ledger's noise. **One card, one acca per freeze.** A day has four freezes,
 by the slates they serve: a **midday** freeze at 10:00 UTC (the Asian slate,
-tipping 11:00–13:00 UTC), an **evening** freeze at 23:00 UTC (the first wave
-of the US night slate, tipping 00:00–01:00 UTC) and a **late** freeze at
-00:00 UTC the next day (its second wave, tipping 02:00–04:00 UTC). The hours
-are `Rule.midday_freeze_hour` / `evening_freeze_hour` / `late_freeze_hour`,
-hours after 00:00 UTC of the slate date (24 = midnight next day), and
-`--midday-freeze-hour` / `--evening-freeze-hour` / `--late-freeze-hour` on
-the CLI. They were chosen from the pool: the late freeze adds about two
-accas a day on the six days checked (MODEL every day, CONSENSUS on five,
-BANKER on three), where any afternoon hour adds a quarter of that, because
-the late slate is a dense, fully priced night slate and the afternoon one is
-spread across seven hours. At each freeze
+tipping 11:00–13:00 UTC), an **afternoon** freeze at 17:00 UTC (the European
+evening and the US daytime slate, tipping 17:00–21:00 UTC), an **evening**
+freeze at 23:00 UTC (the first wave of the US night slate, tipping
+00:00–01:00 UTC) and a **late** freeze at 00:00 UTC the next day (its second
+wave, tipping 02:00–04:00 UTC). The hours are `Rule.midday_freeze_hour` /
+`afternoon_freeze_hour` / `evening_freeze_hour` / `late_freeze_hour`, hours
+after 00:00 UTC of the slate date (24 = midnight next day), and
+`--midday-freeze-hour` / `--afternoon-freeze-hour` / `--evening-freeze-hour`
+/ `--late-freeze-hour` on the CLI. They were chosen from the pool: the late
+freeze adds about two accas a day on the six days checked (MODEL every day,
+CONSENSUS on five, BANKER on three); the afternoon freeze adds five accas in
+six days — the Saturday daytime slate, and a EuroLeague or ABA leg on two
+weekdays — and nothing on most weekdays, because the afternoon slate is
+spread across five hours and the European lanes have only a handful of
+priced picks a week. It is kept for coverage: without it a third of the
+pool can be on no acca at all. At each freeze
 every card composes one acca from the legs that freeze had: frozen by that
 hour and still to tip after it, and not on an earlier freeze's acca. The
 acca is fixed from that hour — no leg that freezes later joins it — and the
@@ -452,8 +457,8 @@ evidence bar.
 
 There is no lock. The day's file under `localdata/magolide/` is re-composed
 at every tick from the legs frozen so far — before the midday freeze it holds
-nothing placed, by the evening it holds the midday accas and the evening
-slate's frozen legs, and the late acca lands with the first tick after
+nothing placed, by the evening it holds the midday and afternoon accas and
+the evening slate's frozen legs, and the late acca lands with the first tick after
 midnight UTC, while the slate date is still the latest date with frozen legs
 — and stops changing with the last tick that names the date. What keeps an
 acca honest is the freeze, not the file's timestamp: every acca is drawn only

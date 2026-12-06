@@ -190,9 +190,10 @@ league run. Paper positions are not selected on the first usable scan: each
 lane freezes its own receipts at its own cutoff, as `docs/OPERATIONS.md`
 describes. The cross-league `auto_tickets_YYYY-MM-DD.txt` card is different:
 it has no lock and is re-composed at every tick. Each card places **one acca
-per freeze** — a midday freeze at **10:00 UTC**, an evening freeze at
-**23:00 UTC** and a late freeze at **00:00 UTC the next day** — from the
-legs frozen by that hour and still to tip after it, so the acca is fixed
+per freeze** — a midday freeze at **10:00 UTC**, an afternoon freeze at
+**17:00 UTC**, an evening freeze at **23:00 UTC** and a late freeze at
+**00:00 UTC the next day** — from the legs frozen by that hour and still to
+tip after it, so the acca is fixed
 from that hour and no game is on two tickets in a day. The file is paper
 research: it creates no receipt, stake, grade, bank impact, or real-money
 instruction.
