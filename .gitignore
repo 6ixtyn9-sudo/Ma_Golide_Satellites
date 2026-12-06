@@ -36,6 +36,8 @@ localdata/*/pick_freeze_*.json
 !localdata/*/picks_*.txt
 !localdata/*/auto_tickets_*.json
 !localdata/*/auto_tickets_*.txt
+# The one cross-league Magolide Auto Ticket card per date (scripts/magolide_ticket.py).
+!localdata/magolide/auto_ticket_*.txt
 # One count-only ABA history summary is durable evidence. It never contains
 # raw source pages, per-game evidence, prices, or ticket state.
 !localdata/aba_league/history_receipts.json

@@ -1,0 +1,18 @@
+MA GOLIDE AUTO TICKET — 2026-12-05
+========================================================================
+PAPER ACCA — 3 legs @ 4.112 · stake 1.000u (paper)
+RESULT — LOST -1.000u
+
+TICKET LEGS
+  [ncaa_m] Green Bay Phoenix vs Wright State Raiders · MONEYLINE full_game -> AWAY · @1.444 DraftKings · p=78.7% · edge +12.3pp vs bar 2.4pp · evidence n=789
+  [ncaa_m] Purdue Fort Wayne Mastodons vs Cleveland State Vikings · MONEYLINE full_game -> HOME · @1.444 DraftKings · p=78.5% · edge +12.2pp vs bar 2.4pp · evidence n=789
+  [ncaa_m] Utah Utes vs Washington Huskies · SPREAD full_game +1.5 -> AWAY · @1.971 DraftKings · p=58.3% · edge +9.8pp vs bar 2.4pp · evidence n=631
+
+RULE (dynamic) · edge = model p − devigged market p (calibrated) · bar = a × (2.0 + 10.0/√n) · a = clip(1 − 2.0 × recent leg ROI, 0.75, 1.5)
+CONTROLLER · a = 1.00 · 15 ticket legs settled (feedback active from 30) · last 15 legs ROI -18.7%
+
+RECORD · 6 ticket(s) settled: 1 won / 5 lost · pending 0 · paper bank 97.511u of 100u
+
+Pool today: 126 eligible leg(s) across leagues; 84 cleared the bar (max 5 legs, combined ≤ 5.00, every leg frozen before the earliest tip).
+Excluded before the pool: leg odds < 1.30, or claimed value > 15% (implausible edge, the per-league lane's own cap) — 115 such leg(s) across all dates.
+Paper only. No real-money stakes or automatic promotion.

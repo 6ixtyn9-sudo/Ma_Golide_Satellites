@@ -379,6 +379,27 @@ Latent cross-game dependence is not estimated. The output therefore means
 assumptions.” It does **not** mean guaranteed, certain, empirically certified,
 or the global optimum of a validated dependence model.
 
+### Magolide Auto Ticket (cross-league, paper)
+
+`scripts/magolide_ticket.py` composes one daily paper ticket from the
+**eligible** legs of every league: frozen full-game rows a lane marked
+`ELIGIBLE_CLEAN`, with a two-sided named-book price at or above 1.30 and a
+claimed value (`p × price − 1`) within the lane's own 15 % plausibility cap.
+The per-league ROI-band gate is not applied; the ticket has its own rule,
+printed on every card. A leg's edge is its model probability minus the
+devigged market probability in points; it must clear a bar
+`a × (2.0 + 10/√n)` where `n` is the leg's calibration segment size (thin
+evidence must claim more). `a` is the self-adjusting part: 1.0 until 30
+ticket legs have settled, then `clip(1 − 2 × recent leg ROI, 0.75, 1.5)`
+over the last 50 settled legs. Legs that clear the bar are ranked by edge
+and added while combined odds stay ≤ 5.00, at most 5 legs, and every leg's
+freeze precedes the earliest tip (an acca must be placeable before its
+first game). Two or more legs: a 1u acca; one leg: no bet unless
+`--allow-singles`. The card is written once per date under
+`localdata/magolide/` and then locked; history and the controller are
+recomputed from committed evidence on every run, so `--backfill` is a
+walk-forward of the same rule. Nothing here places a bet or feeds a gate.
+
 ## 7. Freezing, reports, and writes
 
 Pregame acquisition stores observations without replacing an existing frozen
