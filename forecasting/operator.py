@@ -47,6 +47,7 @@ from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
 from ingestion.identity import parse_utc, team_names_agree
+from ingestion.league_registry import league_spec
 from ingestion.models import (
     Game,
     GameStatus,
@@ -119,8 +120,10 @@ UNPRICED_SPREAD_TICKET_MIN_COVER_RATE = 0.70
 BASE_PAPER_UNITS = 100.0
 STAKE_UNITS_PER_ACCA = 1.0
 # A dated paper-ticket decision is universal across every league: midday in
-# Johannesburg.  An earlier fixture still wins through the ordinary 120-minute
-# pre-tip safety cutoff below; no policy may create a post-tip position.
+# Johannesburg, unless the league registry gives the lane another publication
+# hour or none at all (``LeagueSpec.ticket_publication_local_time``).  An earlier
+# fixture still wins through the ordinary 120-minute pre-tip safety cutoff
+# below; no policy may create a post-tip position.
 #
 # The lead was 60 minutes while the scheduler ticked twice an hour, which gave
 # each fixture roughly two attempts to acquire and freeze inside its window.
@@ -135,35 +138,44 @@ STAKE_UNITS_PER_ACCA = 1.0
 # stays auditable after the fact.
 TICKET_DECISION_LEAD_TIME = timedelta(minutes=120)
 TICKET_PUBLICATION_TIMEZONE = "Africa/Johannesburg"
-TICKET_PUBLICATION_LOCAL_TIME = time(hour=12)
 TICKET_DECISION_POLICY = "1200_sast_or_first_slate_tip_minus_120_minutes"
 # NCAA women's basketball named-book lines (DraftKings via ESPN, BetExplorer,
 # and The Odds API) routinely open late morning to early afternoon ET (18:00-
 # 21:30 SAST). Publishing at 12:00 or 16:00 SAST (09:00 AM ET) locked an
 # immutable no-bet hours before spreads/totals existed. 21:00 SAST (14:00 ET)
 # waits for pre-tip lines while still honoring first-tip minus 120 minutes for
-# any earlier matinee. Keep aligned with ingestion.adaptive_gate.
-NCAA_W_TICKET_PUBLICATION_LOCAL_TIME = time(hour=21)
+# any earlier matinee.  The hour itself lives in the league registry.
 NCAA_W_TICKET_DECISION_POLICY = "2100_sast_or_first_slate_tip_minus_120_minutes"
+# NBA G League has no fixed publication hour: its only book price (the
+# BetExplorer aggregate) joined, on the lane's first priced slate, only inside
+# each fixture's own pre-tip window, so the 12:00 SAST publication froze a
+# no-bet ten hours before any priced candidate existed.  The lane decides at
+# the first-tip safety cutoff instead.
+PRE_TIP_SAFETY_WINDOW_TICKET_DECISION_POLICY = "first_slate_tip_minus_120_minutes"
 # Freezes already written under the one-hour lead stay valid: the cutoff is
 # immutable evidence, and refusing to read it would strand a published snapshot.
 LEGACY_TICKET_DECISION_LEAD_TIMES = (timedelta(hours=1),)
 
 
-def _ticket_publication_local_time(league: League) -> time:
-    """Return the dated-ticket publication time for ``league``."""
+def _ticket_publication_local_time(league: League) -> Optional[time]:
+    """Return the lane's dated-ticket publication time, or ``None`` if it has none.
 
-    if league is League.NCAA_W:
-        return NCAA_W_TICKET_PUBLICATION_LOCAL_TIME
-    return TICKET_PUBLICATION_LOCAL_TIME
+    The registry is the single source: ``None`` means the lane decides at the
+    first-slate-tip-minus-120-minute safety cutoff rather than at a fixed hour.
+    """
+
+    return league_spec(league).ticket_publication_local_time
 
 
 def _ticket_decision_policy(league: League) -> str:
-    """Return the dated-ticket decision policy for ``league``."""
+    """Return the dated-ticket decision policy label for ``league``.
 
-    if league is League.NCAA_W:
-        return NCAA_W_TICKET_DECISION_POLICY
-    return TICKET_DECISION_POLICY
+    Derived from the registry publication hour so the label a receipt carries
+    cannot disagree with the cutoff that produced it; the module constants are
+    the asserted vocabulary (midday, NCAA_W 21:00, safety-window-only).
+    """
+
+    return league_spec(league).ticket_decision_policy
 BUCKET_ORDER = [
     "ELIGIBLE_CLEAN",
     "CAUTION",
@@ -316,10 +328,12 @@ def _ticket_decision_window(
 ) -> Dict[str, Any]:
     """Describe the immutable universal decision point for a dated slate.
 
-    Every league publishes at 12:00 SAST. A genuinely earlier game cannot be
-    deferred to that normal publication time: its ordinary tip-minus-60-minute
-    safety cutoff takes precedence. Fixture-level pick snapshots remain their
-    own tip-minus-60-minute evidence lifecycle.
+    Every league publishes at its registry publication hour (midday
+    Johannesburg by default). A genuinely earlier game cannot be deferred to
+    that publication time: its tip-minus-120-minute safety cutoff takes
+    precedence. A lane with no publication hour decides at that safety cutoff
+    itself. Fixture-level pick snapshots remain their own tip-minus-120-minute
+    evidence lifecycle.
     """
     try:
         target_day = datetime.strptime(target_date, "%Y-%m-%d").date()
@@ -331,9 +345,17 @@ def _ticket_decision_window(
 
     publication_time = _ticket_publication_local_time(league)
     publication_policy = _ticket_decision_policy(league)
-    publication_cutoff = datetime.combine(
-        target_day, publication_time, tzinfo=publication_zone
-    ).astimezone(UTC)
+    publication_cutoff: Optional[datetime] = None
+    if publication_time is not None:
+        publication_cutoff = datetime.combine(
+            target_day, publication_time, tzinfo=publication_zone
+        ).astimezone(UTC)
+    publication_local_time = (
+        publication_time.strftime("%H:%M") if publication_time is not None else None
+    )
+    publication_cutoff_utc = (
+        _utc_iso(publication_cutoff) if publication_cutoff is not None else None
+    )
     slate_tips = []
     for game in games.values():
         try:
@@ -361,8 +383,8 @@ def _ticket_decision_window(
             "policy": publication_policy,
             "lead_minutes": int(TICKET_DECISION_LEAD_TIME.total_seconds() // 60),
             "publication_timezone": TICKET_PUBLICATION_TIMEZONE,
-            "publication_local_time": publication_time.strftime("%H:%M"),
-            "publication_cutoff_utc": _utc_iso(publication_cutoff),
+            "publication_local_time": publication_local_time,
+            "publication_cutoff_utc": publication_cutoff_utc,
             "slate_timezone": slate_timezone_name,
         }
 
@@ -380,20 +402,28 @@ def _ticket_decision_window(
         # tipped merely because a later scan has a new price/candidate.
         earliest_tip = min(slate_tips)
         pre_tip_cutoff = earliest_tip - TICKET_DECISION_LEAD_TIME
-        cutoff = min(publication_cutoff, pre_tip_cutoff)
+        cutoff = (
+            pre_tip_cutoff
+            if publication_cutoff is None
+            else min(publication_cutoff, pre_tip_cutoff)
+        )
         status = "missed_pre_tip_window"
     else:
         earliest_tip = min(ahead)
         pre_tip_cutoff = earliest_tip - TICKET_DECISION_LEAD_TIME
-        cutoff = min(publication_cutoff, pre_tip_cutoff)
+        cutoff = (
+            pre_tip_cutoff
+            if publication_cutoff is None
+            else min(publication_cutoff, pre_tip_cutoff)
+        )
         status = "pending_cutoff" if generated < cutoff else "due"
     return {
         "status": status,
         "policy": publication_policy,
         "lead_minutes": int(TICKET_DECISION_LEAD_TIME.total_seconds() // 60),
         "publication_timezone": TICKET_PUBLICATION_TIMEZONE,
-        "publication_local_time": publication_time.strftime("%H:%M"),
-        "publication_cutoff_utc": _utc_iso(publication_cutoff),
+        "publication_local_time": publication_local_time,
+        "publication_cutoff_utc": publication_cutoff_utc,
         "pre_tip_safety_cutoff_utc": _utc_iso(pre_tip_cutoff),
         "slate_timezone": slate_timezone_name,
         "slate_time_source": slate_source,
@@ -5520,7 +5550,8 @@ def _render_named_price_draft_section(
 
     The strict ticket receipt and its bank remain unchanged. This section keeps
     current named-price candidates on the single dated card before its
-    universal midday SAST publication cutoff (or earlier first-tip safety). It
+    registry publication cutoff (midday SAST by default, or the first-tip
+    safety cutoff when that is earlier or is the lane's only rule). It
     never reaches a terminal
     receipt or no-bet card.
     """
@@ -5792,11 +5823,23 @@ def _render_empty_ticket_scan(
             publication_time = ticket_decision.get("publication_local_time") or "12:00"
             safety = ticket_decision.get("pre_tip_safety_cutoff_utc")
             if cutoff and earliest:
-                policy_detail = (
-                    f"{publication_time} SAST publication: {_local_time(str(publication), timezone_name)}"
-                    if publication and cutoff == publication
-                    else f"earlier pre-tip safety cutoff: {_local_time(str(safety or cutoff), timezone_name)}"
-                )
+                if publication and cutoff == publication:
+                    policy_detail = (
+                        f"{publication_time} SAST publication: "
+                        f"{_local_time(str(publication), timezone_name)}"
+                    )
+                elif publication is None:
+                    # A lane with no publication hour: the safety cutoff is the
+                    # decision point itself, not an exception to a later one.
+                    policy_detail = (
+                        "pre-tip safety cutoff, no fixed publication hour: "
+                        f"{_local_time(str(safety or cutoff), timezone_name)}"
+                    )
+                else:
+                    policy_detail = (
+                        f"earlier pre-tip safety cutoff: "
+                        f"{_local_time(str(safety or cutoff), timezone_name)}"
+                    )
                 lines[7:7] = [
                     "Ticket decision pending — candidates and exact prices remain mutable until "
                     f"{_local_time(str(cutoff), timezone_name)} ({policy_detail}; first tip: "

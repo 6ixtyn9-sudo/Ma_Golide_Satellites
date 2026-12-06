@@ -32,7 +32,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Optional
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -58,14 +58,17 @@ DECISION_LEAD_MINUTES = 120
 # Freezes written under the previous one-hour lead remain readable evidence;
 # see the matching legacy tuple in forecasting.operator.
 LEGACY_DECISION_LEAD_MINUTES = (60,)
-# Keep these publication times aligned with forecasting.operator. Most leagues
-# publish at midday Johannesburg time; NCAA women's basketball publishes at
-# 21:00 SAST (14:00 ET) because US bookmakers routinely open NCAA_W spreads and
-# totals late morning to early afternoon ET. Earlier fixtures always use the
-# tip-minus-120-minute safety cutoff.
+# Ticket publication hours live in the league registry (LeagueSpec
+# .ticket_publication_local_time) so this gate and forecasting.operator read one
+# source. Most leagues publish at midday Johannesburg time; NCAA women's
+# basketball publishes at 21:00 SAST (14:00 ET) because US bookmakers routinely
+# open NCAA_W spreads and totals late morning to early afternoon ET; NBA G
+# League has no fixed hour and decides at the safety cutoff because its only
+# book price joins inside the pre-tip window. Earlier fixtures always use the
+# tip-minus-120-minute safety cutoff. The midday constant below is the
+# dataclass default for configs built without a registry spec (tests, probes).
 TICKET_PUBLICATION_TIMEZONE = "Africa/Johannesburg"
 TICKET_PUBLICATION_LOCAL_TIME = time(hour=12)
-NCAA_W_TICKET_PUBLICATION_LOCAL_TIME = time(hour=21)
 HTTP_TIMEOUT_SECONDS = 15
 MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 COVERAGE_GAP_MARKER_SCHEMA = "magolide.coverage_gap_marker"
@@ -151,6 +154,10 @@ class LeagueGateConfig:
     #: without reaching back into the spec table for every decision.
     status: str = "active"
     status_detail: str = ""
+    #: Dated-ticket publication time in TICKET_PUBLICATION_TIMEZONE, mirrored
+    #: from the registry spec.  ``None`` is a lane with no fixed publication
+    #: hour: it decides at the first-slate-tip-minus-120-minute safety cutoff.
+    ticket_publication_local_time: Optional[time] = TICKET_PUBLICATION_LOCAL_TIME
 
     @property
     def is_schedulable(self) -> bool:
@@ -175,6 +182,7 @@ LEAGUES: tuple[LeagueGateConfig, ...] = tuple(
         spec.gate_schedule_source,
         status=spec.status.value,
         status_detail=spec.status_detail,
+        ticket_publication_local_time=spec.ticket_publication_local_time,
     )
     for spec in SPECS
 )
@@ -268,16 +276,17 @@ def target_date_for(config: LeagueGateConfig, now: datetime) -> str:
     return now.astimezone(ZoneInfo(config.acquisition_timezone)).strftime("%Y-%m-%d")
 
 
-def _ticket_publication_local_time(config: LeagueGateConfig) -> time:
-    if config.league_key == "NCAA_W":
-        return NCAA_W_TICKET_PUBLICATION_LOCAL_TIME
-    return TICKET_PUBLICATION_LOCAL_TIME
-
-
 def _ticket_decision_cutoff(
     config: LeagueGateConfig, target_date: str, games: Iterable[ScheduleGame]
 ) -> datetime | None:
-    """Return the league card cutoff, bounded by the first game's safety window."""
+    """Return the league card cutoff, bounded by the first game's safety window.
+
+    A lane with a publication hour decides at ``min(publication, first tip -
+    DECISION_LEAD_MINUTES)``.  A lane without one (``ticket_publication_local_time
+    is None``) decides at the safety cutoff itself: its lines only join inside
+    the pre-tip window, so an earlier, fixed hour would freeze a no-bet on an
+    unpriced slate and make every later price audit-only evidence.
+    """
 
     try:
         target_day = datetime.strptime(target_date, "%Y-%m-%d").date()
@@ -290,12 +299,14 @@ def _ticket_decision_cutoff(
     ]
     if not tips:
         return None
+    safety_cutoff = min(tips) - timedelta(minutes=DECISION_LEAD_MINUTES)
+    publication_time = config.ticket_publication_local_time
+    if publication_time is None:
+        return safety_cutoff
     publication = datetime.combine(
-        target_day,
-        _ticket_publication_local_time(config),
-        tzinfo=ZoneInfo(TICKET_PUBLICATION_TIMEZONE),
+        target_day, publication_time, tzinfo=ZoneInfo(TICKET_PUBLICATION_TIMEZONE)
     ).astimezone(timezone.utc)
-    return min(publication, min(tips) - timedelta(minutes=DECISION_LEAD_MINUTES))
+    return min(publication, safety_cutoff)
 
 
 def _coverage_gap_marker_path(state_dir: Path, target_date: str) -> Path:
