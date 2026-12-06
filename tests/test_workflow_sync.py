@@ -6,11 +6,10 @@ from pathlib import Path
 
 from ingestion.league_registry import SPECS
 
-# F1/R5-2: Guard against source vs installed workflow drift.
-# The installed workflow (.github/workflows/ingestion.yml) requires
-# `workflows` permission to update, so source (workflows/ingestion.yml)
-# is the PR-reviewable copy. The complete files must remain byte-identical:
-# a partial manual edit can otherwise make preflight or runtime semantics diverge.
+# The live workflow is .github/workflows/ingestion.yml, the single copy (it
+# requires `workflows` permission to update, so it is applied by hand from a
+# complete file). These tests pin its contract so a partial manual edit cannot
+# silently change preflight or runtime semantics.
 
 
 def _extract_allowlist_blocks(text: str) -> list[str]:
@@ -19,19 +18,11 @@ def _extract_allowlist_blocks(text: str) -> list[str]:
     return blocks
 
 
-def test_workflow_mirror_sync():
+def test_workflow_allowlist_blocks():
     repo = Path(__file__).resolve().parents[1]
-    source = repo / "workflows" / "ingestion.yml"
     installed = repo / ".github" / "workflows" / "ingestion.yml"
-    assert source.exists(), f"missing {source}"
     assert installed.exists(), f"missing {installed}"
-    source_text = source.read_text()
-    installed_text = installed.read_text()
-    assert source_text == installed_text, (
-        "workflows/ingestion.yml and .github/workflows/ingestion.yml diverged — "
-        "replace both files with the same complete workflow YAML"
-    )
-    blocks = _extract_allowlist_blocks(source_text)
+    blocks = _extract_allowlist_blocks(installed.read_text())
     # Withdrawn sidecars remain recoverable; no-bet decisions are inline in
     # auto_tickets_state.json and must not grow a per-date recovery surface.
     assert all("withdrawn" in block for block in blocks)
@@ -122,10 +113,7 @@ def test_gitignore_keeps_structured_pick_json_artifact_only_for_every_league():
 
 def test_operator_state_restore_uses_latest_main_not_event_sha():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         assert (
             "git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main" in text
@@ -146,9 +134,8 @@ def test_operator_state_restore_uses_latest_main_not_event_sha():
 
 def test_workflow_keeps_keyless_fallback_and_wires_optional_provider_secrets():
     repo = Path(__file__).resolve().parents[1]
-    source = repo / "workflows" / "ingestion.yml"
     installed = repo / ".github" / "workflows" / "ingestion.yml"
-    for path in (source, installed):
+    for path in (installed,):
         text = path.read_text()
         assert 'ALLOW_MAGOLIDE_WRITES: "true"' in text
         assert 'ALLOW_NOTIFICATION_WRITES: "false"' in text
@@ -191,10 +178,7 @@ def test_workflow_keeps_keyless_fallback_and_wires_optional_provider_secrets():
 
 def test_adaptive_gate_skips_idle_external_ticks_but_keeps_manual_rehearsals_full():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         gate = text.split("  gate:\n", 1)[1].split("\n  preflight:", 1)[0]
         assert "Adaptive schedule and operator-state gate" in gate
@@ -221,10 +205,7 @@ def test_adaptive_gate_skips_idle_external_ticks_but_keeps_manual_rehearsals_ful
 
 def test_successful_lanes_publish_despite_a_failed_matrix_sibling():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         artifact = text.split("name: Upload successful league reports and recovery evidence", 1)[1].split(
             "uses: actions/upload-artifact@v4", 1
@@ -250,10 +231,7 @@ def test_successful_lanes_publish_despite_a_failed_matrix_sibling():
 
 def test_only_named_automated_triggers_can_publish_a_durable_operator_decision():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         publish = text.split("publish-localdata:", 1)[1].split("runs-on:", 1)[0]
         assert "github.event_name == 'schedule'" not in publish
@@ -266,10 +244,7 @@ def test_only_named_automated_triggers_can_publish_a_durable_operator_decision()
 
 def test_workflow_uses_verified_release_checkpoint_for_cold_cache_recovery_and_compacts_mutable_state():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         assert "Restore verified canonical checkpoint after a cold cache" in text
         assert "python scripts/release_archive.py restore" in text
@@ -286,10 +261,7 @@ def test_workflow_uses_verified_release_checkpoint_for_cold_cache_recovery_and_c
 
 def test_evidence_verified_cache_epoch_applies_to_every_league():
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         assert "Restore league-isolated evidence-verified cache epoch" in text
         assert "Persist league-isolated evidence-verified cache epoch" in text
@@ -326,10 +298,7 @@ def test_a_lane_cap_above_the_tick_requires_a_serialising_concurrency_group():
     """
 
     repo = Path(__file__).resolve().parents[1]
-    for path in (
-        repo / "workflows" / "ingestion.yml",
-        repo / ".github" / "workflows" / "ingestion.yml",
-    ):
+    for path in (repo / ".github" / "workflows" / "ingestion.yml",):
         text = path.read_text()
         league = text.split("\n  league:\n", 1)[1].split("\n  publish-localdata:", 1)[0]
         cap = re.search(r"timeout-minutes:\s*(\d+)", league)

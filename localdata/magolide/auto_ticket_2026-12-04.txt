@@ -1,26 +1,27 @@
-MA GOLIDE AUTO TICKET — 2026-12-04
-========================================================================
-NO PAPER BET — 0 of 55 eligible leg(s) clear the expected-value bar of 2.0% after discounting each cell's claims by its measured hit rate.
+MA GOLIDE AUTO TICKETS · 2026-12-04
+===================================
 
-TICKET LEGS — none
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  4 legs @ 3.508 · 1.000u · RESULT LOST -1.000u
+  cba     Guangdong vs Shenzhen          MONEYLINE HOME      @1.470  average
+  cba     Jiangsu Dragons vs Sichuan     MONEYLINE HOME      @1.300  BetMGM.us
+  cba     Zhejiang Guangsha vs Shandong  MONEYLINE HOME      @1.370  Stake.com
+  cba     Xinjiang vs Shanghai           MONEYLINE AWAY      @1.340  Stake.com
+  RECORD  5 days · 5 tickets · 1 won, 4 lost, 0 open · bank 98.511u
 
-CELL EVIDENCE — what each cell's legs have really returned over the market, from graded legs of earlier dates only
-  cell                     legs       class edge  believed  lower bd  claims real            verdict
-  ncaa_m / total            147    +1.6pp ± 4.1    +0.8pp    -5.2pp       -2.27x    2585 legs to go
-  ncaa_m / spread           110    +1.6pp ± 4.8    +0.7pp    -6.3pp       -1.96x    2560 legs to go
-  ncaa_m / moneyline         48    +2.4pp ± 7.0    +0.6pp    -9.1pp       +1.42x    1082 legs to go
-  nba / total                32    -3.3pp ± 8.8    -0.6pp   -17.8pp       -1.94x   no positive edge
-  ncaa_w / total             31    +8.0pp ± 9.0    +1.3pp    -6.8pp      +11.87x      75 legs to go
-  nba / spread               27    +1.7pp ± 9.6    +0.3pp   -14.1pp       +2.06x    2283 legs to go
-  ncaa_w / spread            16   -18.8pp ± 12.5    -1.7pp   -39.3pp       +5.59x   no positive edge
-  nba / moneyline            15    -2.0pp ± 12.5    -0.2pp   -22.6pp       +0.05x   no positive edge
-  ncaa_w / moneyline          6   -15.4pp ± 19.4    +0.0pp   -47.4pp       -5.07x   no positive edge
-  euroleague / moneyline      2   -21.3pp ± 32.0    +0.0pp   -73.9pp       +0.00x   no positive edge
+BANKER · the day's 3 strongest favourites (market 60%+), one per game
+  2 legs @ 1.734 · 1.000u · RESULT WON +0.734u
+  nba     Dallas Mavericks vs San Antonio Spurs           MONEYLINE AWAY      @1.306  DraftKings
+  ncaa_m  Norfolk State Spartans vs Florida A&M Rattlers  MONEYLINE HOME      @1.328  DraftKings
+  RECORD  5 days · 4 tickets · 1 won, 3 lost, 0 open · bank 97.734u
 
-RULE · a bigger claim has not meant a better result, so the claimed edge prices nothing; each cell is believed only for the class edge its legs have shown, shrunk by its own error (prior SD 4pp). Leg value = (market p + believed edge) × price − 1, claims from the calibrated probability.
-CONTROLLER · a = 1.00 on the 2% value bar · clip(1 − 2.0 × recent leg ROI, 0.75, 1.5) · feedback active from 30 settled ticket legs
-RECORD · 0 ticket(s) settled: 0 won / 0 lost · 0 legs · pending 1 · paper bank 100.000u of 100u
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  no bet — nothing proven yet
+  RECORD  5 days · no tickets · bank 100.000u
 
-Pool today: 55 eligible leg(s) across leagues (0 with any positive discounted value). Ticket: max 5 legs, combined ≤ 5.00, every leg frozen before the earliest tip.
-Excluded before the pool: leg odds < 1.30, or claimed value > 15% (implausible edge, the per-league lane's own cap) — 115 such leg(s) across all dates.
-Paper only. No real-money stakes or automatic promotion.
+CLOSEST TO PROVING AN EDGE
+  ncaa_w / total          31 legs   hit 58.1% vs market 50.1% ±9.0   ~75 legs to go
+  ncaa_m / moneyline      48 legs   hit 64.6% vs market 62.1% ±7.0   ~1,082 legs to go
+  nba / spread            27 legs   hit 51.9% vs market 50.1% ±9.6   ~2,283 legs to go
+
+TODAY    55 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00)
