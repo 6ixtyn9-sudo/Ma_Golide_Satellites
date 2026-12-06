@@ -378,18 +378,19 @@ the first fixture's window opens — the same tick that first carries prices.
 Only fixtures priced by then can be decided on; later-joining prices remain
 audit evidence, exactly as for any lane.
 
-If no qualifying pre-tip candidate exists at the cutoff, the operator writes an
-immutable inline no-bet decision into that date's `auto_tickets_state.json` lock
-instead. It prevents a later price, an old Actions cache, or a later-game
-candidate from reopening the date without creating a per-date JSON sidecar. A
-delayed run that misses the first tip also fails closed to that no-bet decision.
-Before the cutoff, the single normal `auto_tickets_YYYY-MM-DD.txt`
-card carries a clearly labelled `DRAFT ONLY` / `PRE-CUTOFF` section with the
-broader exact named-price draft candidates. That section is not a receipt or
-instruction: it never creates a stake, grade, bank/performance entry, or
-real-money action, and retains source-permission and operational-validation
-blockers. After either strict decision, selections/prices/stakes—or the no-bet
-result—cannot change.
+The cross-league file has **no lock**: it is re-composed at every tick from
+the legs frozen so far. Each card places **one acca per freeze** — a midday
+freeze at 10:00 UTC and an evening freeze at 23:00 UTC (`Rule` fields,
+`--midday-freeze-hour` / `--evening-freeze-hour` on the CLI) — from the legs
+frozen by that hour and still to tip after it; the acca is fixed from that
+hour, and no game is on two tickets in a day. A game tipping between the
+freezes, or frozen after the evening one, is in neither acca. The card
+prints both freeze lines for every card, a placed acca with its legs and a
+`no bet — <reason>` line otherwise, and the same file shows each card's
+walk-forward record. The file is paper research only: it never creates a
+stake, grade, bank entry, or real-money instruction, and keeps its
+source-permission and operational-validation blockers. Per-lane
+`auto_tickets_state.json` receipts are unchanged and remain immutable.
 
 ### EuroLeague Women history, result, and market boundaries
 

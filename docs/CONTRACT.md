@@ -381,7 +381,7 @@ or the global optimum of a validated dependence model.
 
 ### Magolide Auto Ticket (cross-league, paper)
 
-`scripts/magolide_ticket.py` composes one daily paper ticket from the
+`scripts/magolide_ticket.py` composes the day's paper tickets from the
 **eligible** legs of every league: frozen full-game rows a lane marked
 `ELIGIBLE_CLEAN`, with a two-sided named-book price at or above 1.30 and a
 claimed value (`p × price − 1`) within the lane's own 15 % plausibility cap.
@@ -407,25 +407,57 @@ is the self-adjusting part: 1.0 until 30 edge-bet legs have settled, then
 `clip(1 − 2 × recent leg ROI, 0.75, 1.5)` over the last 200 of them (at 50
 the window's own ROI noise moved the bar ±35 % on nothing). Qualifying legs
 are ranked by value, one per game, added while combined odds stay ≤ 5.00, at
-most 5 legs, and every leg's freeze precedes the earliest tip. The script
-writes three cards a day to one file, each a different hypothesis with its
-own record: **MODEL** (the model's most confident calls by claimed edge, up
-to 5 legs), **BANKER** (the day's 3 favourites at 60 %+ market chance — a
-market baseline, not a model: it pays the vig on favourites by construction,
-so its expected return is negative and its record measures the ledger's
-noise) and **EDGE** (only the legs qualifying above; no bet until a cell has
-proven an edge). MODEL and BANKER place a ticket every day there are two
-legs; EDGE never bets without evidence, and the controller counts EDGE legs
-only, so the other cards cannot move the evidence bar. Each card: one leg
-per game, combined odds ≤ 5.00; one leg: no ticket unless `--allow-singles`.
+most 5 legs, and every leg's freeze precedes the earliest tip.
+
+The script writes four cards a day to one file, each a different hypothesis
+with its own record. The cards pick in a fixed order — **EDGE**, then
+**CONSENSUS**, then **MODEL**, then **BANKER** — and **no game appears on two
+tickets**: a card composes only from the games the cards before it left, so
+each rule reads "among the games not yet taken". **EDGE** is the legs
+qualifying above (no bet until a cell has proven an edge). **CONSENSUS** is
+our moneyline or spread pick where ESPN's own moneyline view also has our
+side as the value side — ESPN's full-game moneyline probability for that
+side above the devigged price on its own quote, no fitted bar — ranked by
+strength of agreement; totals have no ESPN view and never qualify. It is the
+card form of the one exploratory cut that pointed the right way (92 legs at
+>+3 points, +2.6 ± 6.6 over the market), testing the mechanism rather than
+the threshold. **MODEL** is the model's most confident calls by claimed
+edge, up to 5 legs. **BANKER** is favourites at 60 %+ market chance, 3 per
+ticket — a market baseline, not a model: it pays the vig on favourites by
+construction, so its expected return is negative and its record measures the
+ledger's noise. **One card, one acca per freeze.** A day has two freezes,
+a **midday** freeze at 10:00 UTC and an **evening** freeze at 23:00 UTC
+(`Rule.midday_freeze_hour` / `evening_freeze_hour`, hours after 00:00 UTC of
+the slate date; `--midday-freeze-hour` / `--evening-freeze-hour` on the
+CLI). At each freeze every card composes one acca from the legs that freeze
+had: frozen by that hour and still to tip after it, and not on a card's
+midday acca. The acca is fixed from that hour — no leg that freezes later
+joins it — and the cards pick in order at each freeze, so no game is on two
+tickets all day. A game tipping between the two freezes, or frozen after the
+evening one, belongs to neither acca: the cross-league acca is composed at
+its freeze, never chased into a later slate. One leg is no ticket unless
+`--allow-singles`. MODEL and BANKER place an acca at a freeze whenever two
+such legs exist; CONSENSUS when ESPN's view agrees with two picks; EDGE never
+without evidence, and the controller counts EDGE legs only, so the other
+cards cannot move the evidence bar.
+
+There is no lock. The day's file under `localdata/magolide/` is re-composed
+at every tick from the legs frozen so far — before the midday freeze it holds
+nothing placed, by the evening it holds the midday accas and the evening
+slate's frozen legs — and stops changing with the last tick that names the
+date. What keeps an acca honest is the freeze, not the file's timestamp:
+every acca is drawn only from legs frozen by its freeze hour and still to
+tip after it, from inputs (probabilities, prices) frozen with them, so no
+result can steer a choice. History and the controller are recomputed from
+committed evidence on every run, so the file and `--backfill` show the same
+walk-forward of the same rule.
+
 A card's record is accountability, not evidence: detecting a 2 % edge on
 tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
 runs on picks — the cell reads, and the closing line below — not on
-tickets. "Proven" means z ≥ 3 one-sided: twenty cells are read every day and the best of twenty noise
-reads sits near z 1.9 on its own, so a 95 % bar would prove an edge to
-order. The file is written once per date under `localdata/magolide/` and
-then locked; history and the controller are recomputed from committed
-evidence on every run, so `--backfill` is a walk-forward of the same rule.
+tickets. "Proven" means z ≥ 3 one-sided: twenty cells are read every day
+and the best of twenty noise reads sits near z 1.9 on its own, so a 95 %
+bar would prove an edge to order.
 Sensitivity, for a 50 % pick at 1.91 (it needs a believed edge of 3.4
 points to clear 2 %): a real 6-point class edge makes a cell's legs qualify
 after ≈220 games (≈580 legs), an 8-point edge after ≈110 games, a 4-point
