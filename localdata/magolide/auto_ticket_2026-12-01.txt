@@ -1,23 +1,15 @@
-MA GOLIDE AUTO TICKET — 2026-12-01
-========================================================================
-NO PAPER BET — 0 of 178 eligible leg(s) clear the expected-value bar of 2.0% after discounting each cell's claims by its measured hit rate.
+MA GOLIDE AUTO TICKET · 2026-12-01
+==================================
 
-TICKET LEGS — none
+NO BET · 0 of 178 eligible leg(s) clear the 2.0% bar
+An edge is proven, but no leg today is priced high enough to clear the bar.
 
-CELL EVIDENCE — what each cell's legs have really returned over the market, from graded legs of earlier dates only
-  cell                     legs       class edge  believed  lower bd  claims real            verdict
-  nba / total                17    +8.8pp ± 12.1    +0.9pp   -11.2pp       +5.27x      72 legs to go
-  ncaa_m / total             15   +23.1pp ± 12.9    +2.0pp    +1.9pp       +4.21x          decided +
-  nba / spread               14    -7.1pp ± 13.4    -0.6pp   -29.0pp       +3.64x   no positive edge
-  ncaa_m / spread             6    -0.7pp ± 20.4    +0.0pp   -34.3pp       +9.03x   no positive edge
-  nba / moneyline             5   +43.9pp ± 22.2    +0.0pp    +7.4pp       +0.72x          decided +
-  ncaa_w / total              2    +0.0pp ± 35.4    +0.0pp   -58.2pp       +0.00x   no positive edge
-  ncaa_m / moneyline          1   +42.8pp ± 49.5    +0.0pp   -38.6pp       +0.00x       3 legs to go
+CLOSEST TO PROVING AN EDGE
+  ncaa_m / total          15 legs   hit 73.3% vs market 50.2% ±12.9   proven
+  nba / total             17 legs   hit 58.8% vs market 50.1% ±12.1   ~72 legs to go
 
-RULE · a bigger claim has not meant a better result, so the claimed edge prices nothing; each cell is believed only for the class edge its legs have shown, shrunk by its own error (prior SD 4pp). Leg value = (market p + believed edge) × price − 1, claims from the calibrated probability.
-CONTROLLER · a = 1.00 on the 2% value bar · clip(1 − 2.0 × recent leg ROI, 0.75, 1.5) · feedback active from 30 settled ticket legs
-RECORD · 0 ticket(s) settled: 0 won / 0 lost · 0 legs · pending 1 · paper bank 100.000u of 100u
-
-Pool today: 178 eligible leg(s) across leagues (0 with any positive discounted value). Ticket: max 5 legs, combined ≤ 5.00, every leg frozen before the earliest tip.
-Excluded before the pool: leg odds < 1.30, or claimed value > 15% (implausible edge, the per-league lane's own cap) — 115 such leg(s) across all dates.
-Paper only. No real-money stakes or automatic promotion.
+RECORD   2 days · no bets yet · bank 100.000u
+TODAY    178 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15%
+RULE     A league/market is trusted only for what its past legs returned over the market, shrunk by its own error.
+         A leg is bet when its expected return is ≥ 2.0% × a; a = 1.00 now (0.75–1.5 with recent results, once 30 legs have settled).
+         2–5 legs, combined odds ≤ 5.00, every leg frozen before the first tip. Paper only.

@@ -182,10 +182,31 @@ def test_walk_forward_fires_on_decided_evidence_and_never_before(tmp_path, monke
     assert controller_multiplier([-1.0, 1.0] * 25, rule) == pytest.approx(1.0)
 
     # Card and CLI: write guard, then write-once lock.
-    card = render(record, Rule(feedback_min=1, edge_prior_sd=1000.0), probability="calibrated", implausible=1)
-    assert "PAPER ACCA — 2 legs" in card and "RESULT — WON" in card and "CELL EVIDENCE" in card
-    quiet_card = render(quiet, Rule(), probability="calibrated")
-    assert "expected-value bar" in quiet_card and "TICKET LEGS — none" in quiet_card
+    card = render(record, Rule(feedback_min=1, edge_prior_sd=1000.0))
+    lines = card.splitlines()
+    assert lines[3] == "PAPER BET · 2 legs @ 3.648 · 1.000u" and lines[4] == ""
+    assert lines[5] == "  L       H vs A  M HOME              @1.910  B" and lines[6] == lines[5]  # one per game: g0 and g1
+    assert lines[7] == "" and lines[8] == "  RESULT   WON +2.648u"
+    assert lines[10] == "CLOSEST TO PROVING AN EDGE"
+    assert lines[11].startswith("  L / m ") and " 12 legs   hit 83.3% vs market 50.0% " in lines[11] and lines[11].endswith("proven")
+    assert "RECORD   2 days · 1 bet: 1 won, 0 lost, 0 open · 2 legs · bank 102.648u" in lines
+    assert sum(1 for ln in lines if ln.startswith("RULE")) == 1 and len(lines) == 18  # one screen, no table
+    assert not any(("pp" in ln or "a = " in ln and "clip" in ln) for ln in lines), "no formulas on the card"
+    quiet_card = render(quiet, Rule())
+    assert quiet_card.splitlines()[3] == "NO BET · 0 of 2 eligible leg(s) clear the 2.0% bar"
+    # Day 2: the cell's lower bound is above zero, yet shrinkage leaves too little to bet on.
+    assert "An edge is proven, but no leg today is priced high enough to clear the bar." in quiet_card
+    # Day 1: nothing to learn from yet.
+    first = render(quiet[:1], Rule())
+    assert "No settled legs to learn from yet." in first and "CLOSEST" not in first and "1 day ·" in first
+    # A cell sitting exactly on the market: nothing proven.
+    flat = {("L", "m"): cell_stats(_legs(400, 0.50), Rule().edge_prior_sd)[("L", "m")]}
+    flat_card = render([{**quiet[1], "stats": flat}], Rule())
+    assert "No league and market has proven an edge over the market yet." in flat_card
+    assert "none yet: no league/market with 10+ settled legs is beating the market" in flat_card
+    # A pending bet says so.
+    pending = render([{**record[1], "profit": None}], Rule(feedback_min=1, edge_prior_sd=1000.0))
+    assert "  RESULT   pending" in pending.splitlines() and "1 open" in pending
     import scripts.magolide_ticket as m
     monkeypatch.delenv("ALLOW_MAGOLIDE_WRITES", raising=False)
     monkeypatch.setattr("sys.argv", ["magolide_ticket.py", "--localdata", str(localdata), "--write"])

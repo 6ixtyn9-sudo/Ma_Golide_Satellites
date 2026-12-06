@@ -34,8 +34,9 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   A date's card is written once and then locked.
 
   Today this places no bet, which is the correct output: no cell's class
-  edge is distinguishable from zero. The card shows, per cell, how much
-  evidence exists and how many legs remain before a verdict.
+  edge is distinguishable from zero. The card states the decision, the
+  legs (if any), the three cells closest to a proven edge and how many legs
+  each still needs, the record, and the rule in three lines.
 
 History is recomputed from committed evidence on every run (no state file);
 ``--backfill`` is a walk-forward of this exact rule. Stdlib only; never
@@ -102,6 +103,7 @@ class CellStat:
     raw_class_edge_pp: float
     raw_class_edge_se: float
     raw_slope: float          # diagnostic only: realised-on-claimed slope; not used to price
+    market_p: float           # mean devigged market probability of the cell's legs
 
     @property
     def lower_bound_pp(self) -> float:
@@ -137,7 +139,7 @@ def cell_stats(prior_legs: List[dict], prior_sd: float) -> Dict[Tuple[str, str],
         slope = sum((x - mx) * (y - mean) for x, y in zip(xs, ys)) / sxx if n >= 3 and sxx > 1e-9 else 0.0
         believed = mean * prior_sd ** 2 / (prior_sd ** 2 + se ** 2) if n >= _MIN_CELL_LEGS else 0.0
         stats[key] = CellStat(n=n, class_edge_pp=believed, raw_class_edge_pp=mean,
-                              raw_class_edge_se=se, raw_slope=slope)
+                              raw_class_edge_se=se, raw_slope=slope, market_p=p_bar)
     return stats
 
 
@@ -275,65 +277,77 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
     return record
 
 
-def _leg_line(leg: dict) -> str:
+def _leg_line(leg: dict, width: int) -> str:
     line = _pick_line(leg["line"], leg["market"], leg["selection"])
-    shown = f" {line:+g}" if line is not None else ""
-    return (f"  [{leg['league']}] {leg['home']} vs {leg['away']} · {leg['market'].upper()} full_game{shown}"
-            f" -> {leg['selection'].upper()} · @{leg['price']:.3f} {leg['book']} · market {leg['p_market'] * 100:.1f}%"
-            f" → adjusted {leg['p_adj'] * 100:.1f}% · expected value {leg['ev'] * 100:+.1f}%")
+    pick = leg["market"].upper() + (f" {line:+g}" if line is not None else "") + f" {leg['selection'].upper()}"
+    return f"  {leg['league']:<8}{leg['home'] + ' vs ' + leg['away']:<{width}}  {pick:<20}@{leg['price']:.3f}  {leg['book']}"
 
 
-def render(record: List[dict], rule: Rule, *, probability: str, implausible: int = 0) -> str:
+def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
+    """The cells nearest to a proven edge. Everything else is noise until it gets there."""
+    ahead = [(key, s) for key, s in stats.items() if s.n >= _MIN_CELL_LEGS and s.raw_class_edge_pp > 0]
+    ahead.sort(key=lambda ks: ks[1].legs_to_verdict or 0)
+    if not ahead:
+        return [f"  none yet: no league/market with {_MIN_CELL_LEGS}+ settled legs is beating the market"]
+    lines = []
+    for key, s in ahead[:limit]:
+        todo = s.legs_to_verdict
+        verdict = "proven" if todo == 0 else f"~{todo:,} legs to go"
+        market = 100.0 * s.market_p
+        lines.append(f"  {' / '.join(key):<22}{s.n:>4} legs   hit {market + s.raw_class_edge_pp:.1f}% vs market "
+                     f"{market:.1f}% ±{s.raw_class_edge_se:.1f}   {verdict}")
+    return lines
+
+
+def render(record: List[dict], rule: Rule) -> str:
     today = record[-1]
-    legs, combined = today["legs"], today["combined"]
+    legs, combined, a = today["legs"], today["combined"], today["a"]
     settled = [r for r in record if r["profit"] is not None]
+    bets = [r for r in record if r["legs"]]
     wins = sum(1 for r in settled if r["profit"] > 0)
     bank = 100.0 + sum(r["profit"] for r in settled)
-    a = today["a"]
-    out = [f"MA GOLIDE AUTO TICKET — {today['date']}", "=" * 72]
-    if len(legs) >= 2:
-        out.append(f"PAPER ACCA — {len(legs)} legs @ {combined:.3f} · stake 1.000u (paper)")
-    elif len(legs) == 1:
-        out.append(f"PAPER SINGLE — 1 leg @ {combined:.3f} · stake 1.000u (paper)")
+    title = f"MA GOLIDE AUTO TICKET · {today['date']}"
+    out = [title, "=" * len(title), ""]
+
+    # The decision, then in one sentence why.
+    if legs:
+        out.append(f"PAPER BET · {len(legs)} leg{'s' if len(legs) > 1 else ''} @ {combined:.3f} · 1.000u")
     else:
-        out.append(f"NO PAPER BET — 0 of {today['pool']} eligible leg(s) clear the expected-value bar of "
-                   f"{today['threshold'] * 100:.1f}% after discounting each cell's claims by its measured hit rate.")
-    if today["profit"] is not None:
-        out.append(f"RESULT — {'WON' if today['profit'] > 0 else 'LOST'} {today['profit']:+.3f}u")
+        out.append(f"NO BET · 0 of {today['pool']} eligible leg(s) clear the {today['threshold'] * 100:.1f}% bar")
+        proven = any(s.lower_bound_pp > 0 for s in today["stats"].values() if s.n >= _MIN_CELL_LEGS)
+        if not today["stats"]:
+            out.append("No settled legs to learn from yet.")
+        elif proven:
+            out.append("An edge is proven, but no leg today is priced high enough to clear the bar.")
+        else:
+            out.append("No league and market has proven an edge over the market yet.")
+    if legs:
+        out.append("")
+        width = max(len(f"{leg['home']} vs {leg['away']}") for leg in legs)
+        out.extend(_leg_line(leg, width) for leg in legs)
+        out.append("")
+        result = "pending" if today["profit"] is None else f"{'WON' if today['profit'] > 0 else 'LOST'} {today['profit']:+.3f}u"
+        out.append(f"  RESULT   {result}")
+    if today["stats"]:
+        out.append("")
+        out.append("CLOSEST TO PROVING AN EDGE")
+        out.extend(_closest_lines(today["stats"]))
     out.append("")
-    out.append("TICKET LEGS" if legs else "TICKET LEGS — none")
-    for leg in legs:
-        out.append(_leg_line(leg))
-    out.append("")
-    out.append("CELL EVIDENCE — what each cell's legs have really returned over the market, from graded legs of earlier dates only")
-    out.append(f"  {'cell':<24}{'legs':>5} {'class edge':>16} {'believed':>9} {'lower bd':>9} {'claims real':>12} {'verdict':>18}")
-    for key in sorted(today["stats"], key=lambda k: -today["stats"][k].n):
-        s_ = today["stats"][key]
-        se = f" ± {s_.raw_class_edge_se:.1f}" if s_.raw_class_edge_se == s_.raw_class_edge_se else ""
-        todo = s_.legs_to_verdict
-        verdict = "decided +" if s_.lower_bound_pp > 0 else (f"{todo} legs to go" if todo else "no positive edge")
-        out.append(f"  {key[0] + ' / ' + key[1]:<24}{s_.n:>5} {s_.raw_class_edge_pp:>+7.1f}pp{se:<6}"
-                   f" {s_.class_edge_pp:>+7.1f}pp {s_.lower_bound_pp:>+7.1f}pp {s_.raw_slope:>+11.2f}x {verdict:>18}")
-    if not today["stats"]:
-        out.append("  (no graded legs before this date)")
-    out.append("")
-    out.append(f"RULE · a bigger claim has not meant a better result, so the claimed edge prices nothing; each cell is "
-               f"believed only for the class edge its legs have shown, shrunk by its own error (prior SD "
-               f"{rule.edge_prior_sd:g}pp). Leg value = (market p + believed edge) × price − 1, claims from the "
-               f"{probability} probability.")
-    out.append(f"CONTROLLER · a = {a:.2f} on the {rule.min_ev * 100:.0f}% value bar · clip(1 − {rule.gain} × recent leg ROI, "
-               f"{rule.a_min}, {rule.a_max}) · feedback active from {rule.feedback_min} settled ticket legs")
-    settled_legs = sum(len(r["legs"]) for r in settled)
-    out.append(f"RECORD · {len(settled)} ticket(s) settled: {wins} won / {len(settled) - wins} lost · "
-               f"{settled_legs} legs · pending {len(record) - len(settled)} · paper bank {bank:.3f}u of 100u")
-    out.append("")
-    out.append(f"Pool today: {today['pool']} eligible leg(s) across leagues ({today['positive']} with any positive "
-               f"discounted value). Ticket: max {rule.max_legs} legs, combined ≤ {rule.max_combined:.2f}, every leg "
-               f"frozen before the earliest tip.")
-    out.append(f"Excluded before the pool: leg odds < {rule.min_leg_odds:.2f}, or claimed value > "
-               f"{rule.max_claimed_ev * 100:.0f}% (implausible edge, the per-league lane's own cap) — "
-               f"{implausible} such leg(s) across all dates.")
-    out.append("Paper only. No real-money stakes or automatic promotion.")
+    if bets:
+        rec = (f"RECORD   {len(record)} day{'s' if len(record) != 1 else ''} · {len(bets)} bet{'s' if len(bets) != 1 else ''}: "
+               f"{wins} won, "
+               f"{len(settled) - wins} lost, {len(bets) - len(settled)} open · {sum(len(r['legs']) for r in bets)} legs · "
+               f"bank {bank:.3f}u")
+    else:
+        rec = f"RECORD   {len(record)} day{'s' if len(record) != 1 else ''} · no bets yet · bank {bank:.3f}u"
+    out.append(rec)
+    out.append(f"TODAY    {today['pool']} eligible leg(s): odds ≥ {rule.min_leg_odds:.2f}, claimed value ≤ "
+               f"{rule.max_claimed_ev * 100:.0f}%")
+    out.append("RULE     A league/market is trusted only for what its past legs returned over the market, shrunk by its own error.")
+    out.append(f"         A leg is bet when its expected return is ≥ {rule.min_ev * 100:.1f}% × a; a = {a:.2f} now "
+               f"({rule.a_min:g}–{rule.a_max:g} with recent results, once {rule.feedback_min} legs have settled).")
+    out.append(f"         2–{rule.max_legs} legs, combined odds ≤ {rule.max_combined:.2f}, every leg frozen before the "
+               f"first tip. Paper only.")
     return "\n".join(out) + "\n"
 
 
@@ -363,7 +377,7 @@ def main() -> None:
                 max_combined=args.max_combined, min_leg_odds=args.min_leg_odds, max_claimed_ev=args.max_claimed_ev,
                 allow_singles=args.allow_singles)
     localdata = Path(args.localdata)
-    pool, implausible = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule)
+    pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule)
     if not pool:
         print("no eligible frozen legs found")
         return
@@ -383,11 +397,11 @@ def main() -> None:
         summary += f" · bank {100 + sum(r['profit'] for r in settled):.3f}u"
         print(summary + "\n")
     if args.date is not None:
-        record = [r for r in record if r["date"] == args.date]
+        record = [r for r in record if r["date"] <= args.date]  # the record as of that date
         if not record:
             print(f"no eligible frozen legs on {args.date}")
             return
-    card = render(record, rule, probability=args.probability, implausible=implausible)
+    card = render(record, rule)
     print(card)
     if args.write:
         if os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
