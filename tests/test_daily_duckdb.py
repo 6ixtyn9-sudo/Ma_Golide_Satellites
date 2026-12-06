@@ -584,5 +584,34 @@ def test_purge_stale_cache_operator_audits_after_rebase(tmp_path):
     assert manifest.exists()
 
 
+def test_a_settle_only_tick_still_sweeps_history_for_the_aggregator_match_lanes(tmp_path, monkeypatch):
+    """The gate answers settle_only for Greece/WCBA/WNBL on every tick (a season-wide
+    fixtures table is no date-bounded source), so --skip-backfill would make the
+    results sweep unreachable. For those lanes the sweep -- their only history stage,
+    bounded and paced -- still runs; every other lane keeps the stub."""
+    from ingestion.models import League
+    from ingestion.pipeline import Pipeline
 
+    swept: list[League] = []
 
+    def _sweep(self):
+        swept.append(self.config.league_enum)
+        return {
+            "status": "acquired",
+            "events_acquired": 1,
+            "final_scores_written": 1,
+            "ledger_dates": [],
+            "learning_or_calibration_claimed": False,
+        }
+
+    monkeypatch.setattr(Pipeline, "_backfill_betexplorer_results_sweep", _sweep)
+    summary = run_daily(
+        _args(tmp_path / "greece", league="GREECE_BASKET_LEAGUE", skip_backfill=True, skip_results=True, skip_markets=True)
+    )
+    assert swept == [League.GREECE_BASKET_LEAGUE]
+    assert summary["backfill"]["backfill"]["status"] == "acquired"
+    assert summary["backfill"]["backfill"]["deep_history"]["events_acquired"] == 1
+
+    summary = run_daily(_args(tmp_path / "nba", league="NBA", skip_backfill=True, skip_results=True, skip_markets=True))
+    assert swept == [League.GREECE_BASKET_LEAGUE]  # NBA's history replay is still skipped
+    assert summary["backfill"]["backfill"]["status"] == "skipped_settle_only_tick"
