@@ -30,7 +30,7 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   Qualifying legs are ranked by ev, one per game, and added while combined
   odds <= MAX_COMBINED, legs < MAX_LEGS and every leg's freeze precedes the
   earliest tip (an acca must be placeable before its first game).
-  Three cards a day, each a different hypothesis with its own record, so the
+  Four cards a day, each a different hypothesis with its own record, so the
   ledger can tell them apart:
 
     MODEL   the model's most confident calls (claimed edge), up to 5 legs;
@@ -39,12 +39,19 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
     EDGE    only legs clearing the bar above; no bet until a cell has
             proven an edge.
 
-  The product places a ticket every day through MODEL and BANKER; EDGE
-  never bets without evidence, and the controller counts EDGE legs only,
+  MODEL and BANKER can place a ticket whenever qualifying timely legs exist;
+  EDGE never bets without evidence, and the controller counts EDGE legs only,
   so the other cards' results cannot move the evidence bar. Each card:
   one leg per game, combined odds <= MAX_COMBINED, every leg frozen before
-  the earliest tip; two or more legs: a 1u acca; one leg: no ticket unless
-  ``--allow-singles``. A date's card file is written once and then locked.
+  the earliest tip; two or more legs: a 1u acca; one leg: a 1u single. A
+  single is paper-only and still must pass the same price, claimed-value,
+  market, and freeze filters. A date's card is re-composed as new freezes arrive.
+
+  The four daily freezes are 10:00, 15:00, 23:00 and 00:00 UTC next day.
+  The 15:00 freeze captures short-notice European/Asian lines after their
+  decision cutoff but before tipoff; a 17:00 freeze was too late for a
+  recurring 15:00-cutoff / 17:00-tip slate. A date can still have no ticket
+  when it has no qualifying frozen leg.
 
   Today no cell's class edge is distinguishable from zero, so EDGE is
   silent. The file states each card's ticket and record, and the three
@@ -116,19 +123,19 @@ class Rule:
     # The per-league lane's own sanity cap (``accas.MAX_CLAIMED_EDGE``): a leg
     # claiming more value than this is blocked there as an implausible edge.
     max_claimed_ev: float = 0.15
-    # Off by default: a lone early leg must not lock the day before the
-    # evening slates have frozen. ``--allow-singles`` admits a 1-leg ticket.
-    allow_singles: bool = False
+    # Paper singles are allowed: a valid single is better than silently
+    # skipping a slate with only one qualifying frozen opportunity.
+    allow_singles: bool = True
     # The four freezes, in hours after 00:00 UTC of the slate date. Midday is
-    # the Asian/Oceanian slate (it tips around 11:00-13:00 UTC); afternoon is
-    # the European evening and the US daytime slate (lines post two hours
-    # before a 17:00-21:00 UTC tip); evening is the first wave of the US
+    # the Asian/Oceanian slate (it tips around 11:00-13:00 UTC); afternoon at
+    # 15:00 captures a recurring 15:00-cutoff / 17:00-tip European slate;
+    # evening is the first wave of the US
     # night slate (lines post two hours before a 00:00-01:00 UTC tip); late
     # is its second wave, the games tipping 02:00-04:00 UTC, frozen by 00:00
     # UTC next day (24). A game tipping between freezes, or frozen after the
     # last one, belongs to no acca.
     midday_freeze_hour: int = 10
-    afternoon_freeze_hour: int = 17
+    afternoon_freeze_hour: int = 15
     evening_freeze_hour: int = 23
     late_freeze_hour: int = 24
 
@@ -310,8 +317,9 @@ class CardSpec:
 #: order and no game appears on two tickets, so every card's rule reads "among
 #: the games the cards before it left": proven edge first, then two models
 #: agreeing, then one model's confidence, then the market's own favourites.
-#: MODEL and BANKER place a ticket every day there are legs; CONSENSUS when
-#: ESPN's view agrees with a pick; EDGE never without evidence. None of them
+#: MODEL and BANKER may place a paper ticket whenever timely qualifying legs
+#: exist; CONSENSUS when ESPN's view agrees with a pick; EDGE never without
+#: evidence. None of them
 #: is evidence of anything yet: a ticket's record needs tens of thousands of
 #: tickets to detect a 2 % edge, so the ledgers are accountability, and the
 #: search for an edge runs on picks (the cell reads and the closing line
@@ -563,13 +571,13 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
             if at["legs"] == 0:
                 why = f"nothing frozen by {at['utc']} was still to tip"
             elif spec.key == "banker":
-                why = f"fewer than 2 favourites at {BANKER_MIN_P:.0%}+ left"
+                why = f"no favourite at {BANKER_MIN_P:.0%}+ left"
             elif spec.key == "edge":
                 why = "nothing proven yet"
             elif spec.key == "consensus":
-                why = "fewer than 2 picks with ESPN's view on our side left"
+                why = "no pick with ESPN's view on our side left"
             else:
-                why = "fewer than 2 eligible legs left"
+                why = "no qualifying eligible pick left"
             out.append(f"  {freeze} · no bet — {why}")
             continue
         legs, profit = ticket["legs"], ticket["profit"]
@@ -714,9 +722,9 @@ def render(
                f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f}) · {prior_text}")
     clocks = [today["freezes"][freeze]["utc"] for freeze, _field in FREEZES]
     out.append(f"RULES    {_number_word(len(FREEZES))} freezes a day, {', '.join(clocks[:-1])} and {clocks[-1]}: "
-               f"each card places one acca per freeze from the legs frozen by that hour and still to tip after it; "
-               f"one game on one ticket, cards picking in order {' → '.join(spec.title for spec in CARDS)} · "
-               f"this file is re-composed at every tick; a placed acca never changes, its result does")
+               f"each card places at most one paper ticket per freeze from legs frozen by then and still to tip; "
+               f"singles allowed, one game per ticket, cards picking in order {' → '.join(spec.title for spec in CARDS)} · "
+               f"this file is re-composed at every tick; a placed ticket never changes, its result does")
     if waiting:
         out.append("HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): " + " · ".join(waiting))
     return "\n".join(out) + "\n"
@@ -738,7 +746,8 @@ def main() -> None:
     parser.add_argument("--max-combined", type=float, default=Rule.max_combined)
     parser.add_argument("--min-leg-odds", type=float, default=Rule.min_leg_odds)
     parser.add_argument("--max-claimed-ev", type=float, default=Rule.max_claimed_ev)
-    parser.add_argument("--allow-singles", action="store_true", help="admit a 1-leg ticket")
+    parser.add_argument("--allow-singles", action=argparse.BooleanOptionalAction, default=Rule.allow_singles,
+                        help="allow paper singles when only one qualifying leg is available (default: enabled)")
     parser.add_argument("--midday-freeze-hour", type=int, default=Rule.midday_freeze_hour,
                         help="hours after 00:00 UTC of the slate date (default 10)")
     parser.add_argument("--afternoon-freeze-hour", type=int, default=Rule.afternoon_freeze_hour,

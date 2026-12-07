@@ -1,4 +1,4 @@
-"""Magolide Auto Ticket: the evidence detector, the three cards, the controller, the lock."""
+"""Magolide Auto Ticket: the evidence detector, the four cards, and the controller."""
 import json
 
 import pytest
@@ -158,7 +158,7 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     # there and nothing is at midday: MODEL takes them, biggest claim first, in one acca; with both
     # games then used, BANKER, which picks after it, has nothing left; nothing is proven, so EDGE is
     # silent, and without an ESPN row CONSENSUS has no view. Day 2 has one leg, which is no acca.
-    rule = Rule(feedback_min=2, evening_freeze_hour=22)
+    rule = Rule(feedback_min=2, evening_freeze_hour=22, allow_singles=False)
     pool, implausible = load_pool(localdata, grades, probability="calibrated", rule=rule)
     assert implausible == 1 and set(pool) == {"2026-12-01", "2026-12-02"}
     assert all(leg["espn_pp"] is None for legs in pool.values() for leg in legs)
@@ -166,14 +166,14 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     shape = [{k: [(t["freeze"], len(t["legs"])) for t in v["tickets"]] for k, v in r["cards"].items()} for r in record]
     assert shape == [{"edge": [], "consensus": [], "model": [("evening", 2)], "banker": []},
                      {"edge": [], "consensus": [], "model": [], "banker": []}]
-    assert record[0]["freezes"] == {"midday": {"utc": "10:00 UTC", "legs": 0}, "afternoon": {"utc": "17:00 UTC", "legs": 0},
+    assert record[0]["freezes"] == {"midday": {"utc": "10:00 UTC", "legs": 0}, "afternoon": {"utc": "15:00 UTC", "legs": 0},
                                    "evening": {"utc": "22:00 UTC", "legs": 2}, "late": {"utc": "00:00 UTC next day", "legs": 0}}
     model = record[0]["cards"]["model"]["tickets"][0]
     assert [leg["home"] for leg in model["legs"]] == ["Home B", "Home A"]
     assert model["profit"] == -1.0  # the Home B moneyline leg lost
     assert record[1]["stats"][("test_league", "moneyline")].n == 1  # only earlier dates feed the read
     # At the default 23:00 evening freeze the 23:00 tip is no longer placeable: one leg, no acca.
-    assert walk_forward(pool, Rule(feedback_min=2))[0]["cards"]["model"]["tickets"] == []
+    assert walk_forward(pool, Rule(feedback_min=2, allow_singles=False))[0]["cards"]["model"]["tickets"] == []
 
     # Fewer than ten graded legs is no read at all, whatever the prior says.
     open_rule = Rule(feedback_min=1, edge_prior_sd=1000.0)
@@ -230,7 +230,7 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     card = render(fired, Rule(feedback_min=1, edge_prior_sd=1000.0))
     lines = card.splitlines()
     nothing = "  midday · no bet — nothing frozen by 10:00 UTC was still to tip"
-    nothing_afternoon = "  afternoon · no bet — nothing frozen by 17:00 UTC was still to tip"
+    nothing_afternoon = "  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip"
     nothing_late = "  late · no bet — nothing frozen by 00:00 UTC next day was still to tip"
     assert lines[0] == "MA GOLIDE AUTO TICKETS · 2026-12-02" and lines[1] == "=" * len(lines[0])
     assert lines[3].startswith("EDGE · only legs whose league/market has proven") and lines[4] == nothing
@@ -242,24 +242,24 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     assert lines[10] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
     assert lines[12].startswith("CONSENSUS · our moneyline or spread pick") and lines[13] == nothing
     assert lines[14] == nothing_afternoon
-    assert lines[15] == "  evening · no bet — fewer than 2 picks with ESPN's view on our side left" and lines[16] == nothing_late
+    assert lines[15] == "  evening · no bet — no pick with ESPN's view on our side left" and lines[16] == nothing_late
     assert lines[17] == "  RECORD  2 days · no tickets · bank 100.000u"
     assert lines[19].startswith("MODEL · the model's most confident calls") and lines[20] == nothing
     assert lines[21] == nothing_afternoon
-    assert lines[22] == "  evening · no bet — fewer than 2 eligible legs left" and lines[23] == nothing_late  # EDGE took both
+    assert lines[22] == "  evening · no bet — no qualifying eligible pick left" and lines[23] == nothing_late  # EDGE took both
     assert lines[24] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
     assert lines[26].startswith("BANKER · a market baseline") and lines[27] == nothing
     assert lines[28] == nothing_afternoon
-    assert lines[29] == "  evening · no bet — fewer than 2 favourites at 60%+ left" and lines[30] == nothing_late
+    assert lines[29] == "  evening · no bet — no favourite at 60%+ left" and lines[30] == nothing_late
     assert lines[31] == "  RECORD  2 days · no tickets · bank 100.000u"
     assert lines[33] == "CLOSEST TO PROVING AN EDGE"
     assert lines[34].startswith("  L / m ") and " 12 games  hit 83.3% vs market 50.0% " in lines[34]
     assert lines[34].endswith("~9 games to go")
     assert lines[36].startswith("TODAY    2 eligible leg(s)") and "edge bar 2.0% (a = 1.00)" in lines[36]
-    assert lines[37] == ("RULES    four freezes a day, 10:00 UTC, 17:00 UTC, 23:00 UTC and 00:00 UTC next day: each card "
-                         "places one acca per freeze from the legs frozen by that hour and still to tip after it; one "
-                         "game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is "
-                         "re-composed at every tick; a placed acca never changes, its result does")
+    assert lines[37] == ("RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card "
+                         "places at most one paper ticket per freeze from legs frozen by then and still to tip; "
+                         "singles allowed, one game per ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · "
+                         "this file is re-composed at every tick; a placed ticket never changes, its result does")
     assert len(lines) == 38
     assert not any("pp" in ln or "clip(" in ln for ln in lines), "no formulas on the card"
     # Under the default prior EDGE says so instead of faking a ticket; MODEL still places one every day.
@@ -278,9 +278,9 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     tlines = render([{**quiet[1], "cards": empty}], Rule()).splitlines()
     assert [ln for ln in tlines if " · no bet — " in ln] == [
         nothing, nothing_afternoon, "  evening · no bet — nothing proven yet", nothing_late,
-        nothing, nothing_afternoon, "  evening · no bet — fewer than 2 picks with ESPN's view on our side left", nothing_late,
-        nothing, nothing_afternoon, "  evening · no bet — fewer than 2 eligible legs left", nothing_late,
-        nothing, nothing_afternoon, "  evening · no bet — fewer than 2 favourites at 60%+ left", nothing_late]
+        nothing, nothing_afternoon, "  evening · no bet — no pick with ESPN's view on our side left", nothing_late,
+        nothing, nothing_afternoon, "  evening · no bet — no qualifying eligible pick left", nothing_late,
+        nothing, nothing_afternoon, "  evening · no bet — no favourite at 60%+ left", nothing_late]
     assert tlines.count("  RECORD  1 day · no tickets · bank 100.000u") == 4
     # A pending ticket says so.
     pending = render([{**fired[1], "cards": {**fired[1]["cards"], "edge": {"tickets": [{**edge, "profit": None}]}}}],
@@ -301,7 +301,7 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     # tick with more frozen legs re-composes the same date instead of refusing.
     import scripts.magolide_ticket as m
     monkeypatch.delenv("ALLOW_MAGOLIDE_WRITES", raising=False)
-    monkeypatch.setattr("sys.argv", ["magolide_ticket.py", "--localdata", str(localdata), "--write"])
+    monkeypatch.setattr("sys.argv", ["magolide_ticket.py", "--localdata", str(localdata), "--write", "--no-allow-singles"])
     with pytest.raises(SystemExit):
         m.main()
     capsys.readouterr()
@@ -321,12 +321,25 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     assert rewritten != first_text and "Home C vs Away C" in rewritten and "Home D vs Away D" in rewritten
 
 
+def test_default_daily_action_accepts_single_at_the_15_utc_freeze():
+    rule = Rule()
+    assert rule.allow_singles is True
+    assert rule.afternoon_freeze_hour == 15
+    leg = _leg("L", "european-game", -2.0, 1.43, "2026-12-07T15:00:00Z", "2026-12-07T17:00:00Z",
+               p_market=0.636)
+    day = walk_forward({"2026-12-07": [leg]}, rule)[0]
+    ticket = day["cards"]["model"]["tickets"]
+    assert [(t["freeze"], len(t["legs"])) for t in ticket] == [("afternoon", 1)]
+    assert day["freezes"]["afternoon"]["utc"] == "15:00 UTC"
+    assert day["freezes"]["afternoon"]["legs"] == 1
+
+
 def test_each_card_places_one_acca_per_freeze_and_no_game_is_on_two():
     """One card, one acca per freeze: midday, afternoon, evening and late accas, and games between or after belong to none."""
     rule = Rule()
     morning = ("2026-12-05T08:00:00Z", "2026-12-05T11:00:00Z")   # frozen by 10:00, tips 11:00 → midday
-    between = ("2026-12-05T14:00:00Z", "2026-12-05T16:00:00Z")   # tips between midday and afternoon → neither
-    afternoon = ("2026-12-05T15:00:00Z", "2026-12-05T17:30:00Z")  # frozen by 17:00, tips 17:30 → afternoon
+    between = ("2026-12-05T14:00:00Z", "2026-12-05T14:45:00Z") # frozen after midday; tips before 15:00 → neither
+    afternoon = ("2026-12-05T15:00:00Z", "2026-12-05T17:30:00Z")  # frozen by 15:00, tips 17:30 → afternoon
     evening = ("2026-12-05T21:00:00Z", "2026-12-05T23:30:00Z")   # frozen by 23:00, tips 23:30 → evening
     after = ("2026-12-05T23:30:00Z", "2026-12-05T23:45:00Z")     # frozen after 23:00, tips before 00:00 → neither
     night = ("2026-12-05T22:00:00Z", "2026-12-06T01:00:00Z")     # frozen by 23:00, tips 01:00 → evening or late
@@ -365,7 +378,7 @@ def test_each_card_places_one_acca_per_freeze_and_no_game_is_on_two():
     # tips at 23:45, before late: in no acca.
     assert "b1" not in played and "b2" not in played
     # Each freeze's leg count is what was frozen by it, still to tip after it, and not yet taken.
-    assert day["freezes"] == {"midday": {"utc": "10:00 UTC", "legs": 4}, "afternoon": {"utc": "17:00 UTC", "legs": 6},
+    assert day["freezes"] == {"midday": {"utc": "10:00 UTC", "legs": 4}, "afternoon": {"utc": "15:00 UTC", "legs": 6},
                               "evening": {"utc": "23:00 UTC", "legs": 7}, "late": {"utc": "00:00 UTC next day", "legs": 6}}
     # EDGE: every leg prices below its market chance, so without a proven cell there is nothing to bet.
     # The leftovers (a5, a6, e5-e8, l5, l6) stay off every ticket: one acca per card per freeze.
