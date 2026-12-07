@@ -5320,11 +5320,51 @@ def _render_unpriced_spread_shadow_section(
     return lines
 
 
+def _bank_as_of(performance: Dict[str, Any], date: str) -> Dict[str, float]:
+    """Paper bank reconstructed through ``date`` only, never a later day's results.
+
+    ``performance["history"]`` already reconstructs each bet-day's bank* from the
+    latest known results by ticket date. A dated ticket card must show that
+    figure. The cards are re-rendered on every later tick to refresh grades, and
+    a header handed the live performance drifts with each tick: on 2026-12-07 the
+    CBA cards for 12-04, 12-05 and 12-06 all printed the live 101.236u while the
+    bank on those dates was 100.000 / 101.351 / 100.351 (performance BET-DAYS).
+    """
+    bank = float(performance.get("base_paper_units") or BASE_PAPER_UNITS)
+    latest_date = ""
+    reserved = 0.0
+    for row in performance.get("history") or []:
+        row_date = str(row.get("date") or "")
+        if not row_date or row_date > date:
+            continue
+        reserved += float(row.get("pending_units") or 0.0)
+        if row_date >= latest_date:
+            latest_date = row_date
+            bank = float(row.get("bank_units") or bank)
+    return {"bank": bank, "reserved": reserved, "free": bank - reserved}
+
+
+def _bank_header_line(performance: Dict[str, Any], bank_as_of_date: Optional[str]) -> str:
+    """The card's bank line: live for today's card, as of its date for a re-rendered one."""
+    if bank_as_of_date is None:
+        return (
+            f"CURRENT PAPER BANK (all dates): {performance['paper_bank_units']:.3f} units "
+            f"· free {performance['paper_free_units']:.3f} / "
+            f"reserved {performance['paper_committed_units']:.3f}"
+        )
+    as_of = _bank_as_of(performance, bank_as_of_date)
+    return (
+        f"PAPER BANK AS OF {bank_as_of_date} (settled through that date): {as_of['bank']:.3f} units "
+        f"· free {as_of['free']:.3f} / reserved {as_of['reserved']:.3f}"
+    )
+
+
 def _render_ticket_card(
     receipt: Dict[str, Any],
     performance: Dict[str, Any],
     timezone_name: str,
     *,
+    bank_as_of_date: Optional[str] = None,
     unpriced_audit_picks: Optional[List[Dict[str, Any]]] = None,
     priced_ineligible_shadow_picks: Optional[List[Dict[str, Any]]] = None,
     priced_ineligible_audited_count: int = 0,
@@ -5345,8 +5385,7 @@ def _render_ticket_card(
     lines = [
         f"MA GOLIDE PAPER TICKETS — {receipt['league']} {receipt['date']}",
         "=" * 72,
-        f"CURRENT PAPER BANK (all dates): {performance['paper_bank_units']:.3f} units "
-        f"· free {performance['paper_free_units']:.3f} / reserved {performance['paper_committed_units']:.3f}",
+        _bank_header_line(performance, bank_as_of_date),
         f"{', '.join(position_labels)} · 1 ticket publication · times in {timezone_name}",
         "PAPER ONLY — flat one unit per position; no automatic betting writes.",
         "Frozen tickets retain their original decision basis; empty scans do not cancel them.",
@@ -5867,6 +5906,7 @@ def _render_empty_ticket_scan(
     eligible_blocked_shadow_picks: Optional[List[Dict[str, Any]]] = None,
     eligible_blocked_audited_count: int = 0,
     historical_archive: bool = False,
+    bank_as_of_date: Optional[str] = None,
     named_price_draft_rows: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
     """Render a mutable current scan or a regraded historical audit archive."""
@@ -5962,8 +6002,7 @@ def _render_empty_ticket_scan(
         "=" * 72,
         scan_status,
         "",
-        f"CURRENT PAPER BANK (all dates): {performance['paper_bank_units']:.3f} units "
-        f"· free {performance['paper_free_units']:.3f} / reserved {performance['paper_committed_units']:.3f}",
+        _bank_header_line(performance, bank_as_of_date),
         f"{'Reconciled at' if historical_archive else 'Latest scan'}: "
         f"{_local_time(generated_utc, timezone_name)}",
         "",
@@ -6711,6 +6750,7 @@ def publish_operator_reports(
             graded_receipt,
             performance,
             timezone_name,
+            bank_as_of_date=receipt_key[0] if receipt_key[0] != target_date else None,
             **audit_kwargs,
         )
         if "priced_ineligible_shadow_picks" not in audit_kwargs:
@@ -6760,6 +6800,7 @@ def publish_operator_reports(
                 target_date=no_bet_date,
                 generated_utc=generated_utc,
                 performance=performance,
+                bank_as_of_date=no_bet_date if no_bet_date != target_date else None,
                 timezone_name=timezone_name,
                 candidate_funnel={},
                 no_bet_decision=frozen_no_bet,
@@ -6804,6 +6845,7 @@ def publish_operator_reports(
                 # A withdrawal is terminal evidence of a prior decision. It
                 # renders as withdrawn, never as a newly invented archive/no-bet.
                 historical_archive=withdrawal_sidecar is None,
+                bank_as_of_date=historical_date if historical_date != target_date else None,
                 **audit_kwargs,
             ),
         )
