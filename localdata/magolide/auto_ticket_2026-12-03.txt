@@ -1,26 +1,43 @@
 MA GOLIDE AUTO TICKETS · 2026-12-03
 ===================================
 
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing proven yet
+  late · no bet — nothing proven yet
+  RECORD  4 days · no tickets · bank 100.000u
+
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
-  3 legs @ 4.439 · 1.000u · RESULT ❌ LOST -1.000u
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · 2 legs @ 3.645 · 1.000u · RESULT ✅ WON +2.645u
+  ncaa_w  Florida State Seminoles vs Missouri Tigers         SPREAD -7.5 HOME    @1.909  DraftKings  · ✅ WIN
+  ncaa_w  Kentucky Wildcats vs Clemson Tigers                SPREAD -15.5 HOME   @1.909  DraftKings  · ✅ WIN
+  late · 3 legs @ 4.439 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Utah Tech Trailblazers vs Weber State Wildcats     MONEYLINE HOME      @1.388  DraftKings  · ✅ WIN
   ncaa_m  Southern Utah Thunderbirds vs Idaho State Bengals  MONEYLINE HOME      @1.676  DraftKings  · ❌ LOSS
   ncaa_w  Mississippi State Bulldogs vs Virginia Cavaliers   SPREAD -7.5 HOME    @1.909  DraftKings  · ❌ LOSS
-  RECORD  4 days · 4 tickets · 1 won, 3 lost, 0 open · bank 99.511u
+  RECORD  4 days · 10 tickets · 4 won, 6 lost, 0 open · bank 102.744u
 
-BANKER · the day's 3 strongest favourites (market 60%+), one per game
-  3 legs @ 2.453 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_m  Long Beach State Beach vs Utah Valley Wolverines        MONEYLINE AWAY      @1.336  DraftKings  · ❌ LOSS
-  ncaa_m  Cal State Fullerton Titans vs Sacramento State Hornets  MONEYLINE HOME      @1.351  DraftKings  · ✅ WIN
-  ncaa_w  Virginia Tech Hokies vs Tennessee Lady Volunteers       MONEYLINE AWAY      @1.360  DraftKings  · ❌ LOSS
-  RECORD  4 days · 3 tickets · 0 won, 3 lost, 0 open · bank 97.000u
-
-EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
-  no bet — nothing proven yet
-  RECORD  4 days · no tickets · bank 100.000u
+BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · 3 legs @ 3.503 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  North Dakota State Bison vs UC Davis Aggies        MONEYLINE HOME      @1.459  DraftKings  · ❌ LOSS
+  ncaa_m  Milwaukee Panthers vs Wright State Raiders         MONEYLINE AWAY      @1.541  DraftKings  · ✅ WIN
+  nba     Chicago Bulls vs Cleveland Cavaliers               MONEYLINE AWAY      @1.559  DraftKings  · ✅ WIN
+  late · 1 leg @ 1.360 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_w  Virginia Tech Hokies vs Tennessee Lady Volunteers  MONEYLINE AWAY      @1.360  DraftKings  · ❌ LOSS
+  RECORD  4 days · 7 tickets · 1 won, 6 lost, 0 open · bank 94.488u
 
 CLOSEST TO PROVING AN EDGE
-  ncaa_m / spread        103 legs   hit 54.4% vs market 50.3% ±4.9   ~297 legs to go
-  ncaa_m / moneyline      37 legs   hit 64.9% vs market 61.8% ±8.0   ~704 legs to go
+  ncaa_m / spread         61 games  hit 54.4% vs market 50.3% ±6.4   ~1,269 games to go
+  ncaa_m / moneyline      37 games  hit 64.9% vs market 61.8% ±8.0   ~2,289 games to go
 
-TODAY    61 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00)
+CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +6.3 ±nan · beat it on 1 of 1
+              line moved toward us on 0 legs, against us on 1
+
+TODAY    61 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER · this file is re-composed at every tick; a placed ticket never changes, its result does
+HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 19/40

@@ -30,7 +30,7 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   Qualifying legs are ranked by ev, one per game, and added while combined
   odds <= MAX_COMBINED, legs < MAX_LEGS and every leg's freeze precedes the
   earliest tip (an acca must be placeable before its first game).
-  Four cards a day, each a different hypothesis with its own record, so the
+  Three cards, each a different hypothesis with its own record, so the
   ledger can tell them apart:
 
     MODEL   the model's most confident calls (claimed edge), up to 5 legs;
@@ -210,43 +210,14 @@ def adjusted_value(leg: dict, stat: Optional[CellStat]) -> Tuple[float, float]:
     return p_adj, p_adj * leg["price"] - 1.0
 
 
-def _espn_moneyline_view(rows: List[dict]) -> Dict[str, Tuple[float, float]]:
-    """"home"/"away" -> (ESPN's probability, the devigged market's), from ESPN's own full-game moneyline row.
-
-    ESPN prices the moneyline while most of our picks are spreads and totals,
-    so its view of a game is a second opinion on the side, not on the number.
-    {} when the game has no ESPN moneyline row with a two-sided price.
-    """
-    best: Optional[Tuple[int, Dict[str, Tuple[float, float]]]] = None
-    for row in rows:
-        if row.get("model") != "provider:espn" or row.get("market") != "moneyline" or row.get("period") != "full_game":
-            continue
-        side_prices = (row.get("book") or {}).get("side_prices")
-        p_raw = row.get("raw_probability")
-        if not isinstance(side_prices, dict) or not isinstance(p_raw, (int, float)):
-            continue
-        p_market, _ = devig_two_way(side_prices.get("home"), side_prices.get("away"))
-        if p_market is None:
-            continue
-        selection = str(row.get("selection") or "")
-        p_home = float(p_raw) if selection == "home" else 1.0 - float(p_raw)
-        # A game may carry both of ESPN's rows; the home one is the anchor.
-        rank = 0 if selection == "home" else 1
-        if best is None or rank < best[0]:
-            best = (rank, {"home": (p_home, p_market), "away": (1.0 - p_home, 1.0 - p_market)})
-    return best[1] if best else {}
-
-
 def load_pool(
     localdata: Path, grades: dict, *, probability: str, rule: Rule, closes: Optional[dict] = None,
     badges: Optional[dict] = None,
 ) -> Tuple[Dict[str, List[dict]], int]:
     """date -> eligible legs with card grades (and closing quotes, when given) attached.
 
-    Each leg also carries ``espn_pp``: how far ESPN's own moneyline view has
-    our side above its market price, in points, when ESPN priced the game and
-    the pick is on a side; None otherwise. Legs claiming more value than
-    ``rule.max_claimed_ev`` are dropped (counted). With ``badges``, each leg
+    Legs claiming more value than ``rule.max_claimed_ev`` are dropped
+    (counted). With ``badges``, each leg
     carries its lane card's grade badge verbatim, for display only.
     """
     closes = closes or {}
@@ -258,7 +229,6 @@ def load_pool(
         for date, games in (json.loads(Path(path).read_text()).get("frozen_by_date") or {}).items():
             for game_id, game in games.items():
                 rows = game.get("rows") or []
-                espn_view = _espn_moneyline_view(rows)
                 for row in rows:
                     if row.get("period") != "full_game" or row.get("bucket") != "ELIGIBLE_CLEAN":
                         continue
@@ -283,7 +253,6 @@ def load_pool(
                     market, selection = str(row.get("market") or ""), str(row.get("selection") or "")
                     key = (league, row.get("home"), row.get("away"), market, selection,
                            _pick_line(row.get("line"), market, selection))
-                    side = espn_view.get(selection)
                     pool[date].append({
                         "league": league, "date": date, "game": game_id,
                         "home": row.get("home"), "away": row.get("away"),
@@ -296,7 +265,6 @@ def load_pool(
                         "grade": grades.get(key),
                         "badge": badges.get(key),
                         "close": closes.get(key),
-                        "espn_pp": (side[0] - side[1]) * 100.0 if side else None,
                     })
     return {date: legs for date, legs in pool.items()}, implausible
 
@@ -313,20 +281,14 @@ class CardSpec:
     max_legs: Optional[int] = None  # None: the rule's cap
 
 
-#: One card per hypothesis, each with its own record. The cards pick in this
-#: order and no game appears on two tickets, so every card's rule reads "among
-#: the games the cards before it left": proven edge first, then two models
-#: agreeing, then one model's confidence, then the market's own favourites.
-#: MODEL and BANKER may place a paper ticket whenever timely qualifying legs
-#: exist; CONSENSUS when ESPN's view agrees with a pick; EDGE never without
-#: evidence. None of them
-#: is evidence of anything yet: a ticket's record needs tens of thousands of
-#: tickets to detect a 2 % edge, so the ledgers are accountability, and the
-#: search for an edge runs on picks (the cell reads and the closing line
-#: below), not on tickets.
+#: Active cards pick in this order, and no game appears on two tickets:
+#: proven edge first, then the model's confidence, then market favourites.
+#: MODEL and BANKER may place paper tickets whenever timely qualifying legs
+#: exist; EDGE never bets without evidence. Ticket records are accountability,
+#: not reliable edge estimates; the search for an edge runs on picks (the cell
+#: reads and closing line below), not on tickets.
 CARDS = (
     CardSpec("edge", "EDGE", "only legs whose league/market has proven an edge over the market; otherwise no bet"),
-    CardSpec("consensus", "CONSENSUS", "our moneyline or spread pick where ESPN's own moneyline view also has our side as the value side, strongest agreement first"),
     CardSpec("model", "MODEL", "the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00"),
     CardSpec("banker", "BANKER", f"a market baseline, not a model: favourites at {BANKER_MIN_P:.0%}+ market chance, 3 per ticket, expected to lose the vig", max_legs=3),
 )
@@ -340,10 +302,6 @@ def compose(legs: List[dict], stats: Dict[Tuple[str, str], CellStat], rule: Rule
     positive = [leg for leg in legs if leg["ev"] > 0.0]
     if spec.key == "edge":
         threshold, rank, keep = a * rule.min_ev, (lambda leg: -leg["ev"]), (lambda leg: True)
-    elif spec.key == "consensus":
-        # No fitted bar: ESPN's probability for our side above the market's
-        # price for it is agreement; the strongest agreements go on first.
-        threshold, rank, keep = None, (lambda leg: -(leg.get("espn_pp") or 0.0)), (lambda leg: (leg.get("espn_pp") or 0.0) > 0.0)
     elif spec.key == "model":
         threshold, rank, keep = None, (lambda leg: -leg["edge"]), (lambda leg: True)
     else:
@@ -574,8 +532,6 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
                 why = f"no favourite at {BANKER_MIN_P:.0%}+ left"
             elif spec.key == "edge":
                 why = "nothing proven yet"
-            elif spec.key == "consensus":
-                why = "no pick with ESPN's view on our side left"
             else:
                 why = "no qualifying eligible pick left"
             out.append(f"  {freeze} · no bet — {why}")
@@ -723,7 +679,8 @@ def render(
     clocks = [today["freezes"][freeze]["utc"] for freeze, _field in FREEZES]
     out.append(f"RULES    {_number_word(len(FREEZES))} freezes a day, {', '.join(clocks[:-1])} and {clocks[-1]}: "
                f"each card places at most one paper ticket per freeze from legs frozen by then and still to tip; "
-               f"singles allowed, one game per ticket, cards picking in order {' → '.join(spec.title for spec in CARDS)} · "
+               f"singles allowed, one game per ticket, cards picking in order "
+               f"{' → '.join(spec.title for spec in CARDS)} · "
                f"this file is re-composed at every tick; a placed ticket never changes, its result does")
     if waiting:
         out.append("HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): " + " · ".join(waiting))

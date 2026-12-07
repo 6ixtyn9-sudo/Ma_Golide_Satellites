@@ -409,64 +409,31 @@ the window's own ROI noise moved the bar ±35 % on nothing). Qualifying legs
 are ranked by value, one per game, added while combined odds stay ≤ 5.00, at
 most 5 legs, and every leg's freeze precedes the earliest tip.
 
-The script writes four cards a day to one file, each a different hypothesis
+The script writes three cards a day to one file, each a different hypothesis
 with its own record. The cards pick in a fixed order — **EDGE**, then
-**CONSENSUS**, then **MODEL**, then **BANKER** — and **no game appears on two
-tickets**: a card composes only from the games the cards before it left, so
-each rule reads "among the games not yet taken". **EDGE** is the legs
-qualifying above (no bet until a cell has proven an edge). **CONSENSUS** is
-our moneyline or spread pick where ESPN's own moneyline view also has our
-side as the value side — ESPN's full-game moneyline probability for that
-side above the devigged price on its own quote, no fitted bar — ranked by
-strength of agreement; totals have no ESPN view and never qualify. It is the
-card form of the one exploratory cut that pointed the right way (92 legs at
->+3 points, +2.6 ± 6.6 over the market), testing the mechanism rather than
-the threshold. **MODEL** is the model's most confident calls by claimed
-edge, up to 5 legs. **BANKER** is favourites at 60 %+ market chance, 3 per
-ticket — a market baseline, not a model: it pays the vig on favourites by
-construction, so its expected return is negative and its record measures the
-ledger's noise. **One card, one acca per freeze.** A day has four freezes,
-by the slates they serve: a **midday** freeze at 10:00 UTC (the Asian slate,
-tipping 11:00–13:00 UTC), an **afternoon** freeze at 17:00 UTC (the European
-evening and the US daytime slate, tipping 17:00–21:00 UTC), an **evening**
-freeze at 23:00 UTC (the first wave of the US night slate, tipping
-00:00–01:00 UTC) and a **late** freeze at 00:00 UTC the next day (its second
-wave, tipping 02:00–04:00 UTC). The hours are `Rule.midday_freeze_hour` /
-`afternoon_freeze_hour` / `evening_freeze_hour` / `late_freeze_hour`, hours
-after 00:00 UTC of the slate date (24 = midnight next day), and
-`--midday-freeze-hour` / `--afternoon-freeze-hour` / `--evening-freeze-hour`
-/ `--late-freeze-hour` on the CLI. They were chosen from the pool: the late
-freeze adds about two accas a day on the six days checked (MODEL every day,
-CONSENSUS on five, BANKER on three); the afternoon freeze adds five accas in
-six days — the Saturday daytime slate, and a EuroLeague or ABA leg on two
-weekdays — and nothing on most weekdays, because the afternoon slate is
-spread across five hours and the European lanes have only a handful of
-priced picks a week. It is kept for coverage: without it a third of the
-pool can be on no acca at all. At each freeze
-every card composes one acca from the legs that freeze had: frozen by that
-hour and still to tip after it, and not on an earlier freeze's acca. The
-acca is fixed from that hour — no leg that freezes later joins it — and the
-cards pick in order at each freeze, so no game is on two tickets all day. A
-game tipping between freezes, or frozen after the last one, belongs to no
-acca: the cross-league acca is composed at its freeze, never chased into a
-later slate. One leg is no ticket unless `--allow-singles`. MODEL and BANKER
-place an acca at a freeze whenever two such legs exist; CONSENSUS when
-ESPN's view agrees with two picks; EDGE never without evidence, and the
-controller counts EDGE legs only, so the other cards cannot move the
-evidence bar.
+**MODEL**, then **BANKER** — and **no game appears on two tickets**: each
+card composes only from games earlier cards left. **EDGE** uses the legs
+qualifying above (no bet until a cell has proven an edge). **MODEL** ranks the
+model's most confident calls by claimed edge, up to 5 legs. **BANKER** is a
+market baseline: favourites at 60 %+ market chance, 3 per ticket; it pays
+favourite vig by construction, so its expected return is negative and its
+record measures the ledger's noise.
+
+Each card may place one paper ticket per freeze. Four UTC freezes serve the
+slates: **midday** at 10:00, **afternoon** at 15:00, **evening** at 23:00,
+and **late** at 00:00 the next day. At each freeze, legs must already be
+frozen and still be before kickoff; no leg can join after the ticket is
+composed, and no game is used twice. A game tipping between freezes, or
+frozen after the last one, belongs to no ticket. Singles are allowed when
+only one qualifying leg is available. All tickets remain paper-only.
 
 There is no lock. The day's file under `localdata/magolide/` is re-composed
-at every tick from the legs frozen so far — before the midday freeze it holds
-nothing placed, by the evening it holds the midday and afternoon accas and
-the evening slate's frozen legs, and the late acca lands with the first tick after
-midnight UTC, while the slate date is still the latest date with frozen legs
-— and stops changing with the last tick that names the date. What keeps an
-acca honest is the freeze, not the file's timestamp: every acca is drawn only
-from legs frozen by its freeze hour and still to tip after it, from inputs
-(probabilities, prices) frozen with them, so no result can steer a choice.
-History and the controller are recomputed from committed evidence on every
-run, so the file and `--backfill` show the same walk-forward of the same
-rule.
+at every tick from the legs frozen so far. What keeps a ticket honest is the
+freeze, not the file's timestamp: every ticket is drawn only from legs frozen
+by its freeze hour and still to tip after it, from inputs (probabilities,
+prices) frozen with them, so no result can steer a choice. History and the
+controller are recomputed from committed evidence on every run, so the file
+and `--backfill` show the same walk-forward of the same rule.
 
 A card's record is accountability, not evidence: detecting a 2 % edge on
 tickets at combined odds 3 needs ≈40,000 tickets. The search for an edge
