@@ -676,14 +676,16 @@ jobs:
             --repo .
 
       - name: Compose the cross-league Magolide Auto Ticket (paper)
-        # One ticket file per date (MODEL, BANKER and EDGE cards) from every
-        # league's frozen eligible legs; written once (a placed ticket is
-        # immutable), then committed with the rest.
+        # One ticket file per date (MODEL, BANKER, CONSENSUS and EDGE cards)
+        # from every league's frozen eligible legs. Singles are paper-only and
+        # let a single clean, timely leg count as action; the 15:00 UTC freeze
+        # catches the recurring 15:00-cutoff / 17:00-tip slate.
         env:
           ALLOW_MAGOLIDE_WRITES: "true"
         run: |
           set -euo pipefail
-          python scripts/magolide_ticket.py --localdata localdata --write
+          python scripts/magolide_ticket.py --localdata localdata --write \
+            --allow-singles --afternoon-freeze-hour 15
 
       - name: Build compact canonical release checkpoints
         env:
