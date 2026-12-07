@@ -3,31 +3,25 @@ MA GOLIDE AUTO TICKETS · 2026-12-07
 
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
-  afternoon · no bet — nothing frozen by 17:00 UTC was still to tip
+  afternoon · no bet — nothing proven yet
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  8 days · no tickets · bank 100.000u
 
-CONSENSUS · our moneyline or spread pick where ESPN's own moneyline view also has our side as the value side, strongest agreement first
-  midday · no bet — nothing frozen by 10:00 UTC was still to tip
-  afternoon · no bet — nothing frozen by 17:00 UTC was still to tip
-  evening · no bet — nothing frozen by 23:00 UTC was still to tip
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 14 tickets · 0 won, 14 lost, 0 open · bank 86.000u
-
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
-  afternoon · no bet — nothing frozen by 17:00 UTC was still to tip
+  afternoon · 1 leg @ 1.430 · 1.000u · RESULT ✅ WON +0.430u
+  israel_premier_leagueIroni Lati Kiryat Ata vs Maccabi Tapuzina Rishon LeZion  MONEYLINE AWAY      @1.430  Stake.com  · ✅ WIN
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 19 tickets · 5 won, 14 lost, 0 open · bank 98.420u
+  RECORD  8 days · 22 tickets · 8 won, 14 lost, 0 open · bank 100.261u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
-  afternoon · no bet — nothing frozen by 17:00 UTC was still to tip
+  afternoon · no bet — no favourite at 60%+ left
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 10 tickets · 5 won, 5 lost, 0 open · bank 102.276u
+  RECORD  8 days · 12 tickets · 3 won, 9 lost, 0 open · bank 95.612u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / total          44 games  hit 56.9% vs market 50.1% ±7.5   ~445 games to go
@@ -38,5 +32,5 @@ CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +
               line moved toward us on 0 legs, against us on 1
 
 TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
-RULES    four freezes a day, 10:00 UTC, 17:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places one acca per freeze from the legs frozen by that hour and still to tip after it; one game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is re-composed at every tick; a placed acca never changes, its result does
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 19/40

@@ -5,44 +5,31 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — nothing proven yet
   RECORD  7 days · no tickets · bank 100.000u
-
-CONSENSUS · our moneyline or spread pick where ESPN's own moneyline view also has our side as the value side, strongest agreement first
-  midday · no bet — fewer than 2 picks with ESPN's view on our side left
-  afternoon · 2 legs @ 3.601 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_m  Canisius Golden Griffins vs Mount St. Mary's Mountaineers  SPREAD +4.5 HOME    @1.926  DraftKings  · ✅ WIN
-  ncaa_m  Northeastern Huskies vs Princeton Tigers                   MONEYLINE AWAY      @1.870  DraftKings  · ❌ LOSS
-  evening · 3 legs @ 3.804 · 1.000u · RESULT ❌ LOST -1.000u
-  nba     Minnesota Timberwolves vs Los Angeles Clippers             MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN
-  ncaa_m  Tennessee Volunteers vs NC State Wolfpack                  MONEYLINE HOME      @1.488  DraftKings  · ❌ LOSS
-  nba     Oklahoma City Thunder vs Los Angeles Lakers                MONEYLINE HOME      @1.826  DraftKings  · ❌ LOSS
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  7 days · 14 tickets · 0 won, 14 lost, 0 open · bank 86.000u
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 3 legs @ 2.959 · 1.000u · RESULT ✅ WON +1.959u
-  cba     Liaoning vs Guangdong                                       MONEYLINE HOME      @1.450  BetMGM.us  · ✅ WIN
-  cba     Jiangsu Dragons vs Ningbo Rockets                           MONEYLINE HOME      @1.300  Stake.com  · ✅ WIN
-  cba     Shandong vs Jilin                                           MONEYLINE HOME      @1.570  Stake.com  · ✅ WIN
-  afternoon · 2 legs @ 3.849 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_m  Saint Louis Billikens vs Southeast Missouri State Redhawks  SPREAD +23.5 AWAY   @1.943  DraftKings  · ❌ LOSS
-  ncaa_m  Charlotte 49ers vs North Alabama Lions                      SPREAD +15.5 AWAY   @1.980  DraftKings  · ✅ WIN
-  evening · 2 legs @ 3.586 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_m  Missouri State Bears vs Tulsa Golden Hurricane              TOTAL +141.5 UNDER  @1.926  DraftKings  · ✅ WIN
-  ncaa_m  California Golden Bears vs Vanderbilt Commodores            TOTAL +151.5 UNDER  @1.862  DraftKings  · ❌ LOSS
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  7 days · 19 tickets · 5 won, 14 lost, 0 open · bank 98.420u
+  cba     Liaoning vs Guangdong                             MONEYLINE HOME      @1.450  BetMGM.us  · ✅ WIN
+  cba     Jiangsu Dragons vs Ningbo Rockets                 MONEYLINE HOME      @1.300  Stake.com  · ✅ WIN
+  cba     Shandong vs Jilin                                 MONEYLINE HOME      @1.570  Stake.com  · ✅ WIN
+  afternoon · 2 legs @ 3.601 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  Florida Gators vs Vermont Catamounts              SPREAD +31.5 AWAY   @1.870  DraftKings  · ❌ LOSS
+  ncaa_m  Ohio State Buckeyes vs Maryland Terrapins         TOTAL +154.5 UNDER  @1.926  DraftKings  · ✅ WIN
+  evening · 2 legs @ 3.777 · 1.000u · RESULT ❌ LOST -1.000u
+  nba     Minnesota Timberwolves vs Los Angeles Clippers    TOTAL +218.5 UNDER  @1.935  DraftKings  · ✅ WIN
+  nba     Oklahoma City Thunder vs Los Angeles Lakers       TOTAL +223.5 UNDER  @1.952  DraftKings  · ❌ LOSS
+  late · 1 leg @ 1.862 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  California Golden Bears vs Vanderbilt Commodores  TOTAL +151.5 UNDER  @1.862  DraftKings  · ❌ LOSS
+  RECORD  7 days · 21 tickets · 7 won, 14 lost, 0 open · bank 99.831u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
-  midday · no bet — fewer than 2 favourites at 60%+ left
-  afternoon · 3 legs @ 2.610 · 1.000u · RESULT ✅ WON +1.610u
-  ncaa_m  Merrimack Warriors vs Fairfield Stags  MONEYLINE HOME      @1.351  DraftKings  · ✅ WIN
-  ncaa_m  Niagara Purple Eagles vs Rider Broncs  MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN
-  nba_g_leagueMemphis Hustle vs Laketown Squadron    MONEYLINE HOME      @1.380  average  · ✅ WIN
-  evening · no bet — fewer than 2 favourites at 60%+ left
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  7 days · 10 tickets · 5 won, 5 lost, 0 open · bank 102.276u
+  midday · no bet — no favourite at 60%+ left
+  afternoon · no bet — no favourite at 60%+ left
+  evening · 1 leg @ 1.488 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  Tennessee Volunteers vs NC State Wolfpack  MONEYLINE HOME      @1.488  DraftKings  · ❌ LOSS
+  late · no bet — no favourite at 60%+ left
+  RECORD  7 days · 12 tickets · 3 won, 9 lost, 0 open · bank 95.612u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_m / moneyline     103 games  hit 67.0% vs market 62.4% ±4.8   ~899 games to go
@@ -53,5 +40,5 @@ CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +
               line moved toward us on 0 legs, against us on 1
 
 TODAY    137 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
-RULES    four freezes a day, 10:00 UTC, 17:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places one acca per freeze from the legs frozen by that hour and still to tip after it; one game on one ticket, cards picking in order EDGE → CONSENSUS → MODEL → BANKER · this file is re-composed at every tick; a placed acca never changes, its result does
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 19/40
