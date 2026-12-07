@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -9,9 +10,32 @@ import pytest
 from forecasting.service import MarketForecastService
 from ingestion.models import BookSnapshot, Game, League, Market, Period
 from ingestion.store import InMemoryStore
+from scripts import daily as daily_module
 from scripts.daily import _market_cutoff, _write_aba_history_receipts, _write_coverage_gap_marker
 from scripts.daily import main as daily_main
 from scripts.daily import run_daily
+
+
+@pytest.fixture(autouse=True)
+def _fixed_wall_clock(monkeypatch):
+    """Pin the wall clock ``scripts.daily`` sees to one day after the replayed slate.
+
+    Retention (``--keep-days 30``) prunes ``pipeline_runs`` against the real clock
+    while every replay here records its runs at the fixed slate's midnight. On the
+    first tick after the slate turned 30 days old (2026-12-07 00:45 UTC) that pruned
+    the fixture's own runs, preflight went red, and no lane ran. The fixture must
+    never age out, so the clock it is pruned against is fixed with it.
+    """
+    frozen = datetime(2026, 11, 8, tzinfo=timezone.utc)
+
+    class _FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is None:
+                return frozen.replace(tzinfo=None)
+            return frozen.astimezone(tz)
+
+    monkeypatch.setattr(daily_module, "datetime", _FrozenDateTime)
 
 
 def _args(tmp_path, **changes):
