@@ -5,18 +5,21 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
   evening · no bet — nothing proven yet
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — nothing proven yet
   RECORD  8 days · no tickets · bank 100.000u
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
-  evening · 3 legs @ 4.848 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Columbia Lions vs Hofstra Pride                 MONEYLINE HOME      @1.459  DraftKings  · ⏳ PENDING
-  ncaa_m  Ball State Cardinals vs Evansville Purple Aces  MONEYLINE HOME      @1.645  DraftKings  · ⏳ PENDING
-  ncaa_m  Monmouth Hawks vs La Salle Explorers            MONEYLINE HOME      @2.020  DraftKings  · ⏳ PENDING
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 23 tickets · 7 won, 15 lost, 1 open · bank 96.750u
+  evening · 3 legs @ 4.581 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Columbia Lions vs Hofstra Pride                             MONEYLINE HOME      @1.459  DraftKings  · ⏳ PENDING
+  ncaa_m  Ball State Cardinals vs Evansville Purple Aces              MONEYLINE HOME      @1.645  DraftKings  · ⏳ PENDING
+  ncaa_w  Tennessee Lady Volunteers vs North Carolina Central Eagles  TOTAL +164.5 UNDER  @1.909  DraftKings  · ⏳ PENDING
+  late · 3 legs @ 4.947 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Texas Tech Red Raiders vs Omaha Mavericks                   SPREAD +32.5 AWAY   @1.893  DraftKings  · ⏳ PENDING
+  ncaa_m  Delaware State Hornets vs Binghamton Bearcats               SPREAD +1.5 AWAY    @1.840  DraftKings  · ⏳ PENDING
+  nba_g_leagueIowa Wolves vs Sioux Falls Skyforce                         MONEYLINE AWAY      @1.420  average  · ⏳ PENDING
+  RECORD  8 days · 24 tickets · 7 won, 15 lost, 2 open · bank 96.750u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -25,7 +28,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  UAB Blazers vs Belmont Bruins                              MONEYLINE HOME      @1.308  DraftKings  · ⏳ PENDING
   ncaa_m  East Tennessee State Buccaneers vs Presbyterian Blue Hose  MONEYLINE HOME      @1.360  DraftKings  · ⏳ PENDING
   ncaa_m  Manhattan Jaspers vs Loyola Maryland Greyhounds            MONEYLINE HOME      @1.435  DraftKings  · ⏳ PENDING
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — no favourite at 60%+ left
   RECORD  8 days · 14 tickets · 3 won, 10 lost, 1 open · bank 96.297u
 
 CLOSEST TO PROVING AN EDGE
@@ -36,6 +39,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +6.3 ±nan · beat it on 1 of 1
               line moved toward us on 0 legs, against us on 1
 
-TODAY    33 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    47 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 20/40
