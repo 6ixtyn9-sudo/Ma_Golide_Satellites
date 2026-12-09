@@ -336,7 +336,7 @@ jobs:
           if state_dir.is_dir():
               for path in state_dir.iterdir():
                   if (
-                      path.is_file
+                      path.is_file()
                       and not path.is_symlink()
                       and any(pattern.fullmatch(path.name) for pattern in allowed)
                   ):
