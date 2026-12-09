@@ -97,6 +97,21 @@ jobs:
             echo "The gate failed before producing a matrix; matrix jobs are fail-closed. Preflight runs independently so the import/configuration error is visible." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # The step summary above is rendered only in the run UI. The same JSON as
+      # a run artifact is what makes "why is lane X dark?" answerable from a
+      # terminal (`gh run download --name gate-report`) instead of from an
+      # inference over which jobs exist. Uploaded on failure too: a gate that
+      # died before writing the report is exactly the case worth reading, and
+      # if-no-files-found keeps that case from failing the tick a second time.
+      - name: Upload gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: gate-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
   preflight:
     # Keep import/configuration regressions observable even if the lightweight
     # gate itself cannot start and therefore cannot emit fail-open outputs.
@@ -321,7 +336,7 @@ jobs:
           if state_dir.is_dir():
               for path in state_dir.iterdir():
                   if (
-                      path.is_file()
+                      path.is_file
                       and not path.is_symlink()
                       and any(pattern.fullmatch(path.name) for pattern in allowed)
                   ):
