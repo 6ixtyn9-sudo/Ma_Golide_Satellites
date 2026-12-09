@@ -5,35 +5,46 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — nothing proven yet
   RECORD  8 days · no tickets · bank 100.000u
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.590 · 1.000u · RESULT ✅ WON +0.590u
-  cba     Shenzhen vs Jiangsu Dragons                        MONEYLINE HOME      @1.590  Stake.com  · ✅ WIN
+  cba     Shenzhen vs Jiangsu Dragons                              MONEYLINE HOME      @1.590  Stake.com  · ✅ WIN
   afternoon · 2 legs @ 3.645 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_w  Baylor Bears vs Texas Southern Tigers              SPREAD -56.5 HOME   @1.909  DraftKings  · ✅ WIN
-  ncaa_m  Sacred Heart Pioneers vs UMass Lowell River Hawks  TOTAL +148.5 OVER   @1.909  DraftKings  · ❌ LOSS
-  evening · 2 legs @ 3.677 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Rutgers Scarlet Knights vs Michigan Wolverines     SPREAD -6.5 AWAY    @1.935  DraftKings  · ⏳ PENDING
-  ncaa_m  Kansas City Roos vs Eastern Illinois Panthers      TOTAL +137.5 OVER   @1.901  DraftKings  · ⏳ PENDING
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 24 tickets · 7 won, 16 lost, 1 open · bank 95.412u
+  ncaa_w  Baylor Bears vs Texas Southern Tigers                    SPREAD -56.5 HOME   @1.909  DraftKings  · ✅ WIN
+  ncaa_m  Sacred Heart Pioneers vs UMass Lowell River Hawks        TOTAL +148.5 OVER   @1.909  DraftKings  · ❌ LOSS
+  evening · 3 legs @ 3.857 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Georgia Tech Yellow Jackets vs The Citadel Bulldogs      SPREAD +14.5 AWAY   @1.971  DraftKings  · ⏳ PENDING
+  ncaa_m  Stephen F. Austin Lumberjacks vs UT Arlington Mavericks  MONEYLINE HOME      @1.319  DraftKings  · ⏳ PENDING
+  ncaa_m  North Alabama Lions vs UT Martin Skyhawks                MONEYLINE AWAY      @1.483  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.568 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Murray State Racers vs Arkansas-Pine Bluff Golden Lions  SPREAD -45.5 HOME   @1.877  DraftKings  · ⏳ PENDING
+  ncaa_m  Marquette Golden Eagles vs New Hampshire Wildcats        TOTAL +135.5 UNDER  @1.901  DraftKings  · ⏳ PENDING
+  RECORD  8 days · 25 tickets · 7 won, 16 lost, 2 open · bank 95.412u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
-  evening · no bet — no favourite at 60%+ left
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 13 tickets · 3 won, 10 lost, 0 open · bank 96.297u
+  evening · 3 legs @ 3.121 · 1.000u · RESULT ⏳ pending
+  ncaa_m  East Carolina Pirates vs Coastal Carolina Chanticleers   MONEYLINE HOME      @1.397  DraftKings  · ⏳ PENDING
+  ncaa_m  North Carolina A&T Aggies vs James Madison Dukes         MONEYLINE AWAY      @1.459  DraftKings  · ⏳ PENDING
+  ncaa_m  Central Michigan Chippewas vs Kent State Golden Flashes  MONEYLINE AWAY      @1.532  DraftKings  · ⏳ PENDING
+  late · no bet — no favourite at 60%+ left
+  RECORD  8 days · 14 tickets · 3 won, 10 lost, 1 open · bank 96.297u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
   afternoon · 1 leg @ 1.909 · 1.000u · RESULT ✅ WON +0.909u
-  ncaa_w  North Carolina Tar Heels vs Winthrop Eagles  TOTAL +125.5 OVER   @1.909  DraftKings  · ✅ WIN
-  evening · no bet — no qualifying eligible pick left
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 15 tickets · 4 won, 11 lost, 0 open · bank 97.403u
+  ncaa_w  North Carolina Tar Heels vs Winthrop Eagles              TOTAL +125.5 OVER   @1.909  DraftKings  · ✅ WIN
+  evening · 3 legs @ 4.577 · 1.000u · RESULT ⏳ pending
+  ncaa_m  SIU Edwardsville Cougars vs North Dakota Fighting Hawks  MONEYLINE HOME      @1.641  DraftKings  · ⏳ PENDING
+  ncaa_m  Siena Saints vs St. Bonaventure Bonnies                  MONEYLINE AWAY      @1.725  DraftKings  · ⏳ PENDING
+  ncaa_m  Toledo Rockets vs Eastern Michigan Eagles                MONEYLINE HOME      @1.617  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.645 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Davidson Wildcats vs Campbell Fighting Camels            TOTAL +141.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  ncaa_m  Baylor Bears vs Queens University Royals                 TOTAL +164.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  RECORD  8 days · 17 tickets · 4 won, 11 lost, 2 open · bank 97.403u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_m / spread        130 games  hit 53.1% vs market 50.1% ±4.4   ~2,310 games to go
@@ -43,6 +54,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +2.6 ±3.7 · beat it on 1 of 2
               line moved toward us on 0 legs, against us on 2
 
-TODAY    24 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    79 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 22/40
