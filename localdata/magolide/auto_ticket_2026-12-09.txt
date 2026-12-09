@@ -25,6 +25,14 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   RECORD  8 days · 13 tickets · 3 won, 10 lost, 0 open · bank 96.297u
 
+INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
+  midday · no bet — no qualifying eligible pick left
+  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ✅ WON +0.909u
+  ncaa_w  North Carolina Tar Heels vs Winthrop Eagles  TOTAL +125.5 OVER   @1.909  DraftKings  · ✅ WIN
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  8 days · 15 tickets · 4 won, 11 lost, 0 open · bank 97.403u
+
 CLOSEST TO PROVING AN EDGE
   ncaa_m / spread        130 games  hit 53.1% vs market 50.1% ±4.4   ~2,310 games to go
   ncaa_w / total          44 games  hit 52.8% vs market 50.1% ±7.5   ~3,007 games to go
@@ -33,6 +41,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +2.6 ±3.7 · beat it on 1 of 2
               line moved toward us on 0 legs, against us on 2
 
-TODAY    10 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
-RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER · this file is re-composed at every tick; a placed ticket never changes, its result does
+TODAY    11 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 22/40
