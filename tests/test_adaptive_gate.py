@@ -1334,3 +1334,60 @@ def test_g_league_and_non_espn_lanes_keep_their_successful_first_attempt_decisio
     assert len(games) == 1
     assert games[0].scheduled_utc == datetime(2026, 10, 14, 17, 0, tzinfo=timezone.utc)
     assert games[0].status == "final"
+
+
+def test_reader_names_the_http_status_it_was_refused_with(monkeypatch):
+    """`(HTTPError)` alone hides the only fact that matters: 403 or 503?"""
+
+    import ingestion.adaptive_gate as gate
+    from urllib.error import HTTPError, URLError
+
+    def refused(request, timeout=None):
+        raise HTTPError(request.full_url, 403, "Forbidden", None, None)
+
+    monkeypatch.setattr(gate, "urlopen", refused)
+    with pytest.raises(GateUncertain, match=r"schedule request failed \(HTTPError 403\)"):
+        gate._read_limited_response(
+            "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261209"
+        )
+
+    def dropped(request, timeout=None):
+        raise URLError("network is unreachable")
+
+    monkeypatch.setattr(gate, "urlopen", dropped)
+    with pytest.raises(GateUncertain, match=r"schedule request failed \(URLError\)"):
+        gate._read_limited_response(
+            "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261209"
+        )
+
+
+def test_a_refusing_403_fails_once_while_a_503_is_retried(monkeypatch):
+    import ingestion.adaptive_gate as gate
+
+    nba = LEAGUES[0]
+    refused: list[str] = []
+
+    def read_403(url, **_kwargs):
+        refused.append(url)
+        raise GateUncertain("schedule request failed (HTTPError 403)")
+
+    monkeypatch.setattr(gate, "_read_json_response", read_403)
+    monkeypatch.setattr(gate, "sleep", lambda _seconds: None)
+
+    with pytest.raises(GateUncertain, match=r"HTTPError 403"):
+        gate._espn_schedule(nba, "2026-11-18")
+    assert len(refused) == 1  # an endpoint refusing us is not a dropped connection
+    assert not any("site.web.api.espn.com" in url for url in refused)
+
+    throttled: list[str] = []
+
+    def read_503(url, **_kwargs):
+        throttled.append(url)
+        if len(throttled) < 3:
+            raise GateUncertain("schedule request failed (HTTPError 503)")
+        return {"events": [_espn_payload_event("after-throttle")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", read_503)
+    games = gate._espn_schedule(nba, "2026-11-18")
+    assert [game.game_id for game in games] == ["after-throttle"]
+    assert len(throttled) == 3  # 503 x2 then success, at the ladder limit
