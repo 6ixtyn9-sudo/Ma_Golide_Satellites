@@ -30,16 +30,22 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   Qualifying legs are ranked by ev, one per game, and added while combined
   odds <= MAX_COMBINED, legs < MAX_LEGS and every leg's freeze precedes the
   earliest tip (an acca must be placeable before its first game).
-  Three cards, each a different hypothesis with its own record, so the
+  Four cards, each a different hypothesis with its own record, so the
   ledger can tell them apart:
 
-    MODEL   the model's most confident calls (claimed edge), up to 5 legs;
-    BANKER  the day's 3 strongest favourites (market 60%+): the cut that
-            has lost least (favourite-longshot bias);
-    EDGE    only legs clearing the bar above; no bet until a cell has
-            proven an edge.
+    EDGE      only legs clearing the bar above; no bet until a cell has
+              proven an edge;
+    MODEL     the model's most confident calls (claimed edge), up to 5 legs;
+    BANKER    the day's 3 strongest favourites (market 60%+): the cut that
+              has lost least (favourite-longshot bias);
+    INVERTED  MODEL's mirror: its least confident calls (the most negative
+              claimed edge), the parallel ledger for the finding that the
+              claimed edge carries no information -- ranking by it selects
+              the model's most overconfident legs. It picks last, from the
+              games the other cards left, so its record is the conservative
+              read of the same hypothesis.
 
-  MODEL and BANKER can place a ticket whenever qualifying timely legs exist;
+  The cards can place a ticket whenever qualifying timely legs exist;
   EDGE never bets without evidence, and the controller counts EDGE legs only,
   so the other cards' results cannot move the evidence bar. Each card:
   one leg per game, combined odds <= MAX_COMBINED, every leg frozen before
@@ -282,8 +288,11 @@ class CardSpec:
 
 
 #: Active cards pick in this order, and no game appears on two tickets:
-#: proven edge first, then the model's confidence, then market favourites.
-#: MODEL and BANKER may place paper tickets whenever timely qualifying legs
+#: proven edge first, then the model's confidence, then market favourites,
+#: then INVERTED -- MODEL's mirror -- last. INVERTED composes from the games
+#: the others left but claims only into its own ledger, so it cannot move any
+#: other card's ticket at any freeze.
+#: The cards may place paper tickets whenever timely qualifying legs
 #: exist; EDGE never bets without evidence. Ticket records are accountability,
 #: not reliable edge estimates; the search for an edge runs on picks (the cell
 #: reads and closing line below), not on tickets.
@@ -291,6 +300,7 @@ CARDS = (
     CardSpec("edge", "EDGE", "only legs whose league/market has proven an edge over the market; otherwise no bet"),
     CardSpec("model", "MODEL", "the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00"),
     CardSpec("banker", "BANKER", f"a market baseline, not a model: favourites at {BANKER_MIN_P:.0%}+ market chance, 3 per ticket, expected to lose the vig", max_legs=3),
+    CardSpec("inverted", "INVERTED", "MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left"),
 )
 
 
@@ -304,6 +314,10 @@ def compose(legs: List[dict], stats: Dict[Tuple[str, str], CellStat], rule: Rule
         threshold, rank, keep = a * rule.min_ev, (lambda leg: -leg["ev"]), (lambda leg: True)
     elif spec.key == "model":
         threshold, rank, keep = None, (lambda leg: -leg["edge"]), (lambda leg: True)
+    elif spec.key == "inverted":
+        # MODEL's mirror: the smallest claimed edge first. Same caps, same
+        # timing, same one-per-game rule -- only the ranking flips.
+        threshold, rank, keep = None, (lambda leg: leg["edge"]), (lambda leg: True)
     else:
         threshold, rank, keep = None, (lambda leg: -leg["p_market"]), (lambda leg: leg["p_market"] >= BANKER_MIN_P)
     best_per_game: Dict[str, dict] = {}
@@ -390,7 +404,10 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
     A freeze at hour H takes only legs frozen by H and still to tip after it,
     so each acca was placeable at H and is fixed from H on. Within a date no
     game is on two tickets: the cards pick in ``CARDS`` order at each freeze,
-    from the games the earlier freezes left.
+    from the games the earlier freezes left. INVERTED is read-only against
+    that shared ledger: it composes from the same leftovers but claims only
+    into its own one-game-per-date set, so adding it can never move another
+    card's ticket at any later freeze.
     """
     leg_profits: List[float] = []
     prior: List[dict] = []
@@ -399,6 +416,7 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
         stats = cell_stats(prior, rule.edge_prior_sd)
         a = controller_multiplier(leg_profits, rule)
         used_games: set = set()
+        inverted_used: set = set()
         cards: Dict[str, dict] = {spec.key: {"tickets": []} for spec in CARDS}
         freezes: Dict[str, dict] = {}
         for freeze, _field in FREEZES:
@@ -406,7 +424,10 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
             open_at = [leg for leg in pool[date] if leg["game"] not in used_games and _frozen_before_and_tipping_after(leg, at)]
             freezes[freeze] = {"utc": _freeze_label(getattr(rule, _field)), "legs": len(open_at)}
             for spec in CARDS:
-                chosen, combined, _ = compose(open_at, stats, rule, spec, a)
+                candidates = open_at
+                if spec.key == "inverted":
+                    candidates = [leg for leg in open_at if leg["game"] not in inverted_used]
+                chosen, combined, _ = compose(candidates, stats, rule, spec, a)
                 if len(chosen) == 1 and not rule.allow_singles:
                     continue
                 if not chosen:
@@ -414,6 +435,9 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
                 cards[spec.key]["tickets"].append(
                     {"freeze": freeze, "legs": chosen, "combined": combined, "profit": settle(chosen, combined)}
                 )
+                if spec.key == "inverted":
+                    inverted_used.update(leg["game"] for leg in chosen)
+                    continue
                 used_games.update(leg["game"] for leg in chosen)
                 open_at = [leg for leg in open_at if leg["game"] not in used_games]
         for ticket in cards["edge"]["tickets"]:
