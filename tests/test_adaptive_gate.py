@@ -1012,3 +1012,325 @@ def test_espn_gate_skips_tbd_placeholder_events_and_keeps_real_games():
     games = _espn_games(payload)
     assert [g.game_id for g in games] == ["real-1", "minimal-no-competitors"]
 
+
+def _espn_payload_event(game_id: str, when: str = "2026-11-18T20:00:00Z") -> dict:
+    return {
+        "id": game_id,
+        "date": when,
+        "competitions": [
+            {"date": when, "status": {"type": {"state": "pre"}}},
+        ],
+    }
+
+
+def test_espn_schedule_retries_a_transient_failure_then_succeeds(monkeypatch):
+    import ingestion.adaptive_gate as gate
+
+    nba = LEAGUES[0]
+    calls: list[str] = []
+    sleeps: list[float] = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        if len(calls) == 1:
+            raise GateUncertain("schedule request failed (URLError)")
+        return {"events": [_espn_payload_event("retry-game")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", sleeps.append)
+
+    games = gate._espn_schedule(nba, "2026-11-18")
+
+    assert [game.game_id for game in games] == ["retry-game"]
+    assert len(calls) == 2
+    assert sleeps == [0.5]  # one short backoff between attempt 1 and attempt 2
+
+
+def test_a_transient_transport_blip_never_reaches_the_gate_decision(monkeypatch, tmp_path: Path):
+    """One dropped request must not darken the lane the way the 2026-12-08 tick did."""
+
+    import ingestion.adaptive_gate as gate
+
+    nba = LEAGUES[0]
+    _operator_state(tmp_path, nba, date="2026-11-18")
+    calls: list[str] = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        if len(calls) == 1:
+            raise GateUncertain("schedule request failed (URLError)")
+        return {"events": [_espn_payload_event("recovered-game", "2026-11-18T09:00:00Z")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", lambda _seconds: None)
+
+    after_blip = evaluate_league(
+        nba,
+        state_root=tmp_path,
+        now=NOW - timedelta(hours=7),  # same idle shape as the pre-change skip test
+        schedule_fetcher=fetch_schedule,
+    )
+
+    # The decision is byte-identical to the one a clean read produces: the
+    # ladder is invisible on the outcome, only the dark hour is gone.
+    clean_calls: list[str] = []
+
+    def clean_read(url, **_kwargs):
+        clean_calls.append(url)
+        return {"events": [_espn_payload_event("recovered-game", "2026-11-18T09:00:00Z")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", clean_read)
+    clean = evaluate_league(
+        nba,
+        state_root=tmp_path,
+        now=NOW - timedelta(hours=7),
+        schedule_fetcher=fetch_schedule,
+    )
+
+    assert after_blip.as_dict() == clean.as_dict()
+    assert after_blip.scheduled_game_count == 1
+    assert not any(reason.startswith("schedule_uncertain") for reason in after_blip.reasons)
+
+
+def test_espn_schedule_reports_exhausted_retries_and_stays_settle_only(monkeypatch, tmp_path: Path):
+    import ingestion.adaptive_gate as gate
+    from ingestion.adaptive_gate import is_settlement_only_reasons
+
+    nba = LEAGUES[0]
+    _operator_state(tmp_path, nba, date="2026-11-18")
+    calls: list[str] = []
+    sleeps: list[float] = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        raise GateUncertain("schedule request failed (URLError)")
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", sleeps.append)
+
+    with pytest.raises(GateUncertain, match=r"unreachable after 3 attempts \(URLError\)"):
+        gate._espn_schedule(nba, "2026-11-18")
+    assert [url.split("/")[2] for url in calls] == (
+        ["site.api.espn.com"] * 3 + ["site.web.api.espn.com"]
+    )
+    assert sleeps == [0.5, 1.5]  # bounded, jitter-free backoff
+    assert gate.ESPN_GATE_ATTEMPTS == 3
+    assert gate.ESPN_GATE_ATTEMPT_TIMEOUT_SECONDS == min(gate.HTTP_TIMEOUT_SECONDS, 10)
+    assert gate.ESPN_GATE_RETRY_BACKOFF_SECONDS == (0.5, 1.5)
+
+    decision = evaluate_league(nba, state_root=tmp_path, now=NOW, schedule_fetcher=fetch_schedule)
+    assert decision.should_run
+    assert decision.reasons[0].startswith(
+        "schedule_uncertain: espn nba scoreboard unreachable after 3 attempts (URLError)"
+    )
+    assert "mirror scoreboard read also failed (URLError)" in decision.reasons[0]
+    assert is_settlement_only_reasons(decision.reasons)  # cheap tick, never the full pipeline
+
+
+def test_espn_ladder_retries_429_and_5xx_but_never_semantic_failures(monkeypatch):
+    import ingestion.adaptive_gate as gate
+    from urllib.error import HTTPError
+
+    nba = LEAGUES[0]
+    calls: list[str] = []
+    queued: list = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        item = queued.pop(0)
+        if isinstance(item, GateUncertain):
+            code = 429 if len(calls) == 1 else 503
+            message = "rate limited" if code == 429 else "unavailable"
+            raise item from HTTPError(url, code, message, None, None)
+        return item
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", lambda _seconds: None)
+    queued.extend(
+        [
+            GateUncertain("schedule request failed (HTTPError)"),
+            GateUncertain("schedule request failed (HTTPError)"),
+            {"events": [_espn_payload_event("throttled-then-ok")]},
+        ]
+    )
+    games = gate._espn_schedule(nba, "2026-11-18")
+    assert [game.game_id for game in games] == ["throttled-then-ok"]
+    assert len(calls) == 3  # 429 then 503 then success, at the ladder limit
+
+    # A non-JSON body means the endpoint answered: never retried, never mirrored.
+    semantic_calls: list[str] = []
+
+    def not_json(url, **_kwargs):
+        semantic_calls.append(url)
+        raise GateUncertain("schedule response was not JSON")
+
+    monkeypatch.setattr(gate, "_read_json_response", not_json)
+    with pytest.raises(GateUncertain, match="was not JSON"):
+        gate._espn_schedule(nba, "2026-11-18")
+    assert len(semantic_calls) == 1
+
+    # A schema-drifted body fails on the first attempt exactly as before.
+    schema_calls: list[str] = []
+
+    def schema_drifted(url, **_kwargs):
+        schema_calls.append(url)
+        return {"leagues": []}
+
+    monkeypatch.setattr(gate, "_read_json_response", schema_drifted)
+    with pytest.raises(GateUncertain, match="lacks an events list"):
+        gate._espn_schedule(nba, "2026-11-18")
+    assert len(schema_calls) == 1
+
+
+def test_espn_mirror_route_is_used_only_after_the_primary_exhausts(monkeypatch):
+    import ingestion.adaptive_gate as gate
+
+    nba = LEAGUES[0]
+    calls: list[str] = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        if url.startswith("https://site.api.espn.com"):
+            raise GateUncertain("schedule request failed (URLError)")
+        return {"events": [_espn_payload_event("mirror-game")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", lambda _seconds: None)
+
+    games = gate._espn_schedule(nba, "2026-11-18")
+
+    assert [game.game_id for game in games] == ["mirror-game"]
+    assert [url.split("/")[2] for url in calls] == [
+        "site.api.espn.com",
+        "site.api.espn.com",
+        "site.api.espn.com",
+        "site.web.api.espn.com",
+    ]
+
+    happy_calls: list[str] = []
+
+    def happy_read(url, **_kwargs):
+        happy_calls.append(url)
+        return {"events": [_espn_payload_event("primary-game")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", happy_read)
+    happy = gate._espn_schedule(nba, "2026-11-18")
+    assert [game.game_id for game in happy] == ["primary-game"]
+    assert len(happy_calls) == 1 and happy_calls[0].startswith("https://site.api.espn.com")
+
+
+def test_espn_mirror_zero_events_after_exhaustion_is_uncertain_not_a_skip(
+    monkeypatch, tmp_path: Path
+):
+    """A dead primary plus an empty mirror is uncertainty, never an empty slate."""
+
+    import ingestion.adaptive_gate as gate
+    from ingestion.adaptive_gate import is_settlement_only_reasons
+
+    nba = LEAGUES[0]
+    _operator_state(tmp_path, nba, date="2026-11-18")
+    calls: list[str] = []
+
+    def read(url, **_kwargs):
+        calls.append(url)
+        if url.startswith("https://site.api.espn.com"):
+            raise GateUncertain("schedule request failed (TimeoutError)")
+        return {"events": []}
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    monkeypatch.setattr(gate, "sleep", lambda _seconds: None)
+
+    with pytest.raises(
+        GateUncertain,
+        match=(
+            r"unreachable after 3 attempts \(TimeoutError\);"
+            r" mirror scoreboard answered with no events"
+        ),
+    ):
+        gate._espn_schedule(nba, "2026-11-18")
+    assert len(calls) == 4
+
+    decision = evaluate_league(nba, state_root=tmp_path, now=NOW, schedule_fetcher=fetch_schedule)
+    assert decision.should_run
+    assert decision.reasons[0].startswith("schedule_uncertain: espn nba scoreboard unreachable")
+    assert "no_work" not in decision.reasons
+    assert is_settlement_only_reasons(decision.reasons)
+
+
+def test_every_espn_league_reads_once_on_a_successful_first_attempt(monkeypatch):
+    import ingestion.adaptive_gate as gate
+
+    espn_leagues = [config for config in LEAGUES if config.schedule_source == "espn"]
+    assert {config.league for config in espn_leagues} == {
+        "NBA",
+        "WNBA",
+        "NCAA_M",
+        "NCAA_W",
+        "AUSTRALIA_NBL",
+        "NBA_G_LEAGUE",
+    }
+    seen: list[str] = []
+
+    def happy(url, **_kwargs):
+        seen.append(url)
+        return {"events": [_espn_payload_event("happy-1")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", happy)
+
+    for config in espn_leagues:
+        seen.clear()
+        games = gate._espn_schedule(config, "2026-11-18")
+
+        assert [game.game_id for game in games] == ["happy-1"], config.league
+        assert len(seen) == 1, config.league  # one bounded read, no mirror, no ladder
+        assert seen[0].startswith("https://site.api.espn.com/apis/site/v2/sports/basketball/")
+        assert "dates=20261118" in seen[0]
+
+
+def test_g_league_and_non_espn_lanes_keep_their_successful_first_attempt_decision(
+    monkeypatch, tmp_path: Path
+):
+    import ingestion.adaptive_gate as gate
+
+    g_league = next(config for config in LEAGUES if config.league == "NBA_G_LEAGUE")
+    _operator_state(tmp_path, g_league, date="2026-11-18")
+    seen: list[str] = []
+
+    def read(url, **_kwargs):
+        seen.append(url)
+        return {"events": [_espn_payload_event("g-league-game", "2026-11-18T20:00:00Z")]}
+
+    monkeypatch.setattr(gate, "_read_json_response", read)
+    decision = evaluate_league(
+        g_league, state_root=tmp_path, now=NOW, schedule_fetcher=fetch_schedule
+    )
+
+    assert len(seen) == 1  # a successful first attempt stays exactly one bounded read
+    assert "basketball/nba-development/" in seen[0]
+    assert "dates=20261118" in seen[0]
+    assert decision.scheduled_game_count == 1
+    assert not any(reason.startswith("schedule_uncertain") for reason in decision.reasons)
+
+    # A non-ESPN source keeps its single read and its exact prior output.
+    elw = next(config for config in LEAGUES if config.league == "EUROLEAGUE_W")
+    fixture = json.loads(
+        (
+            Path(__file__).parent
+            / "fixtures"
+            / "fiba_euroleague_w"
+            / "schedule_209127_20261118.json"
+        ).read_text()
+    )
+    fiba_calls: list[str] = []
+
+    def fiba_read(url, **_kwargs):
+        fiba_calls.append(url)
+        return fixture
+
+    monkeypatch.setattr(gate, "_read_json_response", fiba_read)
+    games = list(fetch_schedule(elw, "2026-10-14"))
+
+    assert len(fiba_calls) == 1  # the ladder is ESPN-only; FIBA stays single-attempt
+    assert len(games) == 1
+    assert games[0].scheduled_utc == datetime(2026, 10, 14, 17, 0, tzinfo=timezone.utc)
+    assert games[0].status == "final"
