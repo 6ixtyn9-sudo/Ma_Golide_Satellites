@@ -940,6 +940,22 @@ def report_for(decisions: Iterable[GateDecision], *, generated_utc: datetime) ->
     }
 
 
+def _transport_detail(exc: BaseException) -> str:
+    """Name a failed request for the gate reason, with the HTTP status when there is one.
+
+    The bare type name cannot separate a blocked or throttled endpoint (HTTP 403,
+    429, 503) from a dropped connection (URLError), and that distinction is what
+    decides whether re-asking can help -- and, for the operator, whether the
+    provider is refusing us or the path to it is broken. On 2026-12-09 the NBA
+    lane was dark with ``schedule request failed (HTTPError)``, which named
+    neither the status nor the cause.
+    """
+
+    if isinstance(exc, HTTPError):
+        return f"HTTPError {exc.code}"
+    return type(exc).__name__
+
+
 def _read_limited_response(
     url: str,
     *,
@@ -958,7 +974,7 @@ def _read_limited_response(
         with urlopen(request, timeout=effective_timeout) as response:  # noqa: S310 public fixed hosts
             body = response.read(MAX_RESPONSE_BYTES + 1)
     except Exception as exc:
-        raise GateUncertain(f"schedule request failed ({type(exc).__name__})") from exc
+        raise GateUncertain(f"schedule request failed ({_transport_detail(exc)})") from exc
     if len(body) > MAX_RESPONSE_BYTES:
         raise GateUncertain("schedule response exceeded gate size limit")
     try:
@@ -1293,9 +1309,15 @@ def _espn_transient_transport(exc: GateUncertain) -> str | None:
     message = str(exc)
     prefix = "schedule request failed ("
     if message.startswith(prefix) and message.endswith(")"):
-        name = message[len(prefix) : -1]
+        detail = message[len(prefix) : -1]
+        name, _, code = detail.partition(" ")
         if name in _ESPN_TRANSIENT_ERROR_NAMES:
-            return name
+            if name == "HTTPError" and code.isdigit():
+                # Status is learned from the reader's own wording: 429 and 5xx can
+                # recover on a retry, any other status is the endpoint refusing us.
+                status = int(code)
+                return detail if (status == 429 or status >= 500) else None
+            return detail
     return None
 
 
