@@ -32,7 +32,9 @@ import json
 import os
 import re
 from pathlib import Path
+from time import sleep
 from typing import Any, Callable, Iterable, Optional
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -938,13 +940,22 @@ def report_for(decisions: Iterable[GateDecision], *, generated_utc: datetime) ->
     }
 
 
-def _read_limited_response(url: str, *, headers: dict[str, str] | None = None) -> str:
+def _read_limited_response(
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    timeout: float | None = None,
+) -> str:
     request = Request(
         url,
         headers={"User-Agent": "MaGolideAdaptiveGate/1.0", **(headers or {})},
     )
+    # The optional timeout keeps every existing caller byte-identical (the
+    # gate-wide HTTP_TIMEOUT_SECONDS); only the ESPN ladder passes a shorter,
+    # bounded per-attempt budget.
+    effective_timeout = HTTP_TIMEOUT_SECONDS if timeout is None else timeout
     try:
-        with urlopen(request, timeout=HTTP_TIMEOUT_SECONDS) as response:  # noqa: S310 public fixed hosts
+        with urlopen(request, timeout=effective_timeout) as response:  # noqa: S310 public fixed hosts
             body = response.read(MAX_RESPONSE_BYTES + 1)
     except Exception as exc:
         raise GateUncertain(f"schedule request failed ({type(exc).__name__})") from exc
@@ -956,9 +967,16 @@ def _read_limited_response(url: str, *, headers: dict[str, str] | None = None) -
         raise GateUncertain("schedule response was not UTF-8") from exc
 
 
-def _read_json_response(url: str, *, headers: dict[str, str] | None = None) -> Any:
+def _read_json_response(
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    timeout: float | None = None,
+) -> Any:
     try:
-        return json.loads(_read_limited_response(url, headers=headers))
+        if timeout is None:
+            return json.loads(_read_limited_response(url, headers=headers))
+        return json.loads(_read_limited_response(url, headers=headers, timeout=timeout))
     except json.JSONDecodeError as exc:
         raise GateUncertain("schedule response was not JSON") from exc
 
@@ -1220,7 +1238,98 @@ def _kbl_schedule(config: LeagueGateConfig, target_date: str) -> list[ScheduleGa
     ]
 
 
-def _espn_scoreboard_url(config: LeagueGateConfig, target_date: str | None) -> str:
+# ESPN gate transport budget. The ladder exists because one dropped request
+# used to darken a lane for the whole hour: since the 2026-12-08 23:45 UTC tick
+# a single URLError on the NBA scoreboard read the lane as
+# `schedule_uncertain` every hour while the G League lane, hitting the same
+# host in the same process, kept succeeding. Retrying a bounded number of
+# times on *transport* errors only, with a per-attempt timeout under the
+# gate-wide one, keeps the worst case per league well inside the tick
+# interval: 3 x 10s attempts + 2s of backoff + one 10s mirror read = 42.5s.
+ESPN_GATE_ATTEMPTS = 3
+ESPN_GATE_ATTEMPT_TIMEOUT_SECONDS = min(HTTP_TIMEOUT_SECONDS, 10)
+ESPN_GATE_RETRY_BACKOFF_SECONDS = (0.5, 1.5)
+# Verified mirror of the site/v2 scoreboard document: live-checked on
+# 2026-12-10 for every ESPN gate league, the mirror's parsed ``_espn_games``
+# output (ids, order, states) equals the primary route's for the same date,
+# so no adapter or duplicate parsing exists. The cdn.espn.com/core route was
+# rejected during verification -- its date filter returns different event
+# sets for the NCAA lanes and 404s for the NBL -- and sports.core.api returns
+# per-event $ref links that would turn one bounded read into N+1 fetches.
+ESPN_GATE_ALTERNATE_HOST = "https://site.web.api.espn.com"
+# Transport error names the bounded reader can wrap. ``socket.timeout`` is the
+# pre-3.10 spelling of ``TimeoutError`` and is only seen in hand-raised reader
+# failures (tests); a bare ``HTTPError`` name without a code is treated as
+# transient because the real reader always wraps the error as ``__cause__``,
+# where the status code is classified precisely.
+_ESPN_TRANSIENT_ERROR_NAMES = frozenset({"URLError", "TimeoutError", "socket.timeout", "HTTPError"})
+
+
+class _ESPNTransportExhausted(GateUncertain):
+    """Every bounded attempt on one ESPN route hit a transient transport error.
+
+    Distinguishable from semantic uncertainty so ``_espn_schedule`` may spend
+    one mirror read on it; callers outside this module still catch a plain
+    ``GateUncertain`` and the emitted reason keeps its ``schedule_uncertain``
+    stem, so a provider outage can never escalate a lane to the full pipeline.
+    """
+
+
+def _espn_transient_transport(exc: GateUncertain) -> str | None:
+    """A label for the retryable transport error behind a failed read, else None.
+
+    Semantic failures -- not JSON, size limit, schema drift -- return None: the
+    endpoint answered and re-asking cannot improve the answer, so those are
+    never retried and never routed to the mirror. Real reads wrap the transport
+    error as ``__cause__``; patched readers (tests) raise the reader's standard
+    wording without a cause, so the wrapped type name is recognised from the
+    message as well, keeping the ladder behind the same seam.
+    """
+    cause = exc.__cause__
+    if isinstance(cause, HTTPError):
+        return f"HTTPError {cause.code}" if (cause.code == 429 or cause.code >= 500) else None
+    if isinstance(cause, (URLError, TimeoutError)):  # socket.timeout is TimeoutError on 3.10+
+        return type(cause).__name__
+    message = str(exc)
+    prefix = "schedule request failed ("
+    if message.startswith(prefix) and message.endswith(")"):
+        name = message[len(prefix) : -1]
+        if name in _ESPN_TRANSIENT_ERROR_NAMES:
+            return name
+    return None
+
+
+def _espn_read_with_retry(url: str, *, label: str) -> Any:
+    """One ESPN gate read behind a bounded transient-transport retry ladder.
+
+    At most ``ESPN_GATE_ATTEMPTS`` attempts with short fixed backoff between
+    them -- no jitter, no unbounded loop, and a per-attempt timeout under the
+    gate-wide budget so a fully wedged lane still answers inside the tick.
+    """
+    last_error: GateUncertain | None = None
+    transport = "read error"
+    for attempt in range(1, ESPN_GATE_ATTEMPTS + 1):
+        try:
+            return _read_json_response(url, timeout=ESPN_GATE_ATTEMPT_TIMEOUT_SECONDS)
+        except GateUncertain as exc:
+            cause_label = _espn_transient_transport(exc)
+            if cause_label is None:
+                raise  # the endpoint answered; the answer is not schedule evidence
+            last_error = exc
+            transport = cause_label
+            if attempt < ESPN_GATE_ATTEMPTS:
+                sleep(ESPN_GATE_RETRY_BACKOFF_SECONDS[attempt - 1])
+    raise _ESPNTransportExhausted(
+        f"espn {label} scoreboard unreachable after {ESPN_GATE_ATTEMPTS} attempts ({transport})"
+    ) from last_error
+
+
+def _espn_scoreboard_url(
+    config: LeagueGateConfig,
+    target_date: str | None,
+    *,
+    host: str = "https://site.api.espn.com",
+) -> str:
     suffix: str
     if config.league == "NBA":
         slug, suffix = "nba", "limit=100"
@@ -1242,7 +1351,7 @@ def _espn_scoreboard_url(config: LeagueGateConfig, target_date: str | None) -> s
         raise GateUncertain("unsupported ESPN league")
     date_query = f"dates={target_date.replace('-', '')}&" if target_date else ""
     return (
-        f"https://site.api.espn.com/apis/site/v2/sports/basketball/{slug}/"
+        f"{host}/apis/site/v2/sports/basketball/{slug}/"
         f"scoreboard?{date_query}{suffix}"
     )
 
@@ -1303,15 +1412,49 @@ def _espn_games(payload: Any) -> list[ScheduleGame]:
     return games
 
 
+def _espn_alternate_games(
+    config: LeagueGateConfig, target_date: str, exhausted: _ESPNTransportExhausted
+) -> list[ScheduleGame]:
+    """One bounded read of the verified mirror host after the primary died.
+
+    The mirror serves the same site/v2 document, so ``_espn_games`` parses it
+    unchanged. After a transport-dead primary, an empty mirror slate is still
+    uncertainty and never 'no work': the gate cannot know what the transport
+    failure hid. A schema-drifted mirror answer also stays uncertain -- it is
+    read through the same parser and fails on the first attempt exactly as the
+    primary would.
+    """
+    url = _espn_scoreboard_url(config, target_date, host=ESPN_GATE_ALTERNATE_HOST)
+    try:
+        payload = _read_json_response(url, timeout=ESPN_GATE_ATTEMPT_TIMEOUT_SECONDS)
+    except GateUncertain as fallback_error:
+        detail = _espn_transient_transport(fallback_error) or type(fallback_error).__name__
+        raise GateUncertain(
+            f"{exhausted}; mirror scoreboard read also failed ({detail})"
+        ) from fallback_error
+    games = _espn_games(payload)
+    if not games:
+        raise GateUncertain(f"{exhausted}; mirror scoreboard answered with no events")
+    return games
+
+
 def _espn_schedule(config: LeagueGateConfig, target_date: str) -> list[ScheduleGame]:
-    games = _espn_games(_read_json_response(_espn_scoreboard_url(config, target_date)))
+    label = config.league.lower()
+    try:
+        games = _espn_games(
+            _espn_read_with_retry(_espn_scoreboard_url(config, target_date), label=label)
+        )
+    except _ESPNTransportExhausted as exhausted:
+        return _espn_alternate_games(config, target_date, exhausted)
     if games:
         return games
     # A valid empty date-filtered payload is not sufficient proof that no work
     # exists. Corroborate it once with ESPN's unfiltered current scoreboard;
     # any same-local-date event means the date endpoint is uncertain and the
     # gate must run rather than skip a fixture's freeze window.
-    unfiltered = _espn_games(_read_json_response(_espn_scoreboard_url(config, None)))
+    unfiltered = _espn_games(
+        _espn_read_with_retry(_espn_scoreboard_url(config, None), label=label)
+    )
     wanted = datetime.strptime(target_date, "%Y-%m-%d").date()
     zone = ZoneInfo(config.acquisition_timezone)
     if any(game.scheduled_utc.astimezone(zone).date() == wanted for game in unfiltered):
