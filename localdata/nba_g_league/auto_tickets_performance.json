@@ -1,37 +1,38 @@
 {
-  "awaiting_game_legs": 1,
-  "awaiting_game_legs_open": 1,
+  "awaiting_game_legs": 0,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
     {
-      "awaiting_game_legs": 1,
-      "bank_units": 100.0,
+      "awaiting_game_legs": 0,
+      "bank_units": 101.3707,
       "candidate_pool_outcomes": {
-        "29b76123ae5e30d4c5fb": "win"
+        "29b76123ae5e30d4c5fb": "win",
+        "a655032644f812ee22c9": "win"
       },
       "date": "2026-12-08",
       "decision_id": "48179702130_nba_g_league_1_attempt_1",
       "frozen_at": "2026-12-08T22:47:34Z",
       "league": "NBA_G_LEAGUE",
       "losses": 0,
-      "pending_accas": 1,
-      "pending_positions": 1,
+      "pending_accas": 0,
+      "pending_positions": 0,
       "pending_singles": 0,
-      "pending_units": 1.0,
+      "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "average"
           ],
           "combined_decimal_odds": 2.3707,
           "effective_decimal_odds": 2.3707000000000003,
           "estimated_joint_win_probability": 0.4755814,
-          "grade_status": "pending",
+          "grade_status": "win",
           "leg_count": 2,
           "leg_outcomes": [
-            null,
+            "win",
             "win"
           ],
           "legs": [
@@ -41,12 +42,12 @@
               "book_provider": "betexplorer",
               "forecast_id": "a655032644f812ee22c9",
               "game_id": "401914667",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Salt Lake City Stars",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "a655032644f812ee22c9",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-09T01:00:00Z",
               "selected_decimal_price": 1.57,
               "selection": "home"
@@ -69,6 +70,7 @@
             }
           ],
           "paper_only": true,
+          "profit_units": 1.3707000000000003,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 1,
@@ -78,46 +80,46 @@
           "stake_units": 1.0,
           "ticket_id": "be3acb2817417f943f16",
           "ticket_type": "acca",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
-      "profit_units": null,
+      "profit_units": 1.3707000000000003,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-08_decision.json",
       "result_unresolvable_legs": 0,
-      "returned_units": null,
-      "settled_accas": 0,
-      "settled_positions": 0,
+      "returned_units": 2.3707000000000003,
+      "settled_accas": 1,
+      "settled_positions": 1,
       "settled_singles": 0,
-      "staked_units": 0,
-      "unresolved_result_legs": 1,
-      "wins": 0
+      "staked_units": 1.0,
+      "unresolved_result_legs": 0,
+      "wins": 1
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
-  "hit_rate": null,
+  "hit_rate": 1.0,
   "league": "NBA_G_LEAGUE",
   "losses": 0,
-  "paper_bank_units": 100.0,
-  "paper_committed_units": 1.0,
-  "paper_free_units": 99.0,
+  "paper_bank_units": 101.3707,
+  "paper_committed_units": 0,
+  "paper_free_units": 101.3707,
   "paper_only": true,
-  "pending_accas": 1,
-  "pending_positions": 1,
+  "pending_accas": 0,
+  "pending_positions": 0,
   "pending_singles": 0,
-  "profit_units": 0,
+  "profit_units": 1.3707000000000003,
   "pushes": 0,
   "result_unresolvable_legs": 0,
-  "roi": null,
+  "roi": 1.3707000000000003,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.14250624999999997,
-  "selected_leg_brier_delta": -0.04617298862399999,
+  "selected_leg_book_brier_score": 0.15186811312802118,
+  "selected_leg_brier_delta": -0.05553485175202119,
   "selected_leg_brier_score": 0.09633326137599998,
-  "settled_accas": 0,
-  "settled_positions": 0,
+  "settled_accas": 1,
+  "settled_positions": 1,
   "settled_singles": 0,
-  "settled_stake_units": 0,
+  "settled_stake_units": 1.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 1,
-  "wins": 0
+  "unresolved_result_legs": 0,
+  "wins": 1
 }
