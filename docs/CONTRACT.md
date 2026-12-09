@@ -409,15 +409,22 @@ the window's own ROI noise moved the bar ±35 % on nothing). Qualifying legs
 are ranked by value, one per game, added while combined odds stay ≤ 5.00, at
 most 5 legs, and every leg's freeze precedes the earliest tip.
 
-The script writes three cards a day to one file, each a different hypothesis
+The script writes four cards a day to one file, each a different hypothesis
 with its own record. The cards pick in a fixed order — **EDGE**, then
-**MODEL**, then **BANKER** — and **no game appears on two tickets**: each
-card composes only from games earlier cards left. **EDGE** uses the legs
-qualifying above (no bet until a cell has proven an edge). **MODEL** ranks the
-model's most confident calls by claimed edge, up to 5 legs. **BANKER** is a
-market baseline: favourites at 60 %+ market chance, 3 per ticket; it pays
-favourite vig by construction, so its expected return is negative and its
-record measures the ledger's noise.
+**MODEL**, then **BANKER**, then **INVERTED** — and **no game appears on two
+tickets**: each card composes only from games earlier cards left. **EDGE**
+uses the legs qualifying above (no bet until a cell has proven an edge).
+**MODEL** ranks the model's most confident calls by claimed edge, up to 5
+legs. **BANKER** is a market baseline: favourites at 60 %+ market chance, 3
+per ticket; it pays favourite vig by construction, so its expected return is
+negative and its record measures the ledger's noise. **INVERTED** is
+**MODEL**'s mirror: it ranks the model's *least* confident calls (the most
+negative claimed edge) under identical caps, picking last from the games the
+other cards left — the parallel ledger testing whether ranking by claimed
+edge selects the model's most overconfident legs. It composes from those
+leftovers but claims only into its own one-game-per-date ledger, so adding it
+cannot move **MODEL**'s or **BANKER**'s tickets at any freeze; its own record
+is therefore the conservative read of the same hypothesis.
 
 Each card may place one paper ticket per freeze. Four UTC freezes serve the
 slates: **midday** at 10:00, **afternoon** at 15:00, **evening** at 23:00,
