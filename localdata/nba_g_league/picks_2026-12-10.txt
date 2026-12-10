@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-12-10
 ========================================================================
-Generated at: 2026-12-10 07:47 SAST
+Generated at: 2026-12-11 00:48 SAST
 History: 176 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 3 · teams with 8+ finished games: 31/31
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
@@ -12,17 +12,17 @@ ELIGIBLE CLEAN PICKS
 ========================================================================
   [provider:history_model/team_history_empirical] Motor City Cruise vs Iowa Wolves · KO 2026-12-11 02:00 SAST
       MONEYLINE full_game -> HOME · p=68.1% (raw 66.0%) @1.740 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=calibrated n=75 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+71.5h · any_b2b=false
-      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=2 · recency ROI +54.0% / adjusted +55.2%
+      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=4 · recency ROI +59.9% / adjusted +32.4%
       collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Valley Suns vs Stockton Kings · KO 2026-12-11 04:00 SAST
       MONEYLINE full_game -> HOME · p=67.1% (raw 65.0%) @1.830 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=75 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=124.5h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+28.5h · any_b2b=false
-      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=2 · recency ROI +54.0% / adjusted +55.2%
+      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=4 · recency ROI +59.9% / adjusted +32.4%
       collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
 
 CAUTION PICKS
@@ -37,19 +37,19 @@ WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] Motor City Cruise vs Iowa Wolves · KO 2026-12-11 02:00 SAST
       MONEYLINE H1 -> HOME · p=64.3% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=provisional n=12 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+71.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
   [team_history_empirical/team_history_empirical] Noblesville Boom vs Sioux Falls Skyforce · KO 2026-12-11 02:00 SAST
       MONEYLINE H1 -> HOME · p=60.3% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=provisional n=12 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=101.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+53.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
   [provider:history_model/team_history_empirical] Noblesville Boom vs Sioux Falls Skyforce · KO 2026-12-11 02:00 SAST
       MONEYLINE full_game -> HOME · p=59.1% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=calibrated n=75 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=101.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+53.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
@@ -61,13 +61,13 @@ WATCHLIST — NO MATCHED ODDS
       evidence_advisories=insufficient_walk_forward_samples
   [team_history_empirical/team_history_empirical] Motor City Cruise vs Iowa Wolves · KO 2026-12-11 02:00 SAST
       HIGHEST QUARTER full_game -> Q2 · p=32.2% (raw 31.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=provisional n=11 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+71.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
   [team_history_empirical/team_history_empirical] Noblesville Boom vs Sioux Falls Skyforce · KO 2026-12-11 02:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=31.2% (raw 30.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T22:48:11Z
       calibration=provisional n=11 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=101.0h (b2b=false) · away_rest=47.5h (b2b=false) · diff=+53.5h · any_b2b=false
       evidence_advisories=insufficient_walk_forward_samples
