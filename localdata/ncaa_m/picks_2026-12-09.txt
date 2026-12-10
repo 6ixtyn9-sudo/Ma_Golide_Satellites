@@ -1,6 +1,6 @@
 Ma Golide Picks — NCAA_M 2026-12-09
 ========================================================================
-Generated at: 2026-12-10 08:57 SAST
+Generated at: 2026-12-10 10:00 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,17 +33,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [provider:espn/team_history_empirical] Hawai'i Rainbow Warriors vs Hawaiʻi Hilo Vulcans · KO 2026-12-10 06:59 SAST
-      MONEYLINE full_game -> HOME · p=99.0% (raw 99.9%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T04:01:19Z
-      calibration=calibrated n=1038 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Hawai'i Rainbow Warriors vs Hawaiʻi Hilo Vulcans · KO 2026-12-10 06:59 SAST
-      MONEYLINE H1 -> HOME · p=69.6% (raw 78.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-10T04:01:19Z
-      calibration=calibrated n=1231 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -98,6 +88,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-09T23:02:05Z
       calibration=calibrated n=1028 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=-2.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Hawai'i Rainbow Warriors vs Hawaiʻi Hilo Vulcans · KO 2026-12-10 06:59 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 99.9%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-10T04:01:19Z
+      calibration=calibrated n=1038 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Louisiana Tech Bulldogs vs Arkansas Baptist Buffaloes · KO 2026-12-10 02:30 SAST
       MONEYLINE full_game -> HOME · p=99.0% (raw 99.9%) @n/a no matched book
@@ -424,6 +420,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1028 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=101.0h (b2b=false) · away_rest=75.0h (b2b=false) · diff=+26.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Hawai'i Rainbow Warriors vs Hawaiʻi Hilo Vulcans · KO 2026-12-10 06:59 SAST
+      MONEYLINE H1 -> HOME · p=69.6% (raw 78.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-10T04:01:19Z
+      calibration=calibrated n=1231 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=unknown · diff=unknown · any_b2b=unknown
   [team_history_empirical/team_history_empirical] Stephen F. Austin Lumberjacks vs UT Arlington Mavericks · KO 2026-12-10 02:30 SAST
       MONEYLINE H1 -> HOME · p=69.5% (raw 78.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-09T23:02:05Z
@@ -1392,7 +1393,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=2 SETTLED=258
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=260
 Logical picks shown: 260 · superseded observations: 0 · book/model rows collapsed: 53
 Total archived pick evidence rows: 313
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
