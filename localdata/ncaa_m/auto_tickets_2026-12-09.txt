@@ -3,7 +3,7 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-09
 NO PAPER BET — no forecasts passed the paper eligibility gates.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-10 06:01 SAST
+Latest scan: 2026-12-10 06:56 SAST
 
 This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
 No-bet decision: 2026-12-09 13:01 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
@@ -11,18 +11,18 @@ Paper only. No real-money stakes or automatic promotion.
 
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=858 · model=0.1838 vs book=0.1801 · delta=+0.0037 · se=0.0026 · beats_book=no
-  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=850 · model=0.1816 vs book=0.1795 · delta=+0.0021 · se=0.0016 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=875 · model=0.1834 vs book=0.1792 · delta=+0.0042 · se=0.0026 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=867 · model=0.1812 vs book=0.1786 · delta=+0.0026 · se=0.0016 · beats_book=no
 
 PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (75 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 6 picks (3 ✅ WIN, 2 ❌ LOSS, 1 ⏳ PENDING; 93 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 6 picks (4 ✅ WIN, 2 ❌ LOSS; 93 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
     [❌ LOSS] New Haven Chargers vs NJIT Highlanders · 2026-12-10 02:00 SAST · Full-game moneyline: New Haven Chargers (home) · p=70.5% · @1.971 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+38.9% · blockers: implausible_claimed_edge · forecast=8456bee125a6090d0020
     [✅ WIN] Stephen F. Austin Lumberjacks vs UT Arlington Mavericks · 2026-12-10 02:30 SAST · Full-game moneyline: Stephen F. Austin Lumberjacks (home) · p=80.6% · @1.319 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+6.4% · blockers: worse_than_book_brier · forecast=be1cef5ebe3fe98fe2a4
     [✅ WIN] North Alabama Lions vs UT Martin Skyhawks · 2026-12-10 02:30 SAST · Full-game moneyline: UT Martin Skyhawks (away) · p=71.3% · @1.483 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+5.8% · blockers: worse_than_book_brier · forecast=5429cb0521036b879607
-    [⏳ PENDING] Maryland Terrapins vs Michigan State Spartans · 2026-12-10 03:30 SAST · Full-game moneyline: Michigan State Spartans (away) · p=65.3% · @1.581 DraftKings (observed 2026-12-09T23:48:17Z) · EV=+3.2% · blockers: worse_than_book_brier · forecast=3cfc71a15bd2ec0a935b
+    [✅ WIN] Maryland Terrapins vs Michigan State Spartans · 2026-12-10 03:30 SAST · Full-game moneyline: Michigan State Spartans (away) · p=65.3% · @1.581 DraftKings (observed 2026-12-09T23:48:17Z) · EV=+3.2% · blockers: worse_than_book_brier · forecast=3cfc71a15bd2ec0a935b
     [✅ WIN] North Carolina A&T Aggies vs James Madison Dukes · 2026-12-10 02:00 SAST · Full-game moneyline: James Madison Dukes (away) · p=70.4% · @1.459 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+2.6% · blockers: worse_than_book_brier · forecast=3482950ee52083a3da45
     [❌ LOSS] East Carolina Pirates vs Coastal Carolina Chanticleers · 2026-12-10 02:00 SAST · Full-game moneyline: East Carolina Pirates (home) · p=72.6% · @1.397 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+1.4% · blockers: worse_than_book_brier · forecast=d81418a6241ed34d37cd
