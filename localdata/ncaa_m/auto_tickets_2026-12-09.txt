@@ -3,7 +3,7 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-09
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-10 02:58 SAST
+Latest scan: 2026-12-10 03:57 SAST
 
 This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
 No-bet decision: 2026-12-09 13:01 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
@@ -11,18 +11,18 @@ Paper only. No real-money stakes or automatic promotion.
 
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=886 · model=0.2514 vs book=0.2503 · delta=+0.0011 · se=0.0019 · beats_book=no
-  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=879 · model=0.2471 vs book=0.2492 · delta=-0.0022 · se=0.0028 · beats_book=no
-  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=852 · model=0.1840 vs book=0.1800 · delta=+0.0040 · se=0.0026 · beats_book=no
-  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=844 · model=0.1815 vs book=0.1793 · delta=+0.0022 · se=0.0016 · beats_book=no
+  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=888 · model=0.2514 vs book=0.2503 · delta=+0.0011 · se=0.0019 · beats_book=no
+  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=880 · model=0.2470 vs book=0.2492 · delta=-0.0022 · se=0.0028 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=853 · model=0.1840 vs book=0.1798 · delta=+0.0041 · se=0.0026 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=845 · model=0.1814 vs book=0.1792 · delta=+0.0022 · se=0.0016 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (74 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (75 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 6 picks (6 ⏳ PENDING; 93 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 6 picks (1 ❌ LOSS, 5 ⏳ PENDING; 93 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] New Haven Chargers vs NJIT Highlanders · 2026-12-10 02:00 SAST · Full-game moneyline: New Haven Chargers (home) · p=70.5% · @1.971 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+38.9% · blockers: implausible_claimed_edge · forecast=8456bee125a6090d0020
+    [❌ LOSS] New Haven Chargers vs NJIT Highlanders · 2026-12-10 02:00 SAST · Full-game moneyline: New Haven Chargers (home) · p=70.5% · @1.971 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+38.9% · blockers: implausible_claimed_edge · forecast=8456bee125a6090d0020
     [⏳ PENDING] Stephen F. Austin Lumberjacks vs UT Arlington Mavericks · 2026-12-10 02:30 SAST · Full-game moneyline: Stephen F. Austin Lumberjacks (home) · p=80.6% · @1.319 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+6.4% · blockers: worse_than_book_brier · forecast=be1cef5ebe3fe98fe2a4
     [⏳ PENDING] North Alabama Lions vs UT Martin Skyhawks · 2026-12-10 02:30 SAST · Full-game moneyline: UT Martin Skyhawks (away) · p=71.3% · @1.483 DraftKings (observed 2026-12-09T22:48:26Z) · EV=+5.8% · blockers: worse_than_book_brier · forecast=5429cb0521036b879607
     [⏳ PENDING] Maryland Terrapins vs Michigan State Spartans · 2026-12-10 03:30 SAST · Full-game moneyline: Michigan State Spartans (away) · p=65.3% · @1.581 DraftKings (observed 2026-12-09T23:48:17Z) · EV=+3.2% · blockers: worse_than_book_brier · forecast=3cfc71a15bd2ec0a935b
