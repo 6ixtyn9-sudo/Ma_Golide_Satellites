@@ -1,0 +1,43 @@
+MA GOLIDE AUTO TICKETS · 2026-12-10
+===================================
+
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  midday · no bet — nothing proven yet
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  8 days · no tickets · bank 100.000u
+
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  midday · 1 leg @ 1.780 · 1.000u · RESULT ⏳ pending
+  china_wcba_wGuangdong W vs Xinjiang W  MONEYLINE AWAY      @1.780  BetMGM.us  · ⏳ PENDING
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  8 days · 23 tickets · 9 won, 13 lost, 1 open · bank 104.012u
+
+BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
+  midday · no bet — no favourite at 60%+ left
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  8 days · 13 tickets · 4 won, 9 lost, 0 open · bank 97.756u
+
+INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
+  midday · no bet — no qualifying eligible pick left
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  RECORD  8 days · 15 tickets · 5 won, 10 lost, 0 open · bank 100.972u
+
+CLOSEST TO PROVING AN EDGE
+  nba / moneyline         12 games  hit 66.7% vs market 61.0% ±14.1   ~658 games to go
+  nba / spread            14 games  hit 52.4% vs market 50.3% ±13.4   ~5,181 games to go
+  ncaa_m / moneyline     104 games  hit 64.8% vs market 63.1% ±4.7   ~7,424 games to go
+
+CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +2.6 ±3.7 · beat it on 1 of 2
+              line moved toward us on 0 legs, against us on 2
+
+TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
+HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 22/40
