@@ -6,7 +6,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
-  RECORD  8 days · no tickets · bank 100.000u
+  RECORD  7 days · no tickets · bank 100.000u
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.590 · 1.000u · RESULT ✅ WON +0.590u
@@ -21,7 +21,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   late · 2 legs @ 3.744 · 1.000u · RESULT ✅ WON +2.744u
   ncaa_m  Maryland Terrapins vs Michigan State Spartans            SPREAD -3.5 AWAY    @1.917  DraftKings  · ✅ WIN
   ncaa_m  Robert Morris Colonials vs Duquesne Dukes                SPREAD -10.5 AWAY   @1.952  DraftKings  · ✅ WIN
-  RECORD  8 days · 25 tickets · 9 won, 16 lost, 0 open · bank 101.012u
+  RECORD  7 days · 22 tickets · 9 won, 13 lost, 0 open · bank 104.012u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -32,7 +32,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Central Michigan Chippewas vs Kent State Golden Flashes  MONEYLINE AWAY      @1.532  DraftKings  · ✅ WIN
   late · 1 leg @ 1.459 · 1.000u · RESULT ✅ WON +0.459u
   ncaa_w  Kentucky Wildcats vs Louisville Cardinals                MONEYLINE HOME      @1.459  DraftKings  · ✅ WIN
-  RECORD  8 days · 15 tickets · 4 won, 11 lost, 0 open · bank 95.756u
+  RECORD  7 days · 13 tickets · 4 won, 9 lost, 0 open · bank 97.756u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -45,12 +45,12 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   late · 2 legs @ 3.569 · 1.000u · RESULT ✅ WON +2.569u
   ncaa_m  Fresno State Bulldogs vs Cal State Northridge Matadors   TOTAL +163.5 OVER   @1.870  DraftKings  · ✅ WIN
   ncaa_m  Davidson Wildcats vs Campbell Fighting Camels            TOTAL +141.5 OVER   @1.909  DraftKings  · ✅ WIN
-  RECORD  8 days · 17 tickets · 5 won, 12 lost, 0 open · bank 98.972u
+  RECORD  7 days · 15 tickets · 5 won, 10 lost, 0 open · bank 100.972u
 
 CLOSEST TO PROVING AN EDGE
-  ncaa_m / spread        130 games  hit 53.1% vs market 50.1% ±4.4   ~2,310 games to go
-  ncaa_w / total          44 games  hit 52.8% vs market 50.1% ±7.5   ~3,007 games to go
-  ncaa_m / moneyline     109 games  hit 65.5% vs market 62.9% ±4.6   ~3,140 games to go
+  nba / moneyline         12 games  hit 66.7% vs market 61.0% ±14.1   ~658 games to go
+  ncaa_w / total          36 games  hit 54.5% vs market 50.1% ±8.3   ~1,123 games to go
+  nba / spread            14 games  hit 52.4% vs market 50.3% ±13.4   ~5,181 games to go
 
 CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +2.6 ±3.7 · beat it on 1 of 2
               line moved toward us on 0 legs, against us on 2
