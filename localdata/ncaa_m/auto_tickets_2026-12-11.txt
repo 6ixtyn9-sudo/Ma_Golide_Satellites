@@ -3,52 +3,23 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-11
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-11 07:57 SAST
+Latest scan: 2026-12-11 13:01 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-11 12:00 SAST (12:00 SAST publication: 2026-12-11 12:00 SAST; first tip: 2026-12-11 19:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-11 13:01 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-11 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.095 · no stake / no receipt
-    [NAMED-BOOK PRICE] NC State Wolfpack vs UNC Greensboro Spartans · MONEYLINE full_game -> HOME · @1.016 DraftKings · p=98.2% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] San Diego State Aztecs vs Montana State Bobcats · MONEYLINE full_game -> HOME · @1.078 DraftKings · p=87.9% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #2] @1.292 · no stake / no receipt
-    [NAMED-BOOK PRICE] UC Irvine Anteaters vs Northern Iowa Panthers · MONEYLINE full_game -> HOME · @1.145 DraftKings · p=86.7% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Western Illinois Leathernecks vs Tennessee State Tigers · MONEYLINE full_game -> AWAY · @1.128 DraftKings · p=86.4% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #3] @1.660 · no stake / no receipt
-    [NAMED-BOOK PRICE] Kansas State Wildcats vs Wichita State Shockers · MONEYLINE full_game -> AWAY · @1.316 DraftKings · p=83.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Northern Kentucky Norse vs South Carolina State Bulldogs · MONEYLINE full_game -> HOME · @1.261 DraftKings · p=79.1% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @3.042 · no stake / no receipt
-    [NAMED-BOOK PRICE] Purdue Boilermakers vs Tennessee Volunteers · MONEYLINE full_game -> AWAY · @1.719 DraftKings · p=57.8% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Colorado State Rams vs Wyoming Cowboys · SPREAD full_game +1.5 -> AWAY · @1.769 DraftKings · p=54.6% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 2W-3L-0P · cover 0.4 · ROI -0.232997 · status=insufficient_history
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=946 · model=0.2512 vs book=0.2502 · delta=+0.0010 · se=0.0018 · beats_book=no
-  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=933 · model=0.2470 vs book=0.2493 · delta=-0.0022 · se=0.0027 · beats_book=no
-  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=900 · model=0.1825 vs book=0.1789 · delta=+0.0036 · se=0.0025 · beats_book=no
-  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=892 · model=0.1805 vs book=0.1783 · delta=+0.0023 · se=0.0016 · beats_book=no
+  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=948 · model=0.2513 vs book=0.2502 · delta=+0.0010 · se=0.0018 · beats_book=no
+  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=936 · model=0.2469 vs book=0.2492 · delta=-0.0024 · se=0.0027 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=902 · model=0.1823 vs book=0.1788 · delta=+0.0035 · se=0.0025 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=895 · model=0.1804 vs book=0.1782 · delta=+0.0022 · se=0.0016 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (15 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (16 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 17 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 25 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Kansas State Wildcats vs Wichita State Shockers · 2026-12-12 03:30 SAST · Full-game moneyline: Wichita State Shockers (away) · p=80.0% · @1.316 DraftKings (observed 2026-12-11T05:47:57Z) · EV=+5.4% · blockers: worse_than_book_brier · forecast=5686850ac1b83a4f0336
+    [⏳ PENDING] Kansas State Wildcats vs Wichita State Shockers · 2026-12-12 03:30 SAST · Full-game moneyline: Wichita State Shockers (away) · p=80.2% · @1.329 DraftKings (observed 2026-12-11T10:48:12Z) · EV=+6.6% · blockers: worse_than_book_brier · forecast=5c86232163bdc8b51338

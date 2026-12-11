@@ -1,7 +1,7 @@
 Ma Golide Picks — CBA 2026-12-11
 ========================================================================
-Generated at: 2026-12-11 11:47 SAST
-History: 515 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 7 · teams with 8+ finished games: 24/27
+Generated at: 2026-12-11 12:47 SAST
+History: 565 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 7 · teams with 8+ finished games: 24/27
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -11,8 +11,8 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [team_history_empirical/team_history_empirical] Guangdong vs Xinjiang · KO 2026-12-11 14:00 SAST
-      MONEYLINE full_game -> HOME · p=71.8% (raw 67.0%) @1.840 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=71.8% (raw 67.0%) @1.780 average
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-11T10:47:55Z
       calibration=calibrated n=30 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.4h (b2b=false) · away_rest=48.4h (b2b=false) · diff=+0.0h · any_b2b=false
       ROI-BAND BLOCKED · CBA moneyline full_game · p 0.70-<0.80 · odds 1.50-<2.00 · n=0 · recency ROI n/a / adjusted n/a
@@ -49,8 +49,8 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] Guangdong vs Xinjiang · KO 2026-12-11 14:00 SAST
-      MONEYLINE H1 -> HOME · p=70.1% (raw 66.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE H1 -> HOME · p=70.3% (raw 66.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-11T10:47:55Z
       calibration=calibrated n=30 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.4h (b2b=false) · away_rest=48.4h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Ningbo Rockets vs Jiangsu Dragons · KO 2026-12-11 13:35 SAST
@@ -102,8 +102,8 @@ WATCHLIST — NO MATCHED ODDS
       calibration=calibrated n=30 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Guangdong vs Xinjiang · KO 2026-12-11 14:00 SAST
-      HIGHEST QUARTER full_game -> Q1 · p=48.0% (raw 50.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      HIGHEST QUARTER full_game -> Q1 · p=48.2% (raw 50.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-11T10:47:55Z
       calibration=calibrated n=30 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.4h (b2b=false) · away_rest=48.4h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Zhejiang Guangsha vs Beijing Royal Fighters · KO 2026-12-11 13:35 SAST
