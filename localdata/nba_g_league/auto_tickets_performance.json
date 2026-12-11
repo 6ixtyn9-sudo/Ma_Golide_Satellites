@@ -1,5 +1,5 @@
 {
-  "awaiting_game_legs": 1,
+  "awaiting_game_legs": 0,
   "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
@@ -96,9 +96,10 @@
       "wins": 1
     },
     {
-      "awaiting_game_legs": 1,
+      "awaiting_game_legs": 0,
       "bank_units": 100.3707,
       "candidate_pool_outcomes": {
+        "8e03d3229f8d46a58efb": "loss",
         "c699ad802499f5af8ebf": "loss"
       },
       "date": "2026-12-10",
@@ -112,7 +113,7 @@
       "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "average"
           ],
@@ -123,7 +124,7 @@
           "leg_count": 2,
           "leg_outcomes": [
             "loss",
-            null
+            "loss"
           ],
           "legs": [
             {
@@ -148,12 +149,12 @@
               "book_provider": "betexplorer",
               "forecast_id": "8e03d3229f8d46a58efb",
               "game_id": "401914675",
-              "grade_status": "pending",
+              "grade_status": "loss",
               "home": "Valley Suns",
               "market": "moneyline",
+              "outcome": "loss",
               "period": "full_game",
               "pick_id": "8e03d3229f8d46a58efb",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-11T02:00:00Z",
               "selected_decimal_price": 1.83,
               "selection": "home"
@@ -170,7 +171,7 @@
           "stake_units": 1.0,
           "ticket_id": "803767245db656dead26",
           "ticket_type": "acca",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
       "profit_units": -1.0,
@@ -182,7 +183,7 @@
       "settled_positions": 1,
       "settled_singles": 0,
       "staked_units": 1.0,
-      "unresolved_result_legs": 1,
+      "unresolved_result_legs": 0,
       "wins": 0
     }
   ],
@@ -202,14 +203,14 @@
   "result_unresolvable_legs": 0,
   "roi": 0.18535000000000013,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.19701074208534744,
-  "selected_leg_brier_delta": 0.02188016296531921,
-  "selected_leg_brier_score": 0.21889090505066666,
+  "selected_leg_book_brier_score": 0.21296045011258216,
+  "selected_leg_brier_delta": 0.06382837677541783,
+  "selected_leg_brier_score": 0.276788826888,
   "settled_accas": 2,
   "settled_positions": 2,
   "settled_singles": 0,
   "settled_stake_units": 2.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 1,
+  "unresolved_result_legs": 0,
   "wins": 1
 }
