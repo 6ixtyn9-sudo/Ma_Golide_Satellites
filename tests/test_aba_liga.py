@@ -497,6 +497,66 @@ def test_calendar_skips_unscored_undated_placeholder_before_team_parsing():
     )
 
 
+@pytest.mark.parametrize("placeholder", ["TBA", "TBD", "tba."])
+def test_calendar_records_an_announced_later_tip_as_not_applicable(placeholder):
+    """Run 48993313051 (2026-12-12T15:47Z) exited the whole ABA lane on one ``TBA``.
+
+    An announced-later tip is the same statement as a date range: the source has
+    not selected a tip, so no canonical fixture can be pinned from it. It stays
+    visible coverage telemetry, and the rest of the calendar still parses.
+    """
+
+    calendar = CALENDAR.replace("Friday, 10.10.2025 20:00 CET", placeholder)
+    # ``parse_calendar`` is a parser, not an entry point: the module-level gap
+    # collector is reset by ``discover_games``, so read only what this parse added.
+    before = len(aba.last_gaps())
+
+    games = aba.parse_calendar(calendar, 2026)
+
+    assert [game.game_no for game in games] == [6]
+    gaps = aba.last_gaps()[before:]
+    assert len(gaps) == 1
+    assert gaps[0].game_id == "aba_liga:25:1:7"
+    assert gaps[0].required_field == "official_schedule_time"
+    assert gaps[0].reason.value == "not_applicable"
+    assert "announced-later placeholder" in gaps[0].detail
+
+
+def test_discover_games_survives_an_announced_later_tip():
+    """The 15:47 tick exited 1 on this row and took settlement down with it."""
+
+    calendar = CALENDAR.replace("Friday, 10.10.2025 20:00 CET", "TBA")
+
+    def fetch(url: str) -> str:
+        if "/calendar/" in url:
+            return calendar
+        if "/match/6/" in url:
+            return MATCH
+        raise AssertionError(url)
+
+    games = aba.discover_games("20251005", text_fetch=fetch, season=2026)
+
+    assert [game.game_id for game in games] == ["aba_liga:25:1:6"]
+    assert any(
+        gap.game_id == "aba_liga:25:1:7" and gap.reason.value == "not_applicable"
+        for gap in aba.last_gaps()
+    )
+
+
+def test_calendar_fails_closed_on_a_scored_row_whose_tip_is_announced_later():
+    """A played game with no tip is not a placeholder: nothing can place it in time."""
+
+    calendar = CALENDAR.replace(
+        "<td></td><td>Friday, 10.10.2025 20:00 CET</td>",
+        "<td>80 : 70</td><td>TBA</td>",
+    )
+    with pytest.raises(
+        IdentityError,
+        match="completed calendar game 7 has an unpinned announced-later placeholder",
+    ):
+        aba.parse_calendar(calendar, 2026)
+
+
 @pytest.mark.parametrize(
     "cell_text",
     (
@@ -1327,7 +1387,7 @@ def test_parser_rejects_a_calendar_scope_or_malformed_score():
     with pytest.raises(IdentityError, match="calendar result"):
         aba.parse_calendar(CALENDAR.replace("93 : 97", "FINAL"), 2026)
     with pytest.raises(IdentityError, match="no readable CET/CEST/Local time timestamp"):
-        aba.parse_calendar(CALENDAR.replace("Friday, 10.10.2025 20:00 CET", "TBD"), 2026)
+        aba.parse_calendar(CALENDAR.replace("Friday, 10.10.2025 20:00 CET", "10.10.2025 20:00"), 2026)
     with pytest.raises(IdentityError, match="completed calendar game 7 has an unpinned date range"):
         aba.parse_calendar(
             CALENDAR.replace(
