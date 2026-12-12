@@ -95,6 +95,7 @@ def test_settled_row_takes_the_latest_closing_read_of_its_own_book():
         "selected_decimal_price": 1.80,
         "opposite_decimal_price": 2.00,
         "same_line": True,
+        "source": "post_match",
     }
 
 
@@ -122,6 +123,7 @@ def test_a_close_on_another_line_is_a_move_not_a_price_and_the_side_maps_by_sele
     assert row["close"] == {
         "provider": "espn", "book": "DraftKings", "observed_utc": "2026-12-05T03:00:00Z",
         "line": -1.5, "selected_decimal_price": 1.88, "opposite_decimal_price": 1.80, "same_line": True,
+        "source": "post_match",
     }
 
 
@@ -214,3 +216,94 @@ def test_a_finished_games_scoreboard_hands_back_its_closing_quotes(load_fixture)
     assert total.line == 229.5 and total.over_price_decimal is not None
     # Without the out-param the function is exactly what it was.
     assert len(fetch_recent_results("20261105", lambda _url: final, League.NBA)) == 2
+
+
+def test_a_settled_row_without_a_post_match_read_takes_its_last_pre_tip_quote():
+    """Only two of 53 settled legs had a close by 2026-12-12.
+
+    A provider stops publishing a book's price once the game is final, so the
+    post-match read covers a handful of picks. The last read before tip is the
+    conventional closing reference and stands in, labelled as such.
+    """
+
+    closes = {
+        "g1": [
+            _snap(observed_utc="2026-12-05T00:30:00Z", pre_match=True, home_price_decimal=1.95),
+            _snap(observed_utc="2026-12-05T00:55:00Z", pre_match=True, home_price_decimal=1.88),
+        ]
+    }
+    row = _row(
+        book={
+            "provider": "espn",
+            "book": "DraftKings",
+            "selected_decimal_price": 1.91,
+            "observed_utc": "2026-12-04T23:00:00Z",
+        }
+    )
+    _set_close(row, closes)
+
+    assert row["close"]["observed_utc"] == "2026-12-05T00:55:00Z"
+    assert row["close"]["selected_decimal_price"] == 1.88
+    assert row["close"]["same_line"] is True
+    assert row["close"]["source"] == "last_pre_tip"
+
+
+def test_the_frozen_quote_is_never_replayed_as_a_close():
+    """Replaying the freeze would report a measured zero move for every unread pick."""
+
+    frozen = "2026-12-05T00:55:00Z"
+    row = _row(
+        book={
+            "provider": "espn",
+            "book": "DraftKings",
+            "selected_decimal_price": 1.91,
+            "observed_utc": frozen,
+        }
+    )
+    _set_close(row, {"g1": [_snap(observed_utc=frozen, pre_match=True)]})
+
+    assert "close" not in row
+
+
+def test_a_post_match_read_still_wins_over_the_pre_tip_fallback():
+    closes = {
+        "g1": [
+            _snap(observed_utc="2026-12-05T00:55:00Z", pre_match=True, home_price_decimal=1.88),
+            _snap(observed_utc="2026-12-05T03:00:00Z", home_price_decimal=1.80),
+        ]
+    }
+    row = _row(
+        book={
+            "provider": "espn",
+            "book": "DraftKings",
+            "selected_decimal_price": 1.91,
+            "observed_utc": "2026-12-04T23:00:00Z",
+        }
+    )
+    _set_close(row, closes)
+
+    assert row["close"]["source"] == "post_match"
+    assert row["close"]["selected_decimal_price"] == 1.80
+
+
+def test_a_pre_match_read_after_the_tip_is_not_a_close():
+    row = _row(
+        book={
+            "provider": "espn",
+            "book": "DraftKings",
+            "selected_decimal_price": 1.91,
+            "observed_utc": "2026-12-04T23:00:00Z",
+        }
+    )
+    _set_close(row, {"g1": [_snap(observed_utc="2026-12-05T04:00:00Z", pre_match=True)]})
+
+    assert "close" not in row
+
+
+def test_a_row_without_a_frozen_observation_gets_no_fallback_close():
+    """Without the freeze time the code cannot prove the read is later than it."""
+
+    row = _row()  # book carries no observed_utc
+    _set_close(row, {"g1": [_snap(observed_utc="2026-12-05T00:55:00Z", pre_match=True)]})
+
+    assert "close" not in row

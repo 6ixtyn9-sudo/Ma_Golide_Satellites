@@ -2976,7 +2976,7 @@ def test_settled_pick_carries_its_closing_price_without_touching_the_frozen_one(
     settled = Store(
         [game(1, home_score=105, away_score=100)],
         books={"game-1": [
-            closing(1.95, 1.95, pre_match=True),            # a pre-match read is never a close
+            closing(1.95, 1.95, pre_match=True),            # only a fallback when no post-match read matches
             closing(1.72, 2.20, provider="some-other-feed"),  # another provider's quote is not ours
             closing(1.75, 2.15),
         ]},
@@ -2989,12 +2989,57 @@ def test_settled_pick_carries_its_closing_price_without_touching_the_frozen_one(
     assert graded["close"] == {
         "provider": "test-books", "book": "Test Book", "observed_utc": "2026-11-07T23:50:00Z",
         "line": None, "selected_decimal_price": 1.75, "opposite_decimal_price": 2.15, "same_line": True,
+        "source": "post_match",
     }
     card = Path(second["dated_picks"]).with_suffix(".txt").read_text()
     assert "grade=✅ WIN · close=1.750/2.150 · lifecycle=" in card
     # The close is a post-match measurement: it lives on the ledger row and the card,
     # beside the grade, never inside the frozen quote.
     assert set(graded) - set(frozen) == {"close", "outcome", "grade_status"} - set(frozen)
+
+
+def test_a_settled_pick_with_no_post_match_read_still_carries_its_last_pre_tip_close(tmp_path):
+    """The provider drops a book's price once the game ends, so most settled picks
+    had no close at all and the closing-line panel starved at n=2.
+
+    The last read before tip is the conventional closing reference: it stands in,
+    labelled ``last_pre_tip``, and only when it is strictly later than the freeze.
+    """
+
+    row = forecast(1)
+    first = publish(tmp_path, Store([game(1)]), report([row]))
+    dated_path = Path(first["dated_picks"])
+    frozen = json.loads(dated_path.read_text())[0]
+    assert frozen["book"]["observed_utc"] == "2026-11-07T17:00:00Z"
+
+    def read(observed, home, away):
+        return BookSnapshot(
+            game_id="game-1", provider="test-books", book="Test Book",
+            market=Market.MONEYLINE, period=Period.FULL_GAME,
+            observed_utc=observed, pre_match=True, main_line=True,
+            home_price_decimal=home, away_price_decimal=away,
+        )
+
+    settled = Store(
+        [game(1, home_score=105, away_score=100)],
+        books={"game-1": [
+            read("2026-11-07T17:00:00Z", 1.91, 1.91),  # the freeze itself is not a close
+            read("2026-11-07T18:30:00Z", 1.75, 2.20),
+            read("2026-11-07T19:30:00Z", 1.62, 2.45),  # latest read before the 20:00 tip
+        ]},
+    )
+    second = publish(tmp_path, settled, report([]), run_id="results-only")
+
+    graded = json.loads(dated_path.read_text())[0]
+    assert graded["grade_status"] == "win"
+    assert graded["book"] == frozen["book"]  # the frozen quote is untouched
+    assert graded["close"] == {
+        "provider": "test-books", "book": "Test Book", "observed_utc": "2026-11-07T19:30:00Z",
+        "line": None, "selected_decimal_price": 1.62, "opposite_decimal_price": 2.45,
+        "same_line": True, "source": "last_pre_tip",
+    }
+    card = Path(second["dated_picks"]).with_suffix(".txt").read_text()
+    assert "grade=✅ WIN · close=1.620/2.450 · lifecycle=" in card
 
 
 def test_audit_uses_local_day_cutoff_for_previous_slate_pending_rows(tmp_path):
