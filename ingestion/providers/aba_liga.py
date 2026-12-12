@@ -430,6 +430,22 @@ def _is_unpinned_date(value: str) -> bool:
     return bool(re.fullmatch(r"(?:[A-Za-z]+, )?\d{2}\.\d{2}\.\d{4}", text))
 
 
+def _is_announced_later(value: str) -> bool:
+    """Recognize the official page's ``TBA``/``TBD`` in place of a tip time.
+
+    The calendar publishes a literal ``TBA`` for a round whose tip times are
+    not fixed yet. That is the same statement as a date range -- the source has
+    not selected a tip -- so it cannot pin a canonical fixture either. Read as
+    text it is an unreadable timestamp, and run 48993313051 (2026-12-12T15:47Z)
+    exited 1 on exactly that row: one announced-later game took the whole lane
+    down, settlement included. It is skipped as visible coverage telemetry, and
+    a *scored* row carrying it still fails closed.
+    """
+
+    text = re.sub(r"\s+", " ", value or "").strip()
+    return bool(re.fullmatch(r"(?:tba|tbd)\.?", text, re.IGNORECASE))
+
+
 def _scope_calendar(root: _Node, season: int) -> None:
     selected = root.find(tag="select", ident="season")
     if selected is None:
@@ -653,6 +669,8 @@ def parse_calendar(html: str, season: int) -> List[CalendarGame]:
                 unpinned_kind = "date range"
             elif _is_unpinned_date(when):
                 unpinned_kind = "date"
+            elif _is_announced_later(when):
+                unpinned_kind = "announced-later placeholder"
             if unpinned_kind is not None:
                 # A scored but unpinned row stays a hard failure unless it
                 # uses FIBA's explicit default-forfeit score. Such a row is a
