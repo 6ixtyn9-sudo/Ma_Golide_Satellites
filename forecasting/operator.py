@@ -1109,32 +1109,104 @@ _SNAPSHOT_PRICE_FOR_SELECTION = {
 }
 
 
-def _close_quote(
-    row: Dict[str, Any], closes: Dict[str, List[BookSnapshot]]
-) -> Optional[Dict[str, Any]]:
-    """The closing quote of a settled row's own book market, from post-match snapshots.
+def _same_book_market(row: Dict[str, Any], snapshot: BookSnapshot) -> bool:
+    """Whether a snapshot prices the row's own provider, book, market and period."""
 
-    ESPN's scoreboard keeps each book's closing price on a game after tip, and
-    the scan stores that read as a ``pre_match=False`` snapshot beside the
-    frozen pre-match one. The close is matched on provider, book, market and
-    period and the latest such read wins. ``same_line`` says whether it sits
-    on the pick's own line -- the only case where the two prices compare
-    directly; a close at another number means the line moved, which is
-    recorded as such rather than priced.
-    """
     book = row.get("book") or {}
+    return (
+        snapshot.provider == book.get("provider")
+        and snapshot.book == book.get("book")
+        and snapshot.market.value == str(row.get("market"))
+        and snapshot.period.value == str(row.get("period"))
+    )
+
+
+def _latest_pre_tip_snapshots(
+    snapshots: List[BookSnapshot], scheduled_utc: Optional[str]
+) -> List[BookSnapshot]:
+    """The last pre-tip read of each book/market/period for one finished game.
+
+    This is the fallback closing reference. A provider only keeps publishing a
+    book's price while the game is open, so the ``pre_match=False`` read that
+    ``_close_quote`` prefers exists for a handful of settled picks -- two of 53
+    legs by 2026-12-12 -- and the closing-line evidence starved while thousands
+    of frozen rows went unmeasured. The last quote seen before tip is the
+    conventional closing reference, so one candidate per book/market/period is
+    kept here and only used when no post-match read matched.
+    """
+
+    if not scheduled_utc:
+        return []
+    tip_at = parse_utc(str(scheduled_utc))
+    latest: Dict[tuple, BookSnapshot] = {}
+    for snapshot in snapshots:
+        if not snapshot.pre_match:
+            continue
+        observed = parse_utc(snapshot.observed_utc)
+        if observed >= tip_at:
+            continue
+        key = (snapshot.provider, snapshot.book, snapshot.market, snapshot.period)
+        current = latest.get(key)
+        if current is None or observed > parse_utc(current.observed_utc):
+            latest[key] = snapshot
+    return list(latest.values())
+
+
+def _last_pre_tip_quote(
+    row: Dict[str, Any], candidates: List[BookSnapshot]
+) -> Optional[BookSnapshot]:
+    """The latest pre-tip read of the row's own book market, strictly after the freeze.
+
+    A snapshot of the frozen quote itself is not a close: replaying it would
+    report a measured zero move for every pick nobody re-read, which reads as
+    evidence rather than as the absence of it.
+    """
+
+    frozen_utc = (row.get("book") or {}).get("observed_utc")
+    tip = row.get("scheduled_utc")
+    if not frozen_utc or not tip:
+        return None
+    frozen_at, tip_at = parse_utc(str(frozen_utc)), parse_utc(str(tip))
     best: Optional[BookSnapshot] = None
-    for snapshot in closes.get(str(row.get("game_id"))) or []:
-        if (
-            snapshot.pre_match
-            or snapshot.provider != book.get("provider")
-            or snapshot.book != book.get("book")
-            or snapshot.market.value != str(row.get("market"))
-            or snapshot.period.value != str(row.get("period"))
-        ):
+    for snapshot in candidates:
+        if not snapshot.pre_match or not _same_book_market(row, snapshot):
+            continue
+        observed = parse_utc(snapshot.observed_utc)
+        if observed <= frozen_at or observed >= tip_at:
             continue
         if best is None or parse_utc(snapshot.observed_utc) > parse_utc(best.observed_utc):
             best = snapshot
+    return best
+
+
+def _close_quote(
+    row: Dict[str, Any], closes: Dict[str, List[BookSnapshot]]
+) -> Optional[Dict[str, Any]]:
+    """The closing quote of a settled row's own book market.
+
+    ESPN's scoreboard keeps each book's closing price on a game after tip, and
+    the scan stores that read as a ``pre_match=False`` snapshot beside the
+    frozen pre-match one. That post-match read is the preferred close. When the
+    provider stopped publishing the book's price before the game ended, the
+    last pre-tip read of the same book/market/period stands in for it -- the
+    conventional closing reference -- and ``source`` says which one this is so
+    a report can separate them. The close is matched on provider, book, market
+    and period and the latest such read wins. ``same_line`` says whether it
+    sits on the pick's own line -- the only case where the two prices compare
+    directly; a close at another number means the line moved, which is
+    recorded as such rather than priced.
+    """
+    candidates = closes.get(str(row.get("game_id"))) or []
+    best: Optional[BookSnapshot] = None
+    for snapshot in candidates:
+        if snapshot.pre_match or not _same_book_market(row, snapshot):
+            continue
+        if best is None or parse_utc(snapshot.observed_utc) > parse_utc(best.observed_utc):
+            best = snapshot
+    source = "post_match"
+    if best is None:
+        best = _last_pre_tip_quote(row, candidates)
+        source = "last_pre_tip"
     if best is None:
         return None
     selection = str(row.get("selection"))
@@ -1161,6 +1233,7 @@ def _close_quote(
         "selected_decimal_price": price,
         "opposite_decimal_price": opposite_price,
         "same_line": same_line,
+        "source": source,
     }
 
 
@@ -6512,10 +6585,17 @@ def publish_operator_reports(
     # for it; the close arrives with the result.
     closes: Dict[str, List[BookSnapshot]] = {}
     for game_id, game in games.items():
-        if game.status is GameStatus.FINAL:
-            post = [s for s in store.get_book_snapshots(game_id) if not s.pre_match]
-            if post:
-                closes[game_id] = post
+        if game.status is not GameStatus.FINAL:
+            continue
+        snapshots = store.get_book_snapshots(game_id)
+        post = [s for s in snapshots if not s.pre_match]
+        # Close evidence, not just post-match evidence: a provider stops
+        # publishing a book once the game is final, so post reads cover only a
+        # handful of settled picks. The last pre-tip read of each book market
+        # is the fallback closing reference (see ``_close_quote``).
+        candidates = post + _latest_pre_tip_snapshots(snapshots, game.scheduled_utc)
+        if candidates:
+            closes[game_id] = candidates
     history_status = _history_status(games, league, generated_utc)
     _write_json(localdata / "history_status.json", history_status)
     _refresh_dated_pick_reports(
