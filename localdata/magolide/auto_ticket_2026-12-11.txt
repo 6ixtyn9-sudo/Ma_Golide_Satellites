@@ -12,28 +12,33 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · 1 leg @ 1.962 · 1.000u · RESULT ✅ WON +0.962u
   ncaa_m  UTSA Roadrunners vs Denver Pioneers              SPREAD +1.5 AWAY    @1.962  DraftKings  · ✅ WIN
-  evening · 2 legs @ 3.509 · 1.000u · RESULT ⏳ pending
+  evening · 2 legs @ 4.261 · 1.000u · RESULT ⏳ pending
+  nba_g_leagueMemphis Hustle vs Osceola Magic                  MONEYLINE HOME      @2.120  average  · ⏳ PENDING
+  ncaa_m  Colorado State Rams vs Wyoming Cowboys           SPREAD -1.5 AWAY    @2.010  DraftKings  · ⏳ PENDING
+  late · 3 legs @ 4.625 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Kansas State Wildcats vs Wichita State Shockers  MONEYLINE AWAY      @1.357  DraftKings  · ⏳ PENDING
   nba_g_leagueRaptors 905 vs Long Island Nets                  MONEYLINE HOME      @1.830  average  · ⏳ PENDING
-  ncaa_m  NC State Wolfpack vs UNC Greensboro Spartans     SPREAD +24.5 AWAY   @1.917  DraftKings  · ⏳ PENDING
-  late · 1 leg @ 1.901 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Drake Bulldogs vs North Carolina Central Eagles  TOTAL +138.5 UNDER  @1.901  DraftKings  · ⏳ PENDING
-  RECORD  8 days · 26 tickets · 10 won, 14 lost, 2 open · bank 102.238u
+  nba     Boston Celtics vs San Antonio Spurs              SPREAD +2.5 HOME    @1.862  DraftKings  · ⏳ PENDING
+  RECORD  8 days · 25 tickets · 9 won, 14 lost, 2 open · bank 101.888u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no favourite at 60%+ left
-  evening · no bet — no favourite at 60%+ left
+  evening · 1 leg @ 1.592 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Purdue Boilermakers vs Tennessee Volunteers  MONEYLINE AWAY      @1.592  DraftKings  · ⏳ PENDING
   late · no bet — no favourite at 60%+ left
-  RECORD  8 days · 13 tickets · 5 won, 8 lost, 0 open · bank 99.609u
+  RECORD  8 days · 14 tickets · 5 won, 8 lost, 1 open · bank 99.609u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no qualifying eligible pick left
-  evening · 2 legs @ 3.525 · 1.000u · RESULT ⏳ pending
+  evening · 2 legs @ 3.294 · 1.000u · RESULT ⏳ pending
+  nba     Boston Celtics vs San Antonio Spurs                       MONEYLINE AWAY      @1.769  DraftKings  · ⏳ PENDING
   ncaa_m  Northern Kentucky Norse vs South Carolina State Bulldogs  TOTAL +145.5 UNDER  @1.862  DraftKings  · ⏳ PENDING
-  ncaa_m  Columbia Lions vs Army Black Knights                      TOTAL +137.5 OVER   @1.893  DraftKings  · ⏳ PENDING
-  late · no bet — no qualifying eligible pick left
-  RECORD  8 days · 16 tickets · 5 won, 10 lost, 1 open · bank 100.361u
+  late · 2 legs @ 3.629 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Drake Bulldogs vs North Carolina Central Eagles           TOTAL +138.5 UNDER  @1.901  DraftKings  · ⏳ PENDING
+  ncaa_m  Memphis Tigers vs Grand Canyon Lopes                      TOTAL +160.5 UNDER  @1.909  DraftKings  · ⏳ PENDING
+  RECORD  8 days · 17 tickets · 5 won, 10 lost, 2 open · bank 100.361u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / moneyline      10 games  hit 80.0% vs market 67.4% ±14.8   ~116 games to go
@@ -43,6 +48,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  2 settled legs with a close on our line · frozen price vs close +2.6 ±3.7 · beat it on 1 of 2
               line moved toward us on 0 legs, against us on 2
 
-TODAY    23 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    43 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 4/40 · japan_b_one 20/40 · lithuania_nkl 26/40
