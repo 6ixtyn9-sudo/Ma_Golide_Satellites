@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -18,6 +19,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   nba     Brooklyn Nets vs Oklahoma City Thunder       TOTAL +224.5 UNDER  @1.943  DraftKings  · ✅ WIN
   nba     Dallas Mavericks vs Boston Celtics           TOTAL +218.5 UNDER  @1.909  DraftKings  · ❌ LOSS
   DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.511u
+  BANK    101.511u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -26,6 +28,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   nba     Houston Rockets vs Los Angeles Lakers  MONEYLINE HOME      @1.488  DraftKings  · ✅ WIN
   late · no bet — no favourite at 60%+ left
   DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.488u
+  BANK    100.488u · every settled ticket on this card to this day
 
 CLOSING LINE  1 settled legs with a close on our line · frozen price vs close +6.3 ±nan · beat it on 1 of 1
               line moved toward us on 0 legs, against us on 1

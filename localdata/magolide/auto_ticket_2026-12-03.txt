@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -19,6 +20,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Southern Utah Thunderbirds vs Idaho State Bengals  MONEYLINE HOME      @1.676  DraftKings  · ❌ LOSS
   ncaa_w  Mississippi State Bulldogs vs Virginia Cavaliers   SPREAD -7.5 HOME    @1.909  DraftKings  · ❌ LOSS
   DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.645u
+  BANK    102.745u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -30,6 +32,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   late · 1 leg @ 1.360 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_w  Virginia Tech Hokies vs Tennessee Lady Volunteers  MONEYLINE AWAY      @1.360  DraftKings  · ❌ LOSS
   DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    94.488u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_m / spread         61 games  hit 54.4% vs market 50.3% ±6.4   ~1,269 games to go

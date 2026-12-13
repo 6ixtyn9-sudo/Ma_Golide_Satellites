@@ -60,10 +60,11 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   when it has no qualifying frozen leg.
 
   Today no cell's class edge is distinguishable from zero, so EDGE is
-  silent. Each dated file states that day's tickets and how they turned out;
-  the running bank is ``localdata/magolide/auto_ticket_performance.txt``,
-  recomputed over every slate the frozen pick state still holds, because a
-  dated card cannot know about slates it never printed.
+  silent. Each dated file states that day's tickets, how they turned out, and
+  that card's running total through the day; the same totals for today, across
+  every card and slate, are ``localdata/magolide/auto_ticket_performance.txt``.
+  Both are read back off the dated cards themselves -- never re-derived from the
+  frozen pick state, which forgets the oldest slates after about eight days.
 
 History is recomputed from committed evidence on every run (no state file);
 ``--backfill`` is a walk-forward of this exact rule. Stdlib only; never
@@ -481,6 +482,8 @@ _TICKET_LINE = re.compile(r"^  (?:(midday|afternoon|evening|late) · )?(\d+) leg
 #: The line that closes a card's block. Cards composed before this printed a
 #: window-wide ``RECORD``; a dated card now states its own day.
 _DAY_LINE = re.compile(r"^  (?:RECORD|DAY)\s")
+#: The line that states a card's running total through the date of the card it sits on.
+_BANK_LINE = re.compile(r"^  BANK\s")
 #: The result a ticket line already prints, with or without the lane cards' mark.
 _PRINTED_RESULT = re.compile(r"RESULT (?:[✅❌⏳➖] )?(WON|LOST|PUSH|pending)(?: ([+-]\d+\.\d{3})u)?")
 _LEG_PRICE = re.compile(r"@(\d+\.\d{3})")
@@ -547,8 +550,25 @@ def _day_line(profits: List[Optional[float]]) -> str:
             f"{len(settled) - wins} lost, {len(profits) - len(settled)} open · net {sum(settled):+.3f}u")
 
 
-def _settle_lines(lines: List[str], date: str, badges: dict, lanes: List[str]) -> Tuple[List[str], Dict[str, List[dict]]]:
-    """One card's lines settled from the grades, and the tickets it prints, card key -> tickets."""
+def _bank_line(bank: float) -> str:
+    """A card's running total: 100 + every settled ticket on this card up to this day.
+
+    Read off the cards, never re-derived from the pick state, so it can only move
+    when a leg on this card or an earlier one settles. A card states the total as
+    at its own date; ``auto_ticket_performance.txt`` states it for today.
+    """
+    return f"  BANK    {bank:.3f}u · every settled ticket on this card to this day"
+
+
+def _settle_lines(
+    lines: List[str], date: str, badges: dict, lanes: List[str],
+    banks: Optional[Dict[str, float]] = None,
+) -> Tuple[List[str], Dict[str, List[dict]]]:
+    """One card's lines settled from the grades, and the tickets it prints, card key -> tickets.
+
+    ``banks`` maps a card key to its running total through ``date``; without it
+    the page is read for its tickets only and no bank line is written.
+    """
     out = list(lines)
     legs: Dict[int, Tuple[float, Optional[str]]] = {}
     for index, text in enumerate(out):
@@ -567,6 +587,7 @@ def _settle_lines(lines: List[str], date: str, badges: dict, lanes: List[str]) -
                 out[index] = text[: -len(PENDING_BADGE)] + badge
         else:
             out[index] = f"{text}  · {badge}"
+    settled: List[str] = []
     printed: Dict[str, List[dict]] = {}
     section: Optional[str] = None
     place: List[Optional[float]] = []
@@ -577,7 +598,7 @@ def _settle_lines(lines: List[str], date: str, badges: dict, lanes: List[str]) -
         if ticket is None:
             return
         index, freeze, count, legs_printed = ticket
-        profit = _printed_profit(out[index])
+        profit = _printed_profit(settled[index])
         if profit is None and len(legs_printed) == count:
             profit = _ticket_profit(legs_printed)
         place.append(profit)
@@ -585,70 +606,101 @@ def _settle_lines(lines: List[str], date: str, badges: dict, lanes: List[str]) -
             printed.setdefault(section, []).append({"freeze": freeze, "legs": count, "profit": profit})
         # The result tail is always restated, so a page composed before the marks
         # existed reads like one composed after them, and a repeat pass changes nothing.
-        out[index] = re.sub(r"RESULT .*$", f"RESULT {_result_text(profit)}", out[index])
+        settled[index] = re.sub(r"RESULT .*$", f"RESULT {_result_text(profit)}", settled[index])
         ticket = None
 
     for index, text in enumerate(out):
+        header = _TICKET_LINE.match(text)
         title = next((spec for spec in CARDS if text.startswith(f"{spec.title} · ")), None)
         if title is not None:
             close_ticket()
             section = title.key
-        elif _TICKET_LINE.match(text):
+        elif _BANK_LINE.match(text):
+            continue  # restated after the day line it follows
+        elif header is not None:
             close_ticket()
-            header = _TICKET_LINE.match(text)
-            ticket = [index, str(header.group(1) or "-"), int(header.group(2)), []]
+            ticket = [len(settled), str(header.group(1) or "-"), int(header.group(2)), []]
         elif index in legs and ticket is not None:
             ticket[3].append(legs[index])
         elif _DAY_LINE.match(text):
             close_ticket()
-            out[index] = _day_line(place)
+            settled.append(_day_line(place))
+            if banks is not None and section in banks:
+                settled.append(_bank_line(banks[section]))
             place = []
+            continue
+        settled.append(out[index])
     close_ticket()
-    return out, printed
+    return settled, printed
 
 
-def settle_existing(localdata: Path, badges: dict) -> List[str]:
-    """Settle every dated card in place from the grades, and restate its day line from its own tickets.
+def _dated_cards(localdata: Path) -> List[Path]:
+    """The dated cards only: ``auto_ticket_performance.txt`` is the running total, not a slate."""
+    return sorted((localdata / TICKET_DIR).glob("auto_ticket_????-??-??.txt"))
 
-    A card is written on its own day and never re-composed: the acca it shows is
-    the acca that was placed. What does change is the outcome, so on every tick
-    each leg takes the badge its lane card now prints, each ticket the result
-    those legs imply, and the day line the sum of them. Nothing else on the page
-    is touched -- a card cannot re-derive a ticket it did not place -- so the
-    receipt stays a receipt. A leg no lane card has settled stays open, and a
-    settled page is left byte-for-byte as it is. Returns the cards that changed.
-    """
-    lanes = sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
-                   key=len, reverse=True)  # longest first: "nba_g_league" before "nba"
-    changed = []
-    # Exactly the dated cards: auto_ticket_performance.txt is the running total, not a slate.
-    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_????-??-??.txt")):
+
+def _lanes(localdata: Path) -> List[str]:
+    """Lane directory names, longest first: "nba_g_league" before "nba"."""
+    return sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
+                  key=len, reverse=True)
+
+
+def _ledger(localdata: Path, badges: dict, lanes: List[str]) -> Dict[str, Dict[str, List[dict]]]:
+    """date -> card key -> the tickets that card printed, read back off the cards themselves."""
+    ledger: Dict[str, Dict[str, List[dict]]] = {}
+    for path in _dated_cards(localdata):
         date = path.stem.rsplit("_", 1)[-1]
-        lines = path.read_text(encoding="utf-8").splitlines()
-        settled, _printed = _settle_lines(lines, date, badges, lanes)
-        if settled != lines:
-            path.write_text("\n".join(settled) + "\n", encoding="utf-8")
-            changed.append(path.name)
-    return changed
+        _lines, printed = _settle_lines(path.read_text(encoding="utf-8").splitlines(), date, badges, lanes)
+        ledger[date] = printed
+    return ledger
 
 
 def card_ledger(localdata: Path, badges: dict) -> Dict[str, Dict[str, List[dict]]]:
-    """Every dated card's own tickets, read back off the cards: date -> card key -> tickets.
+    """Every dated card's own tickets: date -> card key -> tickets.
 
     The receipt is the record. A slate is done with the pipeline's frozen pick
     state after about eight days, so re-deriving history from the pool would
     both lose the oldest slates and restate the ones it kept; the cards do not
     move, so the ledger cannot either.
     """
-    lanes = sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
-                   key=len, reverse=True)
-    ledger: Dict[str, Dict[str, List[dict]]] = {}
-    # Exactly the dated cards: auto_ticket_performance.txt is the running total, not a slate.
-    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_????-??-??.txt")):
+    return _ledger(localdata, badges, _lanes(localdata))
+
+
+def _running_totals(ledger: Dict[str, Dict[str, List[dict]]]) -> Dict[str, Dict[str, float]]:
+    """date -> card key -> 100 + every settled ticket on that card up to and including that date."""
+    running = {spec.key: 0.0 for spec in CARDS}
+    banks: Dict[str, Dict[str, float]] = {}
+    for date in sorted(ledger):
+        for spec in CARDS:
+            running[spec.key] += sum(ticket["profit"] for ticket in ledger[date].get(spec.key, [])
+                                     if ticket["profit"] is not None)
+        banks[date] = {key: 100.0 + total for key, total in running.items()}
+    return banks
+
+
+def settle_existing(localdata: Path, badges: dict) -> List[str]:
+    """Settle every dated card in place from the grades, and restate its day and bank lines.
+
+    A card is written on its own day and never re-composed: the acca it shows is
+    the acca that was placed. What does change is the outcome, so on every tick
+    each leg takes the badge its lane card now prints, each ticket the result
+    those legs imply, the day line the sum of them, and the bank line the sum of
+    that card's settled tickets from its first date to this one. Nothing else on
+    the page is touched -- a card cannot re-derive a ticket it did not place --
+    so the receipt stays a receipt. A leg no lane card has settled stays open,
+    and a settled page is left byte-for-byte as it is. Returns the cards changed.
+    """
+    lanes = _lanes(localdata)
+    banks = _running_totals(_ledger(localdata, badges, lanes))
+    changed = []
+    for path in _dated_cards(localdata):
         date = path.stem.rsplit("_", 1)[-1]
-        _lines, printed = _settle_lines(path.read_text(encoding="utf-8").splitlines(), date, badges, lanes)
-        ledger[date] = printed
-    return ledger
+        lines = path.read_text(encoding="utf-8").splitlines()
+        settled, _printed = _settle_lines(lines, date, badges, lanes, banks=banks[date])
+        if settled != lines:
+            path.write_text("\n".join(settled) + "\n", encoding="utf-8")
+            changed.append(path.name)
+    return changed
 
 
 def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:

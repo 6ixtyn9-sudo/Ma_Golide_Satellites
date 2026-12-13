@@ -625,6 +625,16 @@ def test_settle_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
          "Laketown Squadron    MONEYLINE HOME      @1.380  average  · ✅ WIN"),
         ("Salt Lake City Stars  MONEYLINE HOME      @1.261  average",
          "Salt Lake City Stars  MONEYLINE HOME      @1.261  average  · ❌ LOSS"),
+        # Each block closes with its own day and, under it, the card's running total.
+        ("  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u\n",
+         "  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u\n"
+         "  BANK    99.000u · every settled ticket on this card to this day\n"),
+        ("  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.740u\n",
+         "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.740u\n"
+         "  BANK    100.740u · every settled ticket on this card to this day\n"),
+        ("  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u\n",
+         "  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u\n"
+         "  BANK    100.000u · every settled ticket on this card to this day\n"),
     ]:
         assert expected.count(before) == 1, before
         expected = expected.replace(before, after)
@@ -718,7 +728,8 @@ def test_a_result_the_card_already_prints_is_not_re_derived_from_its_legs(tmp_pa
         "  afternoon · 2 legs @ 2.394 · 1.000u · RESULT ✅ WON +1.394u\n"
         "  tl      Home A vs Away A        MONEYLINE HOME      @1.740  DraftKings  · ✅ WIN\n"
         "  tl      Home B vs Away B        MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN\n"
-        "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.394u\n", encoding="utf-8")
+        "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.394u\n"
+        "  BANK    101.394u · every settled ticket on this card to this day\n", encoding="utf-8")
 
     assert settle_existing(localdata, card_badges(localdata)) == []
     text = card.read_text(encoding="utf-8")
@@ -751,8 +762,12 @@ def test_the_running_total_is_read_off_the_cards_and_outlives_the_pick_state(tmp
     (cards / "auto_ticket_2026-12-12.txt").write_text(SETTLING_CARD, encoding="utf-8")
     badges = card_badges(localdata)
 
-    settled = settle_existing(localdata, badges)
-    assert settled == ["auto_ticket_2026-12-12.txt"]
+    assert settle_existing(localdata, badges) == ["auto_ticket_2026-12-01.txt", "auto_ticket_2026-12-12.txt"]
+    # The bank is on the card as well as on the page: cumulative, so the older card keeps its own.
+    assert "  BANK    100.740u · every settled ticket on this card to this day" in (
+        cards / "auto_ticket_2026-12-01.txt").read_text(encoding="utf-8")
+    assert "  BANK    99.740u · every settled ticket on this card to this day" in (
+        cards / "auto_ticket_2026-12-12.txt").read_text(encoding="utf-8")
     text = performance_text(card_ledger(localdata, badges))
     assert "window   2026-12-01 .. 2026-12-12 · 2 dated cards · read back from the cards themselves" in text
     # MODEL: the settled winner on the first card, the lost single on the second.

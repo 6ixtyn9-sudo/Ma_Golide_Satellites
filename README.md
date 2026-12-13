@@ -202,9 +202,10 @@ tip after it, so the acca is fixed
 from that hour and no game is on two tickets in a day. Once its day is over the
 file is a receipt: the tickets never change, and every tick re-reads each leg's
 mark from the lane card, restates each ticket's result from the legs printed
-above it, and closes the card with its own `DAY` line. A card therefore states
-one day and nothing else — the running bank is `auto_ticket_performance.txt`,
-summed from the dated cards themselves. The file is paper research: it creates
+above it, and closes the card with its own `DAY` line plus a `BANK` line — that
+card's running total, 100 plus every settled ticket on it from its first date to
+this one, so the older cards keep the number they had. `auto_ticket_performance.txt`
+states the same totals for today across every card and every slate. The file is paper research: it creates
 no stake, no official position, and no real-money instruction. A closing
 `HISTORY` line names the lanes still short of the 40-reconciled-finals
 first-forecast floor, so an absent league is explained rather than silent.

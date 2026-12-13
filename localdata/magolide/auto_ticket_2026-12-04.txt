@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 4 legs @ 3.508 · 1.000u · RESULT ❌ LOST -1.000u
@@ -23,6 +24,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Rice Owls vs Sam Houston Bearkats                      MONEYLINE AWAY      @1.870  DraftKings  · ❌ LOSS
   ncaa_m  Norfolk State Spartans vs Florida A&M Rattlers         TOTAL +137.5 OVER   @1.901  DraftKings  · ❌ LOSS
   DAY     4 tickets · 1 won, 3 lost, 0 open · net -2.650u
+  BANK    100.095u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -33,6 +35,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Iona Gaels vs Quinnipiac Bobcats           MONEYLINE HOME      @1.571  DraftKings  · ✅ WIN
   late · no bet — no favourite at 60%+ left
   DAY     1 ticket · 1 won, 0 lost, 0 open · net +2.635u
+  BANK    97.123u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / total          25 games  hit 58.1% vs market 50.1% ±10.0   ~326 games to go
