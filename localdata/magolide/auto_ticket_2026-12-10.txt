@@ -6,7 +6,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
-  RECORD  7 days · no tickets · bank 100.000u
+  DAY     no tickets
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.780 · 1.000u · RESULT ❌ LOST -1.000u
@@ -19,7 +19,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   late · 2 legs @ 3.794 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Brooklyn Nets vs New Orleans Pelicans         TOTAL +228.5 UNDER  @1.952  DraftKings  · ❌ LOSS
   nba     Dallas Mavericks vs Portland Trail Blazers    TOTAL +226.5 UNDER  @1.943  DraftKings  · ✅ WIN
-  RECORD  7 days · 24 tickets · 9 won, 15 lost, 0 open · bank 100.277u
+  DAY     4 tickets · 1 won, 3 lost, 0 open · net -2.091u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -31,7 +31,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   late · 2 legs @ 1.853 · 1.000u · RESULT ✅ WON +0.853u
   ncaa_w  Gonzaga Bulldogs vs Loyola Marymount Lions     MONEYLINE HOME      @1.336  DraftKings  · ✅ WIN
   ncaa_w  Marquette Golden Eagles vs Villanova Wildcats  MONEYLINE AWAY      @1.388  DraftKings  · ✅ WIN
-  RECORD  7 days · 13 tickets · 5 won, 8 lost, 0 open · bank 99.609u
+  DAY     2 tickets · 1 won, 1 lost, 0 open · net -0.147u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -42,7 +42,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   late · 2 legs @ 3.033 · 1.000u · RESULT ✅ WON +2.033u
   nba     Phoenix Suns vs Oklahoma City Thunder              MONEYLINE AWAY      @1.602  DraftKings  · ✅ WIN
   ncaa_m  Idaho State Bengals vs Cal State Fullerton Titans  TOTAL +166.5 UNDER  @1.893  DraftKings  · ✅ WIN
-  RECORD  7 days · 15 tickets · 5 won, 10 lost, 0 open · bank 100.361u
+  DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.033u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / spread         17 games  hit 54.5% vs market 50.0% ±12.1   ~1,096 games to go
