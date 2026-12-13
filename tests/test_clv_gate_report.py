@@ -19,10 +19,11 @@ CARD = """# picks
 """
 
 
-def _row(market, selection, line, probability, away="Away Team"):
+def _row(market, selection, line, probability, away="Away Team", bucket="ELIGIBLE_CLEAN"):
     return {
         "home": "Home Team", "away": away, "market": market, "period": "full_game",
         "selection": selection, "line": line, "calibrated_probability": probability,
+        "bucket": bucket,
         "book": {"selected_decimal_price": 1.909,
                  "side_prices": {"home": 1.909, "away": 1.909, "over": 1.909, "under": 1.909}},
     }
@@ -126,3 +127,39 @@ def test_card_badges_carry_the_lane_cards_grade_verbatim_and_a_push_or_void_is_n
         ("test_league", "Home B", "Away B", "moneyline", "home", None): 0.0,
         ("test_league", "Home B", "Away B", "total", "over", 150.5): None,
     }
+
+
+def test_collect_legs_reads_only_eligible_rows_not_the_book_x_model_fanout(tmp_path):
+    """One game can wear many frozen rows: two model variants priced at multiple
+    books, all sharing one card grade. The gate must see only the rows the card
+    could actually bet (ELIGIBLE_CLEAN full-game), so a cell cannot clear the
+    n floor while a handful of games supply the legs. Fixture mirrors the
+    observed CBA anatomy: 8 rows per game -- 1 eligible + 7 ineligible
+    (SKIPPED_INELIGIBLE / WATCHLIST_NO_ODDS) -- with the same (game, market,
+    selection) key.
+    """
+    localdata = tmp_path / "localdata"
+    (localdata / "cba_like").mkdir(parents=True)
+    (localdata / "cba_like" / "picks_2026-12-06.txt").write_text(CARD, encoding="utf-8")
+    rows = []
+    buckets = (["ELIGIBLE_CLEAN"]
+               + ["SKIPPED_INELIGIBLE"] * 6 + ["WATCHLIST_NO_ODDS"])
+    for i, bucket in enumerate(buckets):
+        row = _row("spread", "away", -5.5, 0.55)
+        row["bucket"] = bucket
+        row["model"] = "team_history_empirical" if i % 2 else "provider:history_model"
+        rows.append(row)
+    state = {"frozen_by_date": {"2026-12-06": {
+        "game-1": {"rows": rows},
+        "game-2": {"rows": [dict(r, **{"bucket": "ELIGIBLE_CLEAN"})
+                            for r in [_row("spread", "away", -5.5, 0.55, away="Other Team")]]},
+    }}}
+    (localdata / "cba_like" / "pick_lifecycle_state.json").write_text(json.dumps(state))
+
+    legs = collect_legs(localdata)
+    # 8 frozen rows exist for game-1 but only its eligible row counts
+    assert {leg["game"] for leg in legs} == {"game-1", "game-2"}
+    assert sum(1 for leg in legs if leg["game"] == "game-1") == 1
+    cells = {c["cell"]: c for c in summarise(legs, ("league", "market"), min_n=1, gate_pp=1.0)}
+    spread = cells["cba_like / spread"]
+    assert (spread["n"], spread["games"]) == (2, 2)
