@@ -127,6 +127,18 @@ def _card_results(localdata: Path) -> dict[tuple, tuple[str, dict | None]]:
 
 
 def collect_legs(localdata: Path) -> list[dict]:
+    """Eligible full-game rows only: the pool the cards can actually bet.
+
+    Rows are frozen per (game, market, selection) per model per book, so one
+    game can wear many rows (up to eight have been observed: two model
+    variants priced at multiple books, sharing one grade). Counting every
+    priced row inflates n as books x models while games -- the unit the
+    game-clustered SE is already built on -- stay at the truth, so a cell
+    could clear the n floor while a handful of games supply the legs. The
+    gate therefore reads the same rows the card composes tickets from
+    (ELIGIBLE_CLEAN full-game), and the report prints games beside n so a
+    small-game cell cannot hide behind a large leg count.
+    """
     grades = card_grades(localdata)
     legs = []
     for path in sorted(glob.glob(str(localdata / "*" / "pick_lifecycle_state.json"))):
@@ -135,7 +147,7 @@ def collect_legs(localdata: Path) -> list[dict]:
         for date, games in (state.get("frozen_by_date") or {}).items():
             for game_id, game in games.items():
                 for row in game.get("rows") or []:
-                    if row.get("period") != "full_game":
+                    if row.get("period") != "full_game" or row.get("bucket") != "ELIGIBLE_CLEAN":
                         continue
                     fields = {key: row.get(key) for key in CLV_FIELDS}
                     if fields["clv_p_market"] is None:
