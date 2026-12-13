@@ -14,14 +14,14 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   afternoon · 2 legs @ 3.745 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Boston College Eagles vs George Washington Revolutionaries  SPREAD +2.5 AWAY    @1.962  DraftKings  · ✅ WIN
   ncaa_w  South Carolina Gamecocks vs Wofford Terriers                TOTAL +146.5 UNDER  @1.909  DraftKings  · ❌ LOSS
-  evening · 3 legs @ 4.719 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Iona Gaels vs Colgate Raiders                               MONEYLINE AWAY      @1.794  DraftKings  · ⏳ PENDING
+  evening · 3 legs @ 4.719 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  Iona Gaels vs Colgate Raiders                               MONEYLINE AWAY      @1.794  DraftKings  · ❌ LOSS
   nba     Philadelphia 76ers vs Orlando Magic                         SPREAD +3.5 AWAY    @1.877  DraftKings  · ⏳ PENDING
   ncaa_m  Kent State Golden Flashes vs Massachusetts Minutemen        MONEYLINE HOME      @1.402  DraftKings  · ⏳ PENDING
   late · 2 legs @ 3.726 · 1.000u · RESULT ⏳ pending
   nba     Phoenix Suns vs Minnesota Timberwolves                      SPREAD +1.5 HOME    @1.917  DraftKings  · ⏳ PENDING
   nba     Miami Heat vs New York Knicks                               TOTAL +224.5 UNDER  @1.943  DraftKings  · ⏳ PENDING
-  RECORD  8 days · 27 tickets · 9 won, 15 lost, 3 open · bank 100.888u
+  RECORD  8 days · 27 tickets · 9 won, 16 lost, 2 open · bank 99.888u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -55,9 +55,9 @@ CLOSEST TO PROVING AN EDGE
   ncaa_m / moneyline      93 games  hit 64.9% vs market 62.8% ±5.0   ~4,507 games to go
   ncaa_w / spread         22 games  hit 51.7% vs market 50.0% ±10.7   ~7,884 games to go
 
-CLOSING LINE  275 settled legs with a close on our line · frozen price vs close +0.1 ±0.1 · beat it on 119 of 275
-              line moved toward us on 93 legs, against us on 115
+CLOSING LINE  283 settled legs with a close on our line · frozen price vs close +0.1 ±0.1 · beat it on 121 of 283
+              line moved toward us on 99 legs, against us on 117
 
-TODAY    238 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    241 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 9/40 · japan_b_one 20/40 · lithuania_nkl 32/40
