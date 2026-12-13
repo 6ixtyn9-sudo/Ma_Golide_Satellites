@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -19,6 +20,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Grand Canyon Lopes vs Northwestern State Demons   SPREAD +23.5 AWAY   @1.926  DraftKings  · ✅ WIN
   ncaa_m  Kansas State Wildcats vs IU Indianapolis Jaguars  SPREAD +15.5 AWAY   @1.901  DraftKings  · ✅ WIN
   DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.661u
+  BANK    99.922u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -31,6 +33,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   nba_g_leagueIowa Wolves vs Sioux Falls Skyforce                        MONEYLINE AWAY      @1.420  average  · ✅ WIN
   ncaa_m  Montana Grizzlies vs South Dakota Coyotes                  MONEYLINE HOME      @1.459  DraftKings  · ❌ LOSS
   DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    94.785u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / total          41 games  hit 60.9% vs market 50.2% ±7.8   ~156 games to go

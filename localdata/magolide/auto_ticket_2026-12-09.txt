@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.590 · 1.000u · RESULT ✅ WON +0.590u
@@ -22,6 +23,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Maryland Terrapins vs Michigan State Spartans            SPREAD -3.5 AWAY    @1.917  DraftKings  · ✅ WIN
   ncaa_m  Robert Morris Colonials vs Duquesne Dukes                SPREAD -10.5 AWAY   @1.952  DraftKings  · ✅ WIN
   DAY     4 tickets · 3 won, 1 lost, 0 open · net +5.191u
+  BANK    105.113u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -33,6 +35,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   late · 1 leg @ 1.459 · 1.000u · RESULT ✅ WON +0.459u
   ncaa_w  Kentucky Wildcats vs Louisville Cardinals                MONEYLINE HOME      @1.459  DraftKings  · ✅ WIN
   DAY     2 tickets · 1 won, 1 lost, 0 open · net -0.541u
+  BANK    94.244u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -46,6 +49,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   ncaa_m  Fresno State Bulldogs vs Cal State Northridge Matadors   TOTAL +163.5 OVER   @1.870  DraftKings  · ✅ WIN
   ncaa_m  Davidson Wildcats vs Campbell Fighting Camels            TOTAL +141.5 OVER   @1.909  DraftKings  · ✅ WIN
   DAY     3 tickets · 2 won, 1 lost, 0 open · net +2.478u
+  BANK    102.478u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   nba / moneyline         12 games  hit 66.7% vs market 61.0% ±14.1   ~658 games to go

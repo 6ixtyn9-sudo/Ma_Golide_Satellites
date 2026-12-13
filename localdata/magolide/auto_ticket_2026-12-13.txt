@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 2 legs @ 2.020 · 1.000u · RESULT ✅ WON +1.020u
@@ -18,6 +19,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     2 tickets · 1 won, 0 lost, 1 open · net +1.020u
+  BANK    99.004u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -25,6 +27,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
+  BANK    93.933u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -34,6 +37,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
+  BANK    107.569u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / spread         17 games  hit 62.5% vs market 50.3% ±12.1   ~134 games to go

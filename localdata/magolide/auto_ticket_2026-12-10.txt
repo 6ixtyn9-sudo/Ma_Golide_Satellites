@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.780 · 1.000u · RESULT ❌ LOST -1.000u
@@ -20,6 +21,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   nba     Brooklyn Nets vs New Orleans Pelicans         TOTAL +228.5 UNDER  @1.952  DraftKings  · ❌ LOSS
   nba     Dallas Mavericks vs Portland Trail Blazers    TOTAL +226.5 UNDER  @1.943  DraftKings  · ✅ WIN
   DAY     4 tickets · 1 won, 3 lost, 0 open · net -2.091u
+  BANK    103.022u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -32,6 +34,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_w  Gonzaga Bulldogs vs Loyola Marymount Lions     MONEYLINE HOME      @1.336  DraftKings  · ✅ WIN
   ncaa_w  Marquette Golden Eagles vs Villanova Wildcats  MONEYLINE AWAY      @1.388  DraftKings  · ✅ WIN
   DAY     2 tickets · 1 won, 1 lost, 0 open · net -0.147u
+  BANK    94.097u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -43,6 +46,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   nba     Phoenix Suns vs Oklahoma City Thunder              MONEYLINE AWAY      @1.602  DraftKings  · ✅ WIN
   ncaa_m  Idaho State Bengals vs Cal State Fullerton Titans  TOTAL +166.5 UNDER  @1.893  DraftKings  · ✅ WIN
   DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.033u
+  BANK    103.511u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / spread         17 games  hit 54.5% vs market 50.0% ±12.1   ~1,096 games to go

@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -21,6 +22,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  UC Santa Barbara Gauchos vs Cal Poly Mustangs       SPREAD -12.5 HOME   @1.980  DraftKings  · ✅ WIN
   ncaa_m  Southern Utah Thunderbirds vs Weber State Wildcats  SPREAD -3.5 HOME    @1.917  DraftKings  · ❌ LOSS
   DAY     3 tickets · 1 won, 2 lost, 0 open · net +0.777u
+  BANK    100.872u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -35,6 +37,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   nba     Detroit Pistons vs Boston Celtics                       MONEYLINE AWAY      @1.488  DraftKings  · ✅ WIN
   nba_g_leagueOklahoma City Blue vs Texas Legends                     MONEYLINE AWAY      @1.460  average  · ❌ LOSS
   DAY     3 tickets · 1 won, 2 lost, 0 open · net -0.511u
+  BANK    96.612u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / total          26 games  hit 56.2% vs market 50.1% ±9.8   ~561 games to go

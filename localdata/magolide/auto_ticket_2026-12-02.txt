@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -21,6 +22,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Notre Dame Fighting Irish vs Vanderbilt Commodores  MONEYLINE AWAY      @1.444  DraftKings  · ✅ WIN
   nba     Atlanta Hawks vs Indiana Pacers                     MONEYLINE HOME      @1.422  DraftKings  · ❌ LOSS
   DAY     3 tickets · 0 won, 3 lost, 0 open · net -3.000u
+  BANK    101.100u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -34,6 +36,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Oklahoma State Cowboys vs Grand Canyon Lopes         MONEYLINE HOME      @1.435  DraftKings  · ✅ WIN
   ncaa_m  Charlotte 49ers vs Charleston Cougars                MONEYLINE HOME      @1.459  DraftKings  · ✅ WIN
   DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    96.488u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_m / total          52 games  hit 56.6% vs market 50.1% ±6.9   ~478 games to go

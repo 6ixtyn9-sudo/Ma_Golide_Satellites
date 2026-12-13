@@ -62,7 +62,7 @@ no lock and no receipt of its own:
 
 | File | Purpose |
 | --- | --- |
-| `auto_ticket_YYYY-MM-DD.txt` | One day's paper card: the four hypothesis cards, the accas placed at each freeze, each leg's lane-card grade mark and each ticket's result. Re-composed at every tick of its own day, then a receipt — the tickets never change, while every tick re-reads the marks and restates the results and the closing `DAY` line from the legs printed above it. A settled result already printed is never re-derived. It states its own day only. |
+| `auto_ticket_YYYY-MM-DD.txt` | One day's paper card: the four hypothesis cards, the accas placed at each freeze, each leg's lane-card grade mark and each ticket's result. Re-composed at every tick of its own day, then a receipt — the tickets never change, while every tick re-reads the marks and restates the results, the closing `DAY` line and the `BANK` line below it (that card's 100 plus every settled ticket on it from its first date to this one) from the legs printed above it. A settled result already printed is never re-derived. |
 | `auto_ticket_performance.txt` | The running total, read back off the dated cards rather than re-derived from the frozen pick state: tickets, won/lost/open, net and bank per card, a by-slate table, and every ticket still awaiting a grade. Recomputed at every tick, and the only place a bank is stated. |
 
 The daily summary's `operator` object lists the generated paths and counts.

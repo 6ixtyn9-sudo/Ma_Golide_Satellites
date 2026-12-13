@@ -7,6 +7,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
   DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.740 · 1.000u · RESULT ❌ LOST -1.000u
@@ -22,6 +23,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   nba     Phoenix Suns vs Minnesota Timberwolves                      SPREAD +1.5 HOME    @1.917  DraftKings  · ❌ LOSS
   nba     Miami Heat vs New York Knicks                               TOTAL +224.5 UNDER  @1.943  DraftKings  · ✅ WIN
   DAY     4 tickets · 0 won, 4 lost, 0 open · net -4.000u
+  BANK    97.984u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -35,6 +37,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  UConn Huskies vs Kansas Jayhawks                  MONEYLINE HOME      @1.461  DraftKings  · ✅ WIN
   ncaa_m  Little Rock Trojans vs Southern Illinois Salukis  MONEYLINE AWAY      @1.571  DraftKings  · ✅ WIN
   DAY     3 tickets · 2 won, 1 lost, 0 open · net +0.836u
+  BANK    93.933u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -49,6 +52,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   ncaa_m  Loyola Chicago Ramblers vs IU Indianapolis Jaguars     TOTAL +153.5 UNDER  @1.885  DraftKings  · ✅ WIN
   ncaa_m  San José State Spartans vs Southern Utah Thunderbirds  TOTAL +150.5 OVER   @1.893  DraftKings  · ✅ WIN
   DAY     3 tickets · 3 won, 0 lost, 0 open · net +7.058u
+  BANK    108.569u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / moneyline      10 games  hit 80.0% vs market 67.4% ±14.8   ~116 games to go
