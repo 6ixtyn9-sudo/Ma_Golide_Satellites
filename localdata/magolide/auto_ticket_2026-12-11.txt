@@ -6,7 +6,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
-  RECORD  7 days · no tickets · bank 100.000u
+  DAY     no tickets
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -19,7 +19,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Kansas State Wildcats vs Wichita State Shockers  MONEYLINE AWAY      @1.357  DraftKings  · ❌ LOSS
   nba_g_leagueRaptors 905 vs Long Island Nets                  MONEYLINE HOME      @1.830  average  · ✅ WIN
   nba     Boston Celtics vs San Antonio Spurs              SPREAD +2.5 HOME    @1.862  DraftKings  · ✅ WIN
-  RECORD  7 days · 23 tickets · 9 won, 14 lost, 0 open · bank 101.888u
+  DAY     3 tickets · 1 won, 2 lost, 0 open · net -1.038u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -27,7 +27,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   evening · 1 leg @ 1.592 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Purdue Boilermakers vs Tennessee Volunteers  MONEYLINE AWAY      @1.592  DraftKings  · ❌ LOSS
   late · no bet — no favourite at 60%+ left
-  RECORD  7 days · 13 tickets · 4 won, 9 lost, 0 open · bank 95.975u
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -38,7 +38,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   late · 2 legs @ 3.629 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Drake Bulldogs vs North Carolina Central Eagles           TOTAL +138.5 UNDER  @1.901  DraftKings  · ❌ LOSS
   ncaa_m  Memphis Tigers vs Grand Canyon Lopes                      TOTAL +160.5 UNDER  @1.909  DraftKings  · ❌ LOSS
-  RECORD  7 days · 16 tickets · 5 won, 11 lost, 0 open · bank 99.361u
+  DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / moneyline      10 games  hit 80.0% vs market 67.4% ±14.8   ~116 games to go

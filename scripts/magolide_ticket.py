@@ -60,8 +60,10 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   when it has no qualifying frozen leg.
 
   Today no cell's class edge is distinguishable from zero, so EDGE is
-  silent. The file states each card's ticket and record, and the three
-  cells closest to a proven edge with how many legs each still needs.
+  silent. Each dated file states that day's tickets and how they turned out;
+  the running bank is ``localdata/magolide/auto_ticket_performance.txt``,
+  recomputed over every slate the frozen pick state still holds, because a
+  dated card cannot know about slates it never printed.
 
 History is recomputed from committed evidence on every run (no state file);
 ``--backfill`` is a walk-forward of this exact rule. Stdlib only; never
@@ -473,10 +475,15 @@ def _leg_line(leg: dict, width: int) -> str:
             f"@{leg['price']:.3f}  {leg['book']}  · {_grade_badge(leg)}")
 
 
-#: The result word a ticket line prints -> the mark that goes before it.
-_RESULT_MARKS = {"WON": "✅", "LOST": "❌", "pending": "⏳"}
-_MARKED_RESULT = re.compile(r"RESULT (✅|❌|⏳) ")
 _MARKED_LEG = re.compile(r"\s{2}· (✅ WIN|❌ LOSS|➖ PUSH|⚪ VOID|⏳ PENDING)$")
+#: A placed ticket's header: its freeze, its leg count, its combined odds, its stake, its result.
+_TICKET_LINE = re.compile(r"^  (?:(midday|afternoon|evening|late) · )?(\d+) legs? @ \d+\.\d{3} · \d+\.\d{3}u · RESULT ")
+#: The line that closes a card's block. Cards composed before this printed a
+#: window-wide ``RECORD``; a dated card now states its own day.
+_DAY_LINE = re.compile(r"^  (?:RECORD|DAY)\s")
+#: The result a ticket line already prints, with or without the lane cards' mark.
+_PRINTED_RESULT = re.compile(r"RESULT (?:[✅❌⏳➖] )?(WON|LOST|PUSH|pending)(?: ([+-]\d+\.\d{3})u)?")
+_LEG_PRICE = re.compile(r"@(\d+\.\d{3})")
 #: The matchup-and-pick tail of a rendered leg line, once the lane field is taken off the front.
 _MATCHUP_PICK = re.compile(
     r"^(?P<home>.+?) vs (?P<away>.+?)\s{2,}(?P<market>MONEYLINE|SPREAD|TOTAL)(?: (?P<line>[+-]?\d+(?:\.\d+)?))?"
@@ -484,43 +491,164 @@ _MATCHUP_PICK = re.compile(
 )
 
 
-def remark_existing(localdata: Path, badges: dict) -> List[str]:
-    """Append the grade marks to every dated card under ``localdata/magolide``, in place and idempotently.
+def _leg_key(text: str, date: str, lanes: List[str]) -> Optional[Tuple[tuple, float]]:
+    """The grade key and the frozen price a rendered leg line came from, or None if unreadable."""
+    body = _MARKED_LEG.sub("", text[2:])
+    lane = next((name for name in lanes if body.startswith(name)), None)
+    found = _MATCHUP_PICK.match(body[len(lane):].lstrip()) if lane else None
+    price = _LEG_PRICE.search(text)
+    if found is None or price is None:
+        return None
+    market, sel = found["market"].lower(), found["sel"].lower()
+    # The card prints the line pick-referenced already, which is the key's convention too.
+    key = (lane, date, found["home"].strip(), found["away"].strip(), market, sel,
+           float(found["line"]) if found["line"] else None)
+    return key, float(price.group(1))
 
-    Older cards were composed before the marks existed and are never re-composed (a placed acca
-    never changes), so each leg takes its lane card's badge and each ticket the mark for the result
-    it already prints. Nothing else on a card changes: a leg with no badge on any lane card is left
-    as it is. Returns the cards that changed.
+
+def _ticket_profit(legs: List[Tuple[float, Optional[str]]]) -> Optional[float]:
+    """A printed ticket's profit from the marks beside its legs; None while any leg is open."""
+    marks = [mark for _price, mark in legs]
+    if any(mark is None for mark in marks):
+        return None
+    if "❌ LOSS" in marks:
+        return -1.0
+    multiplier = 1.0
+    for price, mark in legs:
+        multiplier *= price if mark == "✅ WIN" else 1.0  # a push or a void returns its stake
+    return round(multiplier - 1.0, 3)
+
+
+def _printed_profit(text: str) -> Optional[float]:
+    """The profit a ticket line already states, or None while it prints no settled result.
+
+    A receipt is not re-derived: once a ticket prints a settled result, that is
+    what it returned, and only a ticket still printed open is settled from its legs.
+    """
+    found = _PRINTED_RESULT.search(text)
+    return float(found.group(2)) if found and found.group(2) else None
+
+
+def _result_text(profit: Optional[float]) -> str:
+    """The result a ticket line prints, with the same mark the lane cards use."""
+    if profit is None:
+        return "⏳ pending"
+    word = "WON" if profit > 0 else ("LOST" if profit < 0 else "PUSH")
+    return f"{'✅' if profit > 0 else ('❌' if profit < 0 else '➖')} {word} {profit:+.3f}u"
+
+
+def _day_line(profits: List[Optional[float]]) -> str:
+    """A card's own day: what it placed and how that turned out, all of it printed above it."""
+    if not profits:
+        return "  DAY     no tickets"
+    settled = [profit for profit in profits if profit is not None]
+    wins = sum(1 for profit in settled if profit > 0)
+    return (f"  DAY     {len(profits)} ticket{'s' if len(profits) != 1 else ''} · {wins} won, "
+            f"{len(settled) - wins} lost, {len(profits) - len(settled)} open · net {sum(settled):+.3f}u")
+
+
+def _settle_lines(lines: List[str], date: str, badges: dict, lanes: List[str]) -> Tuple[List[str], Dict[str, List[dict]]]:
+    """One card's lines settled from the grades, and the tickets it prints, card key -> tickets."""
+    out = list(lines)
+    legs: Dict[int, Tuple[float, Optional[str]]] = {}
+    for index, text in enumerate(out):
+        if not (text.startswith("  ") and " vs " in text and "@" in text):
+            continue
+        parsed = _leg_key(text, date, lanes)
+        if parsed is None:
+            continue
+        key, price = parsed
+        badge = badges.get(key)
+        legs[index] = (price, badge)
+        if badge is None:
+            continue
+        if _MARKED_LEG.search(text):
+            if text.endswith(PENDING_BADGE):  # the lane card has settled it since
+                out[index] = text[: -len(PENDING_BADGE)] + badge
+        else:
+            out[index] = f"{text}  · {badge}"
+    printed: Dict[str, List[dict]] = {}
+    section: Optional[str] = None
+    place: List[Optional[float]] = []
+    ticket: Optional[List] = None
+
+    def close_ticket() -> None:
+        nonlocal ticket
+        if ticket is None:
+            return
+        index, freeze, count, legs_printed = ticket
+        profit = _printed_profit(out[index])
+        if profit is None and len(legs_printed) == count:
+            profit = _ticket_profit(legs_printed)
+        place.append(profit)
+        if section is not None:
+            printed.setdefault(section, []).append({"freeze": freeze, "legs": count, "profit": profit})
+        # The result tail is always restated, so a page composed before the marks
+        # existed reads like one composed after them, and a repeat pass changes nothing.
+        out[index] = re.sub(r"RESULT .*$", f"RESULT {_result_text(profit)}", out[index])
+        ticket = None
+
+    for index, text in enumerate(out):
+        title = next((spec for spec in CARDS if text.startswith(f"{spec.title} · ")), None)
+        if title is not None:
+            close_ticket()
+            section = title.key
+        elif _TICKET_LINE.match(text):
+            close_ticket()
+            header = _TICKET_LINE.match(text)
+            ticket = [index, str(header.group(1) or "-"), int(header.group(2)), []]
+        elif index in legs and ticket is not None:
+            ticket[3].append(legs[index])
+        elif _DAY_LINE.match(text):
+            close_ticket()
+            out[index] = _day_line(place)
+            place = []
+    close_ticket()
+    return out, printed
+
+
+def settle_existing(localdata: Path, badges: dict) -> List[str]:
+    """Settle every dated card in place from the grades, and restate its day line from its own tickets.
+
+    A card is written on its own day and never re-composed: the acca it shows is
+    the acca that was placed. What does change is the outcome, so on every tick
+    each leg takes the badge its lane card now prints, each ticket the result
+    those legs imply, and the day line the sum of them. Nothing else on the page
+    is touched -- a card cannot re-derive a ticket it did not place -- so the
+    receipt stays a receipt. A leg no lane card has settled stays open, and a
+    settled page is left byte-for-byte as it is. Returns the cards that changed.
     """
     lanes = sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
                    key=len, reverse=True)  # longest first: "nba_g_league" before "nba"
     changed = []
-    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_*.txt")):
+    # Exactly the dated cards: auto_ticket_performance.txt is the running total, not a slate.
+    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_????-??-??.txt")):
         date = path.stem.rsplit("_", 1)[-1]
-        out, touched = [], False
-        for text in path.read_text(encoding="utf-8").splitlines():
-            line = text
-            if "RESULT " in line and not _MARKED_RESULT.search(line):
-                line = re.sub(r"RESULT (WON|LOST|pending)\b",
-                              lambda m: f"RESULT {_RESULT_MARKS[m.group(1)]} {m.group(1)}", line, count=1)
-            elif text.startswith("  ") and " vs " in text and "@" in text and not _MARKED_LEG.search(text):
-                body = text[2:]
-                lane = next((name for name in lanes if body.startswith(name)), None)
-                found = _MATCHUP_PICK.match(body[len(lane):].lstrip()) if lane else None
-                if found:
-                    market, sel = found["market"].lower(), found["sel"].lower()
-                    # The card prints the line pick-referenced already, which is the key's convention too.
-                    key = (lane, date, found["home"].strip(), found["away"].strip(), market, sel,
-                           float(found["line"]) if found["line"] else None)
-                    badge = badges.get(key)
-                    if badge:
-                        line = f"{text}  · {badge}"
-            touched = touched or line != text
-            out.append(line)
-        if touched:
-            path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        lines = path.read_text(encoding="utf-8").splitlines()
+        settled, _printed = _settle_lines(lines, date, badges, lanes)
+        if settled != lines:
+            path.write_text("\n".join(settled) + "\n", encoding="utf-8")
             changed.append(path.name)
     return changed
+
+
+def card_ledger(localdata: Path, badges: dict) -> Dict[str, Dict[str, List[dict]]]:
+    """Every dated card's own tickets, read back off the cards: date -> card key -> tickets.
+
+    The receipt is the record. A slate is done with the pipeline's frozen pick
+    state after about eight days, so re-deriving history from the pool would
+    both lose the oldest slates and restate the ones it kept; the cards do not
+    move, so the ledger cannot either.
+    """
+    lanes = sorted((p.name for p in localdata.iterdir() if p.is_dir() and p.name != TICKET_DIR),
+                   key=len, reverse=True)
+    ledger: Dict[str, Dict[str, List[dict]]] = {}
+    # Exactly the dated cards: auto_ticket_performance.txt is the running total, not a slate.
+    for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_????-??-??.txt")):
+        date = path.stem.rsplit("_", 1)[-1]
+        _lines, printed = _settle_lines(path.read_text(encoding="utf-8").splitlines(), date, badges, lanes)
+        ledger[date] = printed
+    return ledger
 
 
 def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
@@ -542,9 +670,6 @@ def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> Li
 def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
     today = record[-1]
     tickets = today["cards"][spec.key]["tickets"]
-    every = [ticket for r in record for ticket in r["cards"][spec.key]["tickets"]]
-    settled = [ticket for ticket in every if ticket["profit"] is not None]
-    wins = sum(1 for ticket in settled if ticket["profit"] > 0)
     out = [f"{spec.title} · {spec.rule}"]
     shown = [leg for ticket in tickets for leg in ticket["legs"]]
     width = max((len(f"{leg['home']} vs {leg['away']}") for leg in shown), default=0)
@@ -569,14 +694,7 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
         count = f"{len(legs)} leg{'s' if len(legs) > 1 else ''}"
         out.append(f"  {freeze} · {count} @ {ticket['combined']:.3f} · 1.000u · RESULT {mark} {result}")
         out.extend(_leg_line(leg, width) for leg in legs)
-    days = f"{len(record)} day{'s' if len(record) != 1 else ''}"
-    if every:
-        rec = (f"  RECORD  {days} · {len(every)} ticket{'s' if len(every) != 1 else ''} · {wins} won, "
-               f"{len(settled) - wins} lost, {len(every) - len(settled)} open · bank "
-               f"{100 + sum(ticket['profit'] for ticket in settled):.3f}u")
-    else:
-        rec = f"  RECORD  {days} · no tickets · bank 100.000u"
-    out.append(rec)
+    out.append(_day_line([ticket["profit"] for ticket in tickets]))
     return out
 
 
@@ -681,6 +799,53 @@ def lanes_short_of_history(localdata: Path) -> List[str]:
     return out
 
 
+def performance_text(ledger: Dict[str, Dict[str, List[dict]]]) -> str:
+    """The running total the dated cards cannot carry, read back from the cards themselves.
+
+    A card states only its own day, so the bank needs one place of its own. It
+    is the sum of every ticket printed on every dated card in the repository:
+    a card never moves, so the only thing that can change this number is a leg
+    settling. The window is therefore the cards on disk, and the page says so
+    rather than presenting a retention-bounded re-derivation as a bank.
+    """
+    dates = sorted(ledger)
+    title = "MA GOLIDE AUTO TICKET PERFORMANCE"
+    # No generation timestamp: an otherwise unchanged tick must not produce a new
+    # Git blob. The window's own end says how current the page is.
+    out = [title, "=" * len(title), "",
+           f"window   {dates[0]} .. {dates[-1]} · {len(dates)} dated card{'s' if len(dates) != 1 else ''} · "
+           f"read back from the cards themselves", "",
+           f"{'card':<9}{'tickets':>8}{'won':>5}{'lost':>6}{'open':>6}{'net':>11}{'bank':>11}"]
+    for spec in CARDS:
+        tickets = [ticket for date in dates for ticket in ledger[date].get(spec.key, [])]
+        settled = [ticket["profit"] for ticket in tickets if ticket["profit"] is not None]
+        wins = sum(1 for profit in settled if profit > 0)
+        out.append(f"{spec.title:<9}{len(tickets):>8}{wins:>5}{len(settled) - wins:>6}"
+                   f"{len(tickets) - len(settled):>6}{sum(settled):>+10.3f}u{100 + sum(settled):>10.3f}u")
+    out += ["", "by slate", f"{'date':<12}" + "".join(f"{spec.title:>16}" for spec in CARDS)]
+    for date in dates:
+        cells = []
+        for spec in CARDS:
+            settled = [ticket["profit"] for ticket in ledger[date].get(spec.key, []) if ticket["profit"] is not None]
+            cells.append(f"{sum(settled):>+15.3f}u" if settled else f"{'-':>16}")
+        out.append(f"{date:<12}" + "".join(cells))
+    open_tickets = [(date, spec, ticket) for date in dates for spec in CARDS
+                    for ticket in ledger[date].get(spec.key, []) if ticket["profit"] is None]
+    out.append("")
+    if open_tickets:
+        out.append("open tickets")
+        for date, spec, ticket in open_tickets:
+            out.append(f"  {date}  {spec.title:<9}{ticket['freeze']} · {ticket['legs']} leg"
+                       f"{'s' if ticket['legs'] != 1 else ''} · awaiting a grade")
+    else:
+        out.append("open tickets  none: every placed leg has a grade")
+    out += ["",
+            "bank is 100 + every settled ticket on the dated cards, so it can only move when a leg",
+            "settles. Cards are written once, on their day, and never re-composed: a card states its",
+            "own day and this page is what carries the running total."]
+    return "\n".join(out) + "\n"
+
+
 def render(
     record: List[dict], rule: Rule, pool: Optional[Dict[str, List[dict]]] = None, waiting: Optional[List[str]] = None
 ) -> str:
@@ -707,7 +872,8 @@ def render(
                f"each card places at most one paper ticket per freeze from legs frozen by then and still to tip; "
                f"singles allowed, one game per ticket, cards picking in order "
                f"{' → '.join(spec.title for spec in CARDS)} · "
-               f"this file is re-composed at every tick; a placed ticket never changes, its result does")
+               f"this file is re-composed at every tick; a placed ticket never changes, its result does · "
+               f"each card closes with its own day; the running bank is auto_ticket_performance.txt")
     if waiting:
         out.append("HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): " + " · ".join(waiting))
     return "\n".join(out) + "\n"
@@ -741,8 +907,8 @@ def main() -> None:
                         help="hours after 00:00 UTC of the slate date (default 24 = 00:00 UTC next day)")
     parser.add_argument("--backfill", action="store_true", help="print the walk-forward record for every date")
     parser.add_argument("--write", action="store_true", help="write localdata/magolide/auto_ticket_<date>.txt")
-    parser.add_argument("--remark-existing", action="store_true",
-                        help="with --write: append the grade marks to the older dated cards in place")
+    parser.add_argument("--settle-existing", "--remark-existing", dest="settle_existing", action="store_true",
+                        help="with --write: settle the older dated cards in place from the grades")
     args = parser.parse_args()
     rule = Rule(min_ev=args.min_ev, edge_prior_sd=args.edge_prior_sd, gain=args.gain, a_min=args.a_min, a_max=args.a_max,
                 window=args.window, feedback_min=args.feedback_min, max_legs=args.max_legs,
@@ -751,11 +917,11 @@ def main() -> None:
                 afternoon_freeze_hour=args.afternoon_freeze_hour, evening_freeze_hour=args.evening_freeze_hour,
                 late_freeze_hour=args.late_freeze_hour)
     localdata = Path(args.localdata)
-    if args.remark_existing:
+    if args.settle_existing:
         if not args.write or os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
-            sys.exit("refusing to write: --remark-existing needs --write and ALLOW_MAGOLIDE_WRITES=true")
-        changed = remark_existing(localdata, card_badges(localdata))
-        print(f"remarked {len(changed)} card(s): {', '.join(changed)}" if changed else "no card needed a mark")
+            sys.exit("refusing to write: --settle-existing needs --write and ALLOW_MAGOLIDE_WRITES=true")
+        changed = settle_existing(localdata, card_badges(localdata))
+        print(f"settled {len(changed)} card(s): {', '.join(changed)}" if changed else "no card needed settling")
         return
     pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
                         closes=card_closes(localdata), badges=card_badges(localdata))
@@ -803,6 +969,16 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(card, encoding="utf-8")
         print(f"wrote {target}")
+        # Every card settles from the same grades on every tick, so no page keeps
+        # a mark the lane card has since answered; the running total then reads
+        # back off the settled cards.
+        badges = card_badges(localdata)
+        settled = settle_existing(localdata, badges)
+        if settled:
+            print(f"settled {len(settled)} card(s): {', '.join(settled)}")
+        running = localdata / TICKET_DIR / "auto_ticket_performance.txt"
+        running.write_text(performance_text(card_ledger(localdata, badges)), encoding="utf-8")
+        print(f"wrote {running}")
 
 
 if __name__ == "__main__":

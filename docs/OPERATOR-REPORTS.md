@@ -57,6 +57,14 @@ profitability.
 | `auto_tickets_performance.json` | Compact rolling settlement/financial summary; each history day points to its immutable receipt for full leg evidence |
 | `auto_tickets_performance.txt` | Bank, settled record, bet-days, held positions, and grading notes |
 
+The cross-league card is a separate artifact under `localdata/magolide/`, with
+no lock and no receipt of its own:
+
+| File | Purpose |
+| --- | --- |
+| `auto_ticket_YYYY-MM-DD.txt` | One day's paper card: the four hypothesis cards, the accas placed at each freeze, each leg's lane-card grade mark and each ticket's result. Re-composed at every tick of its own day, then a receipt — the tickets never change, while every tick re-reads the marks and restates the results and the closing `DAY` line from the legs printed above it. A settled result already printed is never re-derived. It states its own day only. |
+| `auto_ticket_performance.txt` | The running total, read back off the dated cards rather than re-derived from the frozen pick state: tickets, won/lost/open, net and bank per card, a by-slate table, and every ticket still awaiting a grade. Recomputed at every tick, and the only place a bank is stated. |
+
 The daily summary's `operator` object lists the generated paths and counts.
 
 ### Legacy compact-marker recovery

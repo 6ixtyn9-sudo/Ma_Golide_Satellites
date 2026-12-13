@@ -4,8 +4,8 @@ import json
 import pytest
 
 from scripts.magolide_ticket import (
-    CARDS, Rule, adjusted_value, cell_stats, compose, controller_multiplier, lanes_short_of_history, leg_profit, load_pool,
-    remark_existing, render, settle, walk_forward,
+    CARDS, Rule, adjusted_value, card_ledger, cell_stats, compose, controller_multiplier, lanes_short_of_history,
+    leg_profit, load_pool, performance_text, render, settle, settle_existing, walk_forward,
 )
 
 SPEC = {card.key: card for card in CARDS}
@@ -246,21 +246,21 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     # Each leg carries the lane cards' mark: here the float grade alone (no badge was read back).
     assert lines[7] == "  L       H vs A  M HOME              @1.910  B  · ✅ WIN" and lines[8] == lines[7]
     assert lines[9] == nothing_late
-    assert lines[10] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
+    assert lines[10] == "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +2.648u"
     assert lines[12].startswith("MODEL · the model's most confident calls") and lines[13] == nothing
     assert lines[14] == nothing_afternoon
     assert lines[15] == "  evening · no bet — no qualifying eligible pick left" and lines[16] == nothing_late
-    assert lines[17] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
+    assert lines[17] == "  DAY     no tickets"
     assert lines[19].startswith("BANKER · a market baseline") and lines[20] == nothing
     assert lines[21] == nothing_afternoon
     assert lines[22] == "  evening · no bet — no favourite at 60%+ left" and lines[23] == nothing_late
-    assert lines[24] == "  RECORD  2 days · no tickets · bank 100.000u"
+    assert lines[24] == "  DAY     no tickets"
     # INVERTED is the fourth block: at today's freezes EDGE took day 2's games and MODEL
     # day 1's, so it finds nothing left; its record carries its own day-1 acca.
     assert lines[26].startswith("INVERTED · MODEL's mirror") and lines[27] == nothing
     assert lines[28] == nothing_afternoon
     assert lines[29] == "  evening · no bet — no qualifying eligible pick left" and lines[30] == nothing_late
-    assert lines[31] == "  RECORD  2 days · 1 ticket · 1 won, 0 lost, 0 open · bank 102.648u"
+    assert lines[31] == "  DAY     no tickets"
     assert lines[33] == "CLOSEST TO PROVING AN EDGE"
     assert lines[34].startswith("  L / m ") and " 12 games  hit 83.3% vs market 50.0% " in lines[34]
     assert lines[34].endswith("~9 games to go")
@@ -268,17 +268,18 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
     assert lines[37] == ("RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card "
                          "places at most one paper ticket per freeze from legs frozen by then and still to tip; "
                          "singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · "
-                         "this file is re-composed at every tick; a placed ticket never changes, its result does")
+                         "this file is re-composed at every tick; a placed ticket never changes, its result does · "
+                         "each card closes with its own day; the running bank is auto_ticket_performance.txt")
     assert len(lines) == 38
     assert not any("pp" in ln or "clip(" in ln for ln in lines), "no formulas on the card"
     # Under the default prior EDGE says so instead of faking a ticket; MODEL still places one every day.
     qlines = render(quiet, Rule()).splitlines()
     assert qlines[6] == "  evening · no bet — nothing proven yet"
     assert qlines[13] == "  evening · 2 legs @ 3.648 · 1.000u · RESULT ✅ WON +2.648u"
-    assert qlines[17] == "  RECORD  2 days · 2 tickets · 2 won, 0 lost, 0 open · bank 105.296u"
+    assert qlines[17] == "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +2.648u"
     assert qlines[33] == "CLOSEST TO PROVING AN EDGE"
     first = render(quiet[:1], Rule())
-    assert "CLOSEST" not in first and "1 day ·" in first
+    assert "CLOSEST" not in first and "  DAY     1 ticket" in first
     # A cell sitting exactly on the market: nothing ahead, and the card says so.
     flat = {("L", "m"): cell_stats(_legs(400, 0.50), Rule().edge_prior_sd)[("L", "m")]}
     assert "none yet: no league/market with 10+ settled legs is beating the market" in render([{**quiet[1], "stats": flat}], Rule())
@@ -290,7 +291,7 @@ def test_walk_forward_cards_controller_and_file(tmp_path, monkeypatch, capsys):
         nothing, nothing_afternoon, "  evening · no bet — no qualifying eligible pick left", nothing_late,
         nothing, nothing_afternoon, "  evening · no bet — no favourite at 60%+ left", nothing_late,
         nothing, nothing_afternoon, "  evening · no bet — no qualifying eligible pick left", nothing_late]
-    assert tlines.count("  RECORD  1 day · no tickets · bank 100.000u") == 4
+    assert tlines.count("  DAY     no tickets") == 4
     # A pending ticket says so.
     pending = render([{**fired[1], "cards": {**fired[1]["cards"], "edge": {"tickets": [{**edge, "profit": None}]}}}],
                      Rule(feedback_min=1, edge_prior_sd=1000.0))
@@ -413,8 +414,8 @@ def test_each_card_places_one_acca_per_freeze_and_no_game_is_on_two():
     # Every leg of those open accas carries the lane cards' pending mark beside its price.
     leg_lines = [ln for ln in lines if " vs " in ln and "@1." in ln]
     assert len(leg_lines) == 16 and all(ln.endswith("  · ⏳ PENDING") for ln in leg_lines)
-    assert lines.count("  RECORD  1 day · 4 tickets · 0 won, 0 lost, 4 open · bank 100.000u") == 2  # MODEL + INVERTED
-    assert lines.count("  RECORD  1 day · no tickets · bank 100.000u") == 2  # EDGE + BANKER
+    assert lines.count("  DAY     4 tickets · 0 won, 0 lost, 4 open · net +0.000u") == 2  # MODEL + INVERTED
+    assert lines.count("  DAY     no tickets") == 2  # EDGE + BANKER
 
 
 def test_inverted_reads_the_leftovers_but_never_moves_another_cards_ticket(monkeypatch):
@@ -535,7 +536,7 @@ def test_legs_and_tickets_carry_the_lane_cards_grade_marks(tmp_path):
     pool, _ = load_pool(localdata, grades, probability="calibrated", rule=rule, badges=badges)
 
     def model_block(day):
-        lines = render([day], rule).splitlines()  # the card shows one day's accas; history is the RECORD line
+        lines = render([day], rule).splitlines()  # the card shows one day's accas and closes on that day
         return lines[next(i for i, ln in enumerate(lines) if ln.startswith("MODEL ·")):
                     next(i for i, ln in enumerate(lines) if ln.startswith("BANKER ·"))]
 
@@ -564,23 +565,23 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   tl      Home A vs Away A        SPREAD -3.5 HOME    @1.950  DraftKings
   tl      Home B vs Away B        MONEYLINE HOME      @1.300  DraftKings
   tl      Home C vs Away C        MONEYLINE HOME      @1.760  DraftKings
-  RECORD  1 day · 1 ticket · 0 won, 1 lost, 0 open · bank 99.000u
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
 
 BANKER · the day's 3 strongest favourites (market 60%+), one per game
   2 legs @ 1.740 · 1.000u · RESULT WON +0.740u
   nba_g_leagueMemphis Hustle vs Laketown Squadron    MONEYLINE HOME      @1.380  average
   nba_g_leagueTexas Legends vs Salt Lake City Stars  MONEYLINE HOME      @1.261  average
-  RECORD  1 day · 1 ticket · 1 won, 0 lost, 0 open · bank 100.740u
+  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.740u
 
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
   2 legs @ 3.000 · 1.000u · RESULT pending
   tl      Home D vs Away D        MONEYLINE HOME      @1.500  DraftKings
   tl      Home E vs Away E        MONEYLINE HOME      @2.000  DraftKings
-  RECORD  1 day · 1 ticket · 0 won, 0 lost, 1 open · bank 100.000u
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
 """
 
 
-def test_remark_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
+def test_settle_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
     """Older cards are never re-composed, so their marks are appended: each leg its lane card's badge,
     each ticket the mark for the result it already prints. A leg no lane card settles stays as it is,
     a lane name longer than its 8-column field still parses, and a second pass changes nothing."""
@@ -611,7 +612,7 @@ def test_remark_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
     card.write_text(OLD_CARD, encoding="utf-8")
     badges = card_badges(localdata)
 
-    assert remark_existing(localdata, badges) == ["auto_ticket_2026-12-01.txt"]
+    assert settle_existing(localdata, badges) == ["auto_ticket_2026-12-01.txt"]
     expected = OLD_CARD
     for before, after in [
         ("RESULT LOST -1.000u", "RESULT ❌ LOST -1.000u"),
@@ -629,4 +630,132 @@ def test_remark_existing_marks_older_cards_in_place_and_nothing_else(tmp_path):
         expected = expected.replace(before, after)
     # Home C, D and E are on no lane card: their lines, and every other line, are exactly as they were.
     assert card.read_text(encoding="utf-8") == expected
-    assert remark_existing(localdata, badges) == [] and card.read_text(encoding="utf-8") == expected
+    assert settle_existing(localdata, badges) == [] and card.read_text(encoding="utf-8") == expected
+
+
+LANE_CARD = """# picks
+  [m] Home A vs Away A · KO 2026-12-12 01:00 SAST
+      MONEYLINE full_game -> HOME · p=72.0% (raw 72.0%) @1.74 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED
+  [m] Home B vs Away B · KO 2026-12-12 03:00 SAST
+      MONEYLINE full_game -> HOME · p=70.0% (raw 70.0%) @1.40 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+  [m] Home C vs Away C · KO 2026-12-12 05:00 SAST
+      MONEYLINE full_game -> HOME · p=68.0% (raw 68.0%) @1.428 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+"""
+
+SETTLING_CARD = """MA GOLIDE AUTO TICKETS · 2026-12-12
+===================================
+
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  midday · 1 leg @ 1.740 · 1.000u · RESULT ⏳ pending
+  tl      Home A vs Away A        MONEYLINE HOME      @1.740  DraftKings  · ⏳ PENDING
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
+
+BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket
+  afternoon · 2 legs @ 2.000 · 1.000u · RESULT ⏳ pending
+  tl      Home B vs Away B        MONEYLINE HOME      @1.400  DraftKings  · ⏳ PENDING
+  tl      Home C vs Away C        MONEYLINE HOME      @1.428  DraftKings  · ⏳ PENDING
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
+"""
+
+
+def test_a_printed_pending_mark_settles_once_the_lane_card_answers(tmp_path):
+    """A card is written on its day and never re-composed, but its results are not its own opinion.
+
+    The 2026-12-12 card printed a pending mark on a single that had lost: the
+    page is the last tick's snapshot, and the pipeline never comes back to it.
+    Every tick now reads the marks back from the lane cards and restates each
+    ticket from the legs printed above it, so the page settles itself in place
+    and its day line follows.
+    """
+    from scripts.clv_gate_report import card_badges
+
+    localdata = tmp_path / "localdata"
+    (localdata / "tl").mkdir(parents=True)
+    (localdata / "tl" / "picks_2026-12-12.txt").write_text(LANE_CARD, encoding="utf-8")
+    cards = localdata / "magolide"
+    cards.mkdir()
+    card = cards / "auto_ticket_2026-12-12.txt"
+    card.write_text(SETTLING_CARD, encoding="utf-8")
+
+    assert settle_existing(localdata, card_badges(localdata)) == ["auto_ticket_2026-12-12.txt"]
+    text = card.read_text(encoding="utf-8")
+    # The lost single: its mark and the ticket that stood on it.
+    assert "  tl      Home A vs Away A        MONEYLINE HOME      @1.740  DraftKings  · ❌ LOSS" in text
+    assert "  midday · 1 leg @ 1.740 · 1.000u · RESULT ❌ LOST -1.000u" in text
+    assert "  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u" in text
+    # The acca on two winners: the profit comes from the legs' own prices, 1.400 x 1.428.
+    assert "  tl      Home B vs Away B        MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN" in text
+    assert "  afternoon · 2 legs @ 2.000 · 1.000u · RESULT ✅ WON +0.999u" in text
+    assert "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.999u" in text
+    # Idempotent: a settled page is left exactly as it is.
+    assert settle_existing(localdata, card_badges(localdata)) == []
+
+
+def test_a_result_the_card_already_prints_is_not_re_derived_from_its_legs(tmp_path):
+    """The receipt wins over a later reading of the same legs.
+
+    Once a ticket prints a settled result, that is what it returned. Only a page
+    still printed open is settled, so a grading correction upstream can never
+    rewrite the outcome of an acca that was already placed and paid.
+    """
+    from scripts.clv_gate_report import card_badges
+
+    localdata = tmp_path / "localdata"
+    (localdata / "tl").mkdir(parents=True)
+    (localdata / "tl" / "picks_2026-12-12.txt").write_text(LANE_CARD, encoding="utf-8")
+    cards = localdata / "magolide"
+    cards.mkdir()
+    card = cards / "auto_ticket_2026-12-12.txt"
+    # A winner whose second leg the lane card now grades a loss: the acca stands as printed.
+    card.write_text(
+        "MA GOLIDE AUTO TICKETS · 2026-12-12\n"
+        "===================================\n"
+        "\n"
+        "BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket\n"
+        "  afternoon · 2 legs @ 2.394 · 1.000u · RESULT ✅ WON +1.394u\n"
+        "  tl      Home A vs Away A        MONEYLINE HOME      @1.740  DraftKings  · ✅ WIN\n"
+        "  tl      Home B vs Away B        MONEYLINE HOME      @1.400  DraftKings  · ✅ WIN\n"
+        "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.394u\n", encoding="utf-8")
+
+    assert settle_existing(localdata, card_badges(localdata)) == []
+    text = card.read_text(encoding="utf-8")
+    assert "RESULT ✅ WON +1.394u" in text and "DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.394u" in text
+
+
+def test_the_running_total_is_read_off_the_cards_and_outlives_the_pick_state(tmp_path):
+    """The bank is the dated cards, not a re-derivation of a window the pipeline has since pruned.
+
+    Recomputing history from the frozen pick state both loses the oldest slates
+    (the state keeps about eight days) and restates the ones it keeps, so the
+    same card showed 27 tickets one day and 23 the next. The cards never move:
+    the running total is their sum and can only change when a leg settles.
+    """
+    from scripts.clv_gate_report import card_badges
+
+    localdata = tmp_path / "localdata"
+    (localdata / "tl").mkdir(parents=True)
+    (localdata / "tl" / "picks_2026-12-12.txt").write_text(LANE_CARD, encoding="utf-8")
+    cards = localdata / "magolide"
+    cards.mkdir()
+    (cards / "auto_ticket_2026-12-01.txt").write_text(
+        "MA GOLIDE AUTO TICKETS · 2026-12-01\n"
+        "===================================\n"
+        "\n"
+        "MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00\n"
+        "  evening · 2 legs @ 1.740 · 1.000u · RESULT ✅ WON +0.740u\n"
+        "  tl      Home A vs Away A        MONEYLINE HOME      @1.740  DraftKings  · ✅ WIN\n"
+        "  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.740u\n", encoding="utf-8")
+    (cards / "auto_ticket_2026-12-12.txt").write_text(SETTLING_CARD, encoding="utf-8")
+    badges = card_badges(localdata)
+
+    settled = settle_existing(localdata, badges)
+    assert settled == ["auto_ticket_2026-12-12.txt"]
+    text = performance_text(card_ledger(localdata, badges))
+    assert "window   2026-12-01 .. 2026-12-12 · 2 dated cards · read back from the cards themselves" in text
+    # MODEL: the settled winner on the first card, the lost single on the second.
+    assert "MODEL" in text and "-0.260u" in text and "99.740u" in text
+    assert "BANKER" in text and "+0.999u" in text
+    assert "open tickets  none: every placed leg has a grade" in text

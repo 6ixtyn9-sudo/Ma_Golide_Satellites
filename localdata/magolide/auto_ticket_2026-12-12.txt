@@ -6,11 +6,11 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
-  RECORD  8 days · no tickets · bank 100.000u
+  DAY     no tickets
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
-  midday · 1 leg @ 1.740 · 1.000u · RESULT ⏳ pending
-  china_wcba_wGuizhou W vs Guangxi W                                      MONEYLINE AWAY      @1.740  average  · ⏳ PENDING
+  midday · 1 leg @ 1.740 · 1.000u · RESULT ❌ LOST -1.000u
+  china_wcba_wGuizhou W vs Guangxi W                                      MONEYLINE AWAY      @1.740  average  · ❌ LOSS
   afternoon · 2 legs @ 3.745 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Boston College Eagles vs George Washington Revolutionaries  SPREAD +2.5 AWAY    @1.962  DraftKings  · ✅ WIN
   ncaa_w  South Carolina Gamecocks vs Wofford Terriers                TOTAL +146.5 UNDER  @1.909  DraftKings  · ❌ LOSS
@@ -18,10 +18,10 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Iona Gaels vs Colgate Raiders                               MONEYLINE AWAY      @1.794  DraftKings  · ❌ LOSS
   nba     Philadelphia 76ers vs Orlando Magic                         SPREAD +3.5 AWAY    @1.877  DraftKings  · ✅ WIN
   ncaa_m  Kent State Golden Flashes vs Massachusetts Minutemen        MONEYLINE HOME      @1.402  DraftKings  · ✅ WIN
-  late · 2 legs @ 3.726 · 1.000u · RESULT ⏳ pending
-  nba     Phoenix Suns vs Minnesota Timberwolves                      SPREAD +1.5 HOME    @1.917  DraftKings  · ⏳ PENDING
-  nba     Miami Heat vs New York Knicks                               TOTAL +224.5 UNDER  @1.943  DraftKings  · ⏳ PENDING
-  RECORD  8 days · 27 tickets · 9 won, 16 lost, 2 open · bank 99.888u
+  late · 2 legs @ 3.726 · 1.000u · RESULT ❌ LOST -1.000u
+  nba     Phoenix Suns vs Minnesota Timberwolves                      SPREAD +1.5 HOME    @1.917  DraftKings  · ❌ LOSS
+  nba     Miami Heat vs New York Knicks                               TOTAL +224.5 UNDER  @1.943  DraftKings  · ✅ WIN
+  DAY     4 tickets · 0 won, 4 lost, 0 open · net -4.000u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -34,7 +34,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   late · 2 legs @ 2.296 · 1.000u · RESULT ✅ WON +1.296u
   ncaa_m  UConn Huskies vs Kansas Jayhawks                  MONEYLINE HOME      @1.461  DraftKings  · ✅ WIN
   ncaa_m  Little Rock Trojans vs Southern Illinois Salukis  MONEYLINE AWAY      @1.571  DraftKings  · ✅ WIN
-  RECORD  8 days · 16 tickets · 6 won, 10 lost, 0 open · bank 96.810u
+  DAY     3 tickets · 2 won, 1 lost, 0 open · net +0.836u
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -48,7 +48,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   late · 2 legs @ 3.568 · 1.000u · RESULT ✅ WON +2.568u
   ncaa_m  Loyola Chicago Ramblers vs IU Indianapolis Jaguars     TOTAL +153.5 UNDER  @1.885  DraftKings  · ✅ WIN
   ncaa_m  San José State Spartans vs Southern Utah Thunderbirds  TOTAL +150.5 OVER   @1.893  DraftKings  · ✅ WIN
-  RECORD  8 days · 19 tickets · 8 won, 11 lost, 0 open · bank 106.418u
+  DAY     3 tickets · 3 won, 0 lost, 0 open · net +7.058u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / moneyline      10 games  hit 80.0% vs market 67.4% ±14.8   ~116 games to go

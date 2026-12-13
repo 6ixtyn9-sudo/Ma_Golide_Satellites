@@ -6,7 +6,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · no tickets · bank 100.000u
+  DAY     no tickets
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 2 legs @ 2.020 · 1.000u · RESULT ✅ WON +1.020u
@@ -17,14 +17,14 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Virginia Cavaliers vs Western Carolina Catamounts  SPREAD +27.5 AWAY   @1.901  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 25 tickets · 8 won, 15 lost, 2 open · bank 97.172u
+  DAY     2 tickets · 1 won, 0 lost, 1 open · net +1.020u
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 13 tickets · 5 won, 8 lost, 0 open · bank 97.321u
+  DAY     no tickets
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -33,15 +33,15 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   ncaa_w  Le Moyne Dolphins vs Kentucky Wildcats              TOTAL +132.5 UNDER  @1.909  DraftKings  · ✅ WIN
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  RECORD  8 days · 17 tickets · 8 won, 9 lost, 0 open · bank 108.418u
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
 
 CLOSEST TO PROVING AN EDGE
   ncaa_w / spread         17 games  hit 62.5% vs market 50.3% ±12.1   ~134 games to go
   nba / spread            34 games  hit 52.5% vs market 50.2% ±8.6   ~4,214 games to go
 
-CLOSING LINE  293 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 130 of 293
+CLOSING LINE  294 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 130 of 294
               line moved toward us on 116 legs, against us on 130
 
 TODAY    62 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
-RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 22/40 · japan_b_one 20/40 · lithuania_nkl 32/40
