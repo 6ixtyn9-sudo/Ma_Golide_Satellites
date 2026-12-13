@@ -116,16 +116,44 @@ def test_card_badges_carry_the_lane_cards_grade_verbatim_and_a_push_or_void_is_n
     (localdata / "test_league").mkdir(parents=True)
     (localdata / "test_league" / "picks_2026-12-01.txt").write_text(BADGED_CARD, encoding="utf-8")
     assert card_badges(localdata) == {
-        ("test_league", "Home A", "Away A", "moneyline", "home", None): "✅ WIN",
-        ("test_league", "Home A", "Away A", "spread", "home", -3.5): "➖ PUSH",
-        ("test_league", "Home B", "Away B", "moneyline", "home", None): "❌ LOSS",
-        ("test_league", "Home B", "Away B", "total", "over", 150.5): "⚪ VOID",
+        ("test_league", "2026-12-01", "Home A", "Away A", "moneyline", "home", None): "✅ WIN",
+        ("test_league", "2026-12-01", "Home A", "Away A", "spread", "home", -3.5): "➖ PUSH",
+        ("test_league", "2026-12-01", "Home B", "Away B", "moneyline", "home", None): "❌ LOSS",
+        ("test_league", "2026-12-01", "Home B", "Away B", "total", "over", 150.5): "⚪ VOID",
     }
     assert card_grades(localdata) == {
-        ("test_league", "Home A", "Away A", "moneyline", "home", None): 1.0,
-        ("test_league", "Home A", "Away A", "spread", "home", -3.5): None,
-        ("test_league", "Home B", "Away B", "moneyline", "home", None): 0.0,
-        ("test_league", "Home B", "Away B", "total", "over", 150.5): None,
+        ("test_league", "2026-12-01", "Home A", "Away A", "moneyline", "home", None): 1.0,
+        ("test_league", "2026-12-01", "Home A", "Away A", "spread", "home", -3.5): None,
+        ("test_league", "2026-12-01", "Home B", "Away B", "moneyline", "home", None): 0.0,
+        ("test_league", "2026-12-01", "Home B", "Away B", "total", "over", 150.5): None,
+    }
+
+
+def test_a_repeat_fixture_keeps_each_dates_own_grade(tmp_path):
+    """The same two teams meet again a few days later; each slate's pick settles on its own card.
+
+    Without its date in the pick key, the two games collapse onto one key with
+    opposite grades, the parser reads the repeat cards as contradictory and
+    drops the pick, and the cross-league card can never settle that leg: on
+    2026-12-12 it printed a pending mark on a single that had already lost.
+    """
+    from scripts.clv_gate_report import card_grades
+
+    localdata = tmp_path / "localdata"
+    (localdata / "test_league").mkdir(parents=True)
+
+    def card(date, badge):
+        return ("# picks\n"
+                f"  [m] Home A vs Away A · KO {date} 01:00 SAST\n"
+                "      MONEYLINE full_game -> HOME · p=60.0% (raw 60.0%) @1.60 DraftKings\n"
+                f"      bucket=ELIGIBLE_CLEAN · grade={badge} · lifecycle=SETTLED\n")
+
+    (localdata / "test_league" / "picks_2026-12-10.txt").write_text(card("2026-12-10", "✅ WIN"), encoding="utf-8")
+    (localdata / "test_league" / "picks_2026-12-12.txt").write_text(card("2026-12-12", "❌ LOSS"), encoding="utf-8")
+
+    assert card_grades(localdata) == {
+        ("test_league", "2026-12-10", "Home A", "Away A", "moneyline", "home", None): 1.0,
+        ("test_league", "2026-12-12", "Home A", "Away A", "moneyline", "home", None): 0.0,
     }
 
 

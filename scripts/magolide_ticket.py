@@ -257,7 +257,8 @@ def load_pool(
                     if fields["clv_p_market"] is None:
                         continue
                     market, selection = str(row.get("market") or ""), str(row.get("selection") or "")
-                    key = (league, row.get("home"), row.get("away"), market, selection,
+                    # A pick's identity carries its slate date; see clv_gate_report._card_results.
+                    key = (league, date, row.get("home"), row.get("away"), market, selection,
                            _pick_line(row.get("line"), market, selection))
                     pool[date].append({
                         "league": league, "date": date, "game": game_id,
@@ -495,6 +496,7 @@ def remark_existing(localdata: Path, badges: dict) -> List[str]:
                    key=len, reverse=True)  # longest first: "nba_g_league" before "nba"
     changed = []
     for path in sorted((localdata / TICKET_DIR).glob("auto_ticket_*.txt")):
+        date = path.stem.rsplit("_", 1)[-1]
         out, touched = [], False
         for text in path.read_text(encoding="utf-8").splitlines():
             line = text
@@ -508,7 +510,7 @@ def remark_existing(localdata: Path, badges: dict) -> List[str]:
                 if found:
                     market, sel = found["market"].lower(), found["sel"].lower()
                     # The card prints the line pick-referenced already, which is the key's convention too.
-                    key = (lane, found["home"].strip(), found["away"].strip(), market, sel,
+                    key = (lane, date, found["home"].strip(), found["away"].strip(), market, sel,
                            float(found["line"]) if found["line"] else None)
                     badge = badges.get(key)
                     if badge:

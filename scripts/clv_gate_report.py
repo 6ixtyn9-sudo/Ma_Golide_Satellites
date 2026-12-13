@@ -59,7 +59,7 @@ def _pick_line(line, market: str, selection: str):
 
 
 def card_grades(localdata: Path) -> dict[tuple, float | None]:
-    """(league, home, away, market, selection, pick_line) -> 1/0 from settled full-game card lines.
+    """(league, date, home, away, market, selection, pick_line) -> 1/0 from settled full-game card lines.
 
     A pushed or voided pick is settled on its card but is neither: it maps to
     None, like an ungraded pick. Repeat cards of one pick must agree; otherwise
@@ -94,10 +94,17 @@ def card_closes(localdata: Path) -> dict[tuple, dict]:
 
 
 def _card_results(localdata: Path) -> dict[tuple, tuple[str, dict | None]]:
-    """One pass over every published card: pick -> (grade badge, close). Repeat cards must agree."""
+    """One pass over every published card: pick -> (grade badge, close). Repeat cards must agree.
+
+    A pick's identity carries its slate date: the same two teams meet again a
+    few days later (a series, a back-to-back), and without the date those two
+    games collapse onto one key with opposite grades, so the pick would be
+    dropped and could never settle on the cross-league card.
+    """
     seen: dict[tuple, list[tuple[float, dict | None]]] = defaultdict(list)
     for path in glob.glob(str(localdata / "*" / "picks_*.txt")):
         league = Path(path).parent.name
+        date = Path(path).stem.rsplit("_", 1)[-1]
         game = pick = None
         for text in Path(path).read_text(encoding="utf-8").splitlines():
             header = _HEADER.match(text)
@@ -107,7 +114,7 @@ def _card_results(localdata: Path) -> dict[tuple, tuple[str, dict | None]]:
             found = _PICK.match(text)
             if found and game:
                 line = float(found.group(2)) if found.group(2) else None
-                pick = game + (found.group(1).lower(), found.group(3).lower(), line)
+                pick = (game[0], date) + game[1:] + (found.group(1).lower(), found.group(3).lower(), line)
                 continue
             grade = _GRADE.search(text)
             if grade and pick:
@@ -166,7 +173,7 @@ def collect_legs(localdata: Path) -> list[dict]:
                         "raw": row.get("raw_probability"),
                         "move": fields["price_move_pp"],
                         "clv_early": fields["clv_early_pp"],
-                        "win": grades.get((league, row.get("home"), row.get("away"), market, selection,
+                        "win": grades.get((league, date, row.get("home"), row.get("away"), market, selection,
                                            _pick_line(row.get("line"), market, selection))),
                     })
     return legs

@@ -526,10 +526,10 @@ def test_legs_and_tickets_carry_the_lane_cards_grade_marks(tmp_path):
     from scripts.clv_gate_report import card_badges, card_grades
 
     grades, badges = card_grades(localdata), card_badges(localdata)
-    push = ("tl", "Home A", "Away A", "spread", "home", -3.5)
+    push = ("tl", "2026-12-01", "Home A", "Away A", "spread", "home", -3.5)
     assert badges[push] == "➖ PUSH" and grades[push] is None  # settled on the card, no win/loss for the statistics
-    assert badges[("tl", "Home B", "Away B", "moneyline", "home", None)] == "❌ LOSS"
-    assert ("tl", "Home C", "Away C", "moneyline", "home", None) not in badges  # pending: nothing yet
+    assert badges[("tl", "2026-12-01", "Home B", "Away B", "moneyline", "home", None)] == "❌ LOSS"
+    assert ("tl", "2026-12-02", "Home C", "Away C", "moneyline", "home", None) not in badges  # pending: nothing yet
 
     rule = Rule(feedback_min=1)
     pool, _ = load_pool(localdata, grades, probability="calibrated", rule=rule, badges=badges)

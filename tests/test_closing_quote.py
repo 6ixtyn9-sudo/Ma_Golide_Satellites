@@ -171,23 +171,23 @@ def test_the_rendered_close_reads_back_through_the_card_parser(tmp_path):
     (localdata / "picks_2026-12-05.txt").write_text(card, encoding="utf-8")
 
     closes = card_closes(tmp_path / "localdata")
-    assert closes[("NBA", "Home", "Away", "moneyline", "home", None)] == {
+    assert closes[("NBA", "2026-12-05", "Home", "Away", "moneyline", "home", None)] == {
         "price": 1.8, "opposite_price": 2.05, "same_line": True, "line": None,
     }
-    moved = closes[("NBA", "Home", "Away", "spread", "away", 1.5)]
+    moved = closes[("NBA", "2026-12-05", "Home", "Away", "spread", "away", 1.5)]
     assert moved == {"price": None, "opposite_price": None, "same_line": False, "line": 2.5}
-    assert ("NBA", "Other", "Away", "moneyline", "home", None) not in closes  # pending: no close, no grade
+    assert ("NBA", "2026-12-05", "Other", "Away", "moneyline", "home", None) not in closes  # pending: no close, no grade
     # The cross-league card shows the badge beside the leg, read back verbatim. A push is settled on
     # the card, so it has a badge, but is no win or loss, so it carries no grade.
     assert card_badges(tmp_path / "localdata") == {
-        ("NBA", "Home", "Away", "moneyline", "home", None): "✅ WIN",
-        ("NBA", "Home", "Away", "spread", "away", 1.5): "❌ LOSS",
-        ("NBA", "Pushed", "Away", "moneyline", "home", None): "➖ PUSH",
+        ("NBA", "2026-12-05", "Home", "Away", "moneyline", "home", None): "✅ WIN",
+        ("NBA", "2026-12-05", "Home", "Away", "spread", "away", 1.5): "❌ LOSS",
+        ("NBA", "2026-12-05", "Pushed", "Away", "moneyline", "home", None): "➖ PUSH",
     }
     assert card_grades(tmp_path / "localdata") == {
-        ("NBA", "Home", "Away", "moneyline", "home", None): 1.0,
-        ("NBA", "Home", "Away", "spread", "away", 1.5): 0.0,
-        ("NBA", "Pushed", "Away", "moneyline", "home", None): None,
+        ("NBA", "2026-12-05", "Home", "Away", "moneyline", "home", None): 1.0,
+        ("NBA", "2026-12-05", "Home", "Away", "spread", "away", 1.5): 0.0,
+        ("NBA", "2026-12-05", "Pushed", "Away", "moneyline", "home", None): None,
     }
 
 
