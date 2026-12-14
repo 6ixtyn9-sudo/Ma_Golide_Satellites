@@ -3,41 +3,12 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-14
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-14 07:59 SAST
+Latest scan: 2026-12-14 13:00 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-14 12:00 SAST (12:00 SAST publication: 2026-12-14 12:00 SAST; first tip: 2026-12-14 18:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-14 13:00 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
-
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-14 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.050 · no stake / no receipt
-    [NAMED-BOOK PRICE] Wyoming Cowboys vs Winthrop Eagles · MONEYLINE full_game -> HOME · @1.030 DraftKings · p=97.7% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Stanford Cardinal vs Northern Colorado Bears · MONEYLINE full_game -> HOME · @1.019 DraftKings · p=96.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #2] @1.833 · no stake / no receipt
-    [NAMED-BOOK PRICE] UT Martin Skyhawks vs Northwestern State Demons · MONEYLINE full_game -> HOME · @1.222 DraftKings · p=85.3% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] McNeese Cowboys vs Santa Clara Broncos · MONEYLINE full_game -> AWAY · @1.500 DraftKings · p=64.0% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #3] @3.028 · no stake / no receipt
-    [NAMED-BOOK PRICE] UC Davis Aggies vs California Baptist Lancers · MONEYLINE full_game -> HOME · @1.645 DraftKings · p=60.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Oregon State Beavers vs Arizona State Sun Devils · MONEYLINE full_game -> HOME · @1.840 DraftKings · p=60.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @2.700 · no stake / no receipt
-    [NAMED-BOOK PRICE] Sacred Heart Pioneers vs Queens University Royals · MONEYLINE full_game -> AWAY · @1.444 DraftKings · p=59.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Cincinnati Bearcats vs Stetson Hatters · SPREAD full_game +30.5 -> AWAY · @1.870 DraftKings · p=52.1% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 6W-6L-0P · cover 0.5 · ROI -0.03907 · status=below_cover_rate
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1107 · model=0.2510 vs book=0.2501 · delta=+0.0009 · se=0.0016 · beats_book=no
@@ -45,6 +16,6 @@ ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1033 · model=0.1807 vs book=0.1767 · delta=+0.0039 · se=0.0023 · beats_book=no
   - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1030 · model=0.1788 vs book=0.1766 · delta=+0.0023 · se=0.0015 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (13 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (15 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
