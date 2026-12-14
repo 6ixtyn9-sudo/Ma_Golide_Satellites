@@ -1,9 +1,9 @@
 MA GOLIDE PAPER TICKETS — ISRAEL_PREMIER_LEAGUE 2026-12-14
 ========================================================================
-NO PAPER BET — no forecasts passed the paper eligibility gates.
+NO PAPER BET — 0 of 2 candidate picks passed individual-pick ROI.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-14 00:47 SAST
+Latest scan: 2026-12-14 01:47 SAST
 
 Ticket decision pending — candidates and exact prices remain mutable until 2026-12-14 12:00 SAST (12:00 SAST publication: 2026-12-14 12:00 SAST; first tip: 2026-12-14 19:55 SAST).
 
@@ -19,13 +19,16 @@ PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
 - A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
 - Current decision cutoff: 2026-12-14 12:00 SAST
 - Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  (none — no exact, current named-book price was available before tip)
+  [DRAFT 2-LEG SLIP #1] @3.736 · no stake / no receipt
+    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Ironi Lati Kiryat Ata vs Hapoel Maoz Daniel Holon · MONEYLINE full_game -> AWAY · @1.410 average · p=57.9% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Hapoel Alfi Benedek Galil Elion vs Hapoel Altshuler Shaham Beer Sheva/Dimona · MONEYLINE full_game -> AWAY · @2.650 average · p=52.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - ISRAEL_PREMIER_LEAGUE:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=9 · model=0.2437 vs book=0.1946 · delta=+0.0491 · se=0.0574 · beats_book=no
-  - ISRAEL_PREMIER_LEAGUE:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=9 · model=0.2354 vs book=0.1946 · delta=+0.0408 · se=0.0531 · beats_book=no
+  - ISRAEL_PREMIER_LEAGUE:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=10 · model=0.2411 vs book=0.1771 · delta=+0.0640 · se=0.0535 · beats_book=no
+  - ISRAEL_PREMIER_LEAGUE:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=10 · model=0.2316 vs book=0.1771 · delta=+0.0545 · se=0.0495 · beats_book=no
 
-UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (12 audited; requires ≥70% historical success, n>10)
+UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (8 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
 All candidates remain individually recorded in the audit ledger; none are wager positions.
 
