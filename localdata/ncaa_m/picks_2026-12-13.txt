@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_M 2026-12-13
 ========================================================================
-Generated at: 2026-12-14 02:58 SAST
-History: 17982 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 69 · teams with 8+ finished games: 371/727
+Generated at: 2026-12-14 03:53 SAST
+History: 17983 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 68 · teams with 8+ finished games: 371/727
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,17 +10,7 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
-  [provider:espn/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
-      MONEYLINE full_game -> AWAY · p=80.1% (raw 80.0%) @1.206 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
-      calibration=calibrated n=1231 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
-      TOTAL full_game 145.5 -> UNDER · p=50.1% (raw 50.5%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
-      calibration=calibrated n=1007 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
+  (none)
 
 CAUTION PICKS
 ========================================================================
@@ -32,16 +22,7 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
-  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
-      MONEYLINE H1 -> HOME · p=51.0% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
-      calibration=calibrated n=1384 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
-      MONEYLINE H1 -> AWAY · p=47.2% (raw 51.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
-      calibration=calibrated n=1380 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
+  (none)
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -49,71 +30,57 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
-  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
-      SPREAD full_game +9.5 -> HOME · p=49.8% (raw 57.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
-      calibration=calibrated n=1004 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
+  (none)
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [provider:espn/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      MONEYLINE full_game -> HOME · p=99.0% (raw 99.5%) @n/a DraftKings
-      bucket=WATCHLIST_NO_ODDS · price_evidence=MATCHED_BUT_SELECTED_PRICE_MISSING · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=1221 · reasons=missing_selected_decimal_price · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
+  [provider:espn/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
+      MONEYLINE full_game -> AWAY · p=80.1% (raw 80.0%) @1.206 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
+      calibration=calibrated n=1231 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      MONEYLINE H1 -> HOME · p=95.3% (raw 98.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=1377 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      SPREAD full_game +41.5 -> AWAY · p=52.5% (raw 51.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=995 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      SPREAD full_game +40.5 -> AWAY · p=52.0% (raw 50.5%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=995 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] McNeese Cowboys vs Loyola Marymount Lions · KO 2026-12-14 02:00 SAST
       TOTAL full_game 144.5 -> OVER · p=51.9% (raw 55.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T22:55:35Z
       calibration=calibrated n=990 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=71.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-21.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      SPREAD full_game +39.5 -> AWAY · p=51.9% (raw 50.5%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=997 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      TOTAL full_game 137.5 -> UNDER · p=51.1% (raw 53.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=998 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
+      MONEYLINE H1 -> HOME · p=51.0% (raw 57.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
+      calibration=calibrated n=1384 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] McNeese Cowboys vs Loyola Marymount Lions · KO 2026-12-14 02:00 SAST
       TOTAL full_game 145.5 -> OVER · p=50.5% (raw 53.0%) @1.926 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T22:55:35Z
       calibration=calibrated n=1003 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=71.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-21.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
-      TOTAL full_game 136.5 -> UNDER · p=50.4% (raw 52.0%) @1.926 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T21:54:42Z
-      calibration=calibrated n=1000 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] McNeese Cowboys vs Loyola Marymount Lions · KO 2026-12-14 02:00 SAST
       MONEYLINE H1 -> HOME · p=50.3% (raw 56.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T22:55:35Z
       calibration=calibrated n=1380 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=71.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-21.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
+      TOTAL full_game 145.5 -> UNDER · p=50.1% (raw 50.5%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
+      calibration=calibrated n=1007 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
+      SPREAD full_game +9.5 -> HOME · p=49.8% (raw 57.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
+      calibration=calibrated n=1004 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
   [provider:espn/team_history_empirical] McNeese Cowboys vs Loyola Marymount Lions · KO 2026-12-14 02:00 SAST
       MONEYLINE full_game -> HOME · p=47.2% (raw 56.6%) @1.541 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T22:55:35Z
       calibration=calibrated n=1224 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=71.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-21.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Washington Huskies vs UCLA Bruins · KO 2026-12-14 03:00 SAST
+      MONEYLINE H1 -> AWAY · p=47.2% (raw 51.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-14T00:01:28Z
+      calibration=calibrated n=1380 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=188.5h (b2b=false) · diff=-70.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] McNeese Cowboys vs Loyola Marymount Lions · KO 2026-12-14 02:00 SAST
       SPREAD full_game -2.5 -> HOME · p=45.0% (raw 52.5%) @1.877 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-13T22:55:35Z
@@ -173,6 +140,12 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1221 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+24.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      MONEYLINE full_game -> HOME · p=99.0% (raw 99.5%) @n/a DraftKings
+      bucket=WATCHLIST_NO_ODDS · price_evidence=MATCHED_BUT_SELECTED_PRICE_MISSING · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=1221 · reasons=missing_selected_decimal_price · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Niagara Purple Eagles vs Mansfield Mountaineers · KO 2026-12-13 21:00 SAST
       MONEYLINE full_game -> HOME · p=99.0% (raw 99.2%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-13T18:02:17Z
@@ -221,6 +194,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1219 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=136.5h (b2b=false) · away_rest=280.0h (b2b=false) · diff=-143.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      MONEYLINE H1 -> HOME · p=95.3% (raw 98.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=1377 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Auburn Tigers vs Alabama State Hornets · KO 2026-12-13 23:00 SAST
       MONEYLINE H1 -> HOME · p=95.2% (raw 98.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-13T19:59:02Z
@@ -562,6 +540,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:+31.5 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
       calibration=calibrated n=995 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      SPREAD full_game +41.5 -> AWAY · p=52.5% (raw 51.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:+39.5 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=995 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Sacramento State Hornets vs Pepperdine Waves · KO 2026-12-14 00:00 SAST
       SPREAD full_game -3.5 -> AWAY · p=52.5% (raw 51.0%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.885/1.935 · lifecycle=SETTLED · frozen_at=2026-12-13T20:55:52Z
@@ -617,6 +600,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:+31.5 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
       calibration=calibrated n=995 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      SPREAD full_game +40.5 -> AWAY · p=52.0% (raw 50.5%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:+39.5 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=995 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] North Texas Mean Green vs Texas State Bobcats · KO 2026-12-13 23:30 SAST
       SPREAD full_game -3.5 -> AWAY · p=52.0% (raw 50.5%) @1.870 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.870/1.952 · lifecycle=SETTLED · frozen_at=2026-12-13T19:59:02Z
@@ -642,6 +630,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.885/1.935 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
       calibration=calibrated n=997 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      SPREAD full_game +39.5 -> AWAY · p=51.9% (raw 50.5%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.877/1.943 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=997 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Fairfield Stags vs Le Moyne Dolphins · KO 2026-12-14 00:00 SAST
       TOTAL full_game 141.5 -> UNDER · p=51.7% (raw 54.0%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.917/1.901 · lifecycle=SETTLED · frozen_at=2026-12-13T20:55:52Z
@@ -677,6 +670,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:131.5 · lifecycle=SETTLED · frozen_at=2026-12-13T20:55:52Z
       calibration=calibrated n=996 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=118.0h (b2b=false) · away_rest=169.5h (b2b=false) · diff=-51.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      TOTAL full_game 137.5 -> UNDER · p=51.1% (raw 53.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:136.5 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=998 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Loyola Maryland Greyhounds vs Central Connecticut Blue Devils · KO 2026-12-14 00:00 SAST
       TOTAL full_game 131.5 -> UNDER · p=51.1% (raw 53.0%) @1.877 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.877/1.943 · lifecycle=SETTLED · frozen_at=2026-12-13T20:55:52Z
@@ -767,6 +765,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.909/1.909 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
       calibration=calibrated n=1000 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Iowa State Cyclones vs North Carolina Central Eagles · KO 2026-12-14 01:00 SAST
+      TOTAL full_game 136.5 -> UNDER · p=50.4% (raw 52.0%) @1.926 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.926/1.893 · lifecycle=SETTLED · frozen_at=2026-12-13T21:54:42Z
+      calibration=calibrated n=1000 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=71.0h (b2b=false) · away_rest=46.5h (b2b=false) · diff=+24.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Robert Morris Colonials vs Monmouth Hawks · KO 2026-12-13 21:00 SAST
       MONEYLINE full_game -> AWAY · p=50.3% (raw 50.5%) @1.840 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.840/1.990 · lifecycle=SETTLED · frozen_at=2026-12-13T18:02:17Z
@@ -999,9 +1002,9 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1219 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=89.5h (b2b=false) · away_rest=115.0h (b2b=false) · diff=-25.5h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=2 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=1
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=14 SETTLED=167
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=12 SETTLED=174
 Logical picks shown: 186 · superseded observations: 0 · book/model rows collapsed: 34
 Total archived pick evidence rows: 220
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
