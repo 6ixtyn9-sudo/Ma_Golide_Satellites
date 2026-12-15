@@ -1,7 +1,7 @@
 Ma Golide Picks — EUROLEAGUE 2026-12-15
 ========================================================================
-Generated at: 2026-12-15 20:47 SAST
-History: 6761 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 5 · teams with 8+ finished games: 168/169
+Generated at: 2026-12-15 21:47 SAST
+History: 6763 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 0 · teams with 8+ finished games: 168/169
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,12 +10,46 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
+  (none)
+
+CAUTION PICKS
+========================================================================
+  (none)
+
+PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
+========================================================================
+  (none)
+
+WATCHLIST — NO MATCHED ODDS
+========================================================================
+  (none)
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  (none)
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
+  [team_history_empirical/team_history_empirical] Real Madrid vs FC Bayern Munich · KO 2026-12-15 21:45 SAST
+      MONEYLINE H1 -> HOME · p=70.9% (raw 72.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
+      calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=120.2h (b2b=false) · diff=-0.2h · any_b2b=false
   [team_history_empirical/team_history_empirical] Real Madrid vs FC Bayern Munich · KO 2026-12-15 21:45 SAST
       MONEYLINE full_game -> HOME · p=68.4% (raw 68.0%) @1.070 Stake.com
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
       calibration=calibrated n=54 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=120.2h (b2b=false) · diff=-0.2h · any_b2b=false
       collapsed_observations=6 · books_quoted=3: BetMGM.us, Stake.com, bet365.us · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Virtus Bologna vs LDLC ASVEL Villeurbanne · KO 2026-12-15 21:30 SAST
+      MONEYLINE H1 -> HOME · p=64.9% (raw 66.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
+      calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=96.0h (b2b=false) · away_rest=120.8h (b2b=false) · diff=-24.8h · any_b2b=false
   [team_history_empirical/team_history_empirical] Fenerbahce Tarfin Istanbul vs Hapoel IBI Tel Aviv · KO 2026-12-15 21:15 SAST
       MONEYLINE full_game -> HOME · p=60.4% (raw 60.0%) @1.330 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
@@ -28,49 +62,28 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=54 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=96.0h (b2b=false) · away_rest=120.8h (b2b=false) · diff=-24.8h · any_b2b=false
       collapsed_observations=6 · books_quoted=3: BetMGM.us, Stake.com, bet365.us · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Valencia Basket vs Dubai Basketball · KO 2026-12-15 21:30 SAST
-      MONEYLINE full_game -> HOME · p=59.4% (raw 59.0%) @1.530 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
-      calibration=calibrated n=54 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=99.5h (b2b=false) · diff=+20.5h · any_b2b=false
-      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Paris Basketball vs Olympiacos Piraeus · KO 2026-12-15 21:45 SAST
-      MONEYLINE full_game -> AWAY · p=51.4% (raw 51.0%) @1.780 BetMGM.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
-      calibration=calibrated n=54 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=96.5h (b2b=false) · diff=+23.5h · any_b2b=false
-      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-
-CAUTION PICKS
-========================================================================
-  (none)
-
-PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
-========================================================================
-  (none)
-
-WATCHLIST — NO MATCHED ODDS
-========================================================================
-  [team_history_empirical/team_history_empirical] Real Madrid vs FC Bayern Munich · KO 2026-12-15 21:45 SAST
-      MONEYLINE H1 -> HOME · p=70.9% (raw 72.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
-      calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=120.2h (b2b=false) · diff=-0.2h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Virtus Bologna vs LDLC ASVEL Villeurbanne · KO 2026-12-15 21:30 SAST
-      MONEYLINE H1 -> HOME · p=64.9% (raw 66.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
-      calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=96.0h (b2b=false) · away_rest=120.8h (b2b=false) · diff=-24.8h · any_b2b=false
   [team_history_empirical/team_history_empirical] Fenerbahce Tarfin Istanbul vs Hapoel IBI Tel Aviv · KO 2026-12-15 21:15 SAST
       MONEYLINE H1 -> HOME · p=59.9% (raw 61.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
       calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=121.5h (b2b=false) · away_rest=120.5h (b2b=false) · diff=+1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Valencia Basket vs Dubai Basketball · KO 2026-12-15 21:30 SAST
+      MONEYLINE full_game -> HOME · p=59.4% (raw 59.0%) @1.530 average
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
+      calibration=calibrated n=54 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=99.5h (b2b=false) · diff=+20.5h · any_b2b=false
+      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Valencia Basket vs Dubai Basketball · KO 2026-12-15 21:30 SAST
       MONEYLINE H1 -> HOME · p=55.9% (raw 57.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
       calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=99.5h (b2b=false) · diff=+20.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Paris Basketball vs Olympiacos Piraeus · KO 2026-12-15 21:45 SAST
+      MONEYLINE full_game -> AWAY · p=51.4% (raw 51.0%) @1.780 BetMGM.us
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
+      calibration=calibrated n=54 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=96.5h (b2b=false) · diff=+23.5h · any_b2b=false
+      collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Paris Basketball vs Olympiacos Piraeus · KO 2026-12-15 21:45 SAST
       MONEYLINE H1 -> HOME · p=50.9% (raw 52.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T17:47:03Z
@@ -102,56 +115,44 @@ WATCHLIST — NO MATCHED ODDS
       calibration=calibrated n=50 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=120.0h (b2b=false) · away_rest=96.5h (b2b=false) · diff=+23.5h · any_b2b=false
 
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  (none)
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   [team_history_empirical/team_history_empirical] Anadolu Efes Istanbul vs Partizan Mozzart Bet Belgrade · KO 2026-12-15 19:15 SAST
       MONEYLINE H1 -> HOME · p=60.9% (raw 62.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=119.5h (b2b=false) · away_rest=93.5h (b2b=false) · diff=+26.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Maccabi Rapyd Tel Aviv vs Zalgiris Kaunas · KO 2026-12-15 19:00 SAST
       MONEYLINE H1 -> HOME · p=56.9% (raw 58.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=56 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=93.5h (b2b=false) · away_rest=119.0h (b2b=false) · diff=-25.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Anadolu Efes Istanbul vs Partizan Mozzart Bet Belgrade · KO 2026-12-15 19:15 SAST
       MONEYLINE full_game -> HOME · p=56.4% (raw 56.0%) @1.640 Stake.com
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=54 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=119.5h (b2b=false) · away_rest=93.5h (b2b=false) · diff=+26.0h · any_b2b=false
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Maccabi Rapyd Tel Aviv vs Zalgiris Kaunas · KO 2026-12-15 19:00 SAST
       MONEYLINE full_game -> HOME · p=51.4% (raw 51.0%) @2.090 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=❌ LOSS · close=2.220/1.640 · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=54 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=93.5h (b2b=false) · away_rest=119.0h (b2b=false) · diff=-25.5h · any_b2b=false
       collapsed_observations=8 · books_quoted=4: BetMGM.us, Stake.com, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Maccabi Rapyd Tel Aviv vs Zalgiris Kaunas · KO 2026-12-15 19:00 SAST
       HIGHEST QUARTER full_game -> Q1 · p=32.0% (raw 28.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=50 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=93.5h (b2b=false) · away_rest=119.0h (b2b=false) · diff=-25.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Anadolu Efes Istanbul vs Partizan Mozzart Bet Belgrade · KO 2026-12-15 19:15 SAST
       HIGHEST QUARTER full_game -> Q1 · p=31.0% (raw 27.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-15T15:47:26Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-15T15:47:26Z
       calibration=calibrated n=50 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=119.5h (b2b=false) · away_rest=93.5h (b2b=false) · diff=+26.0h · any_b2b=false
 
-SETTLED PICKS — ARCHIVE ONLY
-========================================================================
-  (none)
-
-Active summary: ELIGIBLE_CLEAN=5 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=10 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=6 SETTLED=0
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=15 SETTLED=6
 Logical picks shown: 21 · superseded observations: 0 · book/model rows collapsed: 45
 Total archived pick evidence rows: 66
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
