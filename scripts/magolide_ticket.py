@@ -66,6 +66,14 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   Both are read back off the dated cards themselves -- never re-derived from the
   frozen pick state, which forgets the oldest slates after about eight days.
 
+  The cell evidence ``cell_stats`` needs suffers the same forgetting: the pool
+  is a sliding window, so a cell's n rises and falls with retention instead of
+  growing. ``localdata/magolide/cell_ledger.jsonl`` is the durable copy: an
+  append-only JSONL of every eligible leg the pool has held, including the
+  devigged market probability the picks cards never carry. From ``LEDGER_START``
+  on, a card's prior is the merged, deduped graded legs of the pool AND the
+  ledger, so a cell's n only grows.
+
 History is recomputed from committed evidence on every run (no state file);
 ``--backfill`` is a walk-forward of this exact rule. Stdlib only; never
 raises on empty or partial data.
@@ -93,7 +101,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from forecasting.clv import clv_shadow_fields, devig_two_way  # noqa: E402
-from scripts.clv_gate_report import _pick_line, card_badges, card_closes, card_grades  # noqa: E402
+from scripts.clv_gate_report import _PICK, _pick_line, card_badges, card_closes, card_grades  # noqa: E402
 
 TICKET_DIR = "magolide"
 #: A cell is read as "proven" only at z >= 3 (one-sided, ~p 0.001). Twenty
@@ -103,6 +111,19 @@ _VERDICT_Z = 3.0
 _OUTCOME_SD_PP = 50.0
 #: Fewer graded legs than this and a cell has no read at all.
 _MIN_CELL_LEGS = 10
+#: The slate date the cell-evidence ledger becomes authoritative: the first
+#: card date whose prior is built from the pool AND the ledger. Every card
+#: dated before it keeps the pool-only prior it was composed under, so
+#: re-rendering or backfilling those dates reproduces them byte for byte.
+#: The ledger itself starts accumulating on every ``--write`` from the day
+#: this change ships; its first full effect is on the 12-16 card. If this
+#: ships later than 12-16, move it to the first date whose card is composed
+#: after the merge -- never to a date whose card is already committed.
+LEDGER_START = "2026-12-16"
+#: The ledger file, under ``TICKET_DIR``: one JSON object per line, the exact
+#: fields ``cell_stats`` consumes plus the identity tuple. Written on every
+#: ``--write``; never pruned by this module.
+LEDGER_FILE = "cell_ledger.jsonl"
 #: The four freezes a day, by name and the ``Rule`` field holding their hour
 #: (hours after 00:00 UTC of the slate date; 24 is 00:00 UTC next day). A card
 #: places one acca per freeze, from the legs frozen by that hour and still to
@@ -279,6 +300,136 @@ def load_pool(
     return {date: legs for date, legs in pool.items()}, implausible
 
 
+#: The fields one ledger entry carries: exactly what ``cell_stats`` consumes
+#: (``league``/``market``/``game``/``edge`` from p-p_market/``grade``/
+#: ``p_market``) plus the identity tuple and the price the leg was frozen at.
+#: ``line`` is stored pick-referenced -- the same value the identity tuple in
+#: ``card_grades`` and ``_pick_line`` already use -- so the stored tuple IS the
+#: dedup key. ``p_market`` is the devigged market probability, which the picks
+#: cards never print: without the ledger it is unrecoverable once the pick
+#: state rotates the leg away.
+_LEDGER_FIELDS = ("league", "date", "home", "away", "market", "selection", "line", "game",
+                  "p", "p_market", "price", "grade")
+
+
+def _ledger_key(league: str, date: str, home: Any, away: Any, market: str, selection: str,
+                pick_line: Any) -> Tuple[str, str, Any, Any, str, str, Any]:
+    """The dedup key of one leg: the same tuple ``card_grades`` builds from its cards."""
+    return (league, date, home, away, market, selection, pick_line)
+
+
+def _pool_leg_key(leg: dict) -> Tuple[str, str, Any, Any, str, str, Any]:
+    """The dedup key of a live pool leg (its stored ``line`` is the frozen, pick-side line)."""
+    return _ledger_key(leg["league"], leg["date"], leg["home"], leg["away"], leg["market"],
+                       leg["selection"], _pick_line(leg.get("line"), leg["market"], leg["selection"]))
+
+
+def _ledger_entry(leg: dict) -> dict:
+    """A copy of the leg's ledger fields, never the live object (``compose`` mutates legs)."""
+    entry = {field: leg.get(field) for field in _LEDGER_FIELDS}
+    entry["line"] = _pick_line(leg.get("line"), leg["market"], leg["selection"])
+    for field in ("p", "p_market", "price"):
+        entry[field] = float(entry[field]) if entry[field] is not None else None
+    entry["grade"] = float(entry["grade"]) if entry.get("grade") is not None else None
+    return entry
+
+
+def _ledger_leg(entry: dict) -> dict:
+    """A prior leg rebuilt from a ledger entry: everything ``cell_stats`` reads."""
+    p_market = float(entry["p_market"])
+    p = float(entry["p"]) if entry.get("p") is not None else p_market
+    grade = float(entry["grade"]) if entry.get("grade") is not None else None
+    return {
+        "league": entry["league"], "date": entry["date"], "home": entry["home"], "away": entry["away"],
+        "market": entry["market"], "selection": entry["selection"], "line": entry["line"],
+        "game": entry["game"], "p": p, "p_market": p_market, "price": float(entry["price"]),
+        "grade": grade, "edge": (p - p_market) * 100.0,
+    }
+
+
+def cell_ledger_path(localdata: Path) -> Path:
+    return Path(localdata) / TICKET_DIR / LEDGER_FILE
+
+
+def load_cell_ledger(localdata: Path) -> List[dict]:
+    """The ledger's entries, in file order. Degrades, never raises: a missing or
+    empty ledger is no evidence, a malformed or truncated line is skipped with a
+    warning on stderr (a killed write loses at most its last line, and the next
+    ``--write`` rewrites the whole file), an entry missing a field is skipped the
+    same way. A duplicated identity keeps the last line, and is collapsed back
+    to one line on the next write."""
+    path = cell_ledger_path(localdata)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    entries: List[dict] = []
+    for number, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            entry = json.loads(raw)
+        except ValueError:
+            print(f"warning: {path}:{number}: skipping malformed ledger line", file=sys.stderr)
+            continue
+        if not isinstance(entry, dict) or any(field not in entry for field in _LEDGER_FIELDS):
+            print(f"warning: {path}:{number}: skipping incomplete ledger entry", file=sys.stderr)
+            continue
+        for field in ("p", "p_market", "price", "grade", "line"):
+            value = entry.get(field)
+            entry[field] = float(value) if value is not None else None
+        entries.append(entry)
+    return entries
+
+
+def merged_cell_ledger(pool: Dict[str, List[dict]], ledger_entries: List[dict],
+                       grades: Optional[dict] = None) -> List[dict]:
+    """One entry per identity: the pool's legs (freshest) over the ledger's, plus
+    the ledger-only entries with their grades refreshed from the cards.
+
+    Pool legs win on every field: they carry the current grade and the current
+    frozen quote. A leg present in both is stored once, under the pool's values.
+    A leg the pool has rotated away keeps its ledger line, and its grade is
+    refreshed from ``grades`` when the pick cards still answer for it (a pick
+    present on a card but graded a push or a void maps to ``None`` here exactly
+    as it does in ``card_grades``; an identity no card mentions keeps the grade
+    the ledger already recorded).
+    """
+    merged: Dict[Tuple, dict] = {}
+    for entry in ledger_entries:
+        merged[_ledger_key(entry["league"], entry["date"], entry["home"], entry["away"],
+                           entry["market"], entry["selection"], entry["line"])] = entry
+    pool_legs: List[dict] = [leg for legs in pool.values() for leg in legs]
+    pool_keys = set()
+    for leg in pool_legs:
+        key = _pool_leg_key(leg)
+        pool_keys.add(key)
+        merged[key] = _ledger_entry(leg)
+    if grades:
+        for key, entry in merged.items():
+            if key not in pool_keys and key in grades:
+                entry["grade"] = grades[key]
+    return list(merged.values())
+
+
+def write_cell_ledger(localdata: Path, pool: Dict[str, List[dict]], grades: dict,
+                      ledger_entries: Optional[List[dict]] = None) -> int:
+    """Rewrite the ledger from the pool over the previous ledger, deterministically.
+
+    Idempotent by construction: entries carry no timestamp, each is serialised
+    with a stable key order, and the lines are sorted, so two ``--write`` runs
+    over the same evidence produce byte-identical files. Returns the entry count.
+    """
+    entries = merged_cell_ledger(pool, ledger_entries if ledger_entries is not None
+                                 else load_cell_ledger(localdata), grades)
+    lines = sorted(json.dumps({field: entry[field] for field in _LEDGER_FIELDS},
+                              sort_keys=True, ensure_ascii=False) for entry in entries)
+    path = cell_ledger_path(localdata)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return len(lines)
+
+
 #: A "banker" is a favourite the market prices at this or more.
 BANKER_MIN_P = 0.60
 
@@ -401,9 +552,16 @@ def _freeze_label(hour: int) -> str:
     return f"{clock} UTC next day" if hour >= 24 else f"{clock} UTC"
 
 
-def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
+def walk_forward(pool: Dict[str, List[dict]], rule: Rule, ledger_legs: Optional[List[dict]] = None) -> List[dict]:
     """Compose every card at every freeze for every date in order; the cell statistics
     and the controller see only graded legs of earlier dates.
+
+    From ``LEDGER_START`` on, a date's prior also takes the graded legs the cell
+    ledger holds for earlier dates (``ledger_legs``), deduped by the identity
+    tuple: a leg the pool still holds is counted from the pool alone, so the
+    merge can only add evidence the pool has already forgotten, never double
+    count a leg both hold. A card dated before ``LEDGER_START`` sees the
+    pool-only prior it was composed under, byte for byte.
 
     A freeze at hour H takes only legs frozen by H and still to tip after it,
     so each acca was placeable at H and is fixed from H on. Within a date no
@@ -415,8 +573,29 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
     """
     leg_profits: List[float] = []
     prior: List[dict] = []
+    prior_keys: set = set()
+    ledger_by_date: Dict[str, List[dict]] = defaultdict(list)
+    for entry in ledger_legs or []:
+        leg = _ledger_leg(entry)
+        if leg["grade"] is None:
+            # Graded legs only: cell_stats has never counted anything else. The
+            # card date, not the leg date, gates the ledger (see below): the
+            # ledger's seed holds pre-LEDGER_START slates, and they are exactly
+            # the evidence a later card must not lose.
+            continue
+        ledger_by_date[leg["date"]].append(leg)
     record: List[dict] = []
     for date in sorted(pool):
+        if date >= LEDGER_START:
+            for earlier in sorted(ledger_by_date):
+                if earlier >= date:
+                    break
+                for leg in ledger_by_date[earlier]:
+                    key = _ledger_key(leg["league"], leg["date"], leg["home"], leg["away"],
+                                      leg["market"], leg["selection"], leg["line"])
+                    if key not in prior_keys:
+                        prior.append(leg)
+                        prior_keys.add(key)
         stats = cell_stats(prior, rule.edge_prior_sd)
         a = controller_multiplier(leg_profits, rule)
         used_games: set = set()
@@ -451,8 +630,13 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule) -> List[dict]:
             leg.setdefault("ev", leg["p_market"] * leg["price"] - 1.0)
         positive = sum(1 for leg in pool[date] if leg["ev"] > 0.0)
         record.append({"date": date, "a": a, "cards": cards, "freezes": freezes, "positive": positive,
-                       "pool": len(pool[date]), "stats": stats, "threshold": a * rule.min_ev})
-        prior.extend(leg for leg in pool[date] if leg["grade"] is not None)
+                       "pool": len(pool[date]), "stats": stats, "threshold": a * rule.min_ev,
+                       "ledger_prior": date >= LEDGER_START and ledger_legs is not None})
+        for leg in pool[date]:
+            if leg["grade"] is None:
+                continue
+            prior.append(leg)
+            prior_keys.add(_pool_leg_key(leg))
     return record
 
 
@@ -703,18 +887,32 @@ def settle_existing(localdata: Path, badges: dict) -> List[str]:
     return changed
 
 
-def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3) -> List[str]:
-    """The cells nearest to a proven edge. Everything else is noise until it gets there."""
+def _closest_lines(stats: Dict[Tuple[str, str], CellStat], limit: int = 3,
+                   ledger_start: Optional[str] = None) -> List[str]:
+    """The cells nearest to a proven edge. Everything else is noise until it gets there.
+
+    With ``ledger_start`` set (a card dated ``LEDGER_START`` or later), the
+    block states its evidence base: the leg and game counts are cumulative
+    from the ledger plus the current pool, not a sliding window's remainder.
+    """
+    lines = []
+    if ledger_start:
+        legs = sum(s.n for s in stats.values())
+        games = sum(s.games for s in stats.values())
+        lines.append(f"  evidence  {legs:,} legs / {games:,} games · cumulative since {ledger_start} "
+                     f"(cell ledger + current pool)")
     ahead = [(key, s) for key, s in stats.items() if s.n >= _MIN_CELL_LEGS and s.raw_class_edge_pp > 0]
     ahead.sort(key=lambda ks: ks[1].games_to_verdict or 0)
     if not ahead:
-        return [f"  none yet: no league/market with {_MIN_CELL_LEGS}+ settled legs is beating the market"]
-    lines = []
+        lines.append(f"  none yet: no league/market with {_MIN_CELL_LEGS}+ settled legs is beating the market")
+        return lines
     for key, s in ahead[:limit]:
         todo = s.games_to_verdict
         verdict = "proven" if todo == 0 else f"~{todo:,} games to go"
         market = 100.0 * s.market_p
-        lines.append(f"  {' / '.join(key):<22}{s.games:>4} games  hit {market + s.raw_class_edge_pp:.1f}% vs market "
+        count = (f"{s.n:>4} legs {s.games:>4} games" if ledger_start
+                 else f"{s.games:>4} games")
+        lines.append(f"  {' / '.join(key):<22}{count}  hit {market + s.raw_class_edge_pp:.1f}% vs market "
                      f"{market:.1f}% ±{s.raw_class_edge_se:.1f}   {verdict}")
     return lines
 
@@ -851,6 +1049,110 @@ def lanes_short_of_history(localdata: Path) -> List[str]:
     return out
 
 
+#: The lane card's game header: the matchup always, the KO wall clock when the
+#: card prints one. Every published card renders KO as "YYYY-MM-DD HH:MM SAST"
+#: (or UTC); a header in any other shape still attributes its legs, which then
+#: count as unageable rather than being guessed at.
+_MATCHUP_HEADER = re.compile(
+    r"^\s*\[.*?\]\s+(?P<home>.+?)\s+vs\s+(?P<away>.+?)\s+·\s+KO\s+(?P<rest>.*)$")
+_KO_CLOCK = re.compile(r"^(?P<ko>\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s+(?P<zone>SAST|UTC)\s*$")
+#: The lane card's row line: its eligibility bucket, and the pending grade.
+_BUCKET = re.compile(r"bucket=(\w+)")
+_PENDING_GRADE = re.compile(rf"grade={re.escape(PENDING_BADGE)}")
+_LIFECYCLE = re.compile(r"lifecycle=(\w+)")
+#: A still-pending leg older than this, in hours, is a straggler a human has to
+#: answer: either its result never arrived, or the fixture was postponed,
+#: abandoned or voided and no lane recorded that. The lane cards can grade a
+#: void (``⚪ VOID`` via forecasting.operator._grade_badge), and explicit
+#: postponed/abandoned detection is wired for the two-way providers only; every
+#: other lane needs the human decision the audit asks for.
+PENDING_AUDIT_DEFAULT_HOURS = 36.0
+
+
+def pending_audit(localdata: Path, *, max_age_hours: float = PENDING_AUDIT_DEFAULT_HOURS,
+                  now: Optional[datetime] = None) -> dict:
+    """Read-only straggler scan over the published picks cards.
+
+    A pick's grade lives on its lane card, so the cards are the audit's source:
+    every ``bucket=ELIGIBLE_CLEAN`` row still printed ``grade=⏳ PENDING`` whose
+    fixture tipped more than ``max_age_hours`` ago. Today's slate is legitimately
+    pending and must stay silent; its rows tip inside the threshold. Picks are
+    deduped by the same identity the settlement parser uses, first occurrence
+    wins, and the report never mutates anything.
+    """
+    if now is None:
+        now = datetime.now(timezone.utc)
+    stale: List[dict] = []
+    seen: set = set()
+    fresh = no_tip = 0
+    for path in sorted(glob.glob(str(localdata / "*" / "picks_*.txt"))):
+        league = Path(path).parent.name
+        if league == TICKET_DIR:
+            continue
+        date = Path(path).stem.rsplit("_", 1)[-1]
+        header = pick = None
+        for text in Path(path).read_text(encoding="utf-8").splitlines():
+            found = _MATCHUP_HEADER.match(text)
+            if found:
+                clock = _KO_CLOCK.match(found.group("rest").strip())
+                header = {"home": found.group("home").strip(), "away": found.group("away").strip(),
+                          "tip": (datetime.fromisoformat(clock.group("ko"))
+                                  .replace(tzinfo={"SAST": timezone(timedelta(hours=2)),
+                                                   "UTC": timezone.utc}[clock.group("zone")])
+                                  .astimezone(timezone.utc) if clock else None)}
+                pick = None
+                continue
+            row = _PICK.match(text)
+            if row and header:
+                pick = {"market": row.group(1).lower(), "line": row.group(2), "selection": row.group(3).lower()}
+                continue
+            bucket = _BUCKET.search(text)
+            if bucket and pick is not None:
+                if bucket.group(1) == "ELIGIBLE_CLEAN" and _PENDING_GRADE.search(text):
+                    lifecycle = _LIFECYCLE.search(text)
+                    leg = {"league": league, "date": date, "home": header["home"],
+                           "away": header["away"], "market": pick["market"],
+                           "selection": pick["selection"], "line": pick["line"],
+                           "lifecycle": lifecycle.group(1) if lifecycle else "unknown"}
+                    key = (leg["league"], leg["date"], leg["home"], leg["away"],
+                           leg["market"], leg["selection"], leg["line"])
+                    if key not in seen:
+                        seen.add(key)
+                        tip = header["tip"]
+                        if tip is None:
+                            no_tip += 1
+                        elif (age := (now - tip).total_seconds() / 3600.0) > max_age_hours:
+                            leg["tip"], leg["age_hours"] = tip, age
+                            stale.append(leg)
+                        else:
+                            fresh += 1
+                pick = None
+    stale.sort(key=lambda leg: leg["age_hours"], reverse=True)
+    return {"stale": stale, "fresh": fresh, "no_tip": no_tip,
+            "max_age_hours": max_age_hours, "now": now}
+
+
+def format_pending_audit(report: dict) -> str:
+    """The audit's page: each straggler, the human decision it needs, one total line."""
+    threshold = report["max_age_hours"]
+    lines = [f"PENDING AUDIT  ELIGIBLE_CLEAN picks still {PENDING_BADGE} with a tip more than "
+             f"{threshold:g}h old (now {report['now'].strftime('%Y-%m-%dT%H:%M:%SZ')})"]
+    for leg in report["stale"]:
+        pick = leg["market"].upper() + (f" {leg['line']}" if leg["line"] else "") + f" {leg['selection'].upper()}"
+        lines.append(f"  {leg['league']:<22}{leg['date']}  {leg['home']} vs {leg['away']}"
+                     f"{' ' * max(1, 52 - len(leg['home']) - len(leg['away']))}{pick:<20}"
+                     f"age {leg['age_hours']:.1f}h  lifecycle={leg['lifecycle']}")
+    if report["stale"]:
+        lines.append("  needs a human decision: a postponed, abandoned or voided fixture stays "
+                     f"{PENDING_BADGE} forever; a lane card can grade it ⚪ VOID once the lane records that")
+    if report["no_tip"]:
+        lines.append(f"  not aged (header without a parseable KO time): {report['no_tip']}")
+    pending = len(report["stale"]) + report["fresh"]
+    lines.append(f"  total: {len(report['stale'])} stale of {pending} pending · "
+                 f"{report['fresh']} within {threshold:g}h · {report['no_tip']} with no tip time")
+    return "\n".join(lines)
+
+
 def performance_text(ledger: Dict[str, Dict[str, List[dict]]]) -> str:
     """The running total the dated cards cannot carry, read back from the cards themselves.
 
@@ -909,7 +1211,8 @@ def render(
         out.append("")
     if today["stats"]:
         out.append("CLOSEST TO PROVING AN EDGE")
-        out.extend(_closest_lines(today["stats"]))
+        out.extend(_closest_lines(today["stats"],
+                                  ledger_start=LEDGER_START if today.get("ledger_prior") else None))
         out.append("")
     closing = _closing_lines(pool) if pool else []
     if closing:
@@ -959,6 +1262,14 @@ def main() -> None:
                         help="hours after 00:00 UTC of the slate date (default 24 = 00:00 UTC next day)")
     parser.add_argument("--backfill", action="store_true", help="print the walk-forward record for every date")
     parser.add_argument("--write", action="store_true", help="write localdata/magolide/auto_ticket_<date>.txt")
+    parser.add_argument("--pending-audit", action="store_true",
+                        help="print ELIGIBLE_CLEAN picks still pending whose tip is older than "
+                             "--pending-threshold-hours, oldest first, then exit (read-only, always exits 0 "
+                             "unless --strict finds a straggler)")
+    parser.add_argument("--pending-threshold-hours", type=float, default=PENDING_AUDIT_DEFAULT_HOURS,
+                        help="pending-audit: hours after tip before a still-pending pick is a straggler (default 36)")
+    parser.add_argument("--strict", action="store_true",
+                        help="with --pending-audit: exit 1 when a straggler is found (for a future CI gate)")
     parser.add_argument("--settle-existing", "--remark-existing", dest="settle_existing", action="store_true",
                         help="with --write: settle the older dated cards in place from the grades")
     args = parser.parse_args()
@@ -969,18 +1280,27 @@ def main() -> None:
                 afternoon_freeze_hour=args.afternoon_freeze_hour, evening_freeze_hour=args.evening_freeze_hour,
                 late_freeze_hour=args.late_freeze_hour)
     localdata = Path(args.localdata)
+    if args.pending_audit:
+        # Read-only: the workflow must never start failing because a pick is
+        # late, so the default exit code is 0; --strict is the opt-in gate.
+        report = pending_audit(localdata, max_age_hours=args.pending_threshold_hours)
+        print(format_pending_audit(report))
+        if args.strict and report["stale"]:
+            sys.exit(1)
+        return
     if args.settle_existing:
         if not args.write or os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
             sys.exit("refusing to write: --settle-existing needs --write and ALLOW_MAGOLIDE_WRITES=true")
         changed = settle_existing(localdata, card_badges(localdata))
         print(f"settled {len(changed)} card(s): {', '.join(changed)}" if changed else "no card needed settling")
         return
-    pool, _ = load_pool(localdata, card_grades(localdata), probability=args.probability, rule=rule,
+    grades = card_grades(localdata)
+    pool, _ = load_pool(localdata, grades, probability=args.probability, rule=rule,
                         closes=card_closes(localdata), badges=card_badges(localdata))
     if not pool:
         print("no eligible frozen legs found")
         return
-    record = walk_forward(pool, rule)
+    record = walk_forward(pool, rule, ledger_legs=load_cell_ledger(localdata))
     if args.backfill:
         print(f"{'date':12s}{'card':10s}{'freeze':8s}{'pool':>6s}{'legs':>5s}{'combined':>9s}  result")
         for r in record:
@@ -1014,6 +1334,11 @@ def main() -> None:
     if args.write:
         if os.environ.get("ALLOW_MAGOLIDE_WRITES") != "true":
             sys.exit("refusing to write: set ALLOW_MAGOLIDE_WRITES=true")
+        # The cell-evidence ledger first: built from the pool this run just
+        # loaded, merged over the previous ledger, written deterministically
+        # so a second identical run leaves the file byte-identical.
+        ledger_count = write_cell_ledger(localdata, pool, grades)
+        print(f"wrote {cell_ledger_path(localdata)} ({ledger_count} legs)")
         # No lock: the day's file is re-composed at every tick from the legs
         # frozen so far. Honesty is the compose rule -- every ticket drawn only
         # from legs frozen before its first tip -- not the file's timestamp.

@@ -64,8 +64,18 @@ no lock and no receipt of its own:
 | --- | --- |
 | `auto_ticket_YYYY-MM-DD.txt` | One day's paper card: the four hypothesis cards, the accas placed at each freeze, each leg's lane-card grade mark and each ticket's result. Re-composed at every tick of its own day, then a receipt — the tickets never change, while every tick re-reads the marks and restates the results, the closing `DAY` line and the `BANK` line below it (that card's 100 plus every settled ticket on it from its first date to this one) from the legs printed above it. A settled result already printed is never re-derived. |
 | `auto_ticket_performance.txt` | The running total, read back off the dated cards rather than re-derived from the frozen pick state: tickets, won/lost/open, net and bank per card, a by-slate table, and every ticket still awaiting a grade. Recomputed at every tick, and the only place a bank is stated. |
+| `cell_ledger.jsonl` | The durable cell evidence: one JSON object per eligible leg the ticket pool has held, with the identity tuple (`league`, `date`, `home`, `away`, `market`, `selection`, pick-referenced `line`), `p`, `price`, `grade`, and `p_market` — the devigged market probability, which no other committed artifact keeps once the pick state rotates a slate away. Rewritten deterministically on every `--write`, so a second identical run is byte-identical. From `LEDGER_START` on, the card's cell reads are the merged, deduped graded legs of the pool *and* this file, so a cell's `n` grows instead of shrinking with retention; cards dated before it keep the pool-only reads they were composed under. Never pruned by the ticket module — deleting it discards evidence no other file can rebuild. |
 
 The daily summary's `operator` object lists the generated paths and counts.
+
+`python3 scripts/magolide_ticket.py --pending-audit` is the read-only straggler
+audit: every `ELIGIBLE_CLEAN` pick still printed `⏳ PENDING` on its lane card
+whose fixture tipped more than `--pending-threshold-hours` ago (default 36),
+oldest first, then a total. A leg that stays pending past its tip is either a
+result that never arrived or a postponed/abandoned fixture no lane recorded;
+the audit names the leg and the decision, and never settles anything itself.
+It exits 0 unless `--strict` is passed, so a late result can never fail the
+daily run.
 
 ### Legacy compact-marker recovery
 
