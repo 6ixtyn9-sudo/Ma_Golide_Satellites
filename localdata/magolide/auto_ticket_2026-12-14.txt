@@ -13,31 +13,34 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · 1 leg @ 1.909 · 1.000u · RESULT ✅ WON +0.909u
   ncaa_m  Sacred Heart Pioneers vs Queens University Royals  SPREAD +6.5 HOME    @1.909  DraftKings  · ✅ WIN
-  evening · 2 legs @ 3.679 · 1.000u · RESULT ⏳ pending
+  evening · 2 legs @ 3.663 · 1.000u · RESULT ⏳ pending
+  nba     Dallas Mavericks vs Milwaukee Bucks                TOTAL +232.5 UNDER  @1.885  DraftKings  · ⏳ PENDING
   nba     Orlando Magic vs Philadelphia 76ers                SPREAD +1.5 HOME    @1.943  DraftKings  · ⏳ PENDING
-  nba     Boston Celtics vs Washington Wizards               SPREAD +8.5 AWAY    @1.893  DraftKings  · ⏳ PENDING
-  late · 2 legs @ 3.614 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Oklahoma State Cowgirls vs North Texas Mean Green  TOTAL +146.5 OVER   @1.893  DraftKings  · ⏳ PENDING
-  ncaa_m  Belmont Bruins vs Charleston Cougars               TOTAL +154.5 UNDER  @1.909  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.743 · 1.000u · RESULT ⏳ pending
+  nba     Chicago Bulls vs Miami Heat                        SPREAD +8.5 HOME    @1.935  DraftKings  · ⏳ PENDING
+  nba     Houston Rockets vs New York Knicks                 TOTAL +216.5 UNDER  @1.935  DraftKings  · ⏳ PENDING
   DAY     3 tickets · 1 won, 0 lost, 2 open · net +0.909u
   BANK    96.913u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no favourite at 60%+ left
-  evening · no bet — no favourite at 60%+ left
+  evening · 1 leg @ 1.325 · 1.000u · RESULT ⏳ pending
+  nba     Boston Celtics vs Washington Wizards  MONEYLINE HOME      @1.325  DraftKings  · ⏳ PENDING
   late · no bet — no favourite at 60%+ left
-  DAY     no tickets
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
   BANK    93.933u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no qualifying eligible pick left
   evening · 2 legs @ 3.441 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Howard Bison vs Towson Tigers         MONEYLINE AWAY      @1.840  DraftKings  · ⏳ PENDING
-  ncaa_m  Belmont Bruins vs Charleston Cougars  MONEYLINE AWAY      @1.870  DraftKings  · ⏳ PENDING
-  late · no bet — no qualifying eligible pick left
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
+  ncaa_m  Howard Bison vs Towson Tigers                      MONEYLINE AWAY      @1.840  DraftKings  · ⏳ PENDING
+  ncaa_m  Belmont Bruins vs Charleston Cougars               MONEYLINE AWAY      @1.870  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.568 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Wyoming Cowboys vs Winthrop Eagles                 TOTAL +161.5 OVER   @1.885  DraftKings  · ⏳ PENDING
+  ncaa_w  Oklahoma State Cowgirls vs North Texas Mean Green  TOTAL +147.5 OVER   @1.893  DraftKings  · ⏳ PENDING
+  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
   BANK    106.569u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
@@ -46,6 +49,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  354 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 153 of 354
               line moved toward us on 143 legs, against us on 160
 
-TODAY    35 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    53 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 22/40 · japan_b_one 20/40 · lithuania_nkl 32/40
