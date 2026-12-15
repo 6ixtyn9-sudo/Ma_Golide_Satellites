@@ -10,14 +10,14 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
-  midday · 2 legs @ 2.448 · 1.000u · RESULT ⏳ pending
-  cba     Shenzhen vs Shandong  MONEYLINE HOME      @1.800  Stake.com  · ⏳ PENDING
-  cba     Qingdao vs Xinjiang   MONEYLINE HOME      @1.360  BetMGM.us  · ⏳ PENDING
+  midday · 2 legs @ 2.448 · 1.000u · RESULT ❌ LOST -1.000u
+  cba     Shenzhen vs Shandong  MONEYLINE HOME      @1.800  Stake.com  · ❌ LOSS
+  cba     Qingdao vs Xinjiang   MONEYLINE HOME      @1.360  BetMGM.us  · ✅ WIN
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    98.576u · every settled ticket on this card to this day
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
+  BANK    97.576u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
