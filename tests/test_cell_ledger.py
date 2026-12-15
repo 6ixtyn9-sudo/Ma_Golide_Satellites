@@ -192,3 +192,33 @@ def test_pending_audit_ignores_settled_and_ineligible_rows(tmp_path):
         "      bucket=WATCHLIST_NO_ODDS · grade=⏳ PENDING · lifecycle=FROZEN\n", encoding="utf-8")
     report = pending_audit(tmp_path / "localdata", now=datetime(2026, 12, 15, tzinfo=timezone.utc))
     assert report["stale"] == [] and report["fresh"] == 0 and report["no_tip"] == 0
+
+
+def test_a_ledger_only_leg_takes_its_grade_from_its_card(tmp_path):
+    """A leg graded after its ledger line was written is not stranded ungraded.
+
+    The pool rotates a slate away long before its card does, so a leg can enter
+    the ledger with no grade and be settled afterwards. ``cell_stats`` counts
+    graded legs only: if the merge did not refresh that grade from the cards,
+    the ledger would hold evidence it could never use.
+    """
+    league = _state(tmp_path, [LEDGER_START])
+    _card_for(league, LEDGER_START)
+    # A slate the pool no longer holds, graded on its own lane card.
+    _card_for(league, "2026-12-01", home="Old Home", away="Old Away", badge="✅ WIN")
+    localdata = tmp_path / "localdata"
+    grades = card_grades(localdata)
+    pool, _ = load_pool(localdata, grades, probability="calibrated", rule=Rule())
+    assert set(pool) == {LEDGER_START}
+    entry = _entry(date="2026-12-01", home="Old Home", away="Old Away",
+                   game="g2026-12-01", grade=None)
+    merged = merged_cell_ledger(pool, [entry], grades)
+    ours = [item for item in merged if item["date"] == "2026-12-01"]
+    assert len(ours) == 1 and ours[0]["grade"] == 1.0
+    # And the refreshed grade is what makes the leg countable at all.
+    record = walk_forward(pool, Rule(), ledger_legs=merged)
+    assert record[-1]["stats"][("test_league", "moneyline")].n == 1
+    # An identity no card answers for keeps whatever the ledger recorded.
+    stranger = _entry(date="2026-11-20", home="Stranger", away="Stranger 2", grade=None)
+    kept = [item for item in merged_cell_ledger(pool, [stranger], grades) if item["date"] == "2026-11-20"]
+    assert len(kept) == 1 and kept[0]["grade"] is None

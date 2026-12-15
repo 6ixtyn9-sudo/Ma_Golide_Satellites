@@ -1143,8 +1143,16 @@ def format_pending_audit(report: dict) -> str:
                      f"{' ' * max(1, 52 - len(leg['home']) - len(leg['away']))}{pick:<20}"
                      f"age {leg['age_hours']:.1f}h  lifecycle={leg['lifecycle']}")
     if report["stale"]:
+        # The three adapters that map an explicit postponed/abandoned status:
+        # bcl (basketball_champions_league), bal (basketball_africa_league) and
+        # fiba_euroleague_w (euroleague_w). Every other lane reports no such
+        # status, so a fixture of theirs that never finished stays pending until
+        # a human records the result or the void -- which is why this line names
+        # them instead of saying "some lanes".
         lines.append("  needs a human decision: a postponed, abandoned or voided fixture stays "
-                     f"{PENDING_BADGE} forever; a lane card can grade it ⚪ VOID once the lane records that")
+                     f"{PENDING_BADGE} forever; the lane can grade it ⚪ VOID once one records that, and "
+                     "an explicit postponed/abandoned status is read only for basketball_champions_league, "
+                     "basketball_africa_league and euroleague_w")
     if report["no_tip"]:
         lines.append(f"  not aged (header without a parseable KO time): {report['no_tip']}")
     pending = len(report["stale"]) + report["fresh"]
