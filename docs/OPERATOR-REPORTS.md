@@ -530,6 +530,28 @@ it a gap is exactly the label blur the distinction exists to prevent. Markers
 written before the `status` field existed are still read as `source_unavailable`,
 which was the only kind the writer produced.
 
+## A fixture that is never played
+
+A pick's grade comes from a reconciled final. A fixture that is postponed,
+abandoned or cancelled produces no final, so its frozen rows stay
+`⏳ PENDING` for ever and the lane's own evidence count never closes. Only
+three adapters map an explicit postponed/abandoned status — bcl
+(`basketball_champions_league`), bal (`basketball_africa_league`) and
+fiba_euroleague_w (`euroleague_w`); every other lane cannot see one. For those,
+`--pending-audit` names the leg and the human decision it needs, and the mark is
+recorded the way any other settlement is: `⚪ VOID` on the pick's card, which
+`card_grades` reads as *no grade*, so the row leaves the edge statistics without
+inventing a win or a loss.
+
+The first such case: FMP MrBit vs Cedevita Olimpija, 2026-12-12 21:00 SAST.
+Four Round 11 AdmiralBet ABA League games in Serbia were postponed after the
+fire at the Prva Iskra factory in Barič, that fixture among them (ABA League
+press release, 2026-12-12, `aba-liga.com/news/55790/four-round-11-games-postponed/`).
+The game was never played, so waiting could not settle it: the ABA lane reports
+no postponement status, and its three frozen rows were graded `⚪ VOID` by hand
+on 2026-12-16. No ticket anywhere held the leg (`ROI-BAND BLOCKED`, `n=0`), so
+no bank moved; the pending audit went from one straggler to none.
+
 ## Publication and freeze
 
 When `accas.paper_results` is present, the operator uses that paper-only
