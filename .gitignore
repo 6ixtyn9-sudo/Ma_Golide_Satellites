@@ -38,6 +38,10 @@ localdata/*/pick_freeze_*.json
 !localdata/*/auto_tickets_*.txt
 # The one cross-league Magolide Auto Ticket card per date (scripts/magolide_ticket.py).
 !localdata/magolide/auto_ticket_*.txt
+# The cell-evidence ledger the card's cell reads are built from. Not a cache:
+# it is the only durable copy of each leg's devigged market probability, so a
+# retention sweep that drops the pick state would take the evidence with it.
+!localdata/magolide/cell_ledger.jsonl
 # One count-only ABA history summary is durable evidence. It never contains
 # raw source pages, per-game evidence, prices, or ticket state.
 !localdata/aba_league/history_receipts.json
