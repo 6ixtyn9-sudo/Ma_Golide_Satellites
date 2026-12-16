@@ -47,6 +47,13 @@ def test_gitignore_allows_every_git_durable_operator_artifact():
         "localdata/nba/auto_tickets_2026-11-18_decision.json",
         "localdata/aba_league/history_receipts.json",
         "localdata/greece_basket_league/history_status.json",
+        # The cross-league card, its running total, and the cell-evidence ledger
+        # the card's cell reads are built from. The ledger is the only durable
+        # copy of a leg's devigged market probability: if the ignore rules drop
+        # it, every run rewrites it into a void and the evidence never accrues.
+        "localdata/magolide/auto_ticket_2026-12-15.txt",
+        "localdata/magolide/auto_ticket_performance.txt",
+        "localdata/magolide/cell_ledger.jsonl",
     )
     for relative_path in durable_paths:
         result = subprocess.run(
