@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 0,
-  "awaiting_game_legs_open": 0,
+  "awaiting_game_legs": 2,
+  "awaiting_game_legs_open": 2,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -541,6 +541,92 @@
       "staked_units": 1.0,
       "unresolved_result_legs": 0,
       "wins": 1
+    },
+    {
+      "awaiting_game_legs": 2,
+      "bank_units": 103.14592,
+      "date": "2026-12-16",
+      "decision_id": "49767246635_cba_1_attempt_1",
+      "frozen_at": "2026-12-16T09:48:01Z",
+      "league": "CBA",
+      "losses": 0,
+      "pending_accas": 1,
+      "pending_positions": 1,
+      "pending_singles": 0,
+      "pending_units": 1.0,
+      "positions": [
+        {
+          "awaiting_game_legs": 2,
+          "bookmakers": [
+            "Stake.com"
+          ],
+          "combined_decimal_odds": 3.905,
+          "effective_decimal_odds": 3.905,
+          "estimated_joint_win_probability": 0.34785586,
+          "grade_status": "pending",
+          "leg_count": 2,
+          "leg_outcomes": [
+            null,
+            null
+          ],
+          "legs": [
+            {
+              "away": "Zhejiang Guangsha",
+              "book": "Stake.com",
+              "book_provider": "betexplorer_direct",
+              "forecast_id": "bb28c26e8cd0054fca82",
+              "game_id": "100110750",
+              "grade_status": "pending",
+              "home": "Jiangsu Dragons",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "bb28c26e8cd0054fca82",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2026-12-16T11:35:00Z",
+              "selected_decimal_price": 2.75,
+              "selection": "home"
+            },
+            {
+              "away": "Jilin",
+              "book": "Stake.com",
+              "book_provider": "betexplorer_direct",
+              "forecast_id": "824a1c3144f4a434fe57",
+              "game_id": "100110738",
+              "grade_status": "pending",
+              "home": "Nanjing Tongxi",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "824a1c3144f4a434fe57",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2026-12-16T11:35:00Z",
+              "selected_decimal_price": 1.42,
+              "selection": "home"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 1,
+          "push_legs": 0,
+          "ranking_status": "paper_only_strict_gates_passed",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "fa6151e892022ac88f70",
+          "ticket_type": "acca",
+          "unresolved_legs": 2
+        }
+      ],
+      "profit_units": null,
+      "pushes": 0,
+      "receipt_path": "auto_tickets_2026-12-16_decision.json",
+      "result_unresolvable_legs": 0,
+      "returned_units": null,
+      "settled_accas": 0,
+      "settled_positions": 0,
+      "settled_singles": 0,
+      "staked_units": 0,
+      "unresolved_result_legs": 2,
+      "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
@@ -548,11 +634,11 @@
   "league": "CBA",
   "losses": 1,
   "paper_bank_units": 103.14592,
-  "paper_committed_units": 0,
-  "paper_free_units": 103.14592,
+  "paper_committed_units": 1.0,
+  "paper_free_units": 102.14592,
   "paper_only": true,
-  "pending_accas": 0,
-  "pending_positions": 0,
+  "pending_accas": 1,
+  "pending_positions": 1,
   "pending_singles": 0,
   "profit_units": 3.145920000000001,
   "pushes": 0,
@@ -567,6 +653,6 @@
   "settled_singles": 3,
   "settled_stake_units": 6.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 0,
+  "unresolved_result_legs": 2,
   "wins": 5
 }

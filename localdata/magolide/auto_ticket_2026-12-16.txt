@@ -1,0 +1,48 @@
+MA GOLIDE AUTO TICKETS · 2026-12-16
+===================================
+
+EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
+  midday · no bet — nothing proven yet
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  DAY     no tickets
+  BANK    100.000u · every settled ticket on this card to this day
+
+MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
+  midday · 1 leg @ 1.420 · 1.000u · RESULT ⏳ pending
+  cba     Nanjing Tongxi vs Jilin  MONEYLINE HOME      @1.420  Stake.com  · ⏳ PENDING
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
+  BANK    94.576u · every settled ticket on this card to this day
+
+BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
+  midday · no bet — no favourite at 60%+ left
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  DAY     no tickets
+  BANK    95.753u · every settled ticket on this card to this day
+
+INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
+  midday · no bet — no qualifying eligible pick left
+  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  evening · no bet — nothing frozen by 23:00 UTC was still to tip
+  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  DAY     no tickets
+  BANK    112.062u · every settled ticket on this card to this day
+
+CLOSEST TO PROVING AN EDGE
+  evidence  937 legs / 639 games · cumulative since 2026-12-16 (cell ledger + current pool)
+  ncaa_w / moneyline      10 legs   10 games  hit 80.0% vs market 64.6% ±15.1   ~77 games to go
+  euroleague / moneyline  11 legs   11 games  hit 63.6% vs market 59.4% ±14.8   ~1,208 games to go
+  ncaa_m / total         372 legs  208 games  hit 53.2% vs market 50.1% ±3.5   ~2,072 games to go
+
+CLOSING LINE  371 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 147 of 371
+              line moved toward us on 177 legs, against us on 175
+
+TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
+HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 22/40 · japan_b_one 20/40 · lithuania_nkl 33/40
