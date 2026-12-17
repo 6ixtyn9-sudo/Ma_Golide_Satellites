@@ -16,23 +16,23 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   afternoon · 2 legs @ 3.447 · 1.000u · RESULT ❌ LOST -1.000u
   euroleagueBesiktas Fuzul Istanbul vs Armani Olimpia Milan  MONEYLINE HOME      @1.790  bet365.us  · ❌ LOSS
   ncaa_w  Texas Longhorns vs Little Rock Trojans           TOTAL +132.5 UNDER  @1.926  DraftKings  · ❌ LOSS
-  evening · 3 legs @ 4.597 · 1.000u · RESULT ⏳ pending
-  ncaa_w  UCLA Bruins vs Duke Blue Devils                  TOTAL +123.5 OVER   @1.820  DraftKings  · ⏳ PENDING
-  ncaa_m  South Florida Bulls vs Alabama Crimson Tide      SPREAD +7.5 HOME    @1.943  DraftKings  · ⏳ PENDING
+  evening · 3 legs @ 4.597 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_w  UCLA Bruins vs Duke Blue Devils                  TOTAL +123.5 OVER   @1.820  DraftKings  · ❌ LOSS
+  ncaa_m  South Florida Bulls vs Alabama Crimson Tide      SPREAD +7.5 HOME    @1.943  DraftKings  · ❌ LOSS
   nba_g_leagueAustin Spurs vs Texas Legends                    MONEYLINE HOME      @1.300  average  · ⏳ PENDING
   late · 2 legs @ 3.727 · 1.000u · RESULT ⏳ pending
   ncaa_w  Washington State Cougars vs UNLV Lady Rebels     TOTAL +132.5 OVER   @1.909  DraftKings  · ⏳ PENDING
   ncaa_m  Texas State Bobcats vs San Francisco Dons        SPREAD -8.5 HOME    @1.952  DraftKings  · ⏳ PENDING
-  DAY     4 tickets · 0 won, 2 lost, 2 open · net -2.000u
-  BANK    92.576u · every settled ticket on this card to this day
+  DAY     4 tickets · 0 won, 3 lost, 1 open · net -3.000u
+  BANK    91.576u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
   evening · 3 legs @ 2.833 · 1.000u · RESULT ⏳ pending
   nba     New Orleans Pelicans vs New York Knicks  MONEYLINE AWAY      @1.394  DraftKings  · ⏳ PENDING
-  nba     Indiana Pacers vs Golden State Warriors  MONEYLINE HOME      @1.402  DraftKings  · ⏳ PENDING
-  ncaa_m  Elon Phoenix vs Longwood Lancers         MONEYLINE HOME      @1.450  DraftKings  · ⏳ PENDING
+  nba     Indiana Pacers vs Golden State Warriors  MONEYLINE HOME      @1.402  DraftKings  · ✅ WIN
+  ncaa_m  Elon Phoenix vs Longwood Lancers         MONEYLINE HOME      @1.450  DraftKings  · ✅ WIN
   late · 2 legs @ 2.404 · 1.000u · RESULT ⏳ pending
   nba     Brooklyn Nets vs Dallas Mavericks        MONEYLINE AWAY      @1.524  DraftKings  · ⏳ PENDING
   nba     Toronto Raptors vs San Antonio Spurs     MONEYLINE HOME      @1.578  DraftKings  · ⏳ PENDING
@@ -43,9 +43,9 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   midday · no bet — no qualifying eligible pick left
   afternoon · no bet — no qualifying eligible pick left
   evening · 3 legs @ 3.797 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Ball State Cardinals vs Ohio Bobcats               MONEYLINE AWAY      @1.481  DraftKings  · ⏳ PENDING
+  ncaa_m  Ball State Cardinals vs Ohio Bobcats               MONEYLINE AWAY      @1.481  DraftKings  · ✅ WIN
   nba     Toronto Raptors vs San Antonio Spurs               MONEYLINE HOME      @1.578  DraftKings  · ⏳ PENDING
-  nba     Charlotte Hornets vs Los Angeles Clippers          MONEYLINE HOME      @1.625  DraftKings  · ⏳ PENDING
+  nba     Charlotte Hornets vs Los Angeles Clippers          MONEYLINE HOME      @1.625  DraftKings  · ✅ WIN
   late · 2 legs @ 3.525 · 1.000u · RESULT ⏳ pending
   ncaa_m  Minnesota Golden Gophers vs Texas Southern Tigers  TOTAL +148.5 OVER   @1.862  DraftKings  · ⏳ PENDING
   ncaa_m  Boise State Broncos vs Utah Valley Wolverines      TOTAL +161.5 OVER   @1.893  DraftKings  · ⏳ PENDING
@@ -58,8 +58,8 @@ CLOSEST TO PROVING AN EDGE
   euroleague / moneyline  11 legs   11 games  hit 63.6% vs market 59.4% ±14.8   ~1,208 games to go
   ncaa_m / total         372 legs  208 games  hit 53.2% vs market 50.1% ±3.5   ~2,072 games to go
 
-CLOSING LINE  393 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 158 of 393
-              line moved toward us on 193 legs, against us on 187
+CLOSING LINE  428 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 175 of 428
+              line moved toward us on 211 legs, against us on 216
 
 TODAY    187 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
