@@ -29,15 +29,15 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
-  evening · 3 legs @ 2.833 · 1.000u · RESULT ⏳ pending
-  nba     New Orleans Pelicans vs New York Knicks  MONEYLINE AWAY      @1.394  DraftKings  · ⏳ PENDING
+  evening · 3 legs @ 2.833 · 1.000u · RESULT ✅ WON +1.833u
+  nba     New Orleans Pelicans vs New York Knicks  MONEYLINE AWAY      @1.394  DraftKings  · ✅ WIN
   nba     Indiana Pacers vs Golden State Warriors  MONEYLINE HOME      @1.402  DraftKings  · ✅ WIN
   ncaa_m  Elon Phoenix vs Longwood Lancers         MONEYLINE HOME      @1.450  DraftKings  · ✅ WIN
   late · 2 legs @ 2.404 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Brooklyn Nets vs Dallas Mavericks        MONEYLINE AWAY      @1.524  DraftKings  · ✅ WIN
   nba     Toronto Raptors vs San Antonio Spurs     MONEYLINE HOME      @1.578  DraftKings  · ❌ LOSS
-  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
-  BANK    94.753u · every settled ticket on this card to this day
+  DAY     2 tickets · 1 won, 1 lost, 0 open · net +0.833u
+  BANK    96.586u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -58,8 +58,8 @@ CLOSEST TO PROVING AN EDGE
   euroleague / moneyline  11 legs   11 games  hit 63.6% vs market 59.4% ±14.8   ~1,208 games to go
   ncaa_m / total         372 legs  208 games  hit 53.2% vs market 50.1% ±3.5   ~2,072 games to go
 
-CLOSING LINE  444 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 181 of 444
-              line moved toward us on 221 legs, against us on 226
+CLOSING LINE  449 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 184 of 449
+              line moved toward us on 223 legs, against us on 226
 
 TODAY    187 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
