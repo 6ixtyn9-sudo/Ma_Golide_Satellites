@@ -3,32 +3,18 @@ MA GOLIDE PAPER TICKETS — CBA 2026-12-17
 NO PAPER BET — 0 of 2 candidate picks passed individual-pick ROI.
 
 CURRENT PAPER BANK (all dates): 102.146 units · free 102.146 / reserved 0.000
-Latest scan: 2026-12-16 18:47 SAST
+Latest scan: 2026-12-17 11:47 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-17 11:35 SAST (earlier pre-tip safety cutoff: 2026-12-17 11:35 SAST; first tip: 2026-12-17 13:35 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-17 11:47 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-17 11:35 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @2.747 · no stake / no receipt
-    [NAMED-BOOK PRICE] Guangdong vs Zhejiang Chouzhou · MONEYLINE full_game -> HOME · @2.050 bet365.us · p=57.4% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Fujian vs Beijing Royal Fighters · MONEYLINE full_game -> AWAY · @1.340 Stake.com · p=53.4% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - CBA:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=39 · model=0.1583 vs book=0.1651 · delta=-0.0068 · se=0.0224 · beats_book=yes
-  - CBA:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=39 · model=0.1698 vs book=0.1632 · delta=+0.0066 · se=0.0209 · beats_book=no
+  - CBA:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=39 · model=0.1583 vs book=0.1633 · delta=-0.0049 · se=0.0221 · beats_book=yes
+  - CBA:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=38 · model=0.1659 vs book=0.1649 · delta=+0.0010 · se=0.0214 · beats_book=no
 
-UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (4 audited; requires ≥70% historical success, n>10)
+UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (3 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
 All candidates remain individually recorded in the audit ledger; none are wager positions.
 
