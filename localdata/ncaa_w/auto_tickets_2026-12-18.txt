@@ -1,75 +1,60 @@
 MA GOLIDE PAPER TICKETS — NCAA_W 2026-12-18
 ========================================================================
-NO PAPER BET — no forecasts passed the paper eligibility gates.
+NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-18 13:58 SAST
+Latest scan: 2026-12-18 14:55 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-18 14:00 SAST (earlier pre-tip safety cutoff: 2026-12-18 14:00 SAST; first tip: 2026-12-18 16:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-18 14:55 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-18 14:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  (none — no exact, current named-book price was available before tip)
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 24W-19L-0P · cover 0.55814 · ROI 0.069868 · status=below_cover_rate
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
+  - NCAA_W:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=216 · model=0.2539 vs book=0.2497 · delta=+0.0041 · se=0.0046 · beats_book=no
+  - NCAA_W:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=207 · model=0.2480 vs book=0.2499 · delta=-0.0019 · se=0.0027 · beats_book=no
   - NCAA_W:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=152 · model=0.1147 vs book=0.1135 · delta=+0.0011 · se=0.0067 · beats_book=no
   - NCAA_W:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=152 · model=0.1120 vs book=0.1134 · delta=-0.0014 · se=0.0035 · beats_book=no
 
-UNPRICED AUDIT-ONLY SHADOW GROUPS (≥70% HISTORICAL SUCCESS, n>10) — 24 picks in 8 groups (24 ⏳ PENDING; 84 audited)
+UNPRICED AUDIT-ONLY SHADOW GROUPS (≥70% HISTORICAL SUCCESS, n>10) — 22 picks in 8 groups (22 ⏳ PENDING; 78 audited)
 Display grouping only: no odds, combined success rate, ticket ID, receipt, or stake; no bank/ROI impact.
 Each pick passes the individual historical gate; groups hold up to 3 picks, with at most one pick per fixture. Group success is not estimated.
 Every no-price forecast remains individually persisted and graded from reconciled official results.
   SHADOW GROUP 1 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Chicago State Cougars vs Eastern Washington Eagles · 2026-12-18 16:00 SAST · Full-game moneyline: Eastern Washington Eagles (away) · p=97.8% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=5478c5ab6a5247bbed68
-    [⏳ PENDING] Syracuse Orange vs Bucknell Bison · 2026-12-18 17:00 SAST · Full-game moneyline: Syracuse Orange (home) · p=95.7% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=b073197e68b430b756a9
-    [⏳ PENDING] Maryland Terrapins vs UMBC Retrievers · 2026-12-18 18:00 SAST · Full-game moneyline: Maryland Terrapins (home) · p=98.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=029f1c50be3a12757a85
+    [⏳ PENDING] Chicago State Cougars vs Eastern Washington Eagles · 2026-12-18 16:00 SAST · Full-game moneyline: Eastern Washington Eagles (away) · p=97.8% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=7d1b434ec2af3b859a51
+    [⏳ PENDING] Syracuse Orange vs Bucknell Bison · 2026-12-18 17:00 SAST · Full-game moneyline: Syracuse Orange (home) · p=95.7% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=59315bf544bdf33e12f4
+    [⏳ PENDING] Dallas Christian Crusaders vs Tarleton State Texans · 2026-12-18 20:00 SAST · Full-game moneyline: Tarleton State Texans (away) · p=98.2% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=49024ac2c60c6cde320c
   SHADOW GROUP 2 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Dallas Christian Crusaders vs Tarleton State Texans · 2026-12-18 20:00 SAST · Full-game moneyline: Tarleton State Texans (away) · p=98.2% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=c6e7b696d68752663049
-    [⏳ PENDING] Rhode Island Rams vs Dartmouth Big Green · 2026-12-19 01:00 SAST · Full-game moneyline: Rhode Island Rams (home) · p=94.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=9b4e757062cea714cf18
-    [⏳ PENDING] Chattanooga Mocs vs Tennessee State Lady Tigers · 2026-12-19 01:00 SAST · Full-game moneyline: Chattanooga Mocs (home) · p=90.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=acb2b2632e2e2e833bee
+    [⏳ PENDING] Rhode Island Rams vs Dartmouth Big Green · 2026-12-19 01:00 SAST · Full-game moneyline: Rhode Island Rams (home) · p=94.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=65f3f0823a32176cb043
+    [⏳ PENDING] Chattanooga Mocs vs Tennessee State Lady Tigers · 2026-12-19 01:00 SAST · Full-game moneyline: Chattanooga Mocs (home) · p=90.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=b526cf306f83379958e2
+    [⏳ PENDING] Drake Bulldogs vs Evansville Purple Aces · 2026-12-19 02:00 SAST · Full-game moneyline: Drake Bulldogs (home) · p=93.7% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=dc150f645340489ff96a
   SHADOW GROUP 3 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Drake Bulldogs vs Evansville Purple Aces · 2026-12-19 02:00 SAST · Full-game moneyline: Drake Bulldogs (home) · p=93.7% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=0c77f0fa2d71159849fb
-    [⏳ PENDING] Illinois Fighting Illini vs Western Illinois Leathernecks · 2026-12-19 02:00 SAST · Full-game moneyline: Illinois Fighting Illini (home) · p=99.0% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=1caef478f1f88d6ccb29
-    [⏳ PENDING] UT Martin Skyhawks vs Southern Arkansas Muleriders · 2026-12-19 02:00 SAST · Full-game moneyline: UT Martin Skyhawks (home) · p=98.6% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=0d1f119417bb141cd318
+    [⏳ PENDING] Illinois Fighting Illini vs Western Illinois Leathernecks · 2026-12-19 02:00 SAST · Full-game moneyline: Illinois Fighting Illini (home) · p=99.0% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=250510333f4a2cdc2174
+    [⏳ PENDING] UT Martin Skyhawks vs Southern Arkansas Muleriders · 2026-12-19 02:00 SAST · Full-game moneyline: UT Martin Skyhawks (home) · p=98.6% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=4fbb16621010fd3e2059
+    [⏳ PENDING] SMU Mustangs vs Coppin State Eagles · 2026-12-19 02:30 SAST · Full-game moneyline: SMU Mustangs (home) · p=95.0% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=f0dd9cd1f2e4203a6078
   SHADOW GROUP 4 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] SMU Mustangs vs Coppin State Eagles · 2026-12-19 02:30 SAST · Full-game moneyline: SMU Mustangs (home) · p=95.0% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=706cf4661a0e102d38bc
-    [⏳ PENDING] North Texas Mean Green vs Alcorn State Lady Braves · 2026-12-19 02:30 SAST · Full-game moneyline: North Texas Mean Green (home) · p=98.1% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=f1b604c18526b842f680
-    [⏳ PENDING] Vanderbilt Commodores vs Belmont Bruins · 2026-12-19 03:30 SAST · Full-game moneyline: Vanderbilt Commodores (home) · p=96.4% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=7dfb3173c90e3876dcbb
+    [⏳ PENDING] North Texas Mean Green vs Alcorn State Lady Braves · 2026-12-19 02:30 SAST · Full-game moneyline: North Texas Mean Green (home) · p=98.1% · no exact selected-side book match · historical success=99.7% (285/286) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=1f2b6ce1684d13af0857
+    [⏳ PENDING] Pennsylvania Quakers vs William & Mary Tribe · 2026-12-18 18:00 SAST · Full-game moneyline: Pennsylvania Quakers (home) · p=89.1% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=d812200271420b15974f
+    [⏳ PENDING] Florida International Panthers vs Morgan State Lady Bears · 2026-12-18 18:00 SAST · Full-game moneyline: Florida International Panthers (home) · p=89.0% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=94daf547472b264c9387
   SHADOW GROUP 5 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Pennsylvania Quakers vs William & Mary Tribe · 2026-12-18 18:00 SAST · Full-game moneyline: Pennsylvania Quakers (home) · p=89.1% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=c6bf8b80c9a02fafd3d3
-    [⏳ PENDING] Florida International Panthers vs Morgan State Lady Bears · 2026-12-18 18:00 SAST · Full-game moneyline: Florida International Panthers (home) · p=89.0% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=2b7f06cdf1f91a7450aa
-    [⏳ PENDING] North Carolina Central Eagles vs Hampton Lady Pirates · 2026-12-18 20:30 SAST · Full-game moneyline: Hampton Lady Pirates (away) · p=87.7% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=f68b261b6ed01025959b
+    [⏳ PENDING] North Carolina Central Eagles vs Hampton Lady Pirates · 2026-12-18 20:30 SAST · Full-game moneyline: Hampton Lady Pirates (away) · p=87.7% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=df74422dbe251a395bb1
+    [⏳ PENDING] Indiana State Sycamores vs Murray State Racers · 2026-12-19 01:00 SAST · Full-game moneyline: Murray State Racers (away) · p=89.9% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=a9b171dbaa8290de7d69
+    [⏳ PENDING] Southern Utah Thunderbirds vs Cal State Fullerton Titans · 2026-12-19 03:30 SAST · Full-game moneyline: Southern Utah Thunderbirds (home) · p=87.5% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=58a9e2d93171c5976b00
   SHADOW GROUP 6 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Indiana State Sycamores vs Murray State Racers · 2026-12-19 01:00 SAST · Full-game moneyline: Murray State Racers (away) · p=89.9% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=a07426ab66c118ca74ef
-    [⏳ PENDING] Southern Utah Thunderbirds vs Cal State Fullerton Titans · 2026-12-19 03:30 SAST · Full-game moneyline: Southern Utah Thunderbirds (home) · p=87.5% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=b32a28e8a797fe177f36
-    [⏳ PENDING] Seattle U Redhawks vs Portland State Vikings · 2026-12-19 04:00 SAST · Full-game moneyline: Seattle U Redhawks (home) · p=80.6% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=9c6836a6b7cf6da6603a
+    [⏳ PENDING] Seattle U Redhawks vs Portland State Vikings · 2026-12-19 04:00 SAST · Full-game moneyline: Seattle U Redhawks (home) · p=80.6% · no exact selected-side book match · historical success=88.9% (96/108) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=c6392ac5a8aab99ad37e
+    [⏳ PENDING] Pacific Tigers vs Nevada Wolf Pack · 2026-12-19 03:00 SAST · Full-game moneyline: Pacific Tigers (home) · p=75.3% · no exact selected-side book match · historical success=81.6% (71/87) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=0701fd3b0090f92d0b69
+    [⏳ PENDING] Idaho State Bengals vs Oregon State Beavers · 2026-12-19 05:00 SAST · Full-game moneyline: Oregon State Beavers (away) · p=75.8% · no exact selected-side book match · historical success=81.6% (71/87) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=23d0fa220c8eb04a16ab
   SHADOW GROUP 7 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Pacific Tigers vs Nevada Wolf Pack · 2026-12-19 03:00 SAST · Full-game moneyline: Pacific Tigers (home) · p=75.3% · no exact selected-side book match · historical success=81.6% (71/87) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=a165691f1962a1eb2df2
-    [⏳ PENDING] Idaho State Bengals vs Oregon State Beavers · 2026-12-19 05:00 SAST · Full-game moneyline: Oregon State Beavers (away) · p=75.8% · no exact selected-side book match · historical success=81.6% (71/87) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=8166d8a5c1ef16b78e5f
-    [⏳ PENDING] Sacred Heart Pioneers vs Marist Red Foxes · 2026-12-19 02:00 SAST · Full-game moneyline: Sacred Heart Pioneers (home) · p=61.7% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=d03efa75e9cd4e75e619
-  SHADOW GROUP 8 — 3 audit-only picks (3 ⏳ PENDING)
-    [⏳ PENDING] Northern Illinois Huskies vs Omaha Mavericks · 2026-12-19 02:00 SAST · Full-game moneyline: Northern Illinois Huskies (home) · p=63.7% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=f302354ebb2c91e2b386
-    [⏳ PENDING] Pepperdine Waves vs Air Force Falcons · 2026-12-19 04:00 SAST · Full-game moneyline: Pepperdine Waves (home) · p=67.1% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=b5aa2dc9028b817e7cb4
-    [⏳ PENDING] New Mexico Lobos vs UC Irvine Anteaters · 2026-12-19 04:00 SAST · Full-game moneyline: UC Irvine Anteaters (away) · p=61.9% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=925430245d0380dd7106
+    [⏳ PENDING] Sacred Heart Pioneers vs Marist Red Foxes · 2026-12-19 02:00 SAST · Full-game moneyline: Sacred Heart Pioneers (home) · p=61.7% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=4f01f58b60f4cca897ee
+    [⏳ PENDING] Northern Illinois Huskies vs Omaha Mavericks · 2026-12-19 02:00 SAST · Full-game moneyline: Northern Illinois Huskies (home) · p=63.7% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=03105a37faaaefd0f961
+    [⏳ PENDING] Pepperdine Waves vs Air Force Falcons · 2026-12-19 04:00 SAST · Full-game moneyline: Pepperdine Waves (home) · p=67.1% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=9e57097dd7500e74c9a9
+  SHADOW GROUP 8 — 1 audit-only pick (1 ⏳ PENDING)
+    [⏳ PENDING] New Mexico Lobos vs UC Irvine Anteaters · 2026-12-19 04:00 SAST · Full-game moneyline: UC Irvine Anteaters (away) · p=61.9% · no exact selected-side book match · historical success=70.7% (94/133) · WF n=1329 (calibrated) · blockers: no_exact_bookmaker_market · forecast=684c7a02d191584db333
 
-UNPRICED → POSTED-SPREAD SHADOW (≥70% NO-PRICE MONEYLINE PICKS) — 0 tracked, 21 without a posted spread
+UNPRICED → POSTED-SPREAD SHADOW (≥70% NO-PRICE MONEYLINE PICKS) — 1 tracked, 18 without a posted spread
 Audit only: same side re-expressed against the bookmaker's posted full-game spread; no ticket, receipt, or stake; no bank/ROI impact.
 Lines come only from posted pre-match bookmaker spreads; no model-made lines. Games without a posted spread are not graded.
 Rolling 30-day settled record: 24W-19L-0P (55.8% cover) · +3.00u at posted prices over 43 priced
-   21 qualifying no-price moneyline picks had no posted spread to track.
+   Illinois Fighting Illini vs Western Illinois Leathernecks · TIP-OFF 2026-12-19 02:00 SAST
+      SPREAD full_game -34.5 -> HOME @1.909 DraftKings · ML p 99.0% · ⏳ PENDING
+   18 qualifying no-price moneyline picks had no posted spread to track.
