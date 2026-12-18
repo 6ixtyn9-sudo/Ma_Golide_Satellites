@@ -13,13 +13,13 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   midday · 2 legs @ 1.768 · 1.000u · RESULT ❌ LOST -1.000u
   cba     Qingdao vs Shenzhen                    MONEYLINE HOME      @1.360  1xBet  · ✅ WIN
   cba     Jiangsu Dragons vs Liaoning            MONEYLINE AWAY      @1.300  Betsson  · ❌ LOSS
-  afternoon · 2 legs @ 3.338 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Maryland Terrapins vs UMBC Retrievers  TOTAL +137.5 OVER   @1.893  DraftKings  · ⏳ PENDING
-  ncaa_m  UIC Flames vs Charlotte 49ers          MONEYLINE HOME      @1.763  DraftKings  · ⏳ PENDING
+  afternoon · 2 legs @ 3.338 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_w  Maryland Terrapins vs UMBC Retrievers  TOTAL +137.5 OVER   @1.893  DraftKings  · ❌ LOSS
+  ncaa_m  UIC Flames vs Charlotte 49ers          MONEYLINE HOME      @1.763  DraftKings  · ❌ LOSS
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
-  BANK    90.676u · every settled ticket on this card to this day
+  DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    89.676u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -43,8 +43,8 @@ CLOSEST TO PROVING AN EDGE
   nba / spread            96 legs   58 games  hit 56.3% vs market 50.1% ±6.6   ~539 games to go
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
 
-CLOSING LINE  406 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 165 of 406
-              line moved toward us on 202 legs, against us on 204
+CLOSING LINE  408 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 167 of 408
+              line moved toward us on 202 legs, against us on 207
 
 TODAY    13 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
