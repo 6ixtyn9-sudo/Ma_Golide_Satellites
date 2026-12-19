@@ -15,7 +15,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
-  BANK    89.676u · every settled ticket on this card to this day
+  BANK    91.455u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -23,7 +23,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
-  BANK    94.586u · every settled ticket on this card to this day
+  BANK    92.586u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -31,16 +31,16 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
-  BANK    108.062u · every settled ticket on this card to this day
+  BANK    110.630u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
-  evidence  1,239 legs / 828 games · cumulative since 2026-12-16 (cell ledger + current pool)
-  ncaa_w / spread         72 legs   45 games  hit 61.1% vs market 50.1% ±7.5   ~140 games to go
+  evidence  1,267 legs / 853 games · cumulative since 2026-12-16 (cell ledger + current pool)
+  ncaa_w / spread         74 legs   46 games  hit 62.2% vs market 50.1% ±7.4   ~108 games to go
   ncaa_w / moneyline      16 legs   15 games  hit 68.8% vs market 61.7% ±12.6   ~409 games to go
-  nba / spread            99 legs   60 games  hit 56.6% vs market 50.1% ±6.5   ~480 games to go
+  nba / spread           109 legs   70 games  hit 56.9% vs market 50.1% ±6.0   ~420 games to go
 
-CLOSING LINE  434 settled legs with a close on our line · frozen price vs close -0.1 ±0.1 · beat it on 179 of 434
-              line moved toward us on 209 legs, against us on 219
+CLOSING LINE  452 settled legs with a close on our line · frozen price vs close -0.1 ±0.1 · beat it on 187 of 452
+              line moved toward us on 212 legs, against us on 226
 
 TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
