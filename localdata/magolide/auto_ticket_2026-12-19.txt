@@ -3,7 +3,7 @@ MA GOLIDE AUTO TICKETS · 2026-12-19
 
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
   midday · no bet — nothing proven yet
-  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  afternoon · no bet — nothing proven yet
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
@@ -11,17 +11,20 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 2 legs @ 2.216 · 1.000u · RESULT ⏳ pending
-  china_wcba_wHefei W vs Guangdong W       MONEYLINE HOME      @1.550  BetMGM.us  · ✅ WIN
-  cba     Fujian vs Zhejiang Chouzhou  MONEYLINE AWAY      @1.430  average  · ⏳ PENDING
-  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  china_wcba_wHefei W vs Guangdong W                         MONEYLINE HOME      @1.550  BetMGM.us  · ✅ WIN
+  cba     Fujian vs Zhejiang Chouzhou                    MONEYLINE AWAY      @1.430  average  · ⏳ PENDING
+  afternoon · 3 legs @ 3.647 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Ohio State Buckeyes vs Kansas Jayhawks         MONEYLINE AWAY      @1.358  DraftKings  · ⏳ PENDING
+  ncaa_m  South Dakota Coyotes vs Chicago State Cougars  TOTAL +141.5 OVER   @1.917  DraftKings  · ⏳ PENDING
+  aba_leagueHKK Široki TT Kabeli vs Igokea m:tel           MONEYLINE HOME      @1.400  average  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
+  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
   BANK    91.455u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
-  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  afternoon · no bet — no favourite at 60%+ left
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
@@ -29,10 +32,12 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
-  afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
+  afternoon · 2 legs @ 3.137 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Georgetown Hoyas vs Seton Hall Pirates        MONEYLINE HOME      @1.671  DraftKings  · ⏳ PENDING
+  ncaa_m  St. Bonaventure Bonnies vs Mercyhurst Lakers  TOTAL +133.5 OVER   @1.877  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     no tickets
+  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
   BANK    110.630u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
@@ -44,6 +49,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  441 settled legs with a close on our line · frozen price vs close -0.1 ±0.1 · beat it on 185 of 441
               line moved toward us on 199 legs, against us on 220
 
-TODAY    5 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    24 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_league 29/40 · japan_b_one 23/40 · lithuania_nkl 35/40
