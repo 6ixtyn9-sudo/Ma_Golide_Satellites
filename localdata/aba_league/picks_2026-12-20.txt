@@ -1,7 +1,7 @@
 Ma Golide Picks — ABA_LEAGUE 2026-12-20
 ========================================================================
-Generated at: 2026-12-20 17:47 SAST
-History: 4273 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 3 · teams with 8+ finished games: 43/43
+Generated at: 2026-12-20 18:47 SAST
+History: 4273 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 2 · teams with 8+ finished games: 43/43
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,20 +10,12 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
-  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
-      MONEYLINE full_game -> HOME · p=61.6% (raw 60.0%) @1.650 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
-      calibration=calibrated n=36 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
-      ROI-BAND BLOCKED · ABA_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=1 · recency ROI +55.0% / adjusted -22.4%
-      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Mega Superbet vs Partizan Mozzart Bet Belgrade · KO 2026-12-20 20:30 SAST
-      MONEYLINE full_game -> AWAY · p=58.6% (raw 57.0%) @1.090 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=36 · reasons=none · prediction=history
+      MONEYLINE full_game -> AWAY · p=58.0% (raw 56.0%) @1.090 average
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T16:47:36Z
+      calibration=calibrated n=37 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.5h (b2b=false) · away_rest=359.5h (b2b=false) · diff=-47.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2026-12-20T11:47:14Z
   [team_history_empirical/team_history_empirical] BC Vienna vs Dubai Basketball · KO 2026-12-20 19:00 SAST
       MONEYLINE full_game -> AWAY · p=57.6% (raw 56.0%) @1.060 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T15:47:41Z
@@ -41,20 +33,15 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
-  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
-      MONEYLINE H1 -> HOME · p=57.3% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
-      calibration=calibrated n=35 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] BC Vienna vs Dubai Basketball · KO 2026-12-20 19:00 SAST
       MONEYLINE H1 -> AWAY · p=55.3% (raw 54.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T15:47:41Z
       calibration=calibrated n=35 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=169.0h (b2b=false) · away_rest=176.0h (b2b=false) · diff=-7.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Mega Superbet vs Partizan Mozzart Bet Belgrade · KO 2026-12-20 20:30 SAST
-      MONEYLINE H1 -> AWAY · p=55.3% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=35 · reasons=no_exact_bookmaker_market · prediction=history
+      MONEYLINE H1 -> AWAY · p=54.9% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T16:47:36Z
+      calibration=calibrated n=36 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.5h (b2b=false) · away_rest=359.5h (b2b=false) · diff=-47.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] BC Vienna vs Dubai Basketball · KO 2026-12-20 19:00 SAST
       HIGHEST QUARTER full_game -> Q1 · p=30.0% (raw 34.0%) @n/a no matched book
@@ -62,15 +49,10 @@ WATCHLIST — NO MATCHED ODDS
       calibration=calibrated n=32 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=169.0h (b2b=false) · away_rest=176.0h (b2b=false) · diff=-7.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Mega Superbet vs Partizan Mozzart Bet Belgrade · KO 2026-12-20 20:30 SAST
-      HIGHEST QUARTER full_game -> Q2 · p=28.0% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=32 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      HIGHEST QUARTER full_game -> Q2 · p=28.1% (raw 31.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T16:47:36Z
+      calibration=calibrated n=33 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=312.5h (b2b=false) · away_rest=359.5h (b2b=false) · diff=-47.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
-      HIGHEST QUARTER full_game -> Q1 · p=24.0% (raw 28.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
-      calibration=calibrated n=32 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -82,7 +64,23 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  (none)
+  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
+      MONEYLINE full_game -> HOME · p=61.6% (raw 60.0%) @1.650 average
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
+      calibration=calibrated n=36 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
+      ROI-BAND BLOCKED · ABA_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=1 · recency ROI +55.0% / adjusted -22.4%
+      collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
+      MONEYLINE H1 -> HOME · p=57.3% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
+      calibration=calibrated n=35 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Zadar vs U-BT Cluj-Napoca · KO 2026-12-20 18:00 SAST
+      HIGHEST QUARTER full_game -> Q1 · p=24.0% (raw 28.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-20T14:47:27Z
+      calibration=calibrated n=32 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=333.0h (b2b=false) · diff=-165.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -103,10 +101,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=32 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=332.0h (b2b=false) · away_rest=185.0h (b2b=false) · diff=+147.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=3 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=6 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=4 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=3
-Logical picks shown: 12 · superseded observations: 26 · book/model rows collapsed: 4
-Total archived pick evidence rows: 42
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=3
+Logical picks shown: 12 · superseded observations: 0 · book/model rows collapsed: 4
+Total archived pick evidence rows: 16
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.

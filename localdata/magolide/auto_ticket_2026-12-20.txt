@@ -31,13 +31,13 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
-  afternoon · 2 legs @ 3.525 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Minnesota Golden Gophers vs Grambling Lady Tigers  SPREAD +50.5 AWAY   @1.893  DraftKings  · ⏳ PENDING
+  afternoon · 2 legs @ 3.525 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_w  Minnesota Golden Gophers vs Grambling Lady Tigers  SPREAD +50.5 AWAY   @1.893  DraftKings  · ❌ LOSS
   ncaa_m  Rutgers Scarlet Knights vs Army Black Knights      SPREAD +22.5 AWAY   @1.862  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    107.630u · every settled ticket on this card to this day
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
+  BANK    106.630u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  1,488 legs / 1,009 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -48,6 +48,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  430 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 191 of 430
               line moved toward us on 195 legs, against us on 199
 
-TODAY    10 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    21 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
