@@ -432,17 +432,30 @@ Only fixtures priced by then can be decided on; later-joining prices remain
 audit evidence, exactly as for any lane.
 
 The cross-league file has **no lock**: it is re-composed at every tick from
-the legs frozen so far. Each card places **one acca per freeze** — a midday
-freeze at 10:00 UTC, an afternoon freeze at 17:00 UTC, an evening freeze at
-23:00 UTC and a late freeze at 00:00 UTC the next day (`Rule` fields,
-`--midday-freeze-hour` / `--afternoon-freeze-hour` / `--evening-freeze-hour`
-/ `--late-freeze-hour` on the CLI) — from the legs
+the legs frozen so far. Each card places **one acca per freeze**, so the
+freeze grid is the ticket ceiling. Cards dated before **2026-12-21** carry the
+four-slot grid — a midday freeze at 10:00 UTC, an afternoon freeze at 15:00
+UTC, an evening freeze at 23:00 UTC and a late freeze at 00:00 UTC the next
+day. From **2026-12-21** the grid adds a `us_afternoon` freeze at 18:00 UTC, a
+`us_evening` freeze at 22:00 UTC and an `overnight` freeze at 02:00 UTC the
+next day, because a leg is seatable only if a freeze falls between the moment
+it froze and the moment it tipped and the four slots left the US afternoon and
+evening waves with no slot at all (of 912 priced eligible legs frozen between
+12-06 and 12-20, four slots seated 369; seven seat 544). The hours are `Rule`
+fields (`midday_freeze_hour`, `afternoon_freeze_hour`,
+`us_afternoon_freeze_hour`, `us_evening_freeze_hour`, `evening_freeze_hour`,
+`late_freeze_hour`, `overnight_freeze_hour`) and the date gate is
+`FREEZE_GRID_START`, kept so a committed card keeps the grid it was placed
+under. Every hour has a CLI flag of its own (`--midday-freeze-hour`,
+`--afternoon-freeze-hour`, `--us-afternoon-freeze-hour`,
+`--us-evening-freeze-hour`, `--evening-freeze-hour`, `--late-freeze-hour`,
+`--overnight-freeze-hour`). Each card places its acca from the legs
 frozen by that hour and still to tip after it; the acca is fixed from that
 hour, and no game is on two tickets in a day. A game tipping between the
 freezes, or frozen after the last one, is in no acca. The late acca is
 composed by the first hourly tick after midnight UTC, which still names the
 slate date because no later date has frozen legs before about 08:00 UTC. The
-card prints all four freeze lines for every card, a placed acca with its
+card prints every freeze line of its grid for every card, a placed acca with its
 legs and a `no bet — <reason>` line otherwise, and the same file shows each
 card's walk-forward record. Its last line, `HISTORY`, lists the lanes whose
 `history_status.json` is still short of the 40-reconciled-finals floor (see

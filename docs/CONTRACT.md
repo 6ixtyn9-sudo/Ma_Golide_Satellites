@@ -434,6 +434,21 @@ composed, and no game is used twice. A game tipping between freezes, or
 frozen after the last one, belongs to no ticket. Singles are allowed when
 only one qualifying leg is available. All tickets remain paper-only.
 
+A leg is seatable only if a freeze falls between the moment it froze and the
+moment it tipped, so the grid, not the cards, sets the ticket ceiling: one
+ticket per card per freeze. Cards dated before **2026-12-21** were composed
+under those four slots and keep them forever; from that date the grid adds
+**18:00** (`us_afternoon`), **22:00** (`us_evening`) and **02:00 next day**
+(`overnight`). Evidence for the change (2026-12-20): of the 912 priced
+full-game `ELIGIBLE_CLEAN` legs the lanes froze between 12-06 and 12-20, the
+four slots could seat 369 (40 %). The lanes freeze a leg two hours before its
+tip, so the two long gaps — 15:00 to 23:00, and everything after midnight —
+orphaned the US afternoon and evening waves. Seven slots seat 544 (60 %) and
+raise freeze-slots holding a placeable leg from 2.8 to 4.5 a day. The grid is
+gated by date for the same reason the cell ledger is: re-seating a committed
+card under a grid it was not placed under would invent tickets nobody could
+have placed.
+
 There is no lock. The day's file under `localdata/magolide/` is re-composed
 at every tick from the legs frozen so far. What keeps a ticket honest is the
 freeze, not the file's timestamp: every ticket is drawn only from legs frozen

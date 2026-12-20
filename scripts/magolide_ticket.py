@@ -124,14 +124,49 @@ LEDGER_START = "2026-12-16"
 #: fields ``cell_stats`` consumes plus the identity tuple. Written on every
 #: ``--write``; never pruned by this module.
 LEDGER_FILE = "cell_ledger.jsonl"
-#: The four freezes a day, by name and the ``Rule`` field holding their hour
-#: (hours after 00:00 UTC of the slate date; 24 is 00:00 UTC next day). A card
-#: places one acca per freeze, from the legs frozen by that hour and still to
-#: tip after it, so the acca was genuinely placeable at that hour and never
+#: The freezes a day, by name and the ``Rule`` field holding their hour (hours
+#: after 00:00 UTC of the slate date; 24 is 00:00 UTC next day). A card places
+#: one acca per freeze, from the legs frozen by that hour and still to tip
+#: after it, so the acca was genuinely placeable at that hour and never
 #: changes after it.
+#
+#: This is the grid every card already on file was composed under: four slots.
+#: It is kept, not deleted, because a leg is seatable only when a freeze falls
+#: between the moment it froze and the moment it tipped, and re-seating a
+#: committed card under a grid it was not placed under would invent tickets
+#: that no one could have placed at the time.
 FREEZES: Tuple[Tuple[str, str], ...] = (
     ("midday", "midday_freeze_hour"), ("afternoon", "afternoon_freeze_hour"),
     ("evening", "evening_freeze_hour"), ("late", "late_freeze_hour"))
+
+#: The denser grid, and the date it starts. Evidence (2026-12-20): of the 912
+#: priced full-game ``ELIGIBLE_CLEAN`` legs the lanes froze between 12-06 and
+#: 12-20, the four-slot grid could seat only 369 (40 %). The lanes freeze a leg
+#: two hours before its tip, so the two long gaps -- 15:00 to 23:00 UTC, and
+#: everything after the 24:00 slot -- orphaned most of a slate: the US afternoon
+#: and evening waves tip between them. Adding 18:00, 22:00 and 02:00 next day
+#: seats 544 (60 %), and freeze-slots that hold a placeable leg rise from 2.8
+#: to 4.5 a day. Freeze-slots are the ticket ceiling -- one ticket per card per
+#: freeze -- so this is the change that yields more auto-tickets; every added
+#: ticket is still a frozen, priced, pre-tip record.
+#:
+#: Apply it from the first date whose card is composed after this ships.
+#: Moving it earlier re-renders a committed card; moving it later only delays
+#: the evidence.
+FREEZE_GRID_START = "2026-12-21"
+FREEZES_DENSE: Tuple[Tuple[str, str], ...] = (
+    ("midday", "midday_freeze_hour"), ("afternoon", "afternoon_freeze_hour"),
+    ("us_afternoon", "us_afternoon_freeze_hour"), ("us_evening", "us_evening_freeze_hour"),
+    ("evening", "evening_freeze_hour"), ("late", "late_freeze_hour"),
+    ("overnight", "overnight_freeze_hour"))
+
+
+def freeze_grid(date: str) -> Tuple[Tuple[str, str], ...]:
+    """The freeze grid a card dated ``date`` is composed under.
+
+    Dates are ISO ``YYYY-MM-DD``, so the comparison is the calendar's.
+    """
+    return FREEZES_DENSE if date >= FREEZE_GRID_START else FREEZES
 
 
 @dataclass(frozen=True)
@@ -156,22 +191,31 @@ class Rule:
     # Paper singles are allowed: a valid single is better than silently
     # skipping a slate with only one qualifying frozen opportunity.
     allow_singles: bool = True
-    # The four freezes, in hours after 00:00 UTC of the slate date. Midday is
-    # the Asian/Oceanian slate (it tips around 11:00-13:00 UTC); afternoon at
-    # 15:00 captures a recurring 15:00-cutoff / 17:00-tip European slate;
-    # evening is the first wave of the US
+    # The four freezes of the grid committed cards carry, in hours after 00:00
+    # UTC of the slate date. Midday is the Asian/Oceanian slate (it tips around
+    # 11:00-13:00 UTC); afternoon at 15:00 captures a recurring 15:00-cutoff /
+    # 17:00-tip European slate; evening is the first wave of the US
     # night slate (lines post two hours before a 00:00-01:00 UTC tip); late
     # is its second wave, the games tipping 02:00-04:00 UTC, frozen by 00:00
-    # UTC next day (24). A game tipping between freezes, or frozen after the
-    # last one, belongs to no acca.
+    # UTC next day (24). The three below close the gaps that grid left, from
+    # ``FREEZE_GRID_START`` on: the US afternoon wave (18:00), its evening
+    # (22:00, ahead of the 23:00 slot so a leg frozen 22:00-23:00 still gets
+    # one), and tips after midnight (26:00, 02:00 UTC next day).
     midday_freeze_hour: int = 10
     afternoon_freeze_hour: int = 15
+    us_afternoon_freeze_hour: int = 18
+    us_evening_freeze_hour: int = 22
     evening_freeze_hour: int = 23
     late_freeze_hour: int = 24
+    overnight_freeze_hour: int = 26
+
+    def grid_for(self, date: str) -> Tuple[Tuple[str, str], ...]:
+        """The freeze grid this rule uses for a card dated ``date``."""
+        return freeze_grid(date)
 
     def freeze_at(self, name: str, date: str) -> datetime:
         """The freeze's instant: its hour after 00:00 UTC on the slate date."""
-        field = dict(FREEZES)[name]
+        field = dict(self.grid_for(date))[name]
         return datetime.fromisoformat(date).replace(tzinfo=timezone.utc) + timedelta(hours=getattr(self, field))
 
 
@@ -543,7 +587,7 @@ def _frozen_before_and_tipping_after(leg: dict, at: datetime) -> bool:
 
 
 def _number_word(n: int) -> str:
-    return {2: "two", 3: "three", 4: "four"}.get(n, str(n))
+    return {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}.get(n, str(n))
 
 
 def _freeze_label(hour: int) -> str:
@@ -602,7 +646,7 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule, ledger_legs: Optional[
         inverted_used: set = set()
         cards: Dict[str, dict] = {spec.key: {"tickets": []} for spec in CARDS}
         freezes: Dict[str, dict] = {}
-        for freeze, _field in FREEZES:
+        for freeze, _field in rule.grid_for(date):
             at = rule.freeze_at(freeze, date)
             open_at = [leg for leg in pool[date] if leg["game"] not in used_games and _frozen_before_and_tipping_after(leg, at)]
             freezes[freeze] = {"utc": _freeze_label(getattr(rule, _field)), "legs": len(open_at)}
@@ -923,7 +967,7 @@ def _card_block(record: List[dict], rule: Rule, spec: CardSpec) -> List[str]:
     out = [f"{spec.title} · {spec.rule}"]
     shown = [leg for ticket in tickets for leg in ticket["legs"]]
     width = max((len(f"{leg['home']} vs {leg['away']}") for leg in shown), default=0)
-    for freeze, _field in FREEZES:
+    for freeze, _field in rule.grid_for(today["date"]):
         ticket = next((t for t in tickets if t["freeze"] == freeze), None)
         at = today["freezes"][freeze]
         if ticket is None:
@@ -1230,8 +1274,9 @@ def render(
     prior_text = f"τ {rule.edge_prior_sd:.1f} pts is a stated prior (cells so far say ≈{prior:.1f})" if prior is not None else f"τ {rule.edge_prior_sd:.1f} pts is a stated prior"
     out.append(f"TODAY    {today['pool']} eligible leg(s): odds ≥ {rule.min_leg_odds:.2f}, claimed value ≤ "
                f"{rule.max_claimed_ev * 100:.0f}% · edge bar {today['threshold'] * 100:.1f}% (a = {today['a']:.2f}) · {prior_text}")
-    clocks = [today["freezes"][freeze]["utc"] for freeze, _field in FREEZES]
-    out.append(f"RULES    {_number_word(len(FREEZES))} freezes a day, {', '.join(clocks[:-1])} and {clocks[-1]}: "
+    grid = rule.grid_for(today["date"])
+    clocks = [today["freezes"][freeze]["utc"] for freeze, _field in grid]
+    out.append(f"RULES    {_number_word(len(grid))} freezes a day, {', '.join(clocks[:-1])} and {clocks[-1]}: "
                f"each card places at most one paper ticket per freeze from legs frozen by then and still to tip; "
                f"singles allowed, one game per ticket, cards picking in order "
                f"{' → '.join(spec.title for spec in CARDS)} · "
@@ -1264,10 +1309,17 @@ def main() -> None:
                         help="hours after 00:00 UTC of the slate date (default 10)")
     parser.add_argument("--afternoon-freeze-hour", type=int, default=Rule.afternoon_freeze_hour,
                         help="hours after 00:00 UTC of the slate date (default 17)")
+    parser.add_argument("--us-afternoon-freeze-hour", type=int, default=Rule.us_afternoon_freeze_hour,
+                        help="dense grid only (FREEZE_GRID_START on): hours after 00:00 UTC of the slate date (default 18)")
+    parser.add_argument("--us-evening-freeze-hour", type=int, default=Rule.us_evening_freeze_hour,
+                        help="dense grid only (FREEZE_GRID_START on): hours after 00:00 UTC of the slate date (default 22)")
     parser.add_argument("--evening-freeze-hour", type=int, default=Rule.evening_freeze_hour,
                         help="hours after 00:00 UTC of the slate date (default 23)")
     parser.add_argument("--late-freeze-hour", type=int, default=Rule.late_freeze_hour,
                         help="hours after 00:00 UTC of the slate date (default 24 = 00:00 UTC next day)")
+    parser.add_argument("--overnight-freeze-hour", type=int, default=Rule.overnight_freeze_hour,
+                        help="dense grid only (FREEZE_GRID_START on): hours after 00:00 UTC of the slate date "
+                             "(default 26 = 02:00 UTC next day)")
     parser.add_argument("--backfill", action="store_true", help="print the walk-forward record for every date")
     parser.add_argument("--write", action="store_true", help="write localdata/magolide/auto_ticket_<date>.txt")
     parser.add_argument("--pending-audit", action="store_true",
@@ -1285,8 +1337,11 @@ def main() -> None:
                 window=args.window, feedback_min=args.feedback_min, max_legs=args.max_legs,
                 max_combined=args.max_combined, min_leg_odds=args.min_leg_odds, max_claimed_ev=args.max_claimed_ev,
                 allow_singles=args.allow_singles, midday_freeze_hour=args.midday_freeze_hour,
-                afternoon_freeze_hour=args.afternoon_freeze_hour, evening_freeze_hour=args.evening_freeze_hour,
-                late_freeze_hour=args.late_freeze_hour)
+                afternoon_freeze_hour=args.afternoon_freeze_hour,
+                us_afternoon_freeze_hour=args.us_afternoon_freeze_hour,
+                us_evening_freeze_hour=args.us_evening_freeze_hour,
+                evening_freeze_hour=args.evening_freeze_hour, late_freeze_hour=args.late_freeze_hour,
+                overnight_freeze_hour=args.overnight_freeze_hour)
     localdata = Path(args.localdata)
     if args.pending_audit:
         # Read-only: the workflow must never start failing because a pick is
