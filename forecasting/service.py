@@ -34,6 +34,7 @@ from .accas import (
     EDGE_FLAG_THRESHOLD,
     MAX_CLAIMED_EDGE,
     MIN_TICKET_LEG_DECIMAL,
+    CBA_MAX_ACCA_LEGS,
     PAPER_ACCA_LIMIT,
     PAPER_MAX_ACCA_LEGS,
     PAPER_MAX_COMBINED_ODDS,
@@ -241,6 +242,17 @@ def _venue_rest_evidence(
 def _book_key(book_name: str, provider: str) -> str:
     canonical = canonical_book_name(book_name)
     return canonical.casefold() if canonical else f"provider:{provider.strip().casefold()}"
+
+def _resolve_acca_legs(league: League, acca_legs: int) -> int:
+    """The acca size this lane asks for: CBA raises the shared cap, nothing else does.
+
+    Only when the caller left the cap at its shared default, so an explicit
+    ``--acca-legs`` on any lane still means what it says.
+    """
+    if league is League.CBA and int(acca_legs) == PAPER_MAX_ACCA_LEGS:
+        return CBA_MAX_ACCA_LEGS
+    return int(acca_legs)
+
 
 class MarketForecastService:
     # Leagues whose ESPN evidence path can support the availability surface.
@@ -837,6 +849,7 @@ class MarketForecastService:
         paper_edge_flag_threshold: Any = _UNSET,
     ) -> Dict[str, Any]:
         as_of = parse_utc(as_of_utc)
+        acca_legs = _resolve_acca_legs(self.league, acca_legs)
         games = self.store.list_games(league=self.league)
         finals = [
             game

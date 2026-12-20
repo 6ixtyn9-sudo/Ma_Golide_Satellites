@@ -326,6 +326,16 @@ settle; acca-ledger outcomes are never used as individual-pick evidence. A
 positive band is an exploratory paper-only signal, not statistical validation
 or proof of future profit.
 
+The paper acca's size is `min(cap, priced qualifying games)`, so the cap only
+binds on a slate that offers more qualifying legs than it allows. CBA is the
+one lane whose cap is five rather than the shared three (`CBA_MAX_ACCA_LEGS`),
+because a k-leg acca multiplies the per-leg return and the lane's own settled
+priced legs have returned a positive per-leg figure: +26.9 % per leg on the 19
+legs the model priced above the book, against -0.2 % on the 23 it priced below
+it. Compounding a break-even leg is harmless; compounding a positive one is
+the point. Every other lane keeps three, and an explicit `--acca-legs` still
+overrides the lane default everywhere.
+
 Every passing individual pick is exposed in `accas.paper_single_picks` and
 flagged as a `paper_roi_band_eligible` single in the operator pick JSON/text, so
 a qualifying pick remains available even when there are not enough games for a
