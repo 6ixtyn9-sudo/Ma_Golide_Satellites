@@ -5,6 +5,14 @@ Calls the live ``forecasting.accas.build_accas`` engine directly over frozen
 decision-time ``candidate_pool`` snapshots stored inside immutable
 ``auto_tickets_YYYY-MM-DD_decision.json`` receipts across all active lanes.
 
+``--source lifecycle`` replays the other frozen surface instead: every lane's
+``pick_lifecycle_state.json`` ticket-eligible rows, pre-gate. Three lanes that
+carry most of the ledger (nba, ncaa_m, ncaa_w) have never placed a paper
+ticket, so they have no receipts to replay; this mode still covers them. Those
+legs were frozen, not admitted, so absolute numbers are not the lanes' record
+and parity does not apply -- use receipts for what a lane placed, lifecycle for
+comparing policies on identical inputs.
+
 Usage:
   python3 scripts/replay_harness.py                              # status + live baseline
   python3 scripts/replay_harness.py --parity                     # verify live build_accas parity
@@ -14,6 +22,7 @@ Usage:
   python3 scripts/replay_harness.py --ab live "legs=2,min_odds=3.0,max_odds=4.5"
   python3 scripts/replay_harness.py --kelly --variant "legs=3,min_odds=3.0,max_odds=4.5"
   python3 scripts/replay_harness.py --slots                      # rank slot + combined-odds table
+  python3 scripts/replay_harness.py --source lifecycle --ab live "legs=2,max_odds=3.0"
 
 Variant spec syntax (comma-separated key=value, or "live"):
   legs=2..6  min_legs=2..6  max_legs=2..6  limit=1..100
@@ -39,6 +48,7 @@ sys.path.insert(0, str(ROOT))
 
 from forecasting.replay import (  # noqa: E402
     LOW_SAMPLE_DAYS,
+    load_lifecycle_evidence,
     DayEvidence,
     ReplaySpec,
     check_parity,
@@ -159,6 +169,13 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Allow staking-only replay on legacy receipts lacking candidate_pool (per-league only).",
     )
+    parser.add_argument(
+        "--source",
+        choices=["receipts", "lifecycle"],
+        default="receipts",
+        help="receipts (default): immutable ticket receipts only, parity applies. "
+        "lifecycle: every lane's frozen ticket-eligible surface, pre-gate, full coverage.",
+    )
     parser.add_argument("--parity", action="store_true", help="Verify live build_accas parity vs frozen receipts.")
     parser.add_argument("--variant", default=None, help="Single variant spec to evaluate.")
     parser.add_argument("--ab", nargs=2, metavar=("SPEC_A", "SPEC_B"), help="Paired bootstrap A/B comparison.")
@@ -175,13 +192,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.league.strip().lower() == "all"
         else [item.strip() for item in args.league.split(",") if item.strip()]
     )
-    days = load_localdata_evidence(
-        args.localdata_root,
-        leagues=leagues,
-        since=args.since,
-        until=args.until,
-    )
+    if args.source == "lifecycle":
+        days = load_lifecycle_evidence(
+            args.localdata_root,
+            leagues=leagues,
+            since=args.since,
+            until=args.until,
+        )
+    else:
+        days = load_localdata_evidence(
+            args.localdata_root,
+            leagues=leagues,
+            since=args.since,
+            until=args.until,
+        )
     _print_inventory(days, since=args.since)
+    if args.source == "lifecycle":
+        # Not a decision surface: these legs were frozen, not admitted. Say so
+        # before any number, and never offer parity against placed tickets here.
+        print(
+            "  SOURCE lifecycle: every lane's frozen ticket-eligible surface, pre-gate.\n"
+            "         These legs were frozen, not admitted, so absolute numbers are not the\n"
+            "         lanes' record and parity does not apply. Use this mode to compare\n"
+            "         policies on identical inputs; use receipts for what a lane placed."
+        )
+        if args.parity:
+            print("\n[PARITY] skipped: parity compares a rebuilt ticket against an immutable "
+                  "receipt, and a lifecycle day has none.")
+            return 0
 
     if args.parity:
         report = check_parity(days)

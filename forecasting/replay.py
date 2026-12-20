@@ -364,6 +364,143 @@ def load_localdata_evidence(
     return evidence
 
 
+LIFECYCLE_FILE = "pick_lifecycle_state.json"
+#: The lane card's settled badges, mapped to the outcome vocabulary the replay
+#: grades against. A pushed or voided pick is settled on its card but is
+#: neither a win nor a loss, so it never enters ``outcomes_by_fid``.
+_OUTCOME_BY_BADGE = {"\u2705 WIN": "win", "\u274c LOSS": "loss", "\u2796 PUSH": "push"}
+
+
+def load_lifecycle_evidence(
+    localdata_root: Path,
+    *,
+    leagues: Optional[Sequence[str]] = None,
+    since: Optional[str] = None,
+    until: Optional[str] = None,
+) -> List[DayEvidence]:
+    """One ``DayEvidence`` per lane-day, built from the frozen pick lifecycle surface.
+
+    The receipt loader above sees only a lane-day where the lane reached a
+    ticket decision that placed something: on 2026-12-20 that is 17 lane-days
+    in seven lanes. NBA, NCAA_M and NCAA_W have never placed a paper ticket, so
+    they have no receipts at all -- yet every frozen leg of theirs is published
+    in ``pick_lifecycle_state.json`` with its price, its calibrated probability
+    and the reason it was refused. This loads that surface instead, so the
+    harness can answer what a variant *would* have bet on a lane-day where the
+    live lane bet nothing.
+
+    Two differences from the receipt loader, both deliberate:
+
+    * The pool is the ticket-eligible surface as frozen (``full_game``,
+      ``ELIGIBLE_CLEAN``, a priced book), not the post-filter candidate set. A
+      leg here has not passed the paper-lane gates, so parity against the
+      placed tickets is not expected and ``check_parity`` remains a
+      receipts-mode check.
+    * Outcomes come from each lane card's own settled badge, read back through
+      ``card_badges``, because the frozen rows keep ``grade_status: pending``
+      forever by design.
+
+    ``decision_id`` is synthesised (``lifecycle:<slug>:<date>``) so a replayed
+    lane-day is identifiable and cannot be confused with an immutable receipt.
+    """
+
+    if not localdata_root.exists():
+        return []
+    from scripts.clv_gate_report import card_badges, _pick_line  # noqa: PLC0415 (layering: scripts owns the card format)
+
+    badges = card_badges(localdata_root)
+    allowed = {item.strip().lower() for item in (leagues or ()) if item.strip()}
+    evidence: List[DayEvidence] = []
+    for league_dir in sorted(p for p in localdata_root.iterdir() if p.is_dir()):
+        slug = league_dir.name.lower()
+        path = league_dir / LIFECYCLE_FILE
+        if not path.is_file():
+            continue
+        try:
+            payload = _read_json(path)
+        except (OSError, ValueError):
+            continue
+        frozen_by_date = payload.get("frozen_by_date") if isinstance(payload, dict) else None
+        if not isinstance(frozen_by_date, dict):
+            continue
+        for target_date in sorted(frozen_by_date):
+            if since and target_date < since:
+                continue
+            if until and target_date > until:
+                continue
+            games = frozen_by_date[target_date]
+            if not isinstance(games, dict):
+                continue
+            pool: List[Dict[str, Any]] = []
+            outcomes: Dict[str, str] = {}
+            frozen_at = ""
+            for game in games.values():
+                if not isinstance(game, dict):
+                    continue
+                frozen_at = max(frozen_at, str(game.get("frozen_at") or ""))
+                for row in game.get("rows") or ():
+                    if not isinstance(row, dict):
+                        continue
+                    book = row.get("book") or {}
+                    price = book.get("selected_decimal_price")
+                    if (
+                        row.get("period") != "full_game"
+                        or row.get("bucket") != "ELIGIBLE_CLEAN"
+                        or not isinstance(book.get("side_prices"), dict)
+                        or not isinstance(price, (int, float))
+                    ):
+                        continue
+                    pool.append(row)
+                    # Grade under the identity the ticket builder will actually
+                    # use: ``Forecast.forecast_id`` is hashed from the row's own
+                    # content, so a stored id that drifted from it would leave a
+                    # settled leg silently "pending".
+                    fid = str(row.get("forecast_id") or row.get("pick_id") or "")
+                    try:
+                        fid = _forecast_from_row(row).forecast_id or fid
+                    except Exception:  # noqa: BLE001 (a stored id is still a usable fallback)
+                        pass
+                    key = (
+                        slug,
+                        target_date,
+                        row.get("home"),
+                        row.get("away"),
+                        str(row.get("market") or ""),
+                        str(row.get("selection") or ""),
+                        _pick_line(row.get("line"), row.get("market"), row.get("selection")),
+                    )
+                    outcome = _OUTCOME_BY_BADGE.get(badges.get(key) or "")
+                    if fid and outcome:
+                        outcomes[fid] = outcome
+            league_name = str((pool[0].get("league") if pool else "") or slug.upper())
+            if allowed and slug not in allowed and league_name.lower() not in allowed:
+                continue
+            evidence.append(
+                DayEvidence(
+                    date=target_date,
+                    league=league_name,
+                    league_slug=slug,
+                    decision_id=f"lifecycle:{slug}:{target_date}",
+                    frozen_at=frozen_at,
+                    receipt={
+                        "date": target_date,
+                        "league": league_name,
+                        "decision_id": f"lifecycle:{slug}:{target_date}",
+                        "frozen_at": frozen_at,
+                        "status": "lifecycle_pool",
+                        "candidate_pool": pool,
+                        "accas": [],
+                        "singles": [],
+                        "selection_policy": {},
+                    },
+                    candidate_pool=pool,
+                    selection_policy={},
+                    outcomes_by_fid=outcomes,
+                )
+            )
+    return evidence
+
+
 def _derived_single_from_row(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     price = (row.get("book") or {}).get("selected_decimal_price")
     if not isinstance(price, (int, float)) or isinstance(price, bool) or price <= 1.0:

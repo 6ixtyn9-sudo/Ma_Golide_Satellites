@@ -17,6 +17,7 @@ from forecasting.replay import (
     check_parity,
     compare_variants,
     kelly_sweep,
+    load_lifecycle_evidence,
     load_localdata_evidence,
     parse_variant_spec,
     replay,
@@ -833,3 +834,73 @@ def test_replay_parity_and_ab_across_legacy_blend_and_kelly_option_1a(tmp_path: 
     assert spec.forbid_alt_line_reuse is True
 
 
+
+
+LIFECYCLE_CARD = """# picks
+  [m] Home A vs Away A · KO 2026-12-12 01:00 SAST
+      MONEYLINE full_game -> HOME · p=72.0% (raw 72.0%) @1.74 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=❌ LOSS · lifecycle=SETTLED
+  [m] Home B vs Away B · KO 2026-12-12 03:00 SAST
+      MONEYLINE full_game -> HOME · p=70.0% (raw 70.0%) @1.40 DraftKings
+      bucket=ELIGIBLE_CLEAN · grade=✅ WIN · lifecycle=SETTLED
+"""
+
+
+def _lifecycle_row(fid, home, away, price, p, *, bucket="ELIGIBLE_CLEAN", book=None):
+    return {
+        "home": home, "away": away, "market": "moneyline", "period": "full_game",
+        "selection": "home", "line": None, "raw_probability": p, "calibrated_probability": p,
+        "model": "team_history_empirical", "bucket": bucket, "forecast_id": fid, "pick_id": fid,
+        "league": "TL", "game_id": f"g-{fid}", "scheduled_utc": "2026-12-12T05:00:00Z",
+        "push_probability": 0.0, "calibration": {"n": 100, "status": "calibrated", "sufficient_for_accas": True},
+        "eligibility": {"acca_eligible": bucket == "ELIGIBLE_CLEAN", "reasons": []},
+        "book": book if book is not None else {
+            "book": "DraftKings", "provider": "draftkings", "selected_decimal_price": price,
+            "side_prices": {"home": price, "away": 1.95}, "observed_utc": "2026-12-12T09:00:00Z",
+            "frozen": True, "pre_match": True, "main_line": True,
+        },
+    }
+
+
+def test_lifecycle_source_replays_lanes_that_never_placed_a_ticket(tmp_path: Path):
+    """A lane-day with no receipt is still replayable: its frozen surface is published.
+
+    NBA, NCAA_M and NCAA_W have never placed a paper ticket, so the receipt
+    loader sees nothing of theirs at all, while every one of their frozen legs
+    is in ``pick_lifecycle_state.json``. This source replays that surface, with
+    outcomes read from the lane card's own settled badge.
+    """
+    localdata = tmp_path / "localdata"
+    lane = localdata / "tl"
+    lane.mkdir(parents=True)
+    (lane / "picks_2026-12-12.txt").write_text(LIFECYCLE_CARD, encoding="utf-8")
+    unpriced = _lifecycle_row("f-unpriced", "Home C", "Away C", None, 0.68, bucket="WATCHLIST_NO_ODDS",
+                              book={"book": "unattributed", "side_prices": {}})
+    (lane / "pick_lifecycle_state.json").write_text(json.dumps({
+        "frozen_by_date": {"2026-12-12": {
+            "g-a": {"frozen_at": "2026-12-12T09:47:00Z", "scheduled_utc": "2026-12-12T05:00:00Z",
+                    "rows": [_lifecycle_row("f-a", "Home A", "Away A", 1.74, 0.72)]},
+            "g-b": {"frozen_at": "2026-12-12T09:47:00Z", "scheduled_utc": "2026-12-12T07:00:00Z",
+                    "rows": [_lifecycle_row("f-b", "Home B", "Away B", 1.40, 0.70), unpriced]},
+        }}
+    }), encoding="utf-8")
+
+    # The receipt source sees nothing here: no lane on this tree placed a ticket.
+    assert load_localdata_evidence(localdata) == []
+
+    days = load_lifecycle_evidence(localdata)
+    assert len(days) == 1
+    day = days[0]
+    assert (day.date, day.league_slug, day.decision_id) == ("2026-12-12", "tl", "lifecycle:tl:2026-12-12")
+    # Only the priced, clean full-game rows are the replayable surface.
+    assert [row["forecast_id"] for row in day.candidate_pool] == ["f-a", "f-b"]
+    # Grades come from the lane card, because frozen rows stay pending forever,
+    # and they are keyed by the identity the ticket builder will use.
+    assert sorted(day.outcomes_by_fid.values()) == ["loss", "win"]
+    # And a lifecycle day carries no receipt, so it is not a parity candidate.
+    assert day.receipt["status"] == "lifecycle_pool" and day.receipt["accas"] == []
+
+    record = replay(days, ReplaySpec(legs=2, limit=1), mode="per-league")
+    assert record["settled_days"] == 1
+    # One of the two legs lost, so a two-leg ticket over both cannot win.
+    assert (record["wins"], record["losses"]) == (0, 1)
