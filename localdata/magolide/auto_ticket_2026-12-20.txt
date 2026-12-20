@@ -23,7 +23,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   DAY     no tickets
-  BANK    92.586u · every settled ticket on this card to this day
+  BANK    93.089u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — nothing frozen by 10:00 UTC was still to tip
@@ -34,13 +34,13 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   BANK    109.630u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
-  evidence  1,452 legs / 984 games · cumulative since 2026-12-16 (cell ledger + current pool)
-  ncaa_w / spread         78 legs   48 games  hit 59.0% vs market 50.1% ±7.2   ~236 games to go
+  evidence  1,460 legs / 991 games · cumulative since 2026-12-16 (cell ledger + current pool)
+  ncaa_w / spread         79 legs   49 games  hit 59.5% vs market 50.1% ±7.1   ~205 games to go
   ncaa_w / moneyline      16 legs   15 games  hit 68.8% vs market 61.7% ±12.6   ~409 games to go
-  nba / spread           110 legs   71 games  hit 56.4% vs market 50.1% ±5.9   ~503 games to go
+  nba / spread           111 legs   72 games  hit 55.9% vs market 50.1% ±5.9   ~610 games to go
 
-CLOSING LINE  532 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 231 of 532
-              line moved toward us on 244 legs, against us on 248
+CLOSING LINE  536 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 234 of 536
+              line moved toward us on 244 legs, against us on 251
 
 TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
