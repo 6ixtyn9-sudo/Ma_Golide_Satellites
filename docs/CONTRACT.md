@@ -326,6 +326,16 @@ settle; acca-ledger outcomes are never used as individual-pick evidence. A
 positive band is an exploratory paper-only signal, not statistical validation
 or proof of future profit.
 
+The paper acca's size is `min(cap, priced qualifying games)`, so the cap only
+binds on a slate that offers more qualifying legs than it allows. CBA is the
+one lane whose cap is five rather than the shared three (`CBA_MAX_ACCA_LEGS`),
+because a k-leg acca multiplies the per-leg return and the lane's own settled
+priced legs have returned a positive per-leg figure: +26.9 % per leg on the 19
+legs the model priced above the book, against -0.2 % on the 23 it priced below
+it. Compounding a break-even leg is harmless; compounding a positive one is
+the point. Every other lane keeps three, and an explicit `--acca-legs` still
+overrides the lane default everywhere.
+
 Every passing individual pick is exposed in `accas.paper_single_picks` and
 flagged as a `paper_roi_band_eligible` single in the operator pick JSON/text, so
 a qualifying pick remains available even when there are not enough games for a
@@ -433,6 +443,21 @@ frozen and still be before kickoff; no leg can join after the ticket is
 composed, and no game is used twice. A game tipping between freezes, or
 frozen after the last one, belongs to no ticket. Singles are allowed when
 only one qualifying leg is available. All tickets remain paper-only.
+
+A leg is seatable only if a freeze falls between the moment it froze and the
+moment it tipped, so the grid, not the cards, sets the ticket ceiling: one
+ticket per card per freeze. Cards dated before **2026-12-21** were composed
+under those four slots and keep them forever; from that date the grid adds
+**18:00** (`us_afternoon`), **22:00** (`us_evening`) and **02:00 next day**
+(`overnight`). Evidence for the change (2026-12-20): of the 912 priced
+full-game `ELIGIBLE_CLEAN` legs the lanes froze between 12-06 and 12-20, the
+four slots could seat 369 (40 %). The lanes freeze a leg two hours before its
+tip, so the two long gaps — 15:00 to 23:00, and everything after midnight —
+orphaned the US afternoon and evening waves. Seven slots seat 544 (60 %) and
+raise freeze-slots holding a placeable leg from 2.8 to 4.5 a day. The grid is
+gated by date for the same reason the cell ledger is: re-seating a committed
+card under a grid it was not placed under would invent tickets nobody could
+have placed.
 
 There is no lock. The day's file under `localdata/magolide/` is re-composed
 at every tick from the legs frozen so far. What keeps a ticket honest is the

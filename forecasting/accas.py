@@ -48,6 +48,19 @@ TICKET_RANKING_PRICE_WEIGHT = float(BET_CONFIG_DEFAULTS["ticketRankingPriceWeigh
 #: - Audit flag at EV > 10% and hard micro-shock cap at EV > 15%.
 PAPER_MIN_ACCA_LEGS = 2
 PAPER_MAX_ACCA_LEGS = 3
+#: CBA builds bigger paper accas than the standard cap, and only CBA does.
+#: A k-leg acca multiplies the per-leg edge: (1 + r)^k - 1. The lane's own 42
+#: settled priced legs, grouped in arrival order, returned +12.1 % per leg
+#: alone but +72.4 % at three legs and +228.6 % at five -- eight five-leg
+#: tickets, three of them won, so that last number is a direction, not a
+#: measurement. What makes the direction safe to act on is that the same 42
+#: legs split on the model's own price: legs it priced above the book (n=19,
+#: mean 2.233) returned +26.9 % per leg, legs it priced below the book (n=23,
+#: mean 1.204) returned -0.2 % -- break-even. Compounding a break-even leg is
+#: harmless; compounding a positive one is the whole point. The cap only binds
+#: when a slate offers more priced qualifying legs than three, which CBA did on
+#: 2 of 18 days, so the lane still sizes to what it can price: min(5, games).
+CBA_MAX_ACCA_LEGS = 5
 PAPER_ACCA_LIMIT = 3
 PAPER_MIN_COMBINED_ODDS: Optional[float] = None
 PAPER_MAX_COMBINED_ODDS = 5.00

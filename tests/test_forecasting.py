@@ -3274,3 +3274,27 @@ def test_r2_non_inferior_book_brier_prob_odds_floors_and_market_period_clean_his
 
 
 
+
+
+def test_cba_is_the_only_lane_that_raises_the_shared_acca_cap():
+    """CBA builds bigger paper accas; every other lane keeps the caller's cap.
+
+    The evidence lives on ``CBA_MAX_ACCA_LEGS``: on the lane's 42 settled priced
+    legs the per-leg return was +12.1 %, which a k-leg acca multiplies -- but
+    only for legs the model priced above the book (+26.9 % per leg, n=19)
+    rather than below it (-0.2 %, n=23). The cap only binds when a slate offers
+    more than three priced qualifying legs, so a thin day still sizes to what
+    the lane can price.
+    """
+    from forecasting.accas import CBA_MAX_ACCA_LEGS, PAPER_MAX_ACCA_LEGS
+    from forecasting.service import _resolve_acca_legs
+    from ingestion.models import League
+
+    assert CBA_MAX_ACCA_LEGS == 5
+    assert _resolve_acca_legs(League.CBA, PAPER_MAX_ACCA_LEGS) == CBA_MAX_ACCA_LEGS
+    # An explicit smaller or larger request on the lane still means what it says.
+    assert _resolve_acca_legs(League.CBA, 2) == 2
+    assert _resolve_acca_legs(League.CBA, 6) == 6
+    # No other lane moves.
+    for league in (League.NBA, League.NCAA_M, League.EUROLEAGUE, League.ABA_LEAGUE):
+        assert _resolve_acca_legs(league, PAPER_MAX_ACCA_LEGS) == PAPER_MAX_ACCA_LEGS

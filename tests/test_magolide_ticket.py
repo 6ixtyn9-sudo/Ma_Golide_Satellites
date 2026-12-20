@@ -774,3 +774,52 @@ def test_the_running_total_is_read_off_the_cards_and_outlives_the_pick_state(tmp
     assert "MODEL" in text and "-0.260u" in text and "99.740u" in text
     assert "BANKER" in text and "+0.999u" in text
     assert "open tickets  none: every placed leg has a grade" in text
+
+
+def test_the_freeze_grid_densifies_only_from_its_start_date():
+    """A committed card keeps the four-slot grid it was placed under; the dense
+    grid starts on the first date whose card is composed after it ships."""
+    from datetime import datetime, timezone
+
+    from scripts.magolide_ticket import FREEZE_GRID_START, FREEZES, FREEZES_DENSE, freeze_grid
+
+    assert FREEZE_GRID_START == "2026-12-21"
+    assert freeze_grid("2026-12-20") == FREEZES
+    assert freeze_grid("2026-12-21") == FREEZES_DENSE
+    rule = Rule()
+    # The three added slots close the gaps the four-slot grid left: the US
+    # afternoon wave, its evening, and tips after midnight.
+    assert [name for name, _ in rule.grid_for("2026-12-21")] == [
+        "midday", "afternoon", "us_afternoon", "us_evening", "evening", "late", "overnight"]
+    assert rule.freeze_at("us_afternoon", "2026-12-21") == datetime(2026, 12, 21, 18, tzinfo=timezone.utc)
+    assert rule.freeze_at("overnight", "2026-12-21") == datetime(2026, 12, 22, 2, tzinfo=timezone.utc)
+    # The hours are read off the rule, so an override still moves its own slot.
+    assert Rule(us_evening_freeze_hour=21).freeze_at("us_evening", "2026-12-21").hour == 21
+
+
+def test_a_leg_frozen_in_the_gap_the_old_grid_left_reaches_a_card_once_the_grid_is_dense():
+    """The evidence behind FREEZES_DENSE, as a behaviour: a leg that froze after
+    the 15:00 slot for an 18:30 tip had no seat before, and has one at 18:00."""
+    # frozen 16:30, tips 18:30 -- between the afternoon and evening slots.
+    gap = ("2026-12-20T16:30:00Z", "2026-12-20T18:30:00Z")
+
+    def leg(game, slot, edge=-9.0, price=1.91):
+        return _leg("L", game, edge, price, slot[0], slot[1], p_market=0.5)
+
+    thin = walk_forward({"2026-12-20": [leg("g1", gap), leg("g2", gap)]}, Rule())[0]
+    # It froze after the 15:00 slot and tipped before the 23:00 one: no slot ever held it.
+    assert set(thin["freezes"]) == {"midday", "afternoon", "evening", "late"}
+    assert all(slot["legs"] == 0 for slot in thin["freezes"].values())
+    assert not any(card["tickets"] for card in thin["cards"].values())
+
+    # The same two legs, froze the same two hours before their tip, on the first
+    # date the dense grid governs: the 18:00 slot seats them.
+    dense = {"2026-12-21": [leg("g1", ("2026-12-21T16:30:00Z", "2026-12-21T18:30:00Z")),
+                            leg("g2", ("2026-12-21T16:30:00Z", "2026-12-21T18:30:00Z"))]}
+    day = walk_forward(dense, Rule())[0]
+    assert day["freezes"]["us_afternoon"] == {"utc": "18:00 UTC", "legs": 2}
+    placed = [(t["freeze"], [leg["game"] for leg in t["legs"]]) for card in day["cards"].values() for t in card["tickets"]]
+    assert ("us_afternoon", ["g1", "g2"]) in placed
+    lines = render([day], Rule()).splitlines()
+    assert "RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, " \
+           "00:00 UTC next day and 02:00 UTC next day" in "\n".join(lines)
