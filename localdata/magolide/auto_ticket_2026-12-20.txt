@@ -5,7 +5,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
   evening · no bet — nothing proven yet
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — nothing proven yet
   DAY     no tickets
   BANK    100.000u · every settled ticket on this card to this day
 
@@ -16,19 +16,23 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Boston College Eagles vs New Haven Chargers            SPREAD +25.5 AWAY   @1.893  DraftKings  · ❌ LOSS
   aba_leagueZadar vs U-BT Cluj-Napoca                              MONEYLINE HOME      @1.650  average  · ❌ LOSS
   ncaa_m  Colgate Raiders vs Siena Saints                        MONEYLINE AWAY      @1.549  DraftKings  · ❌ LOSS
-  evening · 2 legs @ 3.598 · 1.000u · RESULT ⏳ pending
+  evening · 2 legs @ 3.711 · 1.000u · RESULT ⏳ pending
   ncaa_m  Missouri Tigers vs Illinois Fighting Illini            SPREAD -19.5 AWAY   @1.901  DraftKings  · ⏳ PENDING
+  nba     Boston Celtics vs Detroit Pistons                      SPREAD +8.5 AWAY    @1.952  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.646 · 1.000u · RESULT ⏳ pending
+  ncaa_w  Stanford Cardinal vs Ohio State Buckeyes               TOTAL +135.5 OVER   @1.926  DraftKings  · ⏳ PENDING
   ncaa_w  South Carolina Gamecocks vs Notre Dame Fighting Irish  TOTAL +156.5 OVER   @1.893  DraftKings  · ⏳ PENDING
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     3 tickets · 0 won, 1 lost, 2 open · net -1.000u
+  DAY     4 tickets · 0 won, 1 lost, 3 open · net -1.000u
   BANK    87.455u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
-  evening · no bet — no favourite at 60%+ left
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  DAY     no tickets
+  evening · 1 leg @ 1.490 · 1.000u · RESULT ⏳ pending
+  nba     Milwaukee Bucks vs Golden State Warriors     MONEYLINE AWAY      @1.490  DraftKings  · ⏳ PENDING
+  late · 1 leg @ 1.324 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Loyola Chicago Ramblers vs Nevada Wolf Pack  MONEYLINE AWAY      @1.324  DraftKings  · ⏳ PENDING
+  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
   BANK    94.655u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
@@ -39,7 +43,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · 2 legs @ 3.615 · 1.000u · RESULT ⏳ pending
   nba     Atlanta Hawks vs Oklahoma City Thunder             MONEYLINE AWAY      @1.877  DraftKings  · ⏳ PENDING
   nba     New Orleans Pelicans vs San Antonio Spurs          SPREAD -10.5 AWAY   @1.926  DraftKings  · ⏳ PENDING
-  late · no bet — nothing frozen by 00:00 UTC next day was still to tip
+  late · no bet — no qualifying eligible pick left
   DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
   BANK    106.630u · every settled ticket on this card to this day
 
@@ -49,9 +53,9 @@ CLOSEST TO PROVING AN EDGE
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
   nba / spread           114 legs   74 games  hit 55.3% vs market 50.1% ±5.8   ~776 games to go
 
-CLOSING LINE  456 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 200 of 456
-              line moved toward us on 202 legs, against us on 206
+CLOSING LINE  465 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 205 of 465
+              line moved toward us on 207 legs, against us on 209
 
-TODAY    89 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    102 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
