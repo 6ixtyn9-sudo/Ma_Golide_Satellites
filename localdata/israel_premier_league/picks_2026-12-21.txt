@@ -1,7 +1,7 @@
 Ma Golide Picks — ISRAEL_PREMIER_LEAGUE 2026-12-21
 ========================================================================
-Generated at: 2026-12-21 18:47 SAST
-History: 66 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 3 · teams with 8+ finished games: 14/14
+Generated at: 2026-12-21 19:47 SAST
+History: 66 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 2 · teams with 8+ finished games: 14/14
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -15,15 +15,7 @@ ELIGIBLE CLEAN PICKS
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=provisional n=18 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=168.3h (b2b=false) · diff=-0.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples
       ROI-BAND BLOCKED · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.60-<0.70 · odds 1.50-<2.00 · n=0 · recency ROI n/a / adjusted n/a
-      collapsed_observations=6 · books_quoted=3: BetMGM.us, average, bet365.us · surfaces=provider:history_model, team_history_empirical
-  [provider:history_model/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
-      MONEYLINE full_game -> AWAY · p=55.7% (raw 53.3%) @1.950 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
-      calibration=provisional n=18 · reasons=none · prediction=history_model
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
-      ROI-BAND BLOCKED · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=0 · recency ROI n/a / adjusted n/a
       collapsed_observations=6 · books_quoted=3: BetMGM.us, average, bet365.us · surfaces=provider:history_model, team_history_empirical
 
 CAUTION PICKS
@@ -41,46 +33,27 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=168.3h (b2b=false) · diff=-0.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=7.9/8.0 away=7.9/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Ironi Hai Motors Ness Ziona vs Hapoel Irony Eilat · KO 2026-12-21 20:00 SAST
       MONEYLINE H1 -> HOME · p=57.8% (raw 57.8%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=193.5h (b2b=false) · away_rest=167.9h (b2b=false) · diff=+25.6h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=7.9/8.0 away=7.9/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [provider:history_model/team_history_empirical] Ironi Hai Motors Ness Ziona vs Hapoel Irony Eilat · KO 2026-12-21 20:00 SAST
       MONEYLINE full_game -> AWAY · p=55.7% (raw 53.3%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=provisional n=18 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=193.5h (b2b=false) · away_rest=167.9h (b2b=false) · diff=+25.6h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
-      MONEYLINE H1 -> HOME · p=55.6% (raw 55.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
   [team_history_empirical/team_history_empirical] Ironi Hai Motors Ness Ziona vs Hapoel Irony Eilat · KO 2026-12-21 20:00 SAST
       HIGHEST QUARTER full_game -> Q1 · p=42.2% (raw 42.2%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=193.5h (b2b=false) · away_rest=167.9h (b2b=false) · diff=+25.6h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=7.9/8.0 away=7.9/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
   [team_history_empirical/team_history_empirical] Ironi Lati Kiryat Ata vs Hapoel Alfi Benedek Galil Elion · KO 2026-12-21 20:15 SAST
       HIGHEST QUARTER full_game -> Q1 · p=40.0% (raw 40.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T16:47:19Z
       calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=168.0h (b2b=false) · away_rest=168.3h (b2b=false) · diff=-0.3h · any_b2b=false
-      evidence_advisories=insufficient_walk_forward_samples,insufficient_team_specific_history
-      thin team evidence · effective games home=7.9/8.0 away=7.9/8.0 · recency-weighted and shrunk to the league mean · still a paper pick, not a sufficient-sample claim
-  [team_history_empirical/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
-      HIGHEST QUARTER full_game -> Q1 · p=35.6% (raw 35.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
-      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -92,15 +65,31 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  (none)
+  [provider:history_model/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
+      MONEYLINE full_game -> AWAY · p=55.7% (raw 53.3%) @1.950 bet365.us
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
+      calibration=provisional n=18 · reasons=none · prediction=history_model
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
+      ROI-BAND BLOCKED · ISRAEL_PREMIER_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=0 · recency ROI n/a / adjusted n/a
+      collapsed_observations=6 · books_quoted=3: BetMGM.us, average, bet365.us · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
+      MONEYLINE H1 -> HOME · p=55.6% (raw 55.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Hapoel Altshuler Shaham Beer Sheva/Dimona vs Bnei Penlink Herzliya · KO 2026-12-21 19:45 SAST
+      HIGHEST QUARTER full_game -> Q1 · p=35.6% (raw 35.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T15:47:17Z
+      calibration=no_history n=0 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=167.8h (b2b=false) · away_rest=215.4h (b2b=false) · diff=-47.6h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   (none)
 
-Active summary: ELIGIBLE_CLEAN=2 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=7 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=1 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=5 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=0
 Logical picks shown: 9 · superseded observations: 0 · book/model rows collapsed: 11
 Total archived pick evidence rows: 20
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
