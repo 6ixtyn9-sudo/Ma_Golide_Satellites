@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 1,
-  "awaiting_game_legs_open": 1,
+  "awaiting_game_legs": 0,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -795,7 +795,7 @@
       "wins": 0
     },
     {
-      "awaiting_game_legs": 1,
+      "awaiting_game_legs": 0,
       "bank_units": 102.50592,
       "date": "2026-12-21",
       "decision_id": "50773025303_cba_1_attempt_1",
@@ -808,7 +808,7 @@
       "pending_units": 1.0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "BetMGM.us",
             "bet365.us"
@@ -867,7 +867,7 @@
               "market": "moneyline",
               "period": "full_game",
               "pick_id": "d3987de0e67b917d3e8f",
-              "result_resolution_status": "awaiting_game",
+              "result_resolution_status": "result_unresolvable",
               "scheduled_utc": "2026-12-21T12:00:00Z",
               "selected_decimal_price": 1.38,
               "selection": "home"
@@ -879,7 +879,7 @@
           "publication_index": 1,
           "push_legs": 0,
           "ranking_status": "paper_only_strict_gates_passed",
-          "result_unresolvable_legs": 2,
+          "result_unresolvable_legs": 3,
           "stake_units": 1.0,
           "ticket_id": "361f0f73f4454d47e8c0",
           "ticket_type": "acca",
@@ -889,7 +889,7 @@
       "profit_units": null,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-21_decision.json",
-      "result_unresolvable_legs": 2,
+      "result_unresolvable_legs": 3,
       "returned_units": null,
       "settled_accas": 0,
       "settled_positions": 0,
@@ -912,7 +912,7 @@
   "pending_singles": 0,
   "profit_units": 2.5059200000000015,
   "pushes": 0,
-  "result_unresolvable_legs": 4,
+  "result_unresolvable_legs": 5,
   "roi": 0.3132400000000002,
   "schema_version": "magolide.operator",
   "selected_leg_book_brier_score": 0.10824684481158335,
