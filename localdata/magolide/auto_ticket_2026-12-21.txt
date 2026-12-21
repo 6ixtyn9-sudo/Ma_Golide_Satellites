@@ -16,19 +16,19 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   midday · 2 legs @ 2.388 · 1.000u · RESULT ⏳ pending
   cba     Zhejiang Chouzhou vs Shanxi Zhongyu                       MONEYLINE HOME      @1.670  BetMGM.us  · ⏳ PENDING
   cba     Xinjiang vs Guangzhou                                     MONEYLINE HOME      @1.430  average  · ⏳ PENDING
-  afternoon · 2 legs @ 3.263 · 1.000u · RESULT ⏳ pending
+  afternoon · 2 legs @ 3.263 · 1.000u · RESULT ✅ WON +2.263u
   ncaa_w  Virginia Tech Hokies vs Radford Highlanders               TOTAL +131.5 OVER   @1.909  DraftKings  · ✅ WIN
-  ncaa_m  Incarnate Word Cardinals vs LSU New Orleans Privateers    MONEYLINE HOME      @1.709  DraftKings  · ⏳ PENDING
+  ncaa_m  Incarnate Word Cardinals vs LSU New Orleans Privateers    MONEYLINE HOME      @1.709  DraftKings  · ✅ WIN
   us_afternoon · 3 legs @ 4.516 · 1.000u · RESULT ⏳ pending
   ncaa_m  Grambling Tigers vs App State Mountaineers                MONEYLINE AWAY      @1.513  DraftKings  · ⏳ PENDING
   ncaa_m  Texas A&M Aggies vs North Florida Ospreys                 TOTAL +180.5 UNDER  @1.926  DraftKings  · ⏳ PENDING
-  israel_premier_leagueIroni Lati Kiryat Ata vs Hapoel Alfi Benedek Galil Elion  MONEYLINE AWAY      @1.550  average  · ⏳ PENDING
+  israel_premier_leagueIroni Lati Kiryat Ata vs Hapoel Alfi Benedek Galil Elion  MONEYLINE AWAY      @1.550  average  · ✅ WIN
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
-  BANK    89.101u · every settled ticket on this card to this day
+  DAY     2 tickets · 1 won, 0 lost, 1 open · net +2.263u
+  BANK    91.364u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -65,8 +65,8 @@ CLOSEST TO PROVING AN EDGE
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
   nba / spread           134 legs   84 games  hit 55.2% vs market 50.1% ±5.5   ~779 games to go
 
-CLOSING LINE  432 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 193 of 432
-              line moved toward us on 192 legs, against us on 195
+CLOSING LINE  434 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 193 of 434
+              line moved toward us on 193 legs, against us on 195
 
 TODAY    48 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
