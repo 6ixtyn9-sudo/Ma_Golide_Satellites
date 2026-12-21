@@ -16,25 +16,25 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_m  Boston College Eagles vs New Haven Chargers            SPREAD +25.5 AWAY   @1.893  DraftKings  · ❌ LOSS
   aba_leagueZadar vs U-BT Cluj-Napoca                              MONEYLINE HOME      @1.650  average  · ❌ LOSS
   ncaa_m  Colgate Raiders vs Siena Saints                        MONEYLINE AWAY      @1.549  DraftKings  · ❌ LOSS
-  evening · 2 legs @ 3.711 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Missouri Tigers vs Illinois Fighting Illini            SPREAD -19.5 AWAY   @1.901  DraftKings  · ⏳ PENDING
-  nba     Boston Celtics vs Detroit Pistons                      SPREAD +8.5 AWAY    @1.952  DraftKings  · ⏳ PENDING
-  late · 2 legs @ 3.646 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Stanford Cardinal vs Ohio State Buckeyes               TOTAL +135.5 OVER   @1.926  DraftKings  · ⏳ PENDING
+  evening · 2 legs @ 3.711 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  Missouri Tigers vs Illinois Fighting Illini            SPREAD -19.5 AWAY   @1.901  DraftKings  · ❌ LOSS
+  nba     Boston Celtics vs Detroit Pistons                      SPREAD +8.5 AWAY    @1.952  DraftKings  · ✅ WIN
+  late · 2 legs @ 3.646 · 1.000u · RESULT ✅ WON +2.646u
+  ncaa_w  Stanford Cardinal vs Ohio State Buckeyes               TOTAL +135.5 OVER   @1.926  DraftKings  · ✅ WIN
   ncaa_w  South Carolina Gamecocks vs Notre Dame Fighting Irish  TOTAL +156.5 OVER   @1.893  DraftKings  · ✅ WIN
-  DAY     4 tickets · 0 won, 1 lost, 3 open · net -1.000u
-  BANK    87.455u · every settled ticket on this card to this day
+  DAY     4 tickets · 1 won, 2 lost, 1 open · net +0.646u
+  BANK    89.101u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
-  evening · 1 leg @ 1.490 · 1.000u · RESULT ⏳ pending
-  nba     Milwaukee Bucks vs Golden State Warriors     MONEYLINE AWAY      @1.490  DraftKings  · ⏳ PENDING
+  evening · 1 leg @ 1.490 · 1.000u · RESULT ✅ WON +0.490u
+  nba     Milwaukee Bucks vs Golden State Warriors     MONEYLINE AWAY      @1.490  DraftKings  · ✅ WIN
   late · 2 legs @ 1.772 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Loyola Chicago Ramblers vs Nevada Wolf Pack  MONEYLINE AWAY      @1.324  DraftKings  · ⏳ PENDING
+  ncaa_m  Loyola Chicago Ramblers vs Nevada Wolf Pack  MONEYLINE AWAY      @1.324  DraftKings  · ✅ WIN
   ncaa_m  UTEP Miners vs Howard Bison                  MONEYLINE HOME      @1.339  DraftKings  · ⏳ PENDING
-  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
-  BANK    94.655u · every settled ticket on this card to this day
+  DAY     2 tickets · 1 won, 0 lost, 1 open · net +0.490u
+  BANK    95.145u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -54,8 +54,8 @@ CLOSEST TO PROVING AN EDGE
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
   nba / spread           114 legs   74 games  hit 55.3% vs market 50.1% ±5.8   ~776 games to go
 
-CLOSING LINE  480 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 213 of 480
-              line moved toward us on 211 legs, against us on 215
+CLOSING LINE  486 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 215 of 486
+              line moved toward us on 217 legs, against us on 218
 
 TODAY    114 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
