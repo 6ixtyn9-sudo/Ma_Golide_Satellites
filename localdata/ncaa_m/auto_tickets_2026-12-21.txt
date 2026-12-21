@@ -3,54 +3,27 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-21
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-21 07:59 SAST
+Latest scan: 2026-12-21 13:00 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-21 12:00 SAST (12:00 SAST publication: 2026-12-21 12:00 SAST; first tip: 2026-12-21 18:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-21 13:00 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-21 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.020 · no stake / no receipt
-    [NAMED-BOOK PRICE] Texas A&M Aggies vs North Florida Ospreys · MONEYLINE full_game -> HOME · @1.010 DraftKings · p=99.0% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Arizona Wildcats vs Northern Illinois Huskies · MONEYLINE full_game -> HOME · @1.010 DraftKings · p=98.6% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #2] @1.026 · no stake / no receipt
-    [NAMED-BOOK PRICE] Pittsburgh Panthers vs Cleveland State Vikings · MONEYLINE full_game -> HOME · @1.010 DraftKings · p=98.4% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Purdue Boilermakers vs California Baptist Lancers · MONEYLINE full_game -> HOME · @1.016 DraftKings · p=98.3% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #3] @1.020 · no stake / no receipt
-    [NAMED-BOOK PRICE] Virginia Tech Hokies vs VMI Keydets · MONEYLINE full_game -> HOME · @1.010 DraftKings · p=98.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] North Carolina Tar Heels vs The Citadel Bulldogs · MONEYLINE full_game -> HOME · @1.010 DraftKings · p=98.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @1.128 · no stake / no receipt
-    [NAMED-BOOK PRICE] Wichita State Shockers vs Jacksonville State Gamecocks · MONEYLINE full_game -> HOME · @1.053 DraftKings · p=94.3% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Pepperdine Waves vs Quinnipiac Bobcats · MONEYLINE full_game -> HOME · @1.071 DraftKings · p=91.9% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 18W-13L-0P · cover 0.580645 · ROI 0.111755 · status=below_cover_rate
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1405 · model=0.2511 vs book=0.2501 · delta=+0.0010 · se=0.0013 · beats_book=no
-  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1379 · model=0.2501 vs book=0.2497 · delta=+0.0004 · se=0.0020 · beats_book=no
-  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1275 · model=0.1747 vs book=0.1729 · delta=+0.0018 · se=0.0013 · beats_book=no
-  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1271 · model=0.1775 vs book=0.1727 · delta=+0.0048 · se=0.0021 · beats_book=no
+  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1408 · model=0.2511 vs book=0.2501 · delta=+0.0010 · se=0.0013 · beats_book=no
+  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1382 · model=0.2502 vs book=0.2497 · delta=+0.0005 · se=0.0020 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1278 · model=0.1746 vs book=0.1730 · delta=+0.0016 · se=0.0013 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1273 · model=0.1775 vs book=0.1727 · delta=+0.0048 · se=0.0020 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (52 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (66 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 3 picks (3 ⏳ PENDING; 51 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 5 picks (5 ⏳ PENDING; 66 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Grambling Tigers vs App State Mountaineers · 2026-12-21 21:00 SAST · Full-game moneyline: App State Mountaineers (away) · p=72.6% · @1.546 DraftKings (observed 2026-12-21T05:48:58Z) · EV=+12.2% · blockers: worse_than_book_brier · forecast=404c10aa27fe56aafaab
-    [⏳ PENDING] Northwestern State Demons vs SE Louisiana Lions · 2026-12-22 02:30 SAST · Full-game moneyline: Northwestern State Demons (home) · p=63.1% · @1.725 DraftKings (observed 2026-12-21T05:48:58Z) · EV=+8.9% · blockers: worse_than_book_brier · forecast=59245c798ae6a55ada56
-    [⏳ PENDING] Florida Gulf Coast Eagles vs Abilene Christian Wildcats · 2026-12-22 02:00 SAST · Full-game moneyline: Florida Gulf Coast Eagles (home) · p=72.4% · @1.441 DraftKings (observed 2026-12-21T05:48:58Z) · EV=+4.2% · blockers: worse_than_book_brier · forecast=2477c3b6f9c6ad91a9e0
+    [⏳ PENDING] Hofstra Pride vs Bucknell Bison · 2026-12-22 02:00 SAST · Full-game moneyline: Hofstra Pride (home) · p=84.0% · @1.379 DraftKings (observed 2026-12-21T10:48:53Z) · EV=+15.8% · blockers: implausible_claimed_edge · forecast=fda3b68209da0351210a
+    [⏳ PENDING] Grambling Tigers vs App State Mountaineers · 2026-12-21 21:00 SAST · Full-game moneyline: App State Mountaineers (away) · p=72.8% · @1.515 DraftKings (observed 2026-12-21T10:48:53Z) · EV=+10.3% · blockers: worse_than_book_brier · forecast=04a31b5a397dc005fe29
+    [⏳ PENDING] Northwestern State Demons vs SE Louisiana Lions · 2026-12-22 02:30 SAST · Full-game moneyline: Northwestern State Demons (home) · p=63.0% · @1.725 DraftKings (observed 2026-12-21T10:48:53Z) · EV=+8.6% · blockers: worse_than_book_brier · forecast=95d4b901fe7d9179e452
+    [⏳ PENDING] Incarnate Word Cardinals vs LSU New Orleans Privateers · 2026-12-21 19:00 SAST · Full-game moneyline: Incarnate Word Cardinals (home) · p=61.9% · @1.746 DraftKings (observed 2026-12-21T10:48:53Z) · EV=+8.0% · blockers: worse_than_book_brier · forecast=ca4434781bf750ac8d2c
+    [⏳ PENDING] Florida Gulf Coast Eagles vs Abilene Christian Wildcats · 2026-12-22 02:00 SAST · Full-game moneyline: Florida Gulf Coast Eagles (home) · p=72.2% · @1.441 DraftKings (observed 2026-12-21T10:48:53Z) · EV=+4.0% · blockers: worse_than_book_brier · forecast=743670bba36c9568a95f
