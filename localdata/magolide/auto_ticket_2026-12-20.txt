@@ -21,7 +21,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   nba     Boston Celtics vs Detroit Pistons                      SPREAD +8.5 AWAY    @1.952  DraftKings  · ⏳ PENDING
   late · 2 legs @ 3.646 · 1.000u · RESULT ⏳ pending
   ncaa_w  Stanford Cardinal vs Ohio State Buckeyes               TOTAL +135.5 OVER   @1.926  DraftKings  · ⏳ PENDING
-  ncaa_w  South Carolina Gamecocks vs Notre Dame Fighting Irish  TOTAL +156.5 OVER   @1.893  DraftKings  · ⏳ PENDING
+  ncaa_w  South Carolina Gamecocks vs Notre Dame Fighting Irish  TOTAL +156.5 OVER   @1.893  DraftKings  · ✅ WIN
   DAY     4 tickets · 0 won, 1 lost, 3 open · net -1.000u
   BANK    87.455u · every settled ticket on this card to this day
 
@@ -41,12 +41,12 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   afternoon · 2 legs @ 3.525 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_w  Minnesota Golden Gophers vs Grambling Lady Tigers  SPREAD +50.5 AWAY   @1.893  DraftKings  · ❌ LOSS
   ncaa_m  Rutgers Scarlet Knights vs Army Black Knights      SPREAD +22.5 AWAY   @1.862  DraftKings  · ❌ LOSS
-  evening · 2 legs @ 3.615 · 1.000u · RESULT ⏳ pending
-  nba     Atlanta Hawks vs Oklahoma City Thunder             MONEYLINE AWAY      @1.877  DraftKings  · ⏳ PENDING
-  nba     New Orleans Pelicans vs San Antonio Spurs          SPREAD -10.5 AWAY   @1.926  DraftKings  · ⏳ PENDING
+  evening · 2 legs @ 3.615 · 1.000u · RESULT ✅ WON +2.615u
+  nba     Atlanta Hawks vs Oklahoma City Thunder             MONEYLINE AWAY      @1.877  DraftKings  · ✅ WIN
+  nba     New Orleans Pelicans vs San Antonio Spurs          SPREAD -10.5 AWAY   @1.926  DraftKings  · ✅ WIN
   late · no bet — no qualifying eligible pick left
-  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
-  BANK    106.630u · every settled ticket on this card to this day
+  DAY     2 tickets · 1 won, 1 lost, 0 open · net +1.615u
+  BANK    109.245u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  1,488 legs / 1,009 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -54,8 +54,8 @@ CLOSEST TO PROVING AN EDGE
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
   nba / spread           114 legs   74 games  hit 55.3% vs market 50.1% ±5.8   ~776 games to go
 
-CLOSING LINE  474 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 209 of 474
-              line moved toward us on 211 legs, against us on 213
+CLOSING LINE  480 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 213 of 480
+              line moved toward us on 211 legs, against us on 215
 
 TODAY    114 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    four freezes a day, 10:00 UTC, 15:00 UTC, 23:00 UTC and 00:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
