@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 2,
-  "awaiting_game_legs_open": 2,
+  "awaiting_game_legs": 1,
+  "awaiting_game_legs_open": 1,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -261,8 +261,11 @@
       "wins": 0
     },
     {
-      "awaiting_game_legs": 2,
+      "awaiting_game_legs": 1,
       "bank_units": 99.3707,
+      "candidate_pool_outcomes": {
+        "73a98a2d91ce50de6c9c": "win"
+      },
       "date": "2026-12-21",
       "decision_id": "50825604029_nba_g_league_1_attempt_1",
       "frozen_at": "2026-12-21T14:47:46Z",
@@ -274,7 +277,7 @@
       "pending_units": 1.0,
       "positions": [
         {
-          "awaiting_game_legs": 2,
+          "awaiting_game_legs": 1,
           "bookmakers": [
             "average"
           ],
@@ -284,7 +287,7 @@
           "grade_status": "pending",
           "leg_count": 2,
           "leg_outcomes": [
-            null,
+            "win",
             null
           ],
           "legs": [
@@ -294,12 +297,12 @@
               "book_provider": "betexplorer",
               "forecast_id": "73a98a2d91ce50de6c9c",
               "game_id": "401932993",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Valley Suns",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "73a98a2d91ce50de6c9c",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-21T16:30:00Z",
               "selected_decimal_price": 2.48,
               "selection": "home"
@@ -331,7 +334,7 @@
           "stake_units": 1.0,
           "ticket_id": "2f4616c8523a1da2df12",
           "ticket_type": "acca",
-          "unresolved_legs": 2
+          "unresolved_legs": 1
         }
       ],
       "profit_units": null,
@@ -343,7 +346,7 @@
       "settled_positions": 0,
       "settled_singles": 0,
       "staked_units": 0,
-      "unresolved_result_legs": 2,
+      "unresolved_result_legs": 1,
       "wins": 0
     }
   ],
@@ -363,14 +366,14 @@
   "result_unresolvable_legs": 0,
   "roi": -0.20976666666666657,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.2774325145494973,
-  "selected_leg_brier_delta": 0.0384783789547027,
-  "selected_leg_brier_score": 0.3159108935042,
+  "selected_leg_book_brier_score": 0.29558196739129844,
+  "selected_leg_brier_delta": 0.0019346544690349206,
+  "selected_leg_brier_score": 0.29751662186033334,
   "settled_accas": 2,
   "settled_positions": 3,
   "settled_singles": 1,
   "settled_stake_units": 3.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 2,
+  "unresolved_result_legs": 1,
   "wins": 1
 }

@@ -17,7 +17,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   cba     Zhejiang Chouzhou vs Shanxi Zhongyu                       MONEYLINE HOME      @1.670  BetMGM.us  · ⏳ PENDING
   cba     Xinjiang vs Guangzhou                                     MONEYLINE HOME      @1.430  average  · ⏳ PENDING
   afternoon · 2 legs @ 3.263 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Virginia Tech Hokies vs Radford Highlanders               TOTAL +131.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  ncaa_w  Virginia Tech Hokies vs Radford Highlanders               TOTAL +131.5 OVER   @1.909  DraftKings  · ✅ WIN
   ncaa_m  Incarnate Word Cardinals vs LSU New Orleans Privateers    MONEYLINE HOME      @1.709  DraftKings  · ⏳ PENDING
   us_afternoon · 3 legs @ 4.516 · 1.000u · RESULT ⏳ pending
   ncaa_m  Grambling Tigers vs App State Mountaineers                MONEYLINE AWAY      @1.513  DraftKings  · ⏳ PENDING
@@ -33,10 +33,10 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — no favourite at 60%+ left
-  us_afternoon · 3 legs @ 2.889 · 1.000u · RESULT ⏳ pending
+  us_afternoon · 3 legs @ 2.475 · 1.000u · RESULT ⏳ pending
+  ncaa_w  Arizona State Sun Devils vs Utah Utes           MONEYLINE HOME      @1.336  DraftKings  · ⏳ PENDING
   ncaa_m  Maine Black Bears vs Merrimack Warriors         MONEYLINE AWAY      @1.348  DraftKings  · ⏳ PENDING
   ncaa_m  Air Force Falcons vs Eastern Kentucky Colonels  MONEYLINE HOME      @1.375  DraftKings  · ⏳ PENDING
-  ncaa_m  Kansas City Roos vs SIU Edwardsville Cougars    MONEYLINE HOME      @1.559  DraftKings  · ⏳ PENDING
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -46,17 +46,18 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
-  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Michigan Wolverines vs Detroit Mercy Titans         SPREAD -57.5 HOME   @1.909  DraftKings  · ⏳ PENDING
-  us_afternoon · 2 legs @ 3.614 · 1.000u · RESULT ⏳ pending
+  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_w  Michigan Wolverines vs Detroit Mercy Titans         SPREAD -57.5 HOME   @1.909  DraftKings  · ❌ LOSS
+  us_afternoon · 3 legs @ 4.986 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Kansas City Roos vs SIU Edwardsville Cougars        MONEYLINE HOME      @1.559  DraftKings  · ⏳ PENDING
   ncaa_w  Tennessee Lady Volunteers vs Morehead State Eagles  SPREAD -52.5 HOME   @1.893  DraftKings  · ⏳ PENDING
-  ncaa_w  Oklahoma Sooners vs UL Monroe Warhawks              SPREAD -47.5 HOME   @1.909  DraftKings  · ⏳ PENDING
+  nba_g_leagueSan Diego Clippers vs Windy City Bulls              MONEYLINE HOME      @1.690  average  · ⏳ PENDING
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    109.245u · every settled ticket on this card to this day
+  DAY     1 ticket · 0 won, 1 lost, 0 open · net -1.000u
+  BANK    108.245u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  1,601 legs / 1,090 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -64,9 +65,9 @@ CLOSEST TO PROVING AN EDGE
   nba_g_league / moneyline  20 legs   20 games  hit 65.0% vs market 59.6% ±11.0   ~711 games to go
   nba / spread           134 legs   84 games  hit 55.2% vs market 50.1% ±5.5   ~779 games to go
 
-CLOSING LINE  430 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 193 of 430
-              line moved toward us on 192 legs, against us on 193
+CLOSING LINE  432 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 193 of 432
+              line moved toward us on 192 legs, against us on 195
 
-TODAY    38 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    48 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
