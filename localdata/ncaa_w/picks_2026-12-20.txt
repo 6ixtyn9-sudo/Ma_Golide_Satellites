@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_W 2026-12-20
 ========================================================================
-Generated at: 2026-12-21 05:59 SAST
-History: 17197 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 37 · teams with 8+ finished games: 366/667
+Generated at: 2026-12-21 06:57 SAST
+History: 17198 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 37 · teams with 8+ finished games: 366/667
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -39,23 +39,12 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T01:54:29Z
       calibration=calibrated n=1634 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=22.8h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-5.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
-      MONEYLINE H1 -> AWAY · p=61.1% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T00:55:14Z
-      calibration=calibrated n=1628 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
   [provider:espn/team_history_empirical] USC Trojans vs Duke Blue Devils · KO 2026-12-21 05:00 SAST
       MONEYLINE full_game -> HOME · p=60.8% (raw 63.8%) @1.459 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T01:54:29Z
       calibration=calibrated n=1503 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=22.8h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-5.2h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [provider:espn/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
-      MONEYLINE full_game -> AWAY · p=51.8% (raw 57.1%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T00:55:14Z
-      calibration=calibrated n=1495 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] USC Trojans vs Duke Blue Devils · KO 2026-12-21 05:00 SAST
       SPREAD full_game +8.5 -> AWAY · p=48.3% (raw 55.5%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T01:54:29Z
@@ -86,11 +75,6 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T01:54:29Z
       calibration=calibrated n=199 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=22.8h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-5.2h · any_b2b=true
-  [team_history_empirical/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
-      MONEYLINE H1 -> HOME · p=43.3% (raw 53.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T00:55:14Z
-      calibration=calibrated n=1581 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -778,6 +762,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1435 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=true · home_rest=24.0h (b2b=true) · away_rest=22.0h (b2b=true) · diff=+2.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
+      MONEYLINE H1 -> AWAY · p=61.1% (raw 57.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-21T00:55:14Z
+      calibration=calibrated n=1628 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
   [provider:espn/team_history_empirical] Lindenwood Lions vs Central Michigan Chippewas · KO 2026-12-20 20:00 SAST
       MONEYLINE full_game -> HOME · p=60.8% (raw 63.7%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-20T16:56:21Z
@@ -1007,6 +996,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-20T18:58:18Z
       calibration=calibrated n=1577 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=true · home_rest=210.5h (b2b=false) · away_rest=28.5h (b2b=false) · diff=+182.0h · any_b2b=false
+  [provider:espn/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
+      MONEYLINE full_game -> AWAY · p=51.8% (raw 57.1%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-21T00:55:14Z
+      calibration=calibrated n=1495 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Illinois Fighting Illini vs Wright State Raiders · KO 2026-12-20 22:00 SAST
       SPREAD full_game +51.5 -> AWAY · p=51.4% (raw 58.0%) @1.926 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.926/1.893 · lifecycle=SETTLED · frozen_at=2026-12-20T18:58:18Z
@@ -1254,6 +1249,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=1.926/1.893 · lifecycle=SETTLED · frozen_at=2026-12-20T20:59:06Z
       calibration=calibrated n=199 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=44.0h (b2b=false) · diff=+23.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] South Florida Bulls vs Auburn Tigers · KO 2026-12-21 04:00 SAST
+      MONEYLINE H1 -> HOME · p=43.3% (raw 53.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-21T00:55:14Z
+      calibration=calibrated n=1581 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=true · home_rest=122.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=+46.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Boise State Broncos vs UC Riverside Highlanders · KO 2026-12-20 23:00 SAST
       MONEYLINE H1 -> HOME · p=42.5% (raw 52.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-20T19:59:52Z
@@ -1262,7 +1262,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=11 SETTLED=218
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=8 SETTLED=221
 Logical picks shown: 229 · superseded observations: 0 · book/model rows collapsed: 77
 Total archived pick evidence rows: 306
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
