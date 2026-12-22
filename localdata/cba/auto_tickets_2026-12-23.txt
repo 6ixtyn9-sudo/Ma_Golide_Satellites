@@ -3,7 +3,7 @@ MA GOLIDE PAPER TICKETS — CBA 2026-12-23
 NO MULTI-LEG PAPER ACCA — 2 of 2 candidate picks passed individual-pick ROI; no multi-leg acca was produced.
 
 CURRENT PAPER BANK (all dates): 102.506 units · free 100.506 / reserved 2.000
-Latest scan: 2026-12-22 18:48 SAST
+Latest scan: 2026-12-22 19:48 SAST
 
 Ticket decision pending — candidates and exact prices remain mutable until 2026-12-23 11:35 SAST (earlier pre-tip safety cutoff: 2026-12-23 11:35 SAST; first tip: 2026-12-23 13:35 SAST).
 
@@ -19,23 +19,26 @@ PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
 - A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
 - Current decision cutoff: 2026-12-23 11:35 SAST
 - Strict paper-lane status this scan: 1 multi-leg candidate(s) and 2 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @2.265 · no stake / no receipt
+  [DRAFT 2-LEG SLIP #1] @1.161 · no stake / no receipt
+    [NAMED-BOOK PRICE] Shanghai vs Sichuan · MONEYLINE full_game -> HOME · @1.010 bet365.us · p=91.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
     [NAMED-BOOK PRICE] Liaoning vs Fujian · MONEYLINE full_game -> HOME · @1.150 bet365.us · p=69.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Guangzhou vs Zhejiang Guangsha · MONEYLINE full_game -> HOME · @1.970 average · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT SINGLE SLIP #2] @1.800 · no stake / no receipt
-    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Xinjiang vs Guangdong · MONEYLINE full_game -> HOME · @1.800 average · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT 2-LEG SLIP #2] @1.176 · no stake / no receipt
+    [NAMED-BOOK PRICE] Ningbo Rockets vs Zhejiang Chouzhou · MONEYLINE full_game -> AWAY · @1.050 BetMGM.us · p=59.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [NAMED-BOOK PRICE] Nanjing Tongxi vs Shanxi Zhongyu · MONEYLINE full_game -> AWAY · @1.120 bet365.us · p=55.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT 2-LEG SLIP #3] @3.307 · no stake / no receipt
+    [NAMED-BOOK PRICE] Guangzhou vs Zhejiang Guangsha · MONEYLINE full_game -> HOME · @1.980 BetMGM.us · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Xinjiang vs Guangdong · MONEYLINE full_game -> HOME · @1.670 average · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
 Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - CBA:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=44 · model=0.1740 vs book=0.1835 · delta=-0.0095 · se=0.0215 · beats_book=yes
   - CBA:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=44 · model=0.1846 vs book=0.1835 · delta=+0.0010 · se=0.0207 · beats_book=no
 
-UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (22 audited; requires ≥70% historical success, n>10)
+UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (16 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
 All candidates remain individually recorded in the audit ledger; none are wager positions.
 
-UNPRICED → POSTED-SPREAD SHADOW (≥70% NO-PRICE MONEYLINE PICKS) — 0 tracked, 1 without a posted spread
+UNPRICED → POSTED-SPREAD SHADOW (≥70% NO-PRICE MONEYLINE PICKS) — 0 tracked, 0 without a posted spread
 Audit only: same side re-expressed against the bookmaker's posted full-game spread; no ticket, receipt, or stake; no bank/ROI impact.
 Lines come only from posted pre-match bookmaker spreads; no model-made lines. Games without a posted spread are not graded.
 Rolling 30-day settled record: 0W-0L-0P
-   1 qualifying no-price moneyline pick had no posted spread to track.
