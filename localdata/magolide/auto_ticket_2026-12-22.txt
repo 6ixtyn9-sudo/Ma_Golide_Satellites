@@ -16,7 +16,7 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   midday · 1 leg @ 1.480 · 1.000u · RESULT ⏳ pending
   cba     Jilin vs Shandong                                  MONEYLINE AWAY      @1.480  BetMGM.us  · ⏳ PENDING
   afternoon · 2 legs @ 3.837 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs  TOTAL +143.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs  TOTAL +143.5 OVER   @1.909  DraftKings  · ✅ WIN
   nba_g_leagueWisconsin Herd vs Salt Lake City Stars             MONEYLINE HOME      @2.010  average  · ❌ LOSS
   us_afternoon · 3 legs @ 4.884 · 1.000u · RESULT ⏳ pending
   ncaa_m  Rice Owls vs Texas Southern Tigers                 SPREAD -13.5 HOME   @1.971  DraftKings  · ⏳ PENDING
@@ -46,9 +46,9 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
-  afternoon · 2 legs @ 2.902 · 1.000u · RESULT ⏳ pending
-  ncaa_m  IU Indianapolis Jaguars vs Charleston Southern Buccaneers  MONEYLINE HOME      @1.552  DraftKings  · ⏳ PENDING
-  ncaa_w  Miami Hurricanes vs Boston College Eagles                  SPREAD -20.5 HOME   @1.870  DraftKings  · ⏳ PENDING
+  afternoon · 2 legs @ 2.902 · 1.000u · RESULT ✅ WON +1.902u
+  ncaa_m  IU Indianapolis Jaguars vs Charleston Southern Buccaneers  MONEYLINE HOME      @1.552  DraftKings  · ✅ WIN
+  ncaa_w  Miami Hurricanes vs Boston College Eagles                  SPREAD -20.5 HOME   @1.870  DraftKings  · ✅ WIN
   us_afternoon · 2 legs @ 3.743 · 1.000u · RESULT ⏳ pending
   ncaa_m  James Madison Dukes vs Coppin State Eagles                 SPREAD -19.5 HOME   @1.943  DraftKings  · ⏳ PENDING
   ncaa_m  Davidson Wildcats vs UT Martin Skyhawks                    SPREAD +9.5 AWAY    @1.926  DraftKings  · ⏳ PENDING
@@ -56,8 +56,8 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    110.315u · every settled ticket on this card to this day
+  DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.902u
+  BANK    112.217u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  1,749 legs / 1,196 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -65,9 +65,9 @@ CLOSEST TO PROVING AN EDGE
   nba / spread           147 legs   94 games  hit 54.4% vs market 50.1% ±5.2   ~1,115 games to go
   ncaa_w / spread        113 legs   64 games  hit 54.0% vs market 50.0% ±6.2   ~1,357 games to go
 
-CLOSING LINE  476 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 216 of 476
-              line moved toward us on 202 legs, against us on 202
+CLOSING LINE  479 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 218 of 479
+              line moved toward us on 203 legs, against us on 204
 
-TODAY    32 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    43 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
