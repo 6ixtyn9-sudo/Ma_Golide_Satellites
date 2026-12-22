@@ -4,7 +4,7 @@ MA GOLIDE AUTO TICKETS · 2026-12-22
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
-  us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
+  us_afternoon · no bet — nothing proven yet
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -14,11 +14,12 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.480 · 1.000u · RESULT ⏳ pending
-  cba     Jilin vs Shandong                                  MONEYLINE AWAY      @1.480  BetMGM.us  · ⏳ PENDING
+  cba     Jilin vs Shandong                                     MONEYLINE AWAY      @1.480  BetMGM.us  · ⏳ PENDING
   afternoon · 2 legs @ 3.837 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs  TOTAL +143.5 OVER   @1.909  DraftKings  · ⏳ PENDING
-  nba_g_leagueWisconsin Herd vs Salt Lake City Stars             MONEYLINE HOME      @2.010  average  · ⏳ PENDING
-  us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
+  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs     TOTAL +143.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  nba_g_leagueWisconsin Herd vs Salt Lake City Stars                MONEYLINE HOME      @2.010  average  · ⏳ PENDING
+  us_afternoon · 1 leg @ 1.420 · 1.000u · RESULT ⏳ pending
+  euroleagueHapoel IBI Tel Aviv vs Partizan Mozzart Bet Belgrade  MONEYLINE HOME      @1.420  bet365.us  · ⏳ PENDING
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -32,7 +33,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  William & Mary Tribe vs Coastal Carolina Chanticleers  MONEYLINE HOME      @1.313  DraftKings  · ⏳ PENDING
   euroleagueBesiktas Fuzul Istanbul vs Fenerbahce Tarfin Istanbul  MONEYLINE AWAY      @1.350  bet365.us  · ⏳ PENDING
   nba_g_leagueNoblesville Boom vs Oklahoma City Blue                 MONEYLINE HOME      @1.510  average  · ⏳ PENDING
-  us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
+  us_afternoon · no bet — no favourite at 60%+ left
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -45,7 +46,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   afternoon · 2 legs @ 2.902 · 1.000u · RESULT ⏳ pending
   ncaa_m  IU Indianapolis Jaguars vs Charleston Southern Buccaneers  MONEYLINE HOME      @1.552  DraftKings  · ⏳ PENDING
   ncaa_w  Miami Hurricanes vs Boston College Eagles                  SPREAD -20.5 HOME   @1.870  DraftKings  · ⏳ PENDING
-  us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
+  us_afternoon · no bet — no qualifying eligible pick left
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -62,6 +63,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  476 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 216 of 476
               line moved toward us on 202 legs, against us on 202
 
-TODAY    21 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    22 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
