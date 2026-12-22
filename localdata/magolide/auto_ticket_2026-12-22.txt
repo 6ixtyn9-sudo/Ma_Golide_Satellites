@@ -31,18 +31,18 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
-  afternoon · 3 legs @ 2.678 · 1.000u · RESULT ⏳ pending
-  ncaa_m  William & Mary Tribe vs Coastal Carolina Chanticleers  MONEYLINE HOME      @1.313  DraftKings  · ⏳ PENDING
-  euroleagueBesiktas Fuzul Istanbul vs Fenerbahce Tarfin Istanbul  MONEYLINE AWAY      @1.350  bet365.us  · ⏳ PENDING
-  nba_g_leagueNoblesville Boom vs Oklahoma City Blue                 MONEYLINE HOME      @1.510  average  · ⏳ PENDING
+  afternoon · 3 legs @ 2.678 · 1.000u · RESULT ✅ WON +1.678u
+  ncaa_m  William & Mary Tribe vs Coastal Carolina Chanticleers  MONEYLINE HOME      @1.313  DraftKings  · ✅ WIN
+  euroleagueBesiktas Fuzul Istanbul vs Fenerbahce Tarfin Istanbul  MONEYLINE AWAY      @1.350  bet365.us  · ✅ WIN
+  nba_g_leagueNoblesville Boom vs Oklahoma City Blue                 MONEYLINE HOME      @1.510  average  · ✅ WIN
   us_afternoon · 1 leg @ 1.420 · 1.000u · RESULT ⏳ pending
   euroleagueHapoel IBI Tel Aviv vs Partizan Mozzart Bet Belgrade   MONEYLINE HOME      @1.420  bet365.us  · ⏳ PENDING
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    97.197u · every settled ticket on this card to this day
+  DAY     1 ticket · 1 won, 0 lost, 0 open · net +1.678u
+  BANK    98.875u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -65,9 +65,9 @@ CLOSEST TO PROVING AN EDGE
   nba / spread           147 legs   94 games  hit 54.4% vs market 50.1% ±5.2   ~1,115 games to go
   ncaa_w / spread        113 legs   64 games  hit 54.0% vs market 50.0% ±6.2   ~1,357 games to go
 
-CLOSING LINE  479 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 218 of 479
-              line moved toward us on 203 legs, against us on 204
+CLOSING LINE  481 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 218 of 481
+              line moved toward us on 203 legs, against us on 205
 
-TODAY    43 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    47 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
