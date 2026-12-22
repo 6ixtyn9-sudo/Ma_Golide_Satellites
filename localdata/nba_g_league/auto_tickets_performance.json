@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 3,
-  "awaiting_game_legs_open": 3,
+  "awaiting_game_legs": 2,
+  "awaiting_game_legs_open": 2,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -352,9 +352,10 @@
       "wins": 1
     },
     {
-      "awaiting_game_legs": 3,
+      "awaiting_game_legs": 2,
       "bank_units": 104.8931,
       "candidate_pool_outcomes": {
+        "660161edafe58a1fe3d6": "win",
         "6d2775a0a50016f17592": "loss"
       },
       "date": "2026-12-22",
@@ -368,7 +369,7 @@
       "pending_units": 1.0,
       "positions": [
         {
-          "awaiting_game_legs": 3,
+          "awaiting_game_legs": 2,
           "bookmakers": [
             "average"
           ],
@@ -380,7 +381,7 @@
           "leg_outcomes": [
             null,
             null,
-            null
+            "win"
           ],
           "legs": [
             {
@@ -421,12 +422,12 @@
               "book_provider": "betexplorer",
               "forecast_id": "660161edafe58a1fe3d6",
               "game_id": "401933003",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Westchester Knicks",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "660161edafe58a1fe3d6",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-22T18:30:00Z",
               "selected_decimal_price": 2.33,
               "selection": "home"
@@ -442,7 +443,7 @@
           "stake_units": 1.0,
           "ticket_id": "f0bf933f2a9cabcad973",
           "ticket_type": "acca",
-          "unresolved_legs": 3
+          "unresolved_legs": 2
         }
       ],
       "profit_units": null,
@@ -454,7 +455,7 @@
       "settled_positions": 0,
       "settled_singles": 0,
       "staked_units": 0,
-      "unresolved_result_legs": 3,
+      "unresolved_result_legs": 2,
       "wins": 0
     }
   ],
@@ -474,14 +475,14 @@
   "result_unresolvable_legs": 0,
   "roi": 1.223275,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.31242595438052717,
-  "selected_leg_brier_delta": -0.02540026369438429,
-  "selected_leg_brier_score": 0.28702569068614286,
+  "selected_leg_book_brier_score": 0.3179889165260908,
+  "selected_leg_brier_delta": -0.040965928359590786,
+  "selected_leg_brier_score": 0.2770229881665,
   "settled_accas": 3,
   "settled_positions": 4,
   "settled_singles": 1,
   "settled_stake_units": 4.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 3,
+  "unresolved_result_legs": 2,
   "wins": 2
 }

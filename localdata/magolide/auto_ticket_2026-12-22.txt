@@ -5,7 +5,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing proven yet
   us_afternoon · no bet — nothing proven yet
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · no bet — nothing proven yet
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -14,15 +14,18 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 1 leg @ 1.480 · 1.000u · RESULT ⏳ pending
-  cba     Jilin vs Shandong                                  MONEYLINE AWAY      @1.480  BetMGM.us  · ⏳ PENDING
+  cba     Jilin vs Shandong                                    MONEYLINE AWAY      @1.480  BetMGM.us  · ⏳ PENDING
   afternoon · 2 legs @ 3.837 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs  TOTAL +143.5 OVER   @1.909  DraftKings  · ✅ WIN
-  nba_g_leagueWisconsin Herd vs Salt Lake City Stars             MONEYLINE HOME      @2.010  average  · ❌ LOSS
+  ncaa_w  Illinois Fighting Illini vs Old Dominion Monarchs    TOTAL +143.5 OVER   @1.909  DraftKings  · ✅ WIN
+  nba_g_leagueWisconsin Herd vs Salt Lake City Stars               MONEYLINE HOME      @2.010  average  · ❌ LOSS
   us_afternoon · 3 legs @ 4.884 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Rice Owls vs Texas Southern Tigers                 SPREAD -13.5 HOME   @1.971  DraftKings  · ⏳ PENDING
-  ncaa_m  Louisiana Tech Bulldogs vs Jackson State Tigers    SPREAD -12.5 HOME   @1.877  DraftKings  · ⏳ PENDING
-  euroleagueFC Bayern Munich vs Olympiacos Piraeus             MONEYLINE AWAY      @1.320  average  · ⏳ PENDING
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  ncaa_m  Rice Owls vs Texas Southern Tigers                   SPREAD -13.5 HOME   @1.971  DraftKings  · ⏳ PENDING
+  ncaa_m  Louisiana Tech Bulldogs vs Jackson State Tigers      SPREAD -12.5 HOME   @1.877  DraftKings  · ⏳ PENDING
+  euroleagueFC Bayern Munich vs Olympiacos Piraeus               MONEYLINE AWAY      @1.320  average  · ✅ WIN
+  us_evening · 3 legs @ 3.427 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Drexel Dragons vs Norfolk State Spartans             MONEYLINE HOME      @1.303  DraftKings  · ⏳ PENDING
+  ncaa_m  Michigan State Spartans vs Oakland Golden Grizzlies  SPREAD -27.5 HOME   @1.943  DraftKings  · ⏳ PENDING
+  ncaa_m  Rhode Island Rams vs Buffalo Bulls                   MONEYLINE HOME      @1.353  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -37,7 +40,9 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   nba_g_leagueNoblesville Boom vs Oklahoma City Blue                 MONEYLINE HOME      @1.510  average  · ✅ WIN
   us_afternoon · 1 leg @ 1.420 · 1.000u · RESULT ⏳ pending
   euroleagueHapoel IBI Tel Aviv vs Partizan Mozzart Bet Belgrade   MONEYLINE HOME      @1.420  bet365.us  · ⏳ PENDING
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · 2 legs @ 2.062 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Loyola Marymount Lions vs Wyoming Cowboys              MONEYLINE AWAY      @1.391  DraftKings  · ⏳ PENDING
+  ncaa_m  Pennsylvania Quakers vs American University Eagles     MONEYLINE HOME      @1.483  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -52,7 +57,9 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   us_afternoon · 2 legs @ 3.743 · 1.000u · RESULT ⏳ pending
   ncaa_m  James Madison Dukes vs Coppin State Eagles                 SPREAD -19.5 HOME   @1.943  DraftKings  · ⏳ PENDING
   ncaa_m  Davidson Wildcats vs UT Martin Skyhawks                    SPREAD +9.5 AWAY    @1.926  DraftKings  · ⏳ PENDING
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · 2 legs @ 3.502 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Wofford Terriers vs Western Carolina Catamounts            SPREAD +1.5 HOME    @1.826  DraftKings  · ⏳ PENDING
+  ncaa_m  Kansas Jayhawks vs Indiana State Sycamores                 TOTAL +154.5 UNDER  @1.917  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -65,9 +72,9 @@ CLOSEST TO PROVING AN EDGE
   nba / spread           147 legs   94 games  hit 54.4% vs market 50.1% ±5.2   ~1,115 games to go
   ncaa_w / spread        113 legs   64 games  hit 54.0% vs market 50.0% ±6.2   ~1,357 games to go
 
-CLOSING LINE  481 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 218 of 481
-              line moved toward us on 203 legs, against us on 205
+CLOSING LINE  484 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 219 of 484
+              line moved toward us on 203 legs, against us on 206
 
-TODAY    47 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    63 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40 · lithuania_nkl 39/40
