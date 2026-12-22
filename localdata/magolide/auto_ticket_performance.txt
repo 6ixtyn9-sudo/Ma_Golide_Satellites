@@ -1,13 +1,13 @@
 MA GOLIDE AUTO TICKET PERFORMANCE
 =================================
 
-window   2026-11-30 .. 2026-12-21 · 22 dated cards · read back from the cards themselves
+window   2026-11-30 .. 2026-12-22 · 23 dated cards · read back from the cards themselves
 
 card      tickets  won  lost  open        net       bank
 EDGE            0    0     0     0    +0.000u   100.000u
 MODEL          75   22    50     3   -10.636u    89.364u
 BANKER         40   17    23     0    -2.803u    97.197u
-INVERTED       30   12    17     1   +11.315u   111.315u
+INVERTED       30   12    18     0   +10.315u   110.315u
 
 by slate
 date                    EDGE           MODEL          BANKER        INVERTED
@@ -32,13 +32,13 @@ date                    EDGE           MODEL          BANKER        INVERTED
 2026-12-18                 -         -0.221u         -2.000u         +2.568u
 2026-12-19                 -         -3.000u         +2.069u         -3.000u
 2026-12-20                 -         +0.646u         +1.262u         +1.615u
-2026-12-21                 -         +0.263u         +1.280u         +2.070u
+2026-12-21                 -         +0.263u         +1.280u         +1.070u
+2026-12-22                 -               -               -               -
 
 open tickets
   2026-12-19  MODEL    midday · 2 legs · awaiting a grade
   2026-12-20  MODEL    midday · 1 leg · awaiting a grade
   2026-12-21  MODEL    midday · 2 legs · awaiting a grade
-  2026-12-21  INVERTED late · 2 legs · awaiting a grade
 
 bank is 100 + every settled ticket on the dated cards, so it can only move when a leg
 settles. Cards are written once, on their day, and never re-composed: a card states its
