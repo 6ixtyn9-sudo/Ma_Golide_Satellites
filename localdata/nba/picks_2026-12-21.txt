@@ -1,7 +1,7 @@
 Ma Golide Picks — NBA 2026-12-21
 ========================================================================
-Generated at: 2026-12-22 00:52 SAST
-History: 9561 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 81 · teams with 8+ finished games: 30/56
+Generated at: 2026-12-22 01:48 SAST
+History: 9611 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 81 · teams with 8+ finished games: 30/56
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -12,7 +12,7 @@ ELIGIBLE CLEAN PICKS
 ========================================================================
   [team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       MONEYLINE full_game -> HOME · p=77.5% (raw 85.5%) @1.192 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=277 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
@@ -28,6 +28,7 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=277 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=49.5h (b2b=false) · diff=-25.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [team_history_empirical/team_history_empirical] Brooklyn Nets vs Portland Trail Blazers · KO 2026-12-22 02:30 SAST
       MONEYLINE full_game -> AWAY · p=72.8% (raw 77.5%) @1.288 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T22:52:11Z
@@ -40,9 +41,10 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=277 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
-      MONEYLINE full_game -> HOME · p=65.6% (raw 75.0%) @1.296 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=65.6% (raw 75.0%) @1.307 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=277 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
@@ -54,7 +56,7 @@ ELIGIBLE CLEAN PICKS
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
   [team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       MONEYLINE full_game -> AWAY · p=59.6% (raw 63.5%) @1.538 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=277 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
       collapsed_observations=4 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn, provider:hardwood, team_history_empirical
@@ -65,8 +67,8 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+23.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
   [context_availability+team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
-      SPREAD full_game +8.5 -> AWAY · p=57.7% (raw 53.5%) @1.943 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      SPREAD full_game +8.5 -> AWAY · p=57.7% (raw 53.5%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=187 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
@@ -78,7 +80,7 @@ ELIGIBLE CLEAN PICKS
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [context_availability+team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       SPREAD full_game +11.5 -> AWAY · p=56.8% (raw 51.5%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=187 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
@@ -88,6 +90,7 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=187 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [team_history_empirical/team_history_empirical] Miami Heat vs Chicago Bulls · KO 2026-12-22 02:30 SAST
       SPREAD full_game +7.5 -> AWAY · p=55.8% (raw 52.5%) @1.952 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T22:52:11Z
@@ -95,7 +98,7 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=false · home_rest=25.5h (b2b=true) · away_rest=47.5h (b2b=false) · diff=-22.0h · any_b2b=true
   [context_availability+team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       TOTAL full_game 223.5 -> UNDER · p=52.2% (raw 54.0%) @1.885 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=189 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
   [context_availability+team_history_empirical/team_history_empirical] Los Angeles Clippers vs Denver Nuggets · KO 2026-12-22 05:30 SAST
@@ -104,6 +107,7 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=187 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=49.5h (b2b=false) · diff=-25.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:espn+team_history_empirical, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [provider:espn+team_history_empirical/team_history_empirical] Charlotte Hornets vs Philadelphia 76ers · KO 2026-12-22 02:00 SAST
       SPREAD full_game -1.5 -> AWAY · p=52.0% (raw 51.5%) @1.885 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T22:52:11Z
@@ -111,7 +115,7 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=-47.0h · any_b2b=false
   [provider:espn+team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       SPREAD full_game -4.5 -> AWAY · p=52.0% (raw 51.5%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=192 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
   [context_availability+team_history_empirical/team_history_empirical] Brooklyn Nets vs Portland Trail Blazers · KO 2026-12-22 02:30 SAST
@@ -121,7 +125,7 @@ ELIGIBLE CLEAN PICKS
       venue/rest (evidence only) · neutral_site=false · home_rest=28.5h (b2b=false) · away_rest=49.5h (b2b=false) · diff=-21.0h · any_b2b=false
   [context_availability+team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
       TOTAL full_game 220.5 -> UNDER · p=52.0% (raw 52.5%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=189 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
   [context_availability+team_history_empirical/team_history_empirical] Orlando Magic vs Sacramento Kings · KO 2026-12-22 02:00 SAST
@@ -143,7 +147,7 @@ ELIGIBLE CLEAN PICKS
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:hardwood+team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       SPREAD full_game -11.5 -> HOME · p=51.0% (raw 55.0%) @1.917 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=179 · reasons=none · prediction=hardwood
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical
@@ -155,7 +159,7 @@ ELIGIBLE CLEAN PICKS
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [context_availability+team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       SPREAD full_game +4.5 -> HOME · p=50.6% (raw 55.0%) @1.926 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=187 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
@@ -172,7 +176,7 @@ WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       MONEYLINE H1 -> HOME · p=71.7% (raw 81.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=268 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] Orlando Magic vs Sacramento Kings · KO 2026-12-22 02:00 SAST
@@ -192,7 +196,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
       MONEYLINE H1 -> HOME · p=55.3% (raw 55.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=268 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Los Angeles Clippers vs Denver Nuggets · KO 2026-12-22 05:30 SAST
@@ -212,7 +216,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=-47.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       MONEYLINE H1 -> AWAY · p=50.0% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=268 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] Orlando Magic vs Sacramento Kings · KO 2026-12-22 02:00 SAST
@@ -242,12 +246,12 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] San Antonio Spurs vs Milwaukee Bucks · KO 2026-12-22 03:00 SAST
       HIGHEST QUARTER full_game -> Q3 · p=31.3% (raw 33.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=261 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=24.0h (b2b=true) · diff=+1.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
       HIGHEST QUARTER full_game -> Q3 · p=30.7% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=261 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Cleveland Cavaliers vs New York Knicks · KO 2026-12-22 02:00 SAST
@@ -262,7 +266,7 @@ WATCHLIST — NO MATCHED ODDS
       venue/rest (evidence only) · neutral_site=false · home_rest=25.5h (b2b=true) · away_rest=47.5h (b2b=false) · diff=-22.0h · any_b2b=true
   [team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       HIGHEST QUARTER full_game -> Q1 · p=28.5% (raw 28.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=261 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
 
@@ -308,7 +312,7 @@ SKIPPED — INELIGIBLE
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
   [provider:hardwood+team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
       TOTAL full_game 220.5 -> OVER · p=48.2% (raw 51.0%) @1.943 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=188 · reasons=below_calibrated_probability_floor · prediction=hardwood
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn+team_history_empirical, provider:hardwood+team_history_empirical
@@ -319,7 +323,7 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=25.0h (b2b=true) · diff=+23.0h · any_b2b=true
   [provider:hardwood+team_history_empirical/team_history_empirical] New Orleans Pelicans vs Memphis Grizzlies · KO 2026-12-22 03:00 SAST
       TOTAL full_game 228.5 -> UNDER · p=47.4% (raw 52.5%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=188 · reasons=below_calibrated_probability_floor · prediction=hardwood
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=28.0h (b2b=false) · diff=-3.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical
@@ -330,25 +334,27 @@ SKIPPED — INELIGIBLE
       venue/rest (evidence only) · neutral_site=false · home_rest=25.0h (b2b=true) · away_rest=72.0h (b2b=false) · diff=-47.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
   [team_history_empirical/team_history_empirical] Los Angeles Clippers vs Denver Nuggets · KO 2026-12-22 05:30 SAST
-      TOTAL full_game 230.5 -> UNDER · p=46.4% (raw 51.0%) @1.935 DraftKings
+      TOTAL full_game 230.5 -> UNDER · p=46.4% (raw 51.0%) @1.885 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=202 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=24.5h (b2b=true) · away_rest=49.5h (b2b=false) · diff=-25.0h · any_b2b=true
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [provider:hardwood+team_history_empirical/team_history_empirical] Los Angeles Lakers vs Indiana Pacers · KO 2026-12-22 05:00 SAST
       TOTAL full_game 230.5 -> UNDER · p=45.9% (raw 51.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=188 · reasons=below_calibrated_probability_floor · prediction=hardwood
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
       collapsed_observations=3 · books_quoted=1: DraftKings · surfaces=context_availability+team_history_empirical, provider:hardwood+team_history_empirical, team_history_empirical
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:44Z
   [provider:espn+team_history_empirical/team_history_empirical] Miami Heat vs Chicago Bulls · KO 2026-12-22 02:30 SAST
       TOTAL full_game 235.5 -> OVER · p=45.2% (raw 51.0%) @1.877 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T22:52:11Z
       calibration=calibrated n=201 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=25.5h (b2b=true) · away_rest=47.5h (b2b=false) · diff=-22.0h · any_b2b=true
   [provider:espn+team_history_empirical/team_history_empirical] Minnesota Timberwolves vs Phoenix Suns · KO 2026-12-22 03:00 SAST
-      SPREAD full_game -8.5 -> HOME · p=37.7% (raw 51.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      SPREAD full_game -8.5 -> HOME · p=37.7% (raw 51.5%) @1.943 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-21T23:48:57Z
       calibration=calibrated n=192 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=28.0h (b2b=false) · diff=+44.0h · any_b2b=false
   [provider:espn+team_history_empirical/team_history_empirical] Los Angeles Lakers vs Indiana Pacers · KO 2026-12-22 05:00 SAST
@@ -356,6 +362,7 @@ SKIPPED — INELIGIBLE
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=192 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=49.0h (b2b=false) · away_rest=24.0h (b2b=true) · diff=+25.0h · any_b2b=true
+      archived_revisions=2 · latest_evidence_utc=2026-12-21T23:47:47Z
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
@@ -368,7 +375,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=26 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=19 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=15
 ROI-qualified individual paper singles: 0
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 60 · superseded observations: 0 · book/model rows collapsed: 52
-Total archived pick evidence rows: 112
+Logical picks shown: 60 · superseded observations: 18 · book/model rows collapsed: 52
+Total archived pick evidence rows: 130
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
