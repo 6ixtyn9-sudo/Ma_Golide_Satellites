@@ -3,41 +3,25 @@ MA GOLIDE PAPER TICKETS — NBA 2026-12-22
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-22 08:48 SAST
+Latest scan: 2026-12-22 12:49 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-22 12:00 SAST (12:00 SAST publication: 2026-12-22 12:00 SAST; first tip: 2026-12-23 02:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-22 12:49 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-22 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @3.711 · no stake / no receipt
-    [NAMED-BOOK PRICE] Washington Wizards vs Toronto Raptors · MONEYLINE full_game -> AWAY · @1.952 DraftKings · p=61.1% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Golden State Warriors vs Dallas Mavericks · SPREAD full_game +3.5 -> AWAY · @1.901 DraftKings · p=58.0% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT SINGLE SLIP #2] @1.763 · no stake / no receipt
-    [NAMED-BOOK PRICE] Oklahoma City Thunder vs Detroit Pistons · MONEYLINE full_game -> HOME · @1.763 DraftKings · p=52.7% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=211 · model=0.2296 vs book=0.2255 · delta=+0.0041 · se=0.0045 · beats_book=no
-  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=210 · model=0.2259 vs book=0.2253 · delta=+0.0006 · se=0.0043 · beats_book=no
-  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=210 · model=0.2526 vs book=0.2495 · delta=+0.0031 · se=0.0034 · beats_book=no
-  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=209 · model=0.2544 vs book=0.2501 · delta=+0.0043 · se=0.0057 · beats_book=no
-  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=209 · model=0.2540 vs book=0.2509 · delta=+0.0031 · se=0.0045 · beats_book=no
-  - NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=202 · model=0.2513 vs book=0.2493 · delta=+0.0020 · se=0.0030 · beats_book=no
-  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=198 · model=0.2557 vs book=0.2508 · delta=+0.0049 · se=0.0046 · beats_book=no
-  - NBA:moneyline:full_game:provider:hardwood:provider_prediction-49951c95f639 · n=197 · model=0.2353 vs book=0.2316 · delta=+0.0037 · se=0.0061 · beats_book=no
-  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=197 · model=0.2511 vs book=0.2494 · delta=+0.0017 · se=0.0040 · beats_book=no
-  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=194 · model=0.2334 vs book=0.2301 · delta=+0.0033 · se=0.0048 · beats_book=no
-  - NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=188 · model=0.2498 vs book=0.2491 · delta=+0.0007 · se=0.0029 · beats_book=no
+  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=213 · model=0.2284 vs book=0.2238 · delta=+0.0045 · se=0.0045 · beats_book=no
+  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=212 · model=0.2245 vs book=0.2236 · delta=+0.0009 · se=0.0043 · beats_book=no
+  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=212 · model=0.2521 vs book=0.2495 · delta=+0.0026 · se=0.0034 · beats_book=no
+  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=212 · model=0.2554 vs book=0.2501 · delta=+0.0053 · se=0.0057 · beats_book=no
+  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=212 · model=0.2543 vs book=0.2509 · delta=+0.0034 · se=0.0045 · beats_book=no
+  - NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=205 · model=0.2501 vs book=0.2494 · delta=+0.0007 · se=0.0031 · beats_book=no
+  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=201 · model=0.2559 vs book=0.2509 · delta=+0.0050 · se=0.0046 · beats_book=no
+  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=199 · model=0.2508 vs book=0.2494 · delta=+0.0015 · se=0.0040 · beats_book=no
+  - NBA:moneyline:full_game:provider:hardwood:provider_prediction-49951c95f639 · n=198 · model=0.2347 vs book=0.2307 · delta=+0.0040 · se=0.0061 · beats_book=no
+  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=196 · model=0.2318 vs book=0.2283 · delta=+0.0035 · se=0.0048 · beats_book=no
+  - NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=189 · model=0.2495 vs book=0.2491 · delta=+0.0004 · se=0.0029 · beats_book=no
 
 UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (6 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
@@ -50,4 +34,4 @@ Rolling 30-day settled record: 0W-0L-0P
 
 ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 13 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Washington Wizards vs Toronto Raptors · 2026-12-23 02:00 SAST · Full-game moneyline: Toronto Raptors (away) · p=61.1% · @1.952 DraftKings (observed 2026-12-22T06:47:31Z) · EV=+19.2% · blockers: implausible_claimed_edge · forecast=cc1cd916f4be5ffb9e25
+    [⏳ PENDING] Washington Wizards vs Toronto Raptors · 2026-12-23 02:00 SAST · Full-game moneyline: Toronto Raptors (away) · p=61.1% · @1.952 DraftKings (observed 2026-12-22T10:47:50Z) · EV=+19.2% · blockers: implausible_claimed_edge · forecast=dd9c324729e199f2d9e9
