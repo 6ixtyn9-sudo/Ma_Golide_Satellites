@@ -17,9 +17,9 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   cba     Xinjiang vs Guangdong                           MONEYLINE HOME      @1.630  bet365.us  · ⏳ PENDING
   cba     Guangzhou vs Zhejiang Guangsha                  MONEYLINE HOME      @1.540  average  · ⏳ PENDING
   cba     Tianjin vs Shenzhen                             MONEYLINE HOME      @1.400  bet365.us  · ⏳ PENDING
-  afternoon · 2 legs @ 3.464 · 1.000u · RESULT ⏳ pending
+  afternoon · 2 legs @ 3.464 · 1.000u · RESULT ❌ LOST -1.000u
   euroleagueDubai Basketball vs Panathinaikos AKTOR Athens  MONEYLINE HOME      @1.830  bet365.us  · ✅ WIN
-  ncaa_w  High Point Panthers vs Norfolk State Spartans   SPREAD -16.5 HOME   @1.893  DraftKings  · ⏳ PENDING
+  ncaa_w  High Point Panthers vs Norfolk State Spartans   SPREAD -16.5 HOME   @1.893  DraftKings  · ❌ LOSS
   us_afternoon · 2 legs @ 3.727 · 1.000u · RESULT ⏳ pending
   ncaa_m  UConn Huskies vs Georgetown Hoyas               SPREAD -13.5 HOME   @1.952  DraftKings  · ⏳ PENDING
   ncaa_m  Robert Morris Colonials vs Ohio Bobcats         TOTAL +149.5 UNDER  @1.909  DraftKings  · ⏳ PENDING
@@ -27,8 +27,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
-  BANK    86.364u · every settled ticket on this card to this day
+  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
+  BANK    85.364u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -44,15 +44,15 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
-  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Georgetown Hoyas vs Providence Friars  SPREAD -10.5 HOME   @1.909  DraftKings  · ⏳ PENDING
+  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ✅ WON +0.909u
+  ncaa_w  Georgetown Hoyas vs Providence Friars  SPREAD -10.5 HOME   @1.909  DraftKings  · ✅ WIN
   us_afternoon · no bet — no qualifying eligible pick left
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     1 ticket · 0 won, 0 lost, 1 open · net +0.000u
-  BANK    113.218u · every settled ticket on this card to this day
+  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.909u
+  BANK    114.127u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  1,877 legs / 1,281 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -60,7 +60,7 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / spread        119 legs   67 games  hit 56.3% vs market 50.0% ±6.1   ~504 games to go
   ncaa_w / total         104 legs   89 games  hit 53.8% vs market 50.1% ±5.3   ~1,485 games to go
 
-CLOSING LINE  501 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 238 of 501
+CLOSING LINE  504 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 240 of 504
               line moved toward us on 199 legs, against us on 225
 
 TODAY    26 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
