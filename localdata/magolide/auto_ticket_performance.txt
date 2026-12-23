@@ -7,7 +7,7 @@ card      tickets  won  lost  open        net       bank
 EDGE            0    0     0     0    +0.000u   100.000u
 MODEL          79   22    51     6   -11.636u    88.364u
 BANKER         42   18    23     1    -1.125u    98.875u
-INVERTED       32   13    18     1   +12.217u   112.217u
+INVERTED       33   13    18     2   +12.217u   112.217u
 
 by slate
 date                    EDGE           MODEL          BANKER        INVERTED
@@ -41,9 +41,10 @@ open tickets
   2026-12-21  MODEL    midday · 2 legs · awaiting a grade
   2026-12-22  MODEL    midday · 1 leg · awaiting a grade
   2026-12-22  MODEL    evening · 2 legs · awaiting a grade
-  2026-12-22  MODEL    late · 1 leg · awaiting a grade
+  2026-12-22  MODEL    late · 2 legs · awaiting a grade
   2026-12-22  BANKER   evening · 2 legs · awaiting a grade
   2026-12-22  INVERTED evening · 2 legs · awaiting a grade
+  2026-12-22  INVERTED late · 2 legs · awaiting a grade
 
 bank is 100 + every settled ticket on the dated cards, so it can only move when a leg
 settles. Cards are written once, on their day, and never re-composed: a card states its
