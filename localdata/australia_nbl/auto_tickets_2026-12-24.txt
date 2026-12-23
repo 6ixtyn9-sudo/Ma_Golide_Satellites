@@ -1,9 +1,9 @@
 MA GOLIDE PAPER TICKETS — AUSTRALIA_NBL 2026-12-24
 ========================================================================
-NO PAPER BET — no forecasts passed the paper eligibility gates.
+NO PAPER BET — one ROI-qualified selection was present, but its preserved eligibility/price evidence could not be frozen as a single; no multi-leg ticket was forced.
 
 CURRENT PAPER BANK (all dates): 99.000 units · free 99.000 / reserved 0.000
-Latest scan: 2026-12-23 16:47 SAST
+Latest scan: 2026-12-23 17:47 SAST
 
 Ticket decision pending — candidates and exact prices remain mutable until 2026-12-24 08:00 SAST (earlier pre-tip safety cutoff: 2026-12-24 08:00 SAST; first tip: 2026-12-24 10:00 SAST).
 
@@ -18,14 +18,16 @@ PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
 - Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
 - A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
 - Current decision cutoff: 2026-12-24 08:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  (none — no exact, current named-book price was available before tip)
+- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 1 ROI-qualified single(s) passed the strict model/price funnel.
+  [DRAFT SINGLE SLIP #1] @1.500 · no stake / no receipt
+    [NAMED-BOOK PRICE] Adelaide 36ers vs Perth Wildcats · MONEYLINE full_game -> HOME · @1.500 BetMGM.us · p=57.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - AUSTRALIA_NBL:moneyline:full_game:team_history_empirical:team_history_empirical-cb419eb48826 · n=14 · model=0.2596 vs book=0.2574 · delta=+0.0022 · se=0.0244 · beats_book=no
   - AUSTRALIA_NBL:moneyline:full_game:provider:history_model:provider_prediction-1a8e07eab6ae · n=9 · model=0.2526 vs book=0.2892 · delta=-0.0366 · se=0.0269 · beats_book=yes
 
-UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (4 audited; requires ≥70% historical success, n>10)
+UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (2 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
 All candidates remain individually recorded in the audit ledger; none are wager positions.
 
