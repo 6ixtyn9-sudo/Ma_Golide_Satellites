@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 1,
-  "awaiting_game_legs_open": 1,
+  "awaiting_game_legs": 0,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -986,7 +986,7 @@
       "wins": 0
     },
     {
-      "awaiting_game_legs": 1,
+      "awaiting_game_legs": 0,
       "bank_units": 102.50592,
       "date": "2026-12-24",
       "decision_id": "51558483346_cba_1_attempt_1",
@@ -999,7 +999,7 @@
       "pending_units": 1.0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "BetMGM.us"
           ],
@@ -1024,7 +1024,7 @@
               "market": "moneyline",
               "period": "full_game",
               "pick_id": "c2cf46e66db603d54840",
-              "result_resolution_status": "awaiting_game",
+              "result_resolution_status": "result_unresolvable",
               "scheduled_utc": "2026-12-24T11:35:00Z",
               "selected_decimal_price": 1.36,
               "selection": "home"
@@ -1036,7 +1036,7 @@
           "publication_index": 1,
           "push_legs": 0,
           "ranking_status": "paper_only_roi_qualified_single",
-          "result_unresolvable_legs": 0,
+          "result_unresolvable_legs": 1,
           "stake_units": 1.0,
           "ticket_id": "b1dc410f757929bc8e65",
           "ticket_type": "single",
@@ -1046,7 +1046,7 @@
       "profit_units": null,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-24_decision.json",
-      "result_unresolvable_legs": 0,
+      "result_unresolvable_legs": 1,
       "returned_units": null,
       "settled_accas": 0,
       "settled_positions": 0,
@@ -1069,7 +1069,7 @@
   "pending_singles": 1,
   "profit_units": 2.5059200000000015,
   "pushes": 0,
-  "result_unresolvable_legs": 7,
+  "result_unresolvable_legs": 8,
   "roi": 0.3132400000000002,
   "schema_version": "magolide.operator",
   "selected_leg_book_brier_score": 0.10824684481158335,
