@@ -3,7 +3,7 @@ MA GOLIDE PAPER TICKETS — CBA 2026-12-25
 NO MULTI-LEG PAPER ACCA — 2 of 3 candidate picks passed individual-pick ROI; no multi-leg acca was produced.
 
 CURRENT PAPER BANK (all dates): 102.506 units · free 98.506 / reserved 4.000
-Latest scan: 2026-12-25 00:47 SAST
+Latest scan: 2026-12-25 01:47 SAST
 
 Ticket decision pending — candidates and exact prices remain mutable until 2026-12-25 11:35 SAST (earlier pre-tip safety cutoff: 2026-12-25 11:35 SAST; first tip: 2026-12-25 13:35 SAST).
 
@@ -21,15 +21,15 @@ PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
 - Strict paper-lane status this scan: 1 multi-leg candidate(s) and 2 ROI-qualified single(s) passed the strict model/price funnel.
   [DRAFT 2-LEG SLIP #1] @1.510 · no stake / no receipt
     [NAMED-BOOK PRICE] Shanghai vs Shandong · MONEYLINE full_game -> HOME · @1.280 BetMGM.us · p=73.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Liaoning vs Tianjin · MONEYLINE full_game -> HOME · @1.180 bet365.us · p=72.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #2] @1.887 · no stake / no receipt
+    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Liaoning vs Tianjin · MONEYLINE full_game -> HOME · @1.180 average · p=72.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT 2-LEG SLIP #2] @1.820 · no stake / no receipt
     [NAMED-BOOK PRICE] Xinjiang vs Fujian · MONEYLINE full_game -> HOME · @1.670 BetMGM.us · p=61.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [AGGREGATE-CONSENSUS PRICE — NOT A NAMED-BOOK QUOTE] Nanjing Tongxi vs Zhejiang Chouzhou · MONEYLINE full_game -> AWAY · @1.130 average · p=58.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [NAMED-BOOK PRICE] Nanjing Tongxi vs Zhejiang Chouzhou · MONEYLINE full_game -> AWAY · @1.090 bet365.us · p=58.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
   [DRAFT 2-LEG SLIP #3] @6.303 · no stake / no receipt
     [NAMED-BOOK PRICE] Shenzhen vs Zhejiang Guangsha · MONEYLINE full_game -> HOME · @1.910 BetMGM.us · p=57.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
     [NAMED-BOOK PRICE] Ningbo Rockets vs Jiangsu Dragons · MONEYLINE full_game -> HOME · @3.300 BetMGM.us · p=57.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT SINGLE SLIP #4] @1.160 · no stake / no receipt
-    [NAMED-BOOK PRICE] Sichuan vs Guangzhou · MONEYLINE full_game -> AWAY · @1.160 BetMGM.us · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT SINGLE SLIP #4] @1.120 · no stake / no receipt
+    [NAMED-BOOK PRICE] Sichuan vs Guangzhou · MONEYLINE full_game -> AWAY · @1.120 bet365.us · p=54.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
 Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
@@ -47,4 +47,4 @@ Rolling 30-day settled record: 0W-0L-0P
 
 ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 1 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Xinjiang vs Fujian · 2026-12-25 14:00 SAST · Full-game moneyline: Xinjiang (home) · p=61.7% · @1.670 BetMGM.us (observed 2026-12-24T16:47:23Z) · EV=+3.0% · blockers: roi_band_negative_weighted_roi · forecast=6a97e0c82fe352a42d50
+    [⏳ PENDING] Xinjiang vs Fujian · 2026-12-25 14:00 SAST · Full-game moneyline: Xinjiang (home) · p=61.7% · @1.670 BetMGM.us (observed 2026-12-24T16:47:23Z) · EV=+3.0% · blockers: roi_band_negative_weighted_roi · forecast=9296c7b1e898971db281
