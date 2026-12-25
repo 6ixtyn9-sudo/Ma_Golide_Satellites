@@ -13,18 +13,21 @@ What this probe establishes
 The settlement path has two data hops, and both must answer:
 
 1. ``GET  /api/schedules/day?auto=0&day=YYYY-MM-DD`` -- day rows (status,
-   final scores).  Pregame discovery demonstrably still reads these (each
-   stuck day's games reached FINAL in the store).
+   final scores).  Verified intact on 2026-12-25 for the stuck 2026-12-24
+   slate: ``status: 4``, finals 96/109, full row shape.
 2. ``POST /api/schedule-quarters/getQuarterInfo`` with a JSON body -- the
    period scores without which no result may be written (the adapter refuses
    final-score-only results by design).
 
-The adapter sends ``{"scheduleId": <int>}``; the published OpenAPI mirror of
-this API (saiemgilani/sdv-swagger ``cba.openapi.yaml``) documents the field as
-a *string* and documents POST errors as an **unencrypted** JSON 500 envelope
-("a body the API dislikes: missing or wrongly typed field").  This probe asks
-the host, from the runner's own egress, exactly what each hop answers now --
-int body, string body -- and records status codes and bodies verbatim.
+As of the fix for the 2026-12-19 break the adapter asks the quarter route
+over ``GET ?scheduleId=`` first (verified live 2026-12-25: the payload for
+the stuck game sums to exactly the day row's 96/109 finals) and keeps the
+observed POST ``{"scheduleId": <int>}`` as fallback.  What remains
+uncaptured is the POST's own failure envelope -- the runner's logs are
+unreachable from the workspace, and this sandbox cannot complete a POST to
+the host.  This probe records it: the GET day rows, the GET quarter route,
+and both POST body shapes (int, as the adapter sends; string, as the
+published OpenAPI mirror documents), verbatim with status codes.
 
 Politeness
 ----------
@@ -128,6 +131,25 @@ def probe_day(day: str) -> dict:
     return record
 
 
+def probe_quarter_info_get(schedule_id: str) -> dict:
+    """GET the quarter route the adapter now asks first (query form)."""
+    _pace()
+    url = f"{BASE_URL}/schedule-quarters/getQuarterInfo?scheduleId={schedule_id}"
+    record: dict = {"hop": "GET schedule-quarters/getQuarterInfo", "url": url}
+    try:
+        response = requests.get(url, headers={"Referer": REFERER}, timeout=TIMEOUT)
+    except Exception as exc:  # noqa: BLE001 - the failure text is the evidence
+        record["error"] = f"{type(exc).__name__}: {exc}"
+        return record
+    record["http_status"] = response.status_code
+    record["bytes"] = len(response.content)
+    if response.status_code != 200:
+        record["body"] = _head(response.text)
+        return record
+    record["body_analysis"] = _describe_body(response.text)
+    return record
+
+
 def probe_quarter_info(schedule_id: str, *, as_string: bool) -> dict:
     """POST the exact body the settlement path sends (or its string variant)."""
     _pace()
@@ -206,10 +228,16 @@ def render(report: dict) -> str:
             "  scores, and a decryptable `getQuarterInfo` body whose periods reconcile",
             "  against those finals. `cbaleague.attach_result` raises (and the game is",
             "  quarantined, never written) if either hop fails.",
+            "- Since the 2026-12-19 break the adapter asks the quarter route over",
+            "  `GET ?scheduleId=` first; the POST records below are the fallback",
+            "  transport's envelope -- the one piece of evidence still missing.",
             "- An HTTP 500 with a plain JSON envelope on the POST is the API's",
             "  documented \"body the API dislikes\" answer (missing/wrongly typed field).",
             "- A POST error that never decrypts is exactly what the adapter records as",
             "  `actual_result: body did not decrypt` / `HTTP <status>` gaps.",
+            "- Since the 2026-12-19 fix the adapter asks the quarter route over",
+            "  `GET ?scheduleId=` first; the POST records here capture the fallback",
+            "  envelope that the workspace still cannot see.",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -223,6 +251,7 @@ def main() -> int:
     records: list[dict] = []
     for day in DAY_SAMPLES:
         records.append(probe_day(day))
+    records.append(probe_quarter_info_get(STUCK_SCHEDULE_ID))
     records.append(probe_quarter_info(STUCK_SCHEDULE_ID, as_string=False))
     records.append(probe_quarter_info(STUCK_SCHEDULE_ID, as_string=True))
 
