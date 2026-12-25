@@ -1,6 +1,6 @@
 Ma Golide Picks — CBA 2026-12-23
 ========================================================================
-Generated at: 2026-12-25 06:47 SAST
+Generated at: 2026-12-25 07:47 SAST
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -33,129 +33,129 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
+  (none)
+
+SETTLED PICKS — ARCHIVE ONLY
+========================================================================
   [provider:history_model/team_history_empirical] Shanghai vs Sichuan · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> HOME · p=91.7% (raw 89.0%) @1.010 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=2: BetMGM.us, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Shanghai vs Sichuan · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> HOME · p=71.7% (raw 76.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [provider:history_model/team_history_empirical] Liaoning vs Fujian · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> HOME · p=69.7% (raw 67.0%) @1.150 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: bet365.us · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Ningbo Rockets vs Zhejiang Chouzhou · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> AWAY · p=59.7% (raw 57.0%) @1.050 BetMGM.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=2: BetMGM.us, bet365.us · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Tianjin vs Shenzhen · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> HOME · p=56.7% (raw 54.0%) @1.400 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
       ROI-BAND BLOCKED · CBA moneyline full_game · p 0.50-<0.60 · odds 1.20-<1.50 · n=5 · recency ROI -41.1% / adjusted -19.6%
       collapsed_observations=2 · books_quoted=1: bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Liaoning vs Fujian · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> HOME · p=55.7% (raw 60.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [provider:history_model/team_history_empirical] Nanjing Tongxi vs Shanxi Zhongyu · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> AWAY · p=55.7% (raw 53.0%) @1.120 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+0.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=2: BetMGM.us, bet365.us · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Guangzhou vs Zhejiang Guangsha · KO 2026-12-23 13:35 SAST
       MONEYLINE full_game -> HOME · p=54.7% (raw 52.0%) @1.540 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=47.6h (b2b=false) · away_rest=48.0h (b2b=false) · diff=-0.4h · any_b2b=false
       PAPER SINGLE · CBA moneyline full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=2 · recency ROI +66.7% / adjusted +15.1%
       collapsed_observations=6 · books_quoted=3: BetMGM.us, average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Xinjiang vs Guangdong · KO 2026-12-23 14:00 SAST
       MONEYLINE full_game -> HOME · p=54.7% (raw 52.0%) @1.630 bet365.us
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T10:47:45Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T10:47:45Z
       calibration=calibrated n=65 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.4h (b2b=false) · diff=-0.4h · any_b2b=false
       PAPER SINGLE · CBA moneyline full_game · p 0.50-<0.60 · odds 1.50-<2.00 · n=2 · recency ROI +66.7% / adjusted +15.0%
       collapsed_observations=4 · books_quoted=2: average, bet365.us · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Guangzhou vs Zhejiang Guangsha · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> HOME · p=52.7% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=47.6h (b2b=false) · away_rest=48.0h (b2b=false) · diff=-0.4h · any_b2b=false
   [team_history_empirical/team_history_empirical] Tianjin vs Shenzhen · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> HOME · p=51.7% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Xinjiang vs Guangdong · KO 2026-12-23 14:00 SAST
       MONEYLINE H1 -> HOME · p=51.7% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T10:47:45Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T10:47:45Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.4h (b2b=false) · diff=-0.4h · any_b2b=false
   [team_history_empirical/team_history_empirical] Nanjing Tongxi vs Shanxi Zhongyu · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> AWAY · p=49.7% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Ningbo Rockets vs Zhejiang Chouzhou · KO 2026-12-23 13:35 SAST
       MONEYLINE H1 -> AWAY · p=49.7% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Xinjiang vs Guangdong · KO 2026-12-23 14:00 SAST
       HIGHEST QUARTER full_game -> Q1 · p=44.2% (raw 46.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T10:47:45Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T10:47:45Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.4h (b2b=false) · diff=-0.4h · any_b2b=false
   [team_history_empirical/team_history_empirical] Guangzhou vs Zhejiang Guangsha · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=40.2% (raw 42.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=47.6h (b2b=false) · away_rest=48.0h (b2b=false) · diff=-0.4h · any_b2b=false
   [team_history_empirical/team_history_empirical] Nanjing Tongxi vs Shanxi Zhongyu · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=37.2% (raw 39.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=48.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Shanghai vs Sichuan · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=34.2% (raw 36.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Liaoning vs Fujian · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=30.2% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Ningbo Rockets vs Zhejiang Chouzhou · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=30.2% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=48.0h (b2b=false) · diff=+24.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Tianjin vs Shenzhen · KO 2026-12-23 13:35 SAST
       HIGHEST QUARTER full_game -> Q1 · p=30.2% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=RESULT_UNRESOLVABLE · frozen_at=2026-12-23T09:47:30Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-23T09:47:30Z
       calibration=calibrated n=67 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
 
-SETTLED PICKS — ARCHIVE ONLY
-========================================================================
-  (none)
-
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=21 SETTLED=0
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=21
 Logical picks shown: 21 · superseded observations: 0 · book/model rows collapsed: 19
 Total archived pick evidence rows: 40
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.

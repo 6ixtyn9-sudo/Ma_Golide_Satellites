@@ -13,10 +13,10 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
-  midday · 3 legs @ 3.514 · 1.000u · RESULT ⏳ pending
-  cba     Xinjiang vs Guangdong                           MONEYLINE HOME      @1.630  bet365.us  · ⏳ PENDING
-  cba     Guangzhou vs Zhejiang Guangsha                  MONEYLINE HOME      @1.540  average  · ⏳ PENDING
-  cba     Tianjin vs Shenzhen                             MONEYLINE HOME      @1.400  bet365.us  · ⏳ PENDING
+  midday · 3 legs @ 3.514 · 1.000u · RESULT ❌ LOST -1.000u
+  cba     Xinjiang vs Guangdong                           MONEYLINE HOME      @1.630  bet365.us  · ✅ WIN
+  cba     Guangzhou vs Zhejiang Guangsha                  MONEYLINE HOME      @1.540  average  · ❌ LOSS
+  cba     Tianjin vs Shenzhen                             MONEYLINE HOME      @1.400  bet365.us  · ❌ LOSS
   afternoon · 2 legs @ 3.464 · 1.000u · RESULT ❌ LOST -1.000u
   euroleagueDubai Basketball vs Panathinaikos AKTOR Athens  MONEYLINE HOME      @1.830  bet365.us  · ✅ WIN
   ncaa_w  High Point Panthers vs Norfolk State Spartans   SPREAD -16.5 HOME   @1.893  DraftKings  · ❌ LOSS
@@ -35,8 +35,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   overnight · 2 legs @ 3.744 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Los Angeles Lakers vs Denver Nuggets            SPREAD +3.5 AWAY    @1.917  DraftKings  · ✅ WIN
   nba     Sacramento Kings vs Dallas Mavericks            SPREAD -7.5 AWAY    @1.952  DraftKings  · ❌ LOSS
-  DAY     4 tickets · 2 won, 1 lost, 1 open · net +4.315u
-  BANK    90.679u · every settled ticket on this card to this day
+  DAY     4 tickets · 2 won, 2 lost, 0 open · net +3.315u
+  BANK    87.895u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left

@@ -5,7 +5,7 @@ window   2026-11-30 .. 2026-12-24 · 25 dated cards · read back from the cards 
 
 card      tickets  won  lost  open        net       bank
 EDGE            0    0     0     0    +0.000u   100.000u
-MODEL          84   24    54     6    -9.321u    90.679u
+MODEL          84   25    59     0   -13.105u    86.895u
 BANKER         43   19    24     0    -0.681u    99.319u
 INVERTED       36   16    20     0   +15.821u   115.821u
 
@@ -30,20 +30,14 @@ date                    EDGE           MODEL          BANKER        INVERTED
 2026-12-16                 -         -4.000u         +0.833u         -2.000u
 2026-12-17                 -         +1.100u         -2.000u         -2.000u
 2026-12-18                 -         -0.221u         -2.000u         +2.568u
-2026-12-19                 -         -3.000u         +2.069u         -3.000u
-2026-12-20                 -         +0.646u         +1.262u         +1.615u
-2026-12-21                 -         +0.263u         +1.280u         +1.070u
-2026-12-22                 -         -3.000u         +3.122u         +2.903u
-2026-12-23                 -         +4.315u         -1.000u         +2.603u
-2026-12-24                 -               -               -               -
+2026-12-19                 -         -1.784u         +2.069u         -3.000u
+2026-12-20                 -         -0.354u         +1.262u         +1.615u
+2026-12-21                 -         -0.737u         +1.280u         +1.070u
+2026-12-22                 -         -4.000u         +3.122u         +2.903u
+2026-12-23                 -         +3.315u         -1.000u         +2.603u
+2026-12-24                 -         -1.000u               -               -
 
-open tickets
-  2026-12-19  MODEL    midday · 2 legs · awaiting a grade
-  2026-12-20  MODEL    midday · 1 leg · awaiting a grade
-  2026-12-21  MODEL    midday · 2 legs · awaiting a grade
-  2026-12-22  MODEL    midday · 1 leg · awaiting a grade
-  2026-12-23  MODEL    midday · 3 legs · awaiting a grade
-  2026-12-24  MODEL    midday · 2 legs · awaiting a grade
+open tickets  none: every placed leg has a grade
 
 bank is 100 + every settled ticket on the dated cards, so it can only move when a leg
 settles. Cards are written once, on their day, and never re-composed: a card states its
