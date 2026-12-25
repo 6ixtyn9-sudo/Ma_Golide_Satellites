@@ -20,6 +20,19 @@ fetched and decrypted live on 2026-11-16 and captured into
   answers period scores ``oneScore..sevenScore`` per side: four regulation
   quarters plus up to three overtime periods. Verified sums equal the
   finals exactly (79 and 90; the OT sample 97/99 with ``fiveScore`` 10/12).
+  This POST stopped carrying settlement on the runner's egress with the
+  2026-12-19 slate: every attach attempt failed from that tick onward
+  (slates rendered ``RESULT_UNRESOLVABLE``) while both GET routes below
+  kept answering, so the POST is now the fallback transport.
+- ``GET schedule-quarters/getQuarterInfo?scheduleId=<id>`` answers the
+  same period-score payload. Captured live 2026-12-25 against the stuck
+  2026-12-24 slate: the day row reads ``status: 4`` with finals 96/109 and
+  the GET quarters sum to exactly 96/109, so the settlement path completes
+  end to end over this route. The adapter asks it first whenever a GET
+  transport is available. The POST's failure envelope has not been
+  captured (runner logs are unreachable from the workspace);
+  ``scripts/probe_cba_postmortem.py`` records it when run from an egress
+  that can complete the POST.
 - Every body is a JSON string literal holding base64 of AES-128-ECB/PKCS7
   ciphertext under the public key constant shipped in the site's own
   front-end bundle (function ``TIe``); the stdlib decryptor is vendored in
@@ -314,28 +327,61 @@ def fetch_recent_results(
     return finals
 
 
-def fetch_quarters(
-    schedule_id: str, post_fn: Optional[PostFn] = None
-) -> Dict[str, Any]:
-    """Decrypted period-score payload for one game.
-
-    The observed contract is a POST with ``{"scheduleId": n}``. The
-    repo's ``FetchFn`` is GET-only, so the POST runs through ``post_fn``
-    (default: a bounded ``requests.post`` with the public referer header,
-    no credentials, timeout, single attempt like the other adapters' raw
-    paths). Tests inject a fake ``post_fn`` returning recorded wire text.
-    """
-    text = _post(
-        f"{BASE_URL}/schedule-quarters/getQuarterInfo",
-        {"scheduleId": int(schedule_id)},
-        post_fn,
-    )
-    info = _decrypt(text)
+def _quarter_payload(info: Any, schedule_id: str) -> Dict[str, Any]:
+    """Validate the decrypted quarter-info body against the observed contract."""
     if not isinstance(info, dict):
         raise IdentityError(f"CBA {schedule_id} quarter info is not an object")
     if info.get("style") is None:
         raise IdentityError(f"CBA {schedule_id} quarter info lacks the style marker")
     return info
+
+
+def fetch_quarters(
+    schedule_id: str,
+    post_fn: Optional[PostFn] = None,
+    fetch: Optional[FetchFn] = None,
+) -> Dict[str, Any]:
+    """Decrypted period-score payload for one game.
+
+    Two transports answer the same payload contract (see the module
+    docstring for the 2026-12-19 break that made this a real order):
+
+    1. ``GET ?scheduleId=`` through the caller's GET transport, asked first
+       whenever one is available -- it is the route that kept answering
+       while the POST carried no settlement. Any transport or body failure
+       here falls through; nothing is fabricated.
+    2. The site's observed POST ``{"scheduleId": n}``. The repo's
+       ``FetchFn`` is GET-only for this route, so the POST runs through
+       ``post_fn`` (default: a bounded ``requests.post`` with the public
+       referer header, no credentials, timeout, single attempt like the
+       other adapters' raw paths). Tests inject a fake ``post_fn``
+       returning recorded wire text, and a caller that injects only
+       ``post_fn`` still exercises exactly this path.
+
+    When both transports fail, the raised error names both reasons so one
+    gap line carries the whole post-mortem.
+    """
+    get_failure = ""
+    if fetch is not None:
+        url = f"{BASE_URL}/schedule-quarters/getQuarterInfo?scheduleId={schedule_id}"
+        try:
+            return _quarter_payload(_decrypt(fetch(url)), schedule_id)
+        except Exception as exc:  # one bad GET falls back; never blocks the POST
+            get_failure = str(exc)[:200]
+    try:
+        text = _post(
+            f"{BASE_URL}/schedule-quarters/getQuarterInfo",
+            {"scheduleId": int(schedule_id)},
+            post_fn,
+        )
+        return _quarter_payload(_decrypt(text), schedule_id)
+    except IdentityError as post_error:
+        if get_failure:
+            raise IdentityError(
+                f"CBA {schedule_id}: quarter info unavailable on both transports "
+                f"(GET: {get_failure}; POST: {post_error})"
+            ) from post_error
+        raise
 
 
 def _post(url: str, body: Dict[str, Any], post_fn: Optional[PostFn] = None) -> str:
@@ -352,7 +398,13 @@ def _post(url: str, body: Dict[str, Any], post_fn: Optional[PostFn] = None) -> s
         timeout=20.0,
     )
     if response.status_code != 200:
-        raise IdentityError(f"CBA quarter-info POST returned HTTP {response.status_code}")
+        # The API's documented error is a plain (unencrypted) JSON envelope;
+        # keep its head on the gap so the next post-mortem does not need the
+        # runner's logs to see what the POST actually answered.
+        raise IdentityError(
+            f"CBA quarter-info POST returned HTTP {response.status_code}: "
+            f"{response.text[:160]}"
+        )
     return response.text
 
 
@@ -367,7 +419,7 @@ def attach_result(
     final-score-only result, never a repaired sum.
     """
     schedule_id = str(game.provider_ids.get(PROVIDER) or game.game_id)
-    info = fetch_quarters(schedule_id, post_fn)
+    info = fetch_quarters(schedule_id, post_fn, fetch=fetch)
     final_home = _period(row, "homeTeamScore", schedule_id)
     final_away = _period(row, "visitingTeamScore", schedule_id)
     if final_home is None or final_away is None:

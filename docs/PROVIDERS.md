@@ -19,7 +19,7 @@ No live-provider claim should be inferred from a passing offline suite.
 | LBA JSON API | Italy LBA (`ITALY_LBA`) | Serie A championships list, focus-day calendar with UTC-offset tips, finals and status codes, per-match play-by-play reconciled into quarters | Public endpoints (`www.legabasket.it/api`) | **Captured 2026-11-22** by the operator's external probe: the championships (867 B) and focus-day calendar (11636 B) bodies are committed byte-exact and re-hashed in `tests/test_capture_fidelity.py`; play-by-play is committed as verbatim period-end actions. The calendar serves only the league's current focus day, so no season enumeration and no history backfill |
 | EuroLeague | EuroLeague, EuroCup (`EUROCUP`) | Schedule discovery, game results, quarter/OT reconciliation, standings | Public endpoints | EuroLeague: schedule/boxscore live captures 2026-11-06; season schedule scores/partials, empty-season trap, and v3 per-round standings live-verified 2026-11-16. EuroCup: same host and route shape with competition code `U`, fixture-tested only — no Ma Golide first-party capture. Upstream reuse terms not reviewed |
 | FIBA GDAP + game page | EuroLeague Women (`EUROLEAGUE_W`) | Competition schedule, canonical UTC fixtures/status/results, official game-page play-by-play/period scores, player/team detail | Public APIM key shipped in FIBA's web client | Live facts and fixture-only cases are separated below; independent namespace, no men's EuroLeague reuse. Automation/reuse rights and future route/status vocabulary remain unresolved. |
-| CBA | CBA | Official league data API: season/day discovery, Beijing-local UTC times, quarter/OT reconciliation via observed period-score POST endpoint | Public endpoints; AES-128-ECB bodies decrypted with the key constant shipped in the site's own bundle | Live-verified 2026-11-16 from a datacenter IP (decryption, statuses, quarter sums, OT shape); unofficial/undocumented API and terms not reviewed — see caveats |
+| CBA | CBA | Official league data API: season/day discovery, Beijing-local UTC times, quarter/OT reconciliation over the period-score route (GET `?scheduleId=` asked first since the 2026-12-19 POST break; the observed POST kept as fallback) | Public endpoints; AES-128-ECB bodies decrypted with the key constant shipped in the site's own bundle | Live-verified 2026-11-16 from a datacenter IP (decryption, statuses, quarter sums, OT shape); the GET quarter route re-verified live 2026-12-25 against a stuck slate (day row `status: 4` finals 96/109, GET quarters summing exactly to 96/109); unofficial/undocumented API and terms not reviewed — see caveats |
 
 Negative evidence is captured too: the KBL board, `team-record` and `text-cast`
 bodies were transmitted and contain finals, `gmkey`s and per-action quarter
@@ -299,6 +299,17 @@ the upstream terms. The wrapper's documented "datacenter-IP TCP block" did **not
 from this datacenter IP on 2026-11-16 (HTTP 200 in under a second), but it may
 be geographic or conditional: an undecryptable or refused body is surfaced as
 a provider error, never banked as data.
+
+The settlement transport itself broke on 2026-12-19: from that slate onward
+the period-score POST failed on every runner-side attach while
+`schedules/day` and both GET forms of the route kept answering — day rows
+still carried `status: 4` with finals, and the GET quarters summed exactly
+to them (re-verified live 2026-12-25 against the stuck 2026-12-24 slate:
+96/109). The adapter asks the GET route first and keeps the observed POST
+as fallback; the POST's own failure envelope has not been captured because
+the runner's logs are unreachable from this workspace —
+`scripts/probe_cba_postmortem.py` records it when run from an egress that
+can complete the POST.
 
 Chinese team display names are season sponsor names (e.g. `长白山恩都里` is
 the Jilin club in 2026-27). Known variants map through the current alias table;

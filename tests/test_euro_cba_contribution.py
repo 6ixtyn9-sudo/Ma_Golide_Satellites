@@ -147,6 +147,58 @@ def _cba_post_fn(payloads: Optional[Dict[int, str]] = None):
     return post
 
 
+def _cba_get_fetch() -> Callable[[str], Any]:
+    """Day rows plus the GET ``?scheduleId=`` quarter route, as served live.
+
+    The GET route answers the same payload contract as the POST, so the
+    recorded bodies and the finals-derived synthesis of ``_cba_post_fn``
+    apply to it unchanged.  Captured 2026-12-25 against the slates that
+    stopped settling on 2026-12-19.
+    """
+    finals: Dict[int, tuple] = {}
+    for day in ("2026_11_01", "2026_11_02", "2026_12_24"):
+        rows = decrypt_body(_fixture_text(f"cbaleague/day_{day}.txt"), _CBA_KEY)
+        for row in rows:
+            if row.get("status") == 4:
+                finals[int(row["scheduleId"])] = (
+                    int(row["homeTeamScore"]),
+                    int(row["visitingTeamScore"]),
+                )
+    recorded = {
+        100110977: "cbaleague/quarters_100110977.txt",
+        100110991: "cbaleague/quarters_100110991_ot.txt",
+        100110875: "cbaleague/quarters_get_100110875.txt",
+    }
+
+    def fetch(url: str) -> Any:
+        if "getSeason" in url:
+            return _fixture_text("cbaleague/getSeason.txt")
+        if "getQuarterInfo" in url:
+            schedule_id = int(url.partition("scheduleId=")[2])
+            if schedule_id in recorded:
+                return _fixture_text(recorded[schedule_id])
+            if schedule_id in finals:
+                home, away = finals[schedule_id]
+                return encrypt_body(_quarters_for_final(home, away), _CBA_KEY)
+            raise AssertionError(f"no quarter fixture mapped for scheduleId: {schedule_id}")
+        for day, filename in (
+            ("2026-11-01", "day_2026_11_01.txt"),
+            ("2026-11-02", "day_2026_11_02.txt"),
+            ("2026-12-04", "day_2026_12_04.txt"),
+            ("2026-12-24", "day_2026_12_24.txt"),
+        ):
+            if day in url:
+                return _fixture_text(f"cbaleague/{filename}")
+        raise AssertionError(f"no fixture mapped for URL: {url}")
+
+    return fetch
+
+
+def _refusing_post_fn(url: str, body: Dict[str, Any]) -> str:
+    """Fails the test if settlement ever needs the POST while GET answers."""
+    raise AssertionError(f"POST must not run while the GET route answers: {url}")
+
+
 # ---------------------------------------------------------------------------
 # EuroLeague schedule-row results and v3 standings
 # ---------------------------------------------------------------------------
@@ -343,6 +395,60 @@ def test_cba_undecryptable_body_is_refused_not_banked():
     with pytest.raises(Exception) as excinfo:
         cbaleague.fetch_quarters("100110977", broken_post)
     assert "decrypt" in str(excinfo.value)
+
+
+def test_cba_results_settle_entirely_over_the_get_route():
+    """The 2026-12-19 break: the POST carried no settlement, GET routes did.
+
+    ``fetch_recent_results`` must complete with the POST refused, proving
+    the adapter's transport order never needs it while the GET route
+    answers -- day rows plus ``?scheduleId=`` quarter info.
+    """
+    fetch = _cba_get_fetch()
+    finals = cbaleague.fetch_recent_results("20261101", fetch, post_fn=_refusing_post_fn)
+    assert len(finals) == 7
+    jilin = next(game for game in finals if game.game_id == "100110977")
+    assert jilin.status is GameStatus.FINAL
+    assert jilin.actual.home_quarters == [21.0, 24.0, 18.0, 16.0]
+    assert jilin.actual.reconciles() == (True, "")
+    ot_day = cbaleague.fetch_recent_results("20261102", fetch, post_fn=_refusing_post_fn)
+    ot_game = next(game for game in ot_day if game.game_id == "100110991")
+    assert ot_game.actual.overtime_periods == 1
+    assert (ot_game.actual.home_overtime, ot_game.actual.away_overtime) == (10.0, 12.0)
+    assert ot_game.actual.reconciles() == (True, "")
+
+
+def test_cba_stuck_slate_settles_from_live_get_bytes():
+    """Regression for the slates frozen at RESULT_UNRESOLVABLE since 2026-12-19.
+
+    Live bytes captured 2026-12-25: the 2026-12-24 day row still reads
+    ``status: 4`` with finals 96/109, and the GET quarter info sums to
+    exactly those finals -- the whole attach path over the route that
+    answers, with the POST refused.
+    """
+    fetch = _cba_get_fetch()
+    finals = cbaleague.fetch_recent_results("20261224", fetch, post_fn=_refusing_post_fn)
+    assert [game.game_id for game in finals] == ["100110875"]
+    game = finals[0]
+    assert game.status is GameStatus.FINAL
+    assert (game.actual.home_final, game.actual.away_final) == (96.0, 109.0)
+    assert game.actual.home_quarters == [25.0, 35.0, 16.0, 20.0]
+    assert game.actual.away_quarters == [30.0, 25.0, 33.0, 21.0]
+    assert game.actual.reconciles() == (True, "")
+
+
+def test_cba_quarter_info_gap_names_both_transports_when_both_fail():
+    def bad_get(url: str) -> str:
+        raise RuntimeError("gateway timeout")
+
+    def bad_post(url: str, body: Dict[str, Any]) -> str:
+        return json.dumps({"error": "plain unencrypted 500 envelope"})
+
+    with pytest.raises(Exception) as excinfo:
+        cbaleague.fetch_quarters("100110977", bad_post, fetch=bad_get)
+    message = str(excinfo.value)
+    assert "GET" in message and "gateway timeout" in message
+    assert "POST" in message and "decrypt" in message
 
 
 def test_cba_unknown_status_stays_unknown_and_final_requires_four_quarters():
