@@ -8,7 +8,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing proven yet
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · no bet — nothing proven yet
   DAY     no tickets
   BANK    100.000u · every settled ticket on this card to this day
 
@@ -24,7 +24,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   evening · 1 leg @ 1.877 · 1.000u · RESULT ⏳ pending
   nba     Minnesota Timberwolves vs Oklahoma City Thunder  SPREAD +5.5 AWAY    @1.877  DraftKings  · ⏳ PENDING
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · 1 leg @ 1.541 · 1.000u · RESULT ⏳ pending
+  nba     Golden State Warriors vs Denver Nuggets          MONEYLINE AWAY      @1.541  DraftKings  · ⏳ PENDING
   DAY     3 tickets · 1 won, 1 lost, 1 open · net -0.065u
   BANK    86.830u · every settled ticket on this card to this day
 
@@ -35,7 +36,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — no favourite at 60%+ left
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · no bet — no favourite at 60%+ left
   DAY     no tickets
   BANK    99.319u · every settled ticket on this card to this day
 
@@ -46,7 +47,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — no qualifying eligible pick left
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · no bet — no qualifying eligible pick left
   DAY     no tickets
   BANK    115.821u · every settled ticket on this card to this day
 
@@ -59,6 +60,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  503 settled legs with a close on our line · frozen price vs close -0.0 ±0.0 · beat it on 235 of 503
               line moved toward us on 190 legs, against us on 220
 
-TODAY    16 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    17 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40
