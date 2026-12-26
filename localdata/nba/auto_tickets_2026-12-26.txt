@@ -1,0 +1,58 @@
+MA GOLIDE PAPER TICKETS — NBA 2026-12-26
+========================================================================
+NO PAPER BET — 0 of 1 candidate pick passed individual-pick ROI.
+
+CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
+Latest scan: 2026-12-26 07:49 SAST
+
+Ticket decision pending — candidates and exact prices remain mutable until 2026-12-26 12:00 SAST (12:00 SAST publication: 2026-12-26 12:00 SAST; first tip: 2026-12-26 20:00 SAST).
+
+This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
+Empty scans never cancel or resize earlier frozen positions.
+Paper only. No real-money stakes or automatic promotion.
+
+
+PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
+- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
+- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
+- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
+- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
+- Current decision cutoff: 2026-12-26 12:00 SAST
+- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
+  [DRAFT 2-LEG SLIP #1] @1.867 · no stake / no receipt
+    [NAMED-BOOK PRICE] Los Angeles Clippers vs Memphis Grizzlies · MONEYLINE full_game -> AWAY · @1.291 DraftKings · p=72.2% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+    [NAMED-BOOK PRICE] Washington Wizards vs Portland Trail Blazers · MONEYLINE full_game -> AWAY · @1.446 DraftKings · p=65.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+  [DRAFT 2-LEG SLIP #2] @2.422 · no stake / no receipt
+    [NAMED-BOOK PRICE] Atlanta Hawks vs Charlotte Hornets · MONEYLINE full_game -> HOME · @1.490 DraftKings · p=64.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+    [NAMED-BOOK PRICE] Chicago Bulls vs Detroit Pistons · MONEYLINE full_game -> AWAY · @1.625 DraftKings · p=61.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
+  [DRAFT 2-LEG SLIP #3] @3.092 · no stake / no receipt
+    [NAMED-BOOK PRICE] Utah Jazz vs Indiana Pacers · MONEYLINE full_game -> AWAY · @1.654 DraftKings · p=59.8% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+    [NAMED-BOOK PRICE] Brooklyn Nets vs New Orleans Pelicans · SPREAD full_game +2.5 -> AWAY · @1.870 DraftKings · p=59.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+  [DRAFT 2-LEG SLIP #4] @3.614 · no stake / no receipt
+    [NAMED-BOOK PRICE] Orlando Magic vs Toronto Raptors · SPREAD full_game +3.5 -> AWAY · @1.909 DraftKings · p=58.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+    [NAMED-BOOK PRICE] Dallas Mavericks vs Phoenix Suns · SPREAD full_game +3.5 -> AWAY · @1.893 DraftKings · p=58.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
+Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
+
+ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
+  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=235 · model=0.2270 vs book=0.2239 · delta=+0.0031 · se=0.0043 · beats_book=no
+  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=235 · model=0.2235 vs book=0.2238 · delta=-0.0003 · se=0.0040 · beats_book=no
+  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=233 · model=0.2491 vs book=0.2495 · delta=-0.0003 · se=0.0035 · beats_book=no
+  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=231 · model=0.2555 vs book=0.2501 · delta=+0.0053 · se=0.0053 · beats_book=no
+  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=230 · model=0.2540 vs book=0.2508 · delta=+0.0031 · se=0.0042 · beats_book=no
+  - NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=225 · model=0.2498 vs book=0.2495 · delta=+0.0003 · se=0.0032 · beats_book=no
+  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=220 · model=0.2551 vs book=0.2506 · delta=+0.0046 · se=0.0042 · beats_book=no
+  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=218 · model=0.2307 vs book=0.2286 · delta=+0.0022 · se=0.0044 · beats_book=no
+  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=218 · model=0.2476 vs book=0.2495 · delta=-0.0019 · se=0.0039 · beats_book=no
+
+UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (13 audited; requires ≥70% historical success, n>10)
+No no-price candidate meets the historical success-rate gate for display.
+All candidates remain individually recorded in the audit ledger; none are wager positions.
+
+UNPRICED → POSTED-SPREAD SHADOW (≥70% NO-PRICE MONEYLINE PICKS) — 0 tracked, 0 without a posted spread
+Audit only: same side re-expressed against the bookmaker's posted full-game spread; no ticket, receipt, or stake; no bank/ROI impact.
+Lines come only from posted pre-match bookmaker spreads; no model-made lines. Games without a posted spread are not graded.
+Rolling 30-day settled record: 0W-0L-0P
+
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 1 pick (1 ⏳ PENDING; 20 eligible-blocked audited)
+Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
+    [⏳ PENDING] Chicago Bulls vs Detroit Pistons · 2026-12-27 03:00 SAST · Full-game moneyline: Detroit Pistons (away) · p=61.7% · @1.625 DraftKings (observed 2026-12-26T05:47:54Z) · EV=+0.2% · blockers: roi_band_insufficient_history · forecast=28518ee6606adf38f829
