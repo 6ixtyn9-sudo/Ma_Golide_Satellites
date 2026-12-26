@@ -21,13 +21,13 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   us_afternoon · 1 leg @ 1.909 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Boston Celtics vs Miami Heat                     SPREAD +6.5 AWAY    @1.909  DraftKings  · ❌ LOSS
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
-  evening · 1 leg @ 1.877 · 1.000u · RESULT ⏳ pending
-  nba     Minnesota Timberwolves vs Oklahoma City Thunder  SPREAD +5.5 AWAY    @1.877  DraftKings  · ⏳ PENDING
+  evening · 1 leg @ 1.877 · 1.000u · RESULT ✅ WON +0.877u
+  nba     Minnesota Timberwolves vs Oklahoma City Thunder  SPREAD +5.5 AWAY    @1.877  DraftKings  · ✅ WIN
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · 1 leg @ 1.541 · 1.000u · RESULT ⏳ pending
   nba     Golden State Warriors vs Denver Nuggets          MONEYLINE AWAY      @1.541  DraftKings  · ⏳ PENDING
-  DAY     3 tickets · 1 won, 1 lost, 1 open · net -0.065u
-  BANK    86.830u · every settled ticket on this card to this day
+  DAY     3 tickets · 2 won, 1 lost, 0 open · net +0.812u
+  BANK    87.707u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -57,8 +57,8 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / spread        121 legs   69 games  hit 56.2% vs market 50.0% ±6.0   ~522 games to go
   ncaa_w / total         106 legs   91 games  hit 53.8% vs market 50.1% ±5.2   ~1,544 games to go
 
-CLOSING LINE  503 settled legs with a close on our line · frozen price vs close -0.0 ±0.0 · beat it on 235 of 503
-              line moved toward us on 190 legs, against us on 220
+CLOSING LINE  506 settled legs with a close on our line · frozen price vs close -0.0 ±0.0 · beat it on 237 of 506
+              line moved toward us on 190 legs, against us on 221
 
 TODAY    17 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
