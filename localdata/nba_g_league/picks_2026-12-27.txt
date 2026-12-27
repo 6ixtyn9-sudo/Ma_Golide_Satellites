@@ -1,7 +1,7 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-12-27
 ========================================================================
-Generated at: 2026-12-27 23:48 SAST
-History: 252 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 4 · teams with 8+ finished games: 31/31
+Generated at: 2026-12-28 00:47 SAST
+History: 254 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 3 · teams with 8+ finished games: 31/31
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -34,60 +34,43 @@ WATCHLIST — NO MATCHED ODDS
       calibration=calibrated n=83 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=147.5h (b2b=false) · away_rest=123.5h (b2b=false) · diff=+24.0h · any_b2b=false
   [provider:history_model/team_history_empirical] Raptors 905 vs Cleveland Charge · KO 2026-12-28 02:30 SAST
-      MONEYLINE full_game -> HOME · p=58.0% (raw 60.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
+      MONEYLINE full_game -> HOME · p=58.8% (raw 60.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T22:47:30Z
+      calibration=calibrated n=150 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=121.0h (b2b=false) · away_rest=119.5h (b2b=false) · diff=+1.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=6 · latest_evidence_utc=2026-12-27T21:47:29Z
   [provider:history_model/team_history_empirical] Santa Cruz Warriors vs Rio Grande Valley Vipers · KO 2026-12-28 04:00 SAST
-      MONEYLINE full_game -> HOME · p=57.0% (raw 59.0%) @n/a no matched book
+      MONEYLINE full_game -> HOME · p=58.8% (raw 60.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
+      calibration=calibrated n=150 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=125.0h (b2b=false) · away_rest=172.0h (b2b=false) · diff=-47.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=6 · latest_evidence_utc=2026-12-27T21:47:29Z
-  [provider:history_model/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
-      MONEYLINE full_game -> HOME · p=52.0% (raw 54.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
-      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+      archived_revisions=7 · latest_evidence_utc=2026-12-27T22:47:27Z
   [team_history_empirical/team_history_empirical] Raptors 905 vs Cleveland Charge · KO 2026-12-28 02:30 SAST
-      MONEYLINE H1 -> HOME · p=51.9% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market · prediction=history
+      MONEYLINE H1 -> HOME · p=51.1% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T22:47:30Z
+      calibration=calibrated n=85 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=121.0h (b2b=false) · away_rest=119.5h (b2b=false) · diff=+1.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
-      MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
-      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Rio Grande Valley Vipers · KO 2026-12-28 04:00 SAST
-      MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
+      MONEYLINE H1 -> HOME · p=46.1% (raw 51.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      calibration=calibrated n=85 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=125.0h (b2b=false) · away_rest=172.0h (b2b=false) · diff=-47.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Santa Cruz Warriors vs Rio Grande Valley Vipers · KO 2026-12-28 04:00 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=29.1% (raw 35.0%) @n/a no matched book
+      HIGHEST QUARTER full_game -> Q4 · p=28.9% (raw 35.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      calibration=calibrated n=78 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=125.0h (b2b=false) · away_rest=172.0h (b2b=false) · diff=-47.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Raptors 905 vs Cleveland Charge · KO 2026-12-28 02:30 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=27.1% (raw 33.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      HIGHEST QUARTER full_game -> Q4 · p=26.9% (raw 33.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T22:47:30Z
+      calibration=calibrated n=78 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=121.0h (b2b=false) · away_rest=119.5h (b2b=false) · diff=+1.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Greensboro Swarm vs Laketown Squadron · KO 2026-12-28 01:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=26.1% (raw 32.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T21:48:02Z
       calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=147.5h (b2b=false) · away_rest=123.5h (b2b=false) · diff=+24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=26.1% (raw 32.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
-      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -105,59 +88,43 @@ IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=117.5h (b2b=false) · diff=+26.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [provider:history_model/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
-      MONEYLINE full_game -> HOME · p=59.0% (raw 61.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
-      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Iowa Wolves vs Memphis Hustle · KO 2026-12-27 23:00 SAST
       MONEYLINE full_game -> HOME · p=57.0% (raw 59.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T19:48:08Z
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=121.5h (b2b=false) · away_rest=140.5h (b2b=false) · diff=-19.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [provider:history_model/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
-      MONEYLINE full_game -> HOME · p=55.0% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
+  [provider:history_model/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
+      MONEYLINE full_game -> HOME · p=52.0% (raw 54.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
-      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
-  [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
-      MONEYLINE H1 -> AWAY · p=51.9% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
-      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Austin Spurs vs Stockton Kings · KO 2026-12-27 23:00 SAST
       MONEYLINE H1 -> HOME · p=49.9% (raw 54.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T19:48:08Z
       calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=143.5h (b2b=false) · away_rest=117.5h (b2b=false) · diff=+26.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
-      MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
-      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Iowa Wolves vs Memphis Hustle · KO 2026-12-27 23:00 SAST
       MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T19:48:08Z
       calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=121.5h (b2b=false) · away_rest=140.5h (b2b=false) · diff=-19.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=28.1% (raw 34.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
-      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
+      MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
+      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Iowa Wolves vs Memphis Hustle · KO 2026-12-27 23:00 SAST
       HIGHEST QUARTER full_game -> Q3 · p=27.1% (raw 33.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T19:48:08Z
       calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=121.5h (b2b=false) · away_rest=140.5h (b2b=false) · diff=-19.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=25.1% (raw 31.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T18:50:02Z
+  [team_history_empirical/team_history_empirical] Mexico City Capitanes vs Valley Suns · KO 2026-12-28 00:00 SAST
+      HIGHEST QUARTER full_game -> Q4 · p=26.1% (raw 32.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T20:47:31Z
       calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
+      venue/rest (evidence only) · neutral_site=false · home_rest=117.0h (b2b=false) · away_rest=149.5h (b2b=false) · diff=-32.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Austin Spurs vs Stockton Kings · KO 2026-12-27 23:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=24.1% (raw 30.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-27T19:48:08Z
@@ -172,11 +139,23 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=116.0h (b2b=false) · away_rest=137.5h (b2b=false) · diff=-21.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+  [provider:history_model/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
+      MONEYLINE full_game -> HOME · p=59.0% (raw 61.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
+      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Noblesville Boom vs Motor City Cruise · KO 2026-12-27 21:00 SAST
       MONEYLINE full_game -> HOME · p=59.0% (raw 61.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-27T17:47:31Z
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=139.0h (b2b=false) · diff=-17.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+  [provider:history_model/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
+      MONEYLINE full_game -> HOME · p=55.0% (raw 57.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
+      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
   [provider:history_model/team_history_empirical] Westchester Knicks vs Long Island Nets · KO 2026-12-27 20:00 SAST
       MONEYLINE full_game -> HOME · p=52.0% (raw 54.0%) @n/a no matched book
@@ -184,6 +163,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=148 · reasons=no_exact_bookmaker_market · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=119.5h (b2b=false) · away_rest=140.0h (b2b=false) · diff=-20.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:history_model, team_history_empirical
+  [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
+      MONEYLINE H1 -> AWAY · p=51.9% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Maine Celtics vs Capital City Go-Go · KO 2026-12-27 20:00 SAST
       MONEYLINE H1 -> HOME · p=51.9% (raw 56.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T16:50:36Z
@@ -194,11 +178,26 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-27T17:47:31Z
       calibration=calibrated n=83 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=139.0h (b2b=false) · diff=-17.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
+      MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Westchester Knicks vs Long Island Nets · KO 2026-12-27 20:00 SAST
       MONEYLINE H1 -> HOME · p=47.9% (raw 52.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T16:50:36Z
       calibration=calibrated n=83 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=119.5h (b2b=false) · away_rest=140.0h (b2b=false) · diff=-20.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Delaware Blue Coats vs Wisconsin Herd · KO 2026-12-27 22:00 SAST
+      HIGHEST QUARTER full_game -> Q3 · p=28.1% (raw 34.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=165.0h (b2b=false) · away_rest=124.0h (b2b=false) · diff=+41.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Grand Rapids Gold vs Osceola Magic · KO 2026-12-27 22:00 SAST
+      HIGHEST QUARTER full_game -> Q4 · p=25.1% (raw 31.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T18:50:02Z
+      calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=119.0h (b2b=false) · away_rest=142.5h (b2b=false) · diff=-23.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Maine Celtics vs Capital City Go-Go · KO 2026-12-27 20:00 SAST
       HIGHEST QUARTER full_game -> Q4 · p=25.1% (raw 31.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-27T16:50:36Z
@@ -210,10 +209,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=77 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=122.0h (b2b=false) · away_rest=139.0h (b2b=false) · diff=-17.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=12 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=9 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=12 SETTLED=8
-Logical picks shown: 32 · superseded observations: 10 · book/model rows collapsed: 11
-Total archived pick evidence rows: 53
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=9 SETTLED=14
+Logical picks shown: 32 · superseded observations: 6 · book/model rows collapsed: 11
+Total archived pick evidence rows: 49
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
