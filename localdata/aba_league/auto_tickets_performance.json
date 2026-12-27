@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 1,
-  "awaiting_game_legs_open": 1,
+  "awaiting_game_legs": 0,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -79,20 +79,23 @@
       "wins": 1
     },
     {
-      "awaiting_game_legs": 1,
-      "bank_units": 100.54,
+      "awaiting_game_legs": 0,
+      "bank_units": 101.72000000000001,
+      "candidate_pool_outcomes": {
+        "764e88b3492c2a9e745e": "win"
+      },
       "date": "2026-12-27",
       "decision_id": "52096835348_aba_league_1_attempt_1",
       "frozen_at": "2026-12-27T10:49:03Z",
       "league": "ABA_LEAGUE",
       "losses": 0,
       "pending_accas": 0,
-      "pending_positions": 1,
-      "pending_singles": 1,
-      "pending_units": 1.0,
+      "pending_positions": 0,
+      "pending_singles": 0,
+      "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "average"
           ],
@@ -100,10 +103,10 @@
           "effective_decimal_odds": 2.18,
           "estimated_joint_win_probability": 0.574865,
           "estimated_win_probability": 0.574865,
-          "grade_status": "pending",
+          "grade_status": "win",
           "leg_count": 1,
           "leg_outcomes": [
-            null
+            "win"
           ],
           "legs": [
             {
@@ -112,18 +115,19 @@
               "book_provider": "betexplorer",
               "forecast_id": "764e88b3492c2a9e745e",
               "game_id": "aba_liga:26:1:125",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Borac Mozzart",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "764e88b3492c2a9e745e",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-27T19:00:00Z",
               "selected_decimal_price": 2.18,
               "selection": "home"
             }
           ],
           "paper_only": true,
+          "profit_units": 1.1800000000000002,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 1,
@@ -133,46 +137,46 @@
           "stake_units": 1.0,
           "ticket_id": "23d639ebc877d6079bde",
           "ticket_type": "single",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
-      "profit_units": null,
+      "profit_units": 1.1800000000000002,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-27_decision.json",
       "result_unresolvable_legs": 0,
-      "returned_units": null,
+      "returned_units": 2.18,
       "settled_accas": 0,
-      "settled_positions": 0,
-      "settled_singles": 0,
-      "staked_units": 0,
-      "unresolved_result_legs": 1,
-      "wins": 0
+      "settled_positions": 1,
+      "settled_singles": 1,
+      "staked_units": 1.0,
+      "unresolved_result_legs": 0,
+      "wins": 1
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
   "hit_rate": 1.0,
   "league": "ABA_LEAGUE",
   "losses": 0,
-  "paper_bank_units": 100.54,
-  "paper_committed_units": 1.0,
-  "paper_free_units": 99.54,
+  "paper_bank_units": 101.72,
+  "paper_committed_units": 0,
+  "paper_free_units": 101.72,
   "paper_only": true,
   "pending_accas": 0,
-  "pending_positions": 1,
-  "pending_singles": 1,
-  "profit_units": 0.54,
+  "pending_positions": 0,
+  "pending_singles": 0,
+  "profit_units": 1.7200000000000002,
   "pushes": 0,
   "result_unresolvable_legs": 0,
-  "roi": 0.54,
+  "roi": 0.8600000000000001,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.16864711111111108,
-  "selected_leg_brier_delta": -0.026532436750111077,
-  "selected_leg_brier_score": 0.142114674361,
+  "selected_leg_book_brier_score": 0.24974986141530311,
+  "selected_leg_brier_delta": -0.08832264012230309,
+  "selected_leg_brier_score": 0.16142722129300002,
   "settled_accas": 0,
-  "settled_positions": 1,
-  "settled_singles": 1,
-  "settled_stake_units": 1.0,
+  "settled_positions": 2,
+  "settled_singles": 2,
+  "settled_stake_units": 2.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 1,
-  "wins": 1
+  "unresolved_result_legs": 0,
+  "wins": 2
 }
