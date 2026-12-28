@@ -5,7 +5,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   midday · no bet — nothing proven yet
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
   us_afternoon · no bet — nothing proven yet
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · no bet — nothing proven yet
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -17,10 +17,12 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   china_wcba_wXinjiang W vs Jiangsu Phoenix W                 MONEYLINE HOME      @1.820  average  · ✅ WIN
   cba     Beijing Royal Fighters vs Guangdong             MONEYLINE HOME      @1.360  average  · ✅ WIN
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
-  us_afternoon · 2 legs @ 3.614 · 1.000u · RESULT ⏳ pending
+  us_afternoon · 2 legs @ 3.614 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_w  Virginia Tech Hokies vs Charleston Cougars      TOTAL +135.5 OVER   @1.909  DraftKings  · ✅ WIN
-  ncaa_w  Kentucky Wildcats vs Kent State Golden Flashes  SPREAD -48.5 HOME   @1.893  DraftKings  · ⏳ PENDING
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  ncaa_w  Kentucky Wildcats vs Kent State Golden Flashes  SPREAD -48.5 HOME   @1.893  DraftKings  · ❌ LOSS
+  us_evening · 2 legs @ 3.693 · 1.000u · RESULT ⏳ pending
+  ncaa_w  Duke Blue Devils vs Syracuse Orange             SPREAD -20.5 HOME   @1.909  DraftKings  · ⏳ PENDING
+  ncaa_m  Ole Miss Rebels vs Jackson State Tigers         SPREAD -33.5 HOME   @1.935  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -31,7 +33,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   midday · no bet — no favourite at 60%+ left
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
   us_afternoon · no bet — no favourite at 60%+ left
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · no bet — no favourite at 60%+ left
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -42,7 +44,8 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   midday · no bet — no qualifying eligible pick left
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
   us_afternoon · no bet — no qualifying eligible pick left
-  us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
+  us_evening · 1 leg @ 1.893 · 1.000u · RESULT ⏳ pending
+  ncaa_w  South Carolina Gamecocks vs Gardner-Webb Runnin' Bulldogs  TOTAL +142.5 UNDER  @1.893  DraftKings  · ⏳ PENDING
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
@@ -55,9 +58,9 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / spread        121 legs   69 games  hit 56.2% vs market 50.0% ±6.0   ~522 games to go
   ncaa_w / total         106 legs   91 games  hit 53.8% vs market 50.1% ±5.2   ~1,544 games to go
 
-CLOSING LINE  253 settled legs with a close on our line · frozen price vs close +0.1 ±0.1 · beat it on 115 of 253
+CLOSING LINE  254 settled legs with a close on our line · frozen price vs close +0.1 ±0.1 · beat it on 116 of 254
               line moved toward us on 77 legs, against us on 106
 
-TODAY    4 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈1.1)
+TODAY    11 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈1.1)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40
