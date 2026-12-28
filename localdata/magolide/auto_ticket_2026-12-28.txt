@@ -14,11 +14,12 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
   midday · 2 legs @ 2.475 · 1.000u · RESULT ✅ WON +1.475u
-  china_wcba_wXinjiang W vs Jiangsu Phoenix W             MONEYLINE HOME      @1.820  average  · ✅ WIN
-  cba     Beijing Royal Fighters vs Guangdong         MONEYLINE HOME      @1.360  average  · ✅ WIN
+  china_wcba_wXinjiang W vs Jiangsu Phoenix W                 MONEYLINE HOME      @1.820  average  · ✅ WIN
+  cba     Beijing Royal Fighters vs Guangdong             MONEYLINE HOME      @1.360  average  · ✅ WIN
   afternoon · no bet — nothing frozen by 15:00 UTC was still to tip
-  us_afternoon · 1 leg @ 1.909 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Virginia Tech Hokies vs Charleston Cougars  TOTAL +135.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  us_afternoon · 2 legs @ 3.614 · 1.000u · RESULT ⏳ pending
+  ncaa_w  Virginia Tech Hokies vs Charleston Cougars      TOTAL +135.5 OVER   @1.909  DraftKings  · ⏳ PENDING
+  ncaa_w  Kentucky Wildcats vs Kent State Golden Flashes  SPREAD -48.5 HOME   @1.893  DraftKings  · ⏳ PENDING
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
@@ -57,6 +58,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  252 settled legs with a close on our line · frozen price vs close +0.1 ±0.1 · beat it on 115 of 252
               line moved toward us on 77 legs, against us on 106
 
-TODAY    3 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈1.1)
+TODAY    4 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈1.1)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40
