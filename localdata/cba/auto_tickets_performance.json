@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 0,
-  "awaiting_game_legs_open": 0,
+  "awaiting_game_legs": 1,
+  "awaiting_game_legs_open": 1,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -1074,6 +1074,76 @@
       "staked_units": 1.0,
       "unresolved_result_legs": 0,
       "wins": 0
+    },
+    {
+      "awaiting_game_legs": 1,
+      "bank_units": 98.50592,
+      "date": "2026-12-28",
+      "decision_id": "52268972024_cba_1_attempt_1",
+      "frozen_at": "2026-12-28T09:47:39Z",
+      "league": "CBA",
+      "losses": 0,
+      "pending_accas": 0,
+      "pending_positions": 1,
+      "pending_singles": 1,
+      "pending_units": 1.0,
+      "positions": [
+        {
+          "awaiting_game_legs": 1,
+          "bookmakers": [
+            "bet365.us"
+          ],
+          "combined_decimal_odds": 2.0,
+          "effective_decimal_odds": 2.0,
+          "estimated_joint_win_probability": 0.608206,
+          "estimated_win_probability": 0.608206,
+          "grade_status": "pending",
+          "leg_count": 1,
+          "leg_outcomes": [
+            null
+          ],
+          "legs": [
+            {
+              "away": "Liaoning",
+              "book": "bet365.us",
+              "book_provider": "betexplorer_direct",
+              "forecast_id": "9688ea1d65ef27921e0a",
+              "game_id": "100110578",
+              "grade_status": "pending",
+              "home": "Shandong",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "9688ea1d65ef27921e0a",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2026-12-28T11:35:00Z",
+              "selected_decimal_price": 2.0,
+              "selection": "home"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 1,
+          "push_legs": 0,
+          "ranking_status": "paper_only_roi_qualified_single",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "b1a6822f69ed89fbea1a",
+          "ticket_type": "single",
+          "unresolved_legs": 1
+        }
+      ],
+      "profit_units": null,
+      "pushes": 0,
+      "receipt_path": "auto_tickets_2026-12-28_decision.json",
+      "result_unresolvable_legs": 0,
+      "returned_units": null,
+      "settled_accas": 0,
+      "settled_positions": 0,
+      "settled_singles": 0,
+      "staked_units": 0,
+      "unresolved_result_legs": 1,
+      "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
@@ -1081,12 +1151,12 @@
   "league": "CBA",
   "losses": 6,
   "paper_bank_units": 98.50592,
-  "paper_committed_units": 0,
-  "paper_free_units": 98.50592,
+  "paper_committed_units": 1.0,
+  "paper_free_units": 97.50592,
   "paper_only": true,
   "pending_accas": 0,
-  "pending_positions": 0,
-  "pending_singles": 0,
+  "pending_positions": 1,
+  "pending_singles": 1,
   "profit_units": -1.4940799999999985,
   "pushes": 0,
   "result_unresolvable_legs": 0,
@@ -1100,6 +1170,6 @@
   "settled_singles": 5,
   "settled_stake_units": 12.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 0,
+  "unresolved_result_legs": 1,
   "wins": 6
 }
