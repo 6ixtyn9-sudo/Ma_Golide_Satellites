@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 1,
-  "awaiting_game_legs_open": 1,
+  "awaiting_game_legs": 0,
+  "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -227,20 +227,23 @@
       "wins": 0
     },
     {
-      "awaiting_game_legs": 1,
-      "bank_units": 98.5,
+      "awaiting_game_legs": 0,
+      "bank_units": 99.17,
+      "candidate_pool_outcomes": {
+        "4d669a6a892c66275e8e": "win"
+      },
       "date": "2026-12-29",
       "decision_id": "52466915130_australia_nbl_1_attempt_1",
       "frozen_at": "2026-12-29T06:47:12Z",
       "league": "AUSTRALIA_NBL",
       "losses": 0,
       "pending_accas": 0,
-      "pending_positions": 1,
-      "pending_singles": 1,
-      "pending_units": 1.0,
+      "pending_positions": 0,
+      "pending_singles": 0,
+      "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "BetMGM.us"
           ],
@@ -248,10 +251,10 @@
           "effective_decimal_odds": 1.67,
           "estimated_joint_win_probability": 0.54029,
           "estimated_win_probability": 0.54029,
-          "grade_status": "pending",
+          "grade_status": "win",
           "leg_count": 1,
           "leg_outcomes": [
-            null
+            "win"
           ],
           "legs": [
             {
@@ -260,18 +263,19 @@
               "book_provider": "betexplorer_direct",
               "forecast_id": "4d669a6a892c66275e8e",
               "game_id": "401875343",
-              "grade_status": "pending",
+              "grade_status": "win",
               "home": "Sydney Kings",
               "market": "moneyline",
+              "outcome": "win",
               "period": "full_game",
               "pick_id": "4d669a6a892c66275e8e",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-29T08:30:00Z",
               "selected_decimal_price": 1.67,
               "selection": "home"
             }
           ],
           "paper_only": true,
+          "profit_units": 0.6699999999999999,
           "provisional_leg_count": 0,
           "provisional_sample_gate_bypassed": false,
           "publication_index": 1,
@@ -281,46 +285,46 @@
           "stake_units": 1.0,
           "ticket_id": "f3b63c5bc48a3d398f2d",
           "ticket_type": "single",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
-      "profit_units": null,
+      "profit_units": 0.6699999999999999,
       "pushes": 0,
       "receipt_path": "auto_tickets_2026-12-29_decision.json",
       "result_unresolvable_legs": 0,
-      "returned_units": null,
+      "returned_units": 1.67,
       "settled_accas": 0,
-      "settled_positions": 0,
-      "settled_singles": 0,
-      "staked_units": 0,
-      "unresolved_result_legs": 1,
-      "wins": 0
+      "settled_positions": 1,
+      "settled_singles": 1,
+      "staked_units": 1.0,
+      "unresolved_result_legs": 0,
+      "wins": 1
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
-  "hit_rate": 0.3333333333333333,
+  "hit_rate": 0.5,
   "league": "AUSTRALIA_NBL",
   "losses": 2,
-  "paper_bank_units": 98.5,
-  "paper_committed_units": 1.0,
-  "paper_free_units": 97.5,
+  "paper_bank_units": 99.17,
+  "paper_committed_units": 0,
+  "paper_free_units": 99.17,
   "paper_only": true,
   "pending_accas": 0,
-  "pending_positions": 1,
-  "pending_singles": 1,
-  "profit_units": -1.5,
+  "pending_positions": 0,
+  "pending_singles": 0,
+  "profit_units": -0.8300000000000001,
   "pushes": 0,
   "result_unresolvable_legs": 0,
-  "roi": -0.5,
+  "roi": -0.20750000000000002,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.2298205592225775,
-  "selected_leg_brier_delta": 0.035554592179089184,
-  "selected_leg_brier_score": 0.2653751514016667,
+  "selected_leg_book_brier_score": 0.22142120676504642,
+  "selected_leg_brier_delta": 0.030443477811203573,
+  "selected_leg_brier_score": 0.25186468457625,
   "settled_accas": 0,
-  "settled_positions": 3,
-  "settled_singles": 3,
-  "settled_stake_units": 3.0,
+  "settled_positions": 4,
+  "settled_singles": 4,
+  "settled_stake_units": 4.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 1,
-  "wins": 1
+  "unresolved_result_legs": 0,
+  "wins": 2
 }
