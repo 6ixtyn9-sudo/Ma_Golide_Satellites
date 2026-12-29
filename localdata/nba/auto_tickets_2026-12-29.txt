@@ -3,49 +3,26 @@ MA GOLIDE PAPER TICKETS — NBA 2026-12-29
 NO PAPER BET — 0 of 2 candidate picks passed individual-pick ROI.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-29 08:48 SAST
+Latest scan: 2026-12-29 12:49 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-29 12:00 SAST (12:00 SAST publication: 2026-12-29 12:00 SAST; first tip: 2026-12-30 02:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-29 12:49 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
 
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-29 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.521 · no stake / no receipt
-    [NAMED-BOOK PRICE] Oklahoma City Thunder vs Milwaukee Bucks · MONEYLINE full_game -> HOME · @1.169 DraftKings · p=78.4% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Sacramento Kings vs Philadelphia 76ers · MONEYLINE full_game -> AWAY · @1.301 DraftKings · p=76.3% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #2] @2.158 · no stake / no receipt
-    [NAMED-BOOK PRICE] Memphis Grizzlies vs San Antonio Spurs · MONEYLINE full_game -> AWAY · @1.543 DraftKings · p=65.4% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Portland Trail Blazers vs Brooklyn Nets · MONEYLINE full_game -> HOME · @1.398 DraftKings · p=65.0% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #3] @2.333 · no stake / no receipt
-    [NAMED-BOOK PRICE] Indiana Pacers vs Los Angeles Clippers · MONEYLINE full_game -> HOME · @1.361 DraftKings · p=64.3% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Los Angeles Lakers vs Houston Rockets · MONEYLINE full_game -> AWAY · @1.714 DraftKings · p=61.1% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @2.764 · no stake / no receipt
-    [NAMED-BOOK PRICE] Atlanta Hawks vs Chicago Bulls · MONEYLINE full_game -> HOME · @1.490 DraftKings · p=60.5% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Dallas Mavericks vs Miami Heat · MONEYLINE full_game -> AWAY · @1.855 DraftKings · p=59.9% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=259 · model=0.2289 vs book=0.2220 · delta=+0.0070 · se=0.0042 · beats_book=no
-  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=258 · model=0.2229 vs book=0.2218 · delta=+0.0012 · se=0.0038 · beats_book=no
-  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=257 · model=0.2509 vs book=0.2496 · delta=+0.0013 · se=0.0034 · beats_book=no
-  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=255 · model=0.2557 vs book=0.2501 · delta=+0.0056 · se=0.0048 · beats_book=no
-  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=253 · model=0.2538 vs book=0.2509 · delta=+0.0030 · se=0.0038 · beats_book=no
-  - NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=249 · model=0.2509 vs book=0.2496 · delta=+0.0013 · se=0.0031 · beats_book=no
-  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=244 · model=0.2551 vs book=0.2504 · delta=+0.0046 · se=0.0039 · beats_book=no
-  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=243 · model=0.2500 vs book=0.2496 · delta=+0.0004 · se=0.0039 · beats_book=no
-  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=241 · model=0.2298 vs book=0.2259 · delta=+0.0038 · se=0.0042 · beats_book=no
-  - NBA:moneyline:full_game:provider:hardwood:provider_prediction-49951c95f639 · n=240 · model=0.2329 vs book=0.2287 · delta=+0.0042 · se=0.0058 · beats_book=no
-  - NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=235 · model=0.2538 vs book=0.2505 · delta=+0.0033 · se=0.0034 · beats_book=no
-  - NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=230 · model=0.2475 vs book=0.2493 · delta=-0.0018 · se=0.0032 · beats_book=no
+  - NBA:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=261 · model=0.2289 vs book=0.2239 · delta=+0.0050 · se=0.0044 · beats_book=no
+  - NBA:moneyline:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=259 · model=0.2235 vs book=0.2227 · delta=+0.0008 · se=0.0038 · beats_book=no
+  - NBA:spread:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=258 · model=0.2506 vs book=0.2496 · delta=+0.0010 · se=0.0034 · beats_book=no
+  - NBA:total:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=257 · model=0.2556 vs book=0.2501 · delta=+0.0055 · se=0.0048 · beats_book=no
+  - NBA:total:full_game:team_history_empirical:team_history_empirical-606d0e31e30f · n=255 · model=0.2537 vs book=0.2509 · delta=+0.0028 · se=0.0038 · beats_book=no
+  - NBA:spread:full_game:provider:espn+team_history_empirical:history_provider_hybrid-fbe1c55b4574 · n=250 · model=0.2508 vs book=0.2496 · delta=+0.0012 · se=0.0031 · beats_book=no
+  - NBA:total:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=245 · model=0.2549 vs book=0.2504 · delta=+0.0046 · se=0.0038 · beats_book=no
+  - NBA:spread:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=244 · model=0.2497 vs book=0.2496 · delta=+0.0001 · se=0.0039 · beats_book=no
+  - NBA:moneyline:full_game:context_availability+team_history_empirical:team_history_empirical-context-f2f3b0207ec4 · n=242 · model=0.2303 vs book=0.2269 · delta=+0.0034 · se=0.0042 · beats_book=no
+  - NBA:moneyline:full_game:provider:hardwood:provider_prediction-49951c95f639 · n=241 · model=0.2331 vs book=0.2297 · delta=+0.0034 · se=0.0058 · beats_book=no
+  - NBA:total:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=237 · model=0.2537 vs book=0.2505 · delta=+0.0033 · se=0.0034 · beats_book=no
+  - NBA:spread:full_game:provider:hardwood+team_history_empirical:history_provider_hybrid-4f197d9d3caf · n=231 · model=0.2472 vs book=0.2493 · delta=-0.0021 · se=0.0033 · beats_book=no
 
 UNPRICED AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (18 audited; requires ≥70% historical success, n>10)
 No no-price candidate meets the historical success-rate gate for display.
@@ -56,7 +33,7 @@ Audit only: same side re-expressed against the bookmaker's posted full-game spre
 Lines come only from posted pre-match bookmaker spreads; no model-made lines. Games without a posted spread are not graded.
 Rolling 30-day settled record: 0W-0L-0P
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 2 picks (2 ⏳ PENDING; 28 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 2 picks (2 ⏳ PENDING; 32 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Los Angeles Lakers vs Houston Rockets · 2026-12-30 05:30 SAST · Full-game moneyline: Houston Rockets (away) · p=60.1% · @1.714 DraftKings (observed 2026-12-29T06:47:36Z) · EV=+3.0% · blockers: roi_band_insufficient_history · forecast=ba347b6cfb71d9f0f885
-    [⏳ PENDING] Memphis Grizzlies vs San Antonio Spurs · 2026-12-30 03:00 SAST · Full-game moneyline: San Antonio Spurs (away) · p=65.3% · @1.543 DraftKings (observed 2026-12-29T06:47:36Z) · EV=+0.8% · blockers: roi_band_insufficient_history · forecast=454fbc161616942ca1b7
+    [⏳ PENDING] Los Angeles Lakers vs Houston Rockets · 2026-12-30 05:30 SAST · Full-game moneyline: Houston Rockets (away) · p=60.9% · @1.680 DraftKings (observed 2026-12-29T10:47:57Z) · EV=+2.4% · blockers: roi_band_insufficient_history · forecast=bc36c2bcc87ec71f995d
+    [⏳ PENDING] Memphis Grizzlies vs San Antonio Spurs · 2026-12-30 03:00 SAST · Full-game moneyline: San Antonio Spurs (away) · p=65.3% · @1.543 DraftKings (observed 2026-12-29T10:47:57Z) · EV=+0.8% · blockers: roi_band_insufficient_history · forecast=28d5f6af13160f03bcb7

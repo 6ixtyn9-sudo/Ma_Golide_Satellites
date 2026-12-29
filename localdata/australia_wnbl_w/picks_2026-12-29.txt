@@ -1,8 +1,8 @@
 Ma Golide Picks — AUSTRALIA_WNBL_W 2026-12-29
 ========================================================================
-Generated at: 2026-12-29 11:47 SAST
-Slate window: 1 game(s) today · preview of 2026-12-30 (1 preview fixture(s) — not frozen, not ticket-eligible)
-History: 64 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 1 · teams with 8+ finished games: 9/9
+Generated at: 2026-12-29 12:47 SAST
+Slate window: 0 game(s) today · preview of 2026-12-30 (1 preview fixture(s) — not frozen, not ticket-eligible)
+History: 65 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 1 · teams with 8+ finished games: 9/9
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -35,25 +35,21 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
+  (none)
+
+SETTLED PICKS — ARCHIVE ONLY
+========================================================================
   [provider:history_model/team_history_empirical] Southside W vs Townsville W · KO 2026-12-29 10:00 SAST
       MONEYLINE full_game -> AWAY · p=60.9% (raw 60.5%) @1.050 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-29T06:47:18Z
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=✅ WIN · close=1.040/8.730 · lifecycle=SETTLED · frozen_at=2026-12-29T06:47:18Z
       calibration=provisional n=17 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=192.0h (b2b=false) · away_rest=144.0h (b2b=false) · diff=+48.0h · any_b2b=false
       collapsed_observations=4 · books_quoted=2: BetMGM.us, average · surfaces=provider:history_model, team_history_empirical
   [team_history_empirical/team_history_empirical] Southside W vs Townsville W · KO 2026-12-29 10:00 SAST
       MONEYLINE H1 -> AWAY · p=60.1% (raw 67.4%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-29T06:47:18Z
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-29T06:47:18Z
       calibration=provisional n=16 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=192.0h (b2b=false) · away_rest=144.0h (b2b=false) · diff=+48.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Southside W vs Townsville W · KO 2026-12-29 10:00 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=35.5% (raw 34.9%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-29T06:47:18Z
-      calibration=provisional n=11 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=192.0h (b2b=false) · away_rest=144.0h (b2b=false) · diff=+48.0h · any_b2b=false
-
-SETTLED PICKS — ARCHIVE ONLY
-========================================================================
   [provider:history_model/team_history_empirical] Sydney W vs Tasmania Jewels W · KO 2026-12-29 08:00 SAST
       MONEYLINE full_game -> HOME · p=53.9% (raw 53.5%) @1.360 average
       bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.330/2.990 · lifecycle=SETTLED · frozen_at=2026-12-29T04:47:15Z
@@ -66,28 +62,28 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-29T04:47:15Z
       calibration=provisional n=16 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=220.0h (b2b=false) · away_rest=52.0h (b2b=false) · diff=+168.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Southside W vs Townsville W · KO 2026-12-29 10:00 SAST
+      HIGHEST QUARTER full_game -> Q4 · p=35.5% (raw 34.9%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-29T06:47:18Z
+      calibration=provisional n=11 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=unknown · home_rest=192.0h (b2b=false) · away_rest=144.0h (b2b=false) · diff=+48.0h · any_b2b=false
 
 PREVIEW ONLY — NEXT FIXTURE DAY (2026-12-30 · NOT FROZEN · NOT TICKET-ELIGIBLE)
 ========================================================================
   [provider:history_model/team_history_empirical] Perth Lynx W vs Geelong Venom W · KO 2026-12-30 12:00 SAST
-      MONEYLINE full_game -> HOME · p=53.9% (raw 53.5%) @1.530 BetMGM.us
+      MONEYLINE full_game -> HOME · p=51.6% (raw 52.3%) @1.530 BetMGM.us
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=PREVIEW (not graded) · lifecycle=PREVIEW_ONLY
-      calibration=provisional n=17 · reasons=none · prediction=history_model
+      calibration=provisional n=18 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=unknown · home_rest=248.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+30.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Perth Lynx W vs Geelong Venom W · KO 2026-12-30 12:00 SAST
-      MONEYLINE H1 -> AWAY · p=43.8% (raw 51.2%) @n/a no matched book
+      MONEYLINE H1 -> AWAY · p=46.0% (raw 52.3%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=PREVIEW (not graded) · lifecycle=PREVIEW_ONLY
-      calibration=provisional n=16 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=unknown · home_rest=248.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+30.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Perth Lynx W vs Geelong Venom W · KO 2026-12-30 12:00 SAST
-      HIGHEST QUARTER full_game -> Q4 · p=30.9% (raw 30.2%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=PREVIEW (not graded) · lifecycle=PREVIEW_ONLY
-      calibration=provisional n=11 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      calibration=provisional n=17 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=unknown · home_rest=248.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+30.0h · any_b2b=false
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=3 SETTLED=2
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=5
 Logical picks shown: 5 · superseded observations: 0 · book/model rows collapsed: 6
 Total archived pick evidence rows: 11
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
