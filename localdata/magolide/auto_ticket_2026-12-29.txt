@@ -52,12 +52,12 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_w  Nebraska Cornhuskers vs Washington Huskies     MONEYLINE HOME      @1.400  DraftKings  · ❌ LOSS
   nba     Memphis Grizzlies vs San Antonio Spurs         MONEYLINE AWAY      @1.543  DraftKings  · ✅ WIN
   ncaa_m  Indiana State Sycamores vs Drake Bulldogs      MONEYLINE AWAY      @1.549  DraftKings  · ❌ LOSS
-  late · 1 leg @ 1.389 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Bradley Braves vs Valparaiso Beacons           MONEYLINE AWAY      @1.389  DraftKings  · ⏳ PENDING
+  late · 1 leg @ 1.389 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  Bradley Braves vs Valparaiso Beacons           MONEYLINE AWAY      @1.389  DraftKings  · ❌ LOSS
   overnight · 1 leg @ 1.369 · 1.000u · RESULT ⏳ pending
   ncaa_m  San Francisco Dons vs Yale Bulldogs            MONEYLINE HOME      @1.369  DraftKings  · ⏳ PENDING
-  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
-  BANK    97.319u · every settled ticket on this card to this day
+  DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    96.319u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
   midday · no bet — no qualifying eligible pick left
@@ -72,14 +72,14 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · 2 legs @ 3.467 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Stephen F. Austin Lumberjacks vs Northwestern State Demons  SPREAD -7.5 HOME    @1.855  DraftKings  · ❌ LOSS
   ncaa_m  Kansas Jayhawks vs LSU New Orleans Privateers               TOTAL +153.5 UNDER  @1.870  DraftKings  · ✅ WIN
-  late · 2 legs @ 3.524 · 1.000u · RESULT ⏳ pending
-  ncaa_m  UC Irvine Anteaters vs Fresno State Bulldogs                TOTAL +149.5 OVER   @1.877  DraftKings  · ⏳ PENDING
+  late · 2 legs @ 3.524 · 1.000u · RESULT ❌ LOST -1.000u
+  ncaa_m  UC Irvine Anteaters vs Fresno State Bulldogs                TOTAL +149.5 OVER   @1.877  DraftKings  · ❌ LOSS
   ncaa_m  Northwestern Wildcats vs Chicago State Cougars              TOTAL +134.5 OVER   @1.877  DraftKings  · ✅ WIN
   overnight · 2 legs @ 3.539 · 1.000u · RESULT ⏳ pending
-  ncaa_m  Alabama Crimson Tide vs Samford Bulldogs                    TOTAL +169.5 UNDER  @1.893  DraftKings  · ⏳ PENDING
+  ncaa_m  Alabama Crimson Tide vs Samford Bulldogs                    TOTAL +169.5 UNDER  @1.893  DraftKings  · ✅ WIN
   ncaa_m  Utah Utes vs Air Force Falcons                              SPREAD +12.5 AWAY   @1.870  DraftKings  · ⏳ PENDING
-  DAY     2 tickets · 0 won, 1 lost, 1 open · net -1.000u
-  BANK    113.756u · every settled ticket on this card to this day
+  DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
+  BANK    112.756u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
   evidence  2,095 legs / 1,436 games · cumulative since 2026-12-16 (cell ledger + current pool)
@@ -87,8 +87,8 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / spread        124 legs   72 games  hit 55.6% vs market 50.0% ±5.9   ~639 games to go
   ncaa_w / total         108 legs   93 games  hit 53.7% vs market 50.1% ±5.2   ~1,608 games to go
 
-CLOSING LINE  263 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 121 of 263
-              line moved toward us on 94 legs, against us on 123
+CLOSING LINE  267 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 122 of 267
+              line moved toward us on 99 legs, against us on 126
 
 TODAY    187 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
