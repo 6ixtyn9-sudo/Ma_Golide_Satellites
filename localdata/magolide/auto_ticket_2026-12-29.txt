@@ -32,8 +32,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   late · 2 legs @ 3.709 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Dallas Mavericks vs Miami Heat                     SPREAD -2.5 AWAY    @1.926  DraftKings  · ❌ LOSS
   ncaa_m  Texas A&M Aggies vs Prairie View A&M Panthers      TOTAL +164.5 UNDER  @1.926  DraftKings  · ❌ LOSS
-  overnight · 2 legs @ 3.761 · 1.000u · RESULT ⏳ pending
-  nba     Portland Trail Blazers vs Brooklyn Nets            SPREAD +9.5 AWAY    @1.917  DraftKings  · ⏳ PENDING
+  overnight · 2 legs @ 3.761 · 1.000u · RESULT ❌ LOST -1.000u
+  nba     Portland Trail Blazers vs Brooklyn Nets            SPREAD +9.5 AWAY    @1.917  DraftKings  · ❌ LOSS
   nba     Los Angeles Lakers vs Houston Rockets              SPREAD -3.5 AWAY    @1.962  DraftKings  · ⏳ PENDING
   DAY     3 tickets · 1 won, 2 lost, 0 open · net -0.756u
   BANK    83.826u · every settled ticket on this card to this day
@@ -54,8 +54,8 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Indiana State Sycamores vs Drake Bulldogs      MONEYLINE AWAY      @1.549  DraftKings  · ❌ LOSS
   late · 1 leg @ 1.389 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  Bradley Braves vs Valparaiso Beacons           MONEYLINE AWAY      @1.389  DraftKings  · ❌ LOSS
-  overnight · 1 leg @ 1.369 · 1.000u · RESULT ⏳ pending
-  ncaa_m  San Francisco Dons vs Yale Bulldogs            MONEYLINE HOME      @1.369  DraftKings  · ⏳ PENDING
+  overnight · 1 leg @ 1.369 · 1.000u · RESULT ✅ WON +0.369u
+  ncaa_m  San Francisco Dons vs Yale Bulldogs            MONEYLINE HOME      @1.369  DraftKings  · ✅ WIN
   DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
   BANK    96.319u · every settled ticket on this card to this day
 
@@ -75,9 +75,9 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   late · 2 legs @ 3.524 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  UC Irvine Anteaters vs Fresno State Bulldogs                TOTAL +149.5 OVER   @1.877  DraftKings  · ❌ LOSS
   ncaa_m  Northwestern Wildcats vs Chicago State Cougars              TOTAL +134.5 OVER   @1.877  DraftKings  · ✅ WIN
-  overnight · 2 legs @ 3.539 · 1.000u · RESULT ⏳ pending
+  overnight · 2 legs @ 3.539 · 1.000u · RESULT ✅ WON +2.539u
   ncaa_m  Alabama Crimson Tide vs Samford Bulldogs                    TOTAL +169.5 UNDER  @1.893  DraftKings  · ✅ WIN
-  ncaa_m  Utah Utes vs Air Force Falcons                              SPREAD +12.5 AWAY   @1.870  DraftKings  · ⏳ PENDING
+  ncaa_m  Utah Utes vs Air Force Falcons                              SPREAD +12.5 AWAY   @1.870  DraftKings  · ✅ WIN
   DAY     2 tickets · 0 won, 2 lost, 0 open · net -2.000u
   BANK    112.756u · every settled ticket on this card to this day
 
@@ -87,8 +87,8 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / spread        124 legs   72 games  hit 55.6% vs market 50.0% ±5.9   ~639 games to go
   ncaa_w / total         108 legs   93 games  hit 53.7% vs market 50.1% ±5.2   ~1,608 games to go
 
-CLOSING LINE  267 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 122 of 267
-              line moved toward us on 99 legs, against us on 126
+CLOSING LINE  219 settled legs with a close on our line · frozen price vs close -0.0 ±0.1 · beat it on 91 of 219
+              line moved toward us on 85 legs, against us on 86
 
 TODAY    187 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
