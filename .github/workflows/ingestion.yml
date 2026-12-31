@@ -729,15 +729,51 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if ! gh release view "$ARCHIVE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          # The Releases API intermittently answers HTTP 500 on an asset
+          # delete/upload (runs 52903518620 and 52880995715, 2026-12-31:
+          # step dead in 1-6s, the following compact/commit steps skipped,
+          # that tick's localdata never published). One call carries ~29
+          # delete+upload pairs, so an unretried call turns a transient 5xx
+          # into a lost tick. Retry each asset on its own: a failure late in
+          # the list must not re-upload the assets already replaced, and the
+          # log names the asset that is actually failing.
+          retry() {
+            local desc="$1"; shift
+            local attempt=1 max_attempts=5
+            until "$@"; do
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "::error::$desc failed after $max_attempts attempts" >&2
+                return 1
+              fi
+              local delay=$((attempt * 15))
+              echo "::warning::$desc failed (attempt $attempt/$max_attempts); retrying in ${delay}s" >&2
+              sleep "$delay"
+              attempt=$((attempt + 1))
+            done
+          }
+          release_exists() {
+            gh release view "$ARCHIVE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1
+          }
+          upload_one() {
+            gh release upload "$ARCHIVE_TAG" "$1" --repo "$GITHUB_REPOSITORY" --clobber
+          }
+          if ! release_exists; then
+            # A failed view conflates "no such release" (404) with a transient
+            # API error, and the create that follows then dies on "already
+            # exists" -- the same lost tick, one call earlier. Tolerate the
+            # create failing and let the retried verification below be the
+            # authority: if the release is genuinely unreachable, the step
+            # still fails there, loudly.
             gh release create "$ARCHIVE_TAG" --repo "$GITHUB_REPOSITORY" \
               --target main \
               --title "Ma Golide compact canonical checkpoint" \
-              --notes "Rolling, checksummed canonical checkpoint assets. Git retains only compact manifests."
+              --notes "Rolling, checksummed canonical checkpoint assets. Git retains only compact manifests." || true
           fi
-          gh release upload "$ARCHIVE_TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
-          gh release upload "$ARCHIVE_TAG" "$ARCHIVE_DIR/release-index.json" \
-            --repo "$GITHUB_REPOSITORY" --clobber
+          retry "verify checkpoint release $ARCHIVE_TAG exists" release_exists
+          for asset in "${assets[@]}"; do
+            retry "upload checkpoint $(basename "$asset")" upload_one "$asset"
+          done
+          retry "upload release index" upload_one "$ARCHIVE_DIR/release-index.json"
           echo "available=true" >> "$GITHUB_OUTPUT"
 
       - name: Compact mutable Git state after checkpoint upload
