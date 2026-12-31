@@ -24,8 +24,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   ncaa_w  Villanova Wildcats vs Georgetown Hoyas                  TOTAL +137.5 OVER   @1.909  DraftKings  · ✅ WIN
   ncaa_m  VMI Keydets vs Furman Paladins                          MONEYLINE AWAY      @1.366  DraftKings  · ✅ WIN
   evening · 3 legs @ 4.785 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_m  St. Bonaventure Bonnies vs VCU Rams                     MONEYLINE AWAY      @1.388  DraftKings  · ⏳ PENDING
-  nba     Toronto Raptors vs Washington Wizards                   SPREAD +8.5 AWAY    @1.909  DraftKings  · ⏳ PENDING
+  ncaa_m  St. Bonaventure Bonnies vs VCU Rams                     MONEYLINE AWAY      @1.388  DraftKings  · ❌ LOSS
+  nba     Toronto Raptors vs Washington Wizards                   SPREAD +8.5 AWAY    @1.909  DraftKings  · ❌ LOSS
   ncaa_m  Purdue Fort Wayne Mastodons vs Robert Morris Colonials  MONEYLINE HOME      @1.806  DraftKings  · ❌ LOSS
   late · 2 legs @ 3.645 · 1.000u · RESULT ⏳ pending
   ncaa_w  Iowa State Cyclones vs TCU Horned Frogs                 TOTAL +132.5 OVER   @1.909  DraftKings  · ✅ WIN
@@ -47,8 +47,8 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  Fordham Rams vs Saint Louis Billikens                         MONEYLINE AWAY      @1.446  DraftKings  · ❌ LOSS
   evening · 3 legs @ 3.588 · 1.000u · RESULT ❌ LOST -1.000u
   ncaa_m  UAB Blazers vs Tulane Green Wave                              MONEYLINE HOME      @1.529  DraftKings  · ❌ LOSS
-  ncaa_m  Loyola Chicago Ramblers vs George Washington Revolutionaries  MONEYLINE AWAY      @1.532  DraftKings  · ⏳ PENDING
-  ncaa_m  Tulsa Golden Hurricane vs South Florida Bulls                 MONEYLINE HOME      @1.532  DraftKings  · ⏳ PENDING
+  ncaa_m  Loyola Chicago Ramblers vs George Washington Revolutionaries  MONEYLINE AWAY      @1.532  DraftKings  · ✅ WIN
+  ncaa_m  Tulsa Golden Hurricane vs South Florida Bulls                 MONEYLINE HOME      @1.532  DraftKings  · ❌ LOSS
   late · 3 legs @ 2.867 · 1.000u · RESULT ⏳ pending
   ncaa_m  SIU Edwardsville Cougars vs Lindenwood Lions                  MONEYLINE HOME      @1.394  DraftKings  · ⏳ PENDING
   ncaa_w  BYU Cougars vs Kansas State Wildcats                          MONEYLINE HOME      @1.400  DraftKings  · ⏳ PENDING
@@ -68,7 +68,7 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   ncaa_m  Massachusetts Minutemen vs Akron Zips                   MONEYLINE AWAY      @1.575  DraftKings  · ✅ WIN
   nba_g_leagueCollege Park Skyhawks vs Capital City Go-Go             MONEYLINE HOME      @1.570  average  · ✅ WIN
   evening · 2 legs @ 3.133 · 1.000u · RESULT ❌ LOST -1.000u
-  ncaa_w  Colorado Buffaloes vs Arizona State Sun Devils          MONEYLINE AWAY      @1.676  DraftKings  · ⏳ PENDING
+  ncaa_w  Colorado Buffaloes vs Arizona State Sun Devils          MONEYLINE AWAY      @1.676  DraftKings  · ✅ WIN
   ncaa_m  Bucknell Bison vs Colgate Raiders                       TOTAL +137.5 OVER   @1.870  DraftKings  · ❌ LOSS
   late · 2 legs @ 3.001 · 1.000u · RESULT ❌ LOST -1.000u
   nba     Phoenix Suns vs Philadelphia 76ers                      MONEYLINE HOME      @1.599  DraftKings  · ⏳ PENDING
@@ -83,8 +83,8 @@ CLOSEST TO PROVING AN EDGE
   euroleague / moneyline  28 legs   28 games  hit 64.3% vs market 59.6% ±9.3   ~974 games to go
   ncaa_w / spread        140 legs   79 games  hit 54.3% vs market 50.0% ±5.6   ~1,164 games to go
 
-CLOSING LINE  291 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 117 of 291
-              line moved toward us on 122 legs, against us on 126
+CLOSING LINE  314 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 128 of 314
+              line moved toward us on 127 legs, against us on 139
 
 TODAY    216 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
