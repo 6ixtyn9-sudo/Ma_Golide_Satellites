@@ -1,5 +1,5 @@
 {
-  "awaiting_game_legs": 1,
+  "awaiting_game_legs": 0,
   "awaiting_game_legs_open": 0,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
@@ -301,9 +301,10 @@
       "wins": 1
     },
     {
-      "awaiting_game_legs": 1,
+      "awaiting_game_legs": 0,
       "bank_units": 98.17,
       "candidate_pool_outcomes": {
+        "0443e23e4e1852a4df7b": "loss",
         "87a11ba99c52a69057d6": "loss"
       },
       "date": "2026-12-31",
@@ -317,7 +318,7 @@
       "pending_units": 0,
       "positions": [
         {
-          "awaiting_game_legs": 1,
+          "awaiting_game_legs": 0,
           "bookmakers": [
             "BetMGM.us"
           ],
@@ -328,7 +329,7 @@
           "leg_count": 2,
           "leg_outcomes": [
             "loss",
-            null
+            "loss"
           ],
           "legs": [
             {
@@ -353,12 +354,12 @@
               "book_provider": "betexplorer_direct",
               "forecast_id": "0443e23e4e1852a4df7b",
               "game_id": "401875344",
-              "grade_status": "pending",
+              "grade_status": "loss",
               "home": "Cairns Taipans",
               "market": "moneyline",
+              "outcome": "loss",
               "period": "full_game",
               "pick_id": "0443e23e4e1852a4df7b",
-              "result_resolution_status": "awaiting_game",
               "scheduled_utc": "2026-12-31T08:30:00Z",
               "selected_decimal_price": 1.55,
               "selection": "home"
@@ -375,7 +376,7 @@
           "stake_units": 1.0,
           "ticket_id": "c2e222eb30e790c61792",
           "ticket_type": "acca",
-          "unresolved_legs": 1
+          "unresolved_legs": 0
         }
       ],
       "profit_units": -1.0,
@@ -387,7 +388,7 @@
       "settled_positions": 1,
       "settled_singles": 0,
       "staked_units": 1.0,
-      "unresolved_result_legs": 1,
+      "unresolved_result_legs": 0,
       "wins": 0
     }
   ],
@@ -407,14 +408,14 @@
   "result_unresolvable_legs": 0,
   "roi": -0.366,
   "schema_version": "magolide.operator",
-  "selected_leg_book_brier_score": 0.24544528047359898,
-  "selected_leg_brier_delta": 0.010126467187401022,
-  "selected_leg_brier_score": 0.255571747661,
+  "selected_leg_book_brier_score": 0.26505165001114617,
+  "selected_leg_brier_delta": -0.01040852696031284,
+  "selected_leg_brier_score": 0.2546431230508333,
   "settled_accas": 1,
   "settled_positions": 5,
   "settled_singles": 4,
   "settled_stake_units": 5.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 1,
+  "unresolved_result_legs": 0,
   "wins": 2
 }

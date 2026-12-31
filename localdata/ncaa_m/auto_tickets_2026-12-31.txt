@@ -3,41 +3,12 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-31
 NO PAPER BET — 0 of 1 candidate pick passed individual-pick ROI.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2026-12-31 11:55 SAST
+Latest scan: 2026-12-31 12:56 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2026-12-31 12:00 SAST (12:00 SAST publication: 2026-12-31 12:00 SAST; first tip: 2026-12-31 20:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2026-12-31 12:56 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
-
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2026-12-31 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.161 · no stake / no receipt
-    [NAMED-BOOK PRICE] Sam Houston Bearkats vs Missouri State Bears · MONEYLINE full_game -> HOME · @1.066 DraftKings · p=93.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Old Dominion Monarchs vs UL Monroe Warhawks · MONEYLINE full_game -> HOME · @1.089 DraftKings · p=90.4% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #2] @1.468 · no stake / no receipt
-    [NAMED-BOOK PRICE] App State Mountaineers vs Troy Trojans · MONEYLINE full_game -> HOME · @1.216 DraftKings · p=87.9% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Long Beach State Beach vs UC Irvine Anteaters · MONEYLINE full_game -> AWAY · @1.207 DraftKings · p=87.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #3] @1.559 · no stake / no receipt
-    [NAMED-BOOK PRICE] California Baptist Lancers vs UC Santa Barbara Gauchos · MONEYLINE full_game -> AWAY · @1.247 DraftKings · p=87.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Butler Bulldogs vs UConn Huskies · MONEYLINE full_game -> AWAY · @1.251 DraftKings · p=84.3% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @1.621 · no stake / no receipt
-    [NAMED-BOOK PRICE] Stony Brook Seawolves vs Monmouth Hawks · MONEYLINE full_game -> HOME · @1.293 DraftKings · p=83.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] UNC Wilmington Seahawks vs Campbell Fighting Camels · MONEYLINE full_game -> HOME · @1.254 DraftKings · p=83.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 4W-4L-0P · cover 0.5 · ROI -0.040873 · status=insufficient_history
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1578 · model=0.2498 vs book=0.2498 · delta=+0.0000 · se=0.0012 · beats_book=no
@@ -45,19 +16,19 @@ ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1491 · model=0.1707 vs book=0.1652 · delta=+0.0056 · se=0.0018 · beats_book=no
   - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1476 · model=0.1660 vs book=0.1643 · delta=+0.0017 · se=0.0012 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (45 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (46 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
 ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 10 picks (10 ⏳ PENDING; 92 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Kennesaw State Owls vs Western Kentucky Hilltoppers · 2027-01-01 01:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=60.7% · @2.010 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+22.0% · blockers: implausible_claimed_edge · forecast=4a34d90f1739d4bc3b9b
-    [⏳ PENDING] James Madison Dukes vs Arkansas State Red Wolves · 2026-12-31 21:00 SAST · Full-game moneyline: James Madison Dukes (home) · p=72.2% · @1.625 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+17.4% · blockers: implausible_claimed_edge · forecast=4146515649925b05b74e
-    [⏳ PENDING] Weber State Wildcats vs Northern Arizona Lumberjacks · 2026-12-31 23:00 SAST · Full-game moneyline: Northern Arizona Lumberjacks (away) · p=70.8% · @1.578 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+11.7% · blockers: roi_band_negative_weighted_roi · forecast=774524929a4318043854
-    [⏳ PENDING] Bellarmine Knights vs North Alabama Lions · 2026-12-31 21:00 SAST · Full-game moneyline: Bellarmine Knights (home) · p=75.4% · @1.455 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+9.6% · blockers: worse_than_book_brier · forecast=e6a415807989edc33972
-    [⏳ PENDING] Lipscomb Bisons vs West Georgia Wolves · 2026-12-31 22:00 SAST · Full-game moneyline: Lipscomb Bisons (home) · p=74.3% · @1.429 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+6.2% · blockers: worse_than_book_brier · forecast=45a27c46a13a560ef83b
-    [⏳ PENDING] Central Arkansas Bears vs Florida Gulf Coast Eagles · 2026-12-31 21:00 SAST · Full-game moneyline: Central Arkansas Bears (home) · p=77.3% · @1.352 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+4.5% · blockers: worse_than_book_brier · forecast=e33f6cea53a5abae66a9
-    [⏳ PENDING] Elon Phoenix vs North Carolina A&T Aggies · 2026-12-31 21:00 SAST · Full-game moneyline: Elon Phoenix (home) · p=77.0% · @1.341 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+3.3% · blockers: worse_than_book_brier · forecast=7f68bee7abeb463beb3f
-    [⏳ PENDING] Queens University Royals vs Austin Peay Governors · 2026-12-31 21:00 SAST · Full-game moneyline: Queens University Royals (home) · p=77.1% · @1.338 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+3.1% · blockers: worse_than_book_brier · forecast=89b1b0eb8993e393c5ea
-    [⏳ PENDING] Montana State Bobcats vs Portland State Vikings · 2026-12-31 23:00 SAST · Full-game moneyline: Montana State Bobcats (home) · p=77.3% · @1.324 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+2.3% · blockers: worse_than_book_brier · forecast=b3f80438f7d6d09942a1
-    [⏳ PENDING] Charleston Cougars vs Northeastern Huskies · 2026-12-31 23:00 SAST · Full-game moneyline: Charleston Cougars (home) · p=78.2% · @1.305 DraftKings (observed 2026-12-31T09:48:11Z) · EV=+2.0% · blockers: worse_than_book_brier · forecast=30b88095dae062cf428f
+    [⏳ PENDING] Kennesaw State Owls vs Western Kentucky Hilltoppers · 2027-01-01 01:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=60.7% · @1.962 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+19.0% · blockers: implausible_claimed_edge · forecast=12bc197994eba34c226d
+    [⏳ PENDING] James Madison Dukes vs Arkansas State Red Wolves · 2026-12-31 21:00 SAST · Full-game moneyline: James Madison Dukes (home) · p=72.2% · @1.625 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+17.4% · blockers: implausible_claimed_edge · forecast=ef2d07a49a87b01cf038
+    [⏳ PENDING] Weber State Wildcats vs Northern Arizona Lumberjacks · 2026-12-31 23:00 SAST · Full-game moneyline: Northern Arizona Lumberjacks (away) · p=70.8% · @1.578 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+11.7% · blockers: roi_band_negative_weighted_roi · forecast=7f6d2f3024790b5668ff
+    [⏳ PENDING] Bellarmine Knights vs North Alabama Lions · 2026-12-31 21:00 SAST · Full-game moneyline: Bellarmine Knights (home) · p=75.4% · @1.455 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+9.6% · blockers: worse_than_book_brier · forecast=bb05c921c533d66ec971
+    [⏳ PENDING] Lipscomb Bisons vs West Georgia Wolves · 2026-12-31 22:00 SAST · Full-game moneyline: Lipscomb Bisons (home) · p=74.3% · @1.429 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+6.2% · blockers: worse_than_book_brier · forecast=cbf649b9fa501b75ea28
+    [⏳ PENDING] Central Arkansas Bears vs Florida Gulf Coast Eagles · 2026-12-31 21:00 SAST · Full-game moneyline: Central Arkansas Bears (home) · p=77.3% · @1.352 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+4.5% · blockers: worse_than_book_brier · forecast=581e1e360b07baa5104b
+    [⏳ PENDING] Elon Phoenix vs North Carolina A&T Aggies · 2026-12-31 21:00 SAST · Full-game moneyline: Elon Phoenix (home) · p=77.0% · @1.341 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+3.3% · blockers: worse_than_book_brier · forecast=e742933c0a4d959f0427
+    [⏳ PENDING] Queens University Royals vs Austin Peay Governors · 2026-12-31 21:00 SAST · Full-game moneyline: Queens University Royals (home) · p=77.1% · @1.338 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+3.1% · blockers: worse_than_book_brier · forecast=e0f913ea69e5d4643678
+    [⏳ PENDING] Montana State Bobcats vs Portland State Vikings · 2026-12-31 23:00 SAST · Full-game moneyline: Montana State Bobcats (home) · p=77.3% · @1.324 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+2.3% · blockers: worse_than_book_brier · forecast=c0637cbd495f3106c33a
+    [⏳ PENDING] Charleston Cougars vs Northeastern Huskies · 2026-12-31 23:00 SAST · Full-game moneyline: Charleston Cougars (home) · p=78.2% · @1.305 DraftKings (observed 2026-12-31T10:48:25Z) · EV=+2.0% · blockers: worse_than_book_brier · forecast=1e5f7a82223c0d1aa6c6
