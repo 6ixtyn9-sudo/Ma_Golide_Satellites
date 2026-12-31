@@ -8,7 +8,7 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   us_evening · no bet — nothing proven yet
   evening · no bet — nothing proven yet
   late · no bet — nothing proven yet
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · no bet — nothing proven yet
   DAY     no tickets
   BANK    100.000u · every settled ticket on this card to this day
 
@@ -30,7 +30,8 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   late · 2 legs @ 3.645 · 1.000u · RESULT ⏳ pending
   ncaa_w  Iowa State Cyclones vs TCU Horned Frogs                 TOTAL +132.5 OVER   @1.909  DraftKings  · ⏳ PENDING
   ncaa_w  New Mexico Lobos vs UTEP Miners                         TOTAL +124.5 OVER   @1.909  DraftKings  · ⏳ PENDING
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · 1 leg @ 1.935 · 1.000u · RESULT ⏳ pending
+  ncaa_m  Memphis Tigers vs East Carolina Pirates                 TOTAL +157.5 OVER   @1.935  DraftKings  · ⏳ PENDING
   DAY     3 tickets · 1 won, 0 lost, 2 open · net +0.952u
   BANK    84.778u · every settled ticket on this card to this day
 
@@ -47,9 +48,11 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   ncaa_m  UAB Blazers vs Tulane Green Wave                              MONEYLINE HOME      @1.529  DraftKings  · ⏳ PENDING
   ncaa_m  Loyola Chicago Ramblers vs George Washington Revolutionaries  MONEYLINE AWAY      @1.532  DraftKings  · ⏳ PENDING
   ncaa_m  Tulsa Golden Hurricane vs South Florida Bulls                 MONEYLINE HOME      @1.532  DraftKings  · ⏳ PENDING
-  late · 1 leg @ 1.400 · 1.000u · RESULT ⏳ pending
+  late · 3 legs @ 2.867 · 1.000u · RESULT ⏳ pending
+  ncaa_m  SIU Edwardsville Cougars vs Lindenwood Lions                  MONEYLINE HOME      @1.394  DraftKings  · ⏳ PENDING
   ncaa_w  BYU Cougars vs Kansas State Wildcats                          MONEYLINE HOME      @1.400  DraftKings  · ⏳ PENDING
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  nba     Utah Jazz vs New York Knicks                                  MONEYLINE AWAY      @1.469  DraftKings  · ⏳ PENDING
+  overnight · no bet — no favourite at 60%+ left
   DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
   BANK    96.319u · every settled ticket on this card to this day
 
@@ -66,10 +69,10 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   evening · 2 legs @ 3.133 · 1.000u · RESULT ⏳ pending
   ncaa_w  Colorado Buffaloes vs Arizona State Sun Devils          MONEYLINE AWAY      @1.676  DraftKings  · ⏳ PENDING
   ncaa_m  Bucknell Bison vs Colgate Raiders                       TOTAL +137.5 OVER   @1.870  DraftKings  · ⏳ PENDING
-  late · 2 legs @ 3.538 · 1.000u · RESULT ⏳ pending
+  late · 2 legs @ 3.001 · 1.000u · RESULT ⏳ pending
+  nba     Phoenix Suns vs Philadelphia 76ers                      MONEYLINE HOME      @1.599  DraftKings  · ⏳ PENDING
   ncaa_m  Georgia Tech Yellow Jackets vs Duke Blue Devils         TOTAL +152.5 OVER   @1.877  DraftKings  · ⏳ PENDING
-  ncaa_m  Virginia Tech Hokies vs Louisville Cardinals            SPREAD +1.5 HOME    @1.885  DraftKings  · ⏳ PENDING
-  overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
+  overnight · no bet — no qualifying eligible pick left
   DAY     2 tickets · 0 won, 0 lost, 2 open · net +0.000u
   BANK    112.756u · every settled ticket on this card to this day
 
@@ -82,6 +85,6 @@ CLOSEST TO PROVING AN EDGE
 CLOSING LINE  248 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 103 of 248
               line moved toward us on 97 legs, against us on 100
 
-TODAY    188 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+TODAY    208 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40
