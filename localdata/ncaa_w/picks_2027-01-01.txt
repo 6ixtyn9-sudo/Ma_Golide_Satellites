@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_W 2027-01-01
 ========================================================================
-Generated at: 2027-01-01 22:58 SAST
-History: 17514 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 4 · teams with 8+ finished games: 366/694
+Generated at: 2027-01-01 23:57 SAST
+History: 17517 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 3 · teams with 8+ finished games: 366/694
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -10,23 +10,7 @@ Started and settled games are retained separately as archive status.
 
 ELIGIBLE CLEAN PICKS
 ========================================================================
-  [provider:espn/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
-      MONEYLINE full_game -> AWAY · p=92.0% (raw 96.2%) @1.036 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
-      calibration=calibrated n=1820 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
-      TOTAL full_game 139.5 -> OVER · p=60.1% (raw 51.5%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
-      calibration=calibrated n=282 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
-      PAPER SINGLE · NCAA_W total full_game · p all · odds all · n=141 · recency ROI +16.8% / adjusted +16.7%
-  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
-      TOTAL full_game 147.5 -> UNDER · p=51.3% (raw 55.0%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
-      calibration=calibrated n=282 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
+  (none)
 
 CAUTION PICKS
 ========================================================================
@@ -38,46 +22,39 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
-  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
-      MONEYLINE H1 -> AWAY · p=87.9% (raw 87.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Saint Peter's Peacocks vs Quinnipiac Bobcats · KO 2027-01-02 01:00 SAST
-      MONEYLINE H1 -> AWAY · p=82.3% (raw 81.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      MONEYLINE H1 -> AWAY · p=82.4% (raw 81.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T21:57:47Z
+      calibration=calibrated n=1905 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=71.5h (b2b=false) · diff=+0.5h · any_b2b=false
   [provider:espn/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
       MONEYLINE full_game -> HOME · p=77.7% (raw 83.1%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
+      calibration=calibrated n=1821 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=14 · latest_evidence_utc=2027-01-01T20:49:57Z
+      archived_revisions=15 · latest_evidence_utc=2027-01-01T21:50:07Z
   [provider:espn/team_history_empirical] UNC Wilmington Seahawks vs Monmouth Hawks · KO 2027-01-02 01:00 SAST
       MONEYLINE full_game -> AWAY · p=75.4% (raw 83.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T21:57:47Z
+      calibration=calibrated n=1821 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=94.0h (b2b=false) · away_rest=97.0h (b2b=false) · diff=-3.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=14 · latest_evidence_utc=2027-01-01T20:49:57Z
   [provider:espn/team_history_empirical] Saint Peter's Peacocks vs Quinnipiac Bobcats · KO 2027-01-02 01:00 SAST
       MONEYLINE full_game -> AWAY · p=68.5% (raw 76.1%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T21:57:47Z
+      calibration=calibrated n=1821 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=71.5h (b2b=false) · diff=+0.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=14 · latest_evidence_utc=2027-01-01T20:49:57Z
   [team_history_empirical/team_history_empirical] UNC Wilmington Seahawks vs Monmouth Hawks · KO 2027-01-02 01:00 SAST
-      MONEYLINE H1 -> AWAY · p=67.2% (raw 65.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      MONEYLINE H1 -> AWAY · p=66.3% (raw 64.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T21:57:47Z
+      calibration=calibrated n=1905 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=94.0h (b2b=false) · away_rest=97.0h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
-      MONEYLINE H1 -> HOME · p=42.7% (raw 54.0%) @n/a no matched book
+      MONEYLINE H1 -> HOME · p=43.7% (raw 55.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      calibration=calibrated n=1905 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
@@ -86,6 +63,32 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
+  (none)
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
+  [provider:espn/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
+      MONEYLINE full_game -> AWAY · p=92.0% (raw 96.2%) @1.036 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
+      calibration=calibrated n=1820 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
+      MONEYLINE H1 -> AWAY · p=87.9% (raw 87.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
+      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
+      TOTAL full_game 139.5 -> OVER · p=60.1% (raw 51.5%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
+      calibration=calibrated n=282 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
+      PAPER SINGLE · NCAA_W total full_game · p all · odds all · n=141 · recency ROI +16.8% / adjusted +16.7%
+  [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
+      TOTAL full_game 147.5 -> UNDER · p=51.3% (raw 55.0%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
+      calibration=calibrated n=282 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
       TOTAL full_game 146.5 -> UNDER · p=49.9% (raw 54.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
@@ -111,57 +114,6 @@ SKIPPED — INELIGIBLE
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:36:30Z
       calibration=calibrated n=297 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [provider:espn/team_history_empirical] North Carolina A&T Aggies vs Hampton Lady Pirates · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=70.2% (raw 75.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=312.3h (b2b=false) · diff=-240.3h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:50:16Z
-  [team_history_empirical/team_history_empirical] Stony Brook Seawolves vs Towson Tigers · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> AWAY · p=67.2% (raw 65.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=71.0h (b2b=false) · diff=+170.0h · any_b2b=false
-  [provider:espn/team_history_empirical] Stony Brook Seawolves vs Towson Tigers · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=66.3% (raw 70.6%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=71.0h (b2b=false) · diff=+170.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:50:16Z
-  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 143.5 -> OVER · p=65.8% (raw 56.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=282 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
-      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:14Z
-  [provider:espn/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> AWAY · p=64.8% (raw 72.0%) @1.360 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1820 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:16Z
-  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> AWAY · p=61.4% (raw 59.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] North Carolina A&T Aggies vs Hampton Lady Pirates · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=58.4% (raw 69.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=312.3h (b2b=false) · diff=-240.3h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
-      SPREAD full_game +6.5 -> HOME · p=48.6% (raw 54.0%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
-      calibration=calibrated n=297 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
-      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:14Z
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -225,6 +177,13 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=66.5h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+0.5h · any_b2b=false
+  [provider:espn/team_history_empirical] North Carolina A&T Aggies vs Hampton Lady Pirates · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=70.2% (raw 75.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=312.3h (b2b=false) · diff=-240.3h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:50:16Z
   [team_history_empirical/team_history_empirical] Purdue Boilermakers vs Michigan Wolverines · KO 2027-01-01 19:00 SAST
       TOTAL full_game 142.5 -> OVER · p=70.0% (raw 59.5%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:146.5 · lifecycle=SETTLED · frozen_at=2027-01-01T15:58:31Z
@@ -240,6 +199,31 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2027-01-01T15:58:31Z
       calibration=calibrated n=282 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=66.0h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Stony Brook Seawolves vs Towson Tigers · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> AWAY · p=67.2% (raw 65.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=71.0h (b2b=false) · diff=+170.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Stony Brook Seawolves vs Towson Tigers · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=66.3% (raw 70.6%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1820 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=71.0h (b2b=false) · diff=+170.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:50:16Z
+  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 143.5 -> OVER · p=65.8% (raw 56.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=282 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
+      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:14Z
+  [provider:espn/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> AWAY · p=64.8% (raw 72.0%) @1.360 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1820 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:16Z
   [provider:espn/team_history_empirical] Iona Gaels vs Siena Saints · KO 2027-01-01 20:00 SAST
       MONEYLINE full_game -> HOME · p=62.3% (raw 65.9%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
@@ -252,6 +236,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=67.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> AWAY · p=61.4% (raw 59.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-01 21:00 SAST
       MONEYLINE full_game -> AWAY · p=61.1% (raw 55.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
@@ -274,6 +263,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=67.0h (b2b=false) · diff=+0.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] North Carolina A&T Aggies vs Hampton Lady Pirates · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=58.4% (raw 69.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=312.3h (b2b=false) · diff=-240.3h · any_b2b=false
   [team_history_empirical/team_history_empirical] Canisius Golden Griffins vs Marist Red Foxes · KO 2027-01-01 20:00 SAST
       MONEYLINE H1 -> AWAY · p=57.5% (raw 55.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
@@ -318,6 +312,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=456.0h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+390.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Michigan State Spartans vs Iowa Hawkeyes · KO 2027-01-01 21:00 SAST
+      SPREAD full_game +6.5 -> HOME · p=48.6% (raw 54.0%) @1.893 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED_UNFROZEN
+      calibration=calibrated n=297 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=73.0h (b2b=false) · diff=-5.0h · any_b2b=false
+      archived_revisions=4 · latest_evidence_utc=2027-01-01T15:50:14Z
   [provider:espn/team_history_empirical] Northeastern Huskies vs Hofstra Pride · KO 2027-01-01 20:00 SAST
       MONEYLINE full_game -> AWAY · p=48.0% (raw 51.9%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
@@ -341,10 +341,10 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=297 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=66.0h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+0.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=3 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=7 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=5
-ROI-qualified individual paper singles: 1
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=8 SETTLED=31
-Logical picks shown: 54 · superseded observations: 180 · book/model rows collapsed: 16
-Total archived pick evidence rows: 250
+Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=6 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
+ROI-qualified individual paper singles: 0
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=9 SETTLED=39
+Logical picks shown: 54 · superseded observations: 155 · book/model rows collapsed: 16
+Total archived pick evidence rows: 225
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
