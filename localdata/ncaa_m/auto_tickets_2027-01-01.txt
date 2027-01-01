@@ -3,41 +3,12 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2027-01-01
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2027-01-01 11:58 SAST
+Latest scan: 2027-01-01 12:58 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2027-01-01 12:00 SAST (12:00 SAST publication: 2027-01-01 12:00 SAST; first tip: 2027-01-01 21:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2027-01-01 12:58 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
-
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2027-01-01 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.188 · no stake / no receipt
-    [NAMED-BOOK PRICE] Murray State Racers vs Drake Bulldogs · MONEYLINE full_game -> HOME · @1.055 DraftKings · p=94.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Marist Red Foxes vs Canisius Golden Griffins · MONEYLINE full_game -> HOME · @1.127 DraftKings · p=86.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #2] @1.756 · no stake / no receipt
-    [NAMED-BOOK PRICE] Rider Broncs vs Fairfield Stags · MONEYLINE full_game -> AWAY · @1.212 DraftKings · p=84.8% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · MONEYLINE full_game -> HOME · @1.448 DraftKings · p=76.9% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #3] @2.007 · no stake / no receipt
-    [NAMED-BOOK PRICE] Siena Saints vs Iona Gaels · MONEYLINE full_game -> HOME · @1.267 DraftKings · p=76.2% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Manhattan Jaspers vs Merrimack Warriors · MONEYLINE full_game -> AWAY · @1.585 DraftKings · p=69.5% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @2.444 · no stake / no receipt
-    [NAMED-BOOK PRICE] Sacred Heart Pioneers vs Niagara Purple Eagles · MONEYLINE full_game -> HOME · @1.508 DraftKings · p=69.2% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] Longwood Lancers vs Charleston Southern Buccaneers · MONEYLINE full_game -> HOME · @1.621 DraftKings · p=68.5% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 4W-4L-0P · cover 0.5 · ROI -0.040873 · status=insufficient_history
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1622 · model=0.2500 vs book=0.2498 · delta=+0.0002 · se=0.0012 · beats_book=no
@@ -45,13 +16,13 @@ ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1531 · model=0.1728 vs book=0.1667 · delta=+0.0061 · se=0.0018 · beats_book=no
   - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1517 · model=0.1681 vs book=0.1660 · delta=+0.0022 · se=0.0012 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (24 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (25 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
 ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 4 picks (4 ⏳ PENDING; 18 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · 2027-01-01 21:00 SAST · Full-game moneyline: Winthrop Eagles (home) · p=76.9% · @1.448 DraftKings (observed 2027-01-01T09:48:13Z) · EV=+11.4% · blockers: worse_than_book_brier · forecast=6094fc77727edec6a7b7
-    [⏳ PENDING] Longwood Lancers vs Charleston Southern Buccaneers · 2027-01-02 00:00 SAST · Full-game moneyline: Longwood Lancers (home) · p=68.5% · @1.621 DraftKings (observed 2027-01-01T09:48:13Z) · EV=+11.1% · blockers: worse_than_book_brier · forecast=343d4e6a69a5cdd852fb
-    [⏳ PENDING] Radford Highlanders vs Presbyterian Blue Hose · 2027-01-01 23:00 SAST · Full-game moneyline: Radford Highlanders (home) · p=61.6% · @1.763 DraftKings (observed 2027-01-01T09:48:13Z) · EV=+8.6% · blockers: worse_than_book_brier · forecast=9f8a4cd85f10ceae5eea
-    [⏳ PENDING] Sacred Heart Pioneers vs Niagara Purple Eagles · 2027-01-01 21:00 SAST · Full-game moneyline: Sacred Heart Pioneers (home) · p=69.2% · @1.508 DraftKings (observed 2027-01-01T09:48:13Z) · EV=+4.3% · blockers: worse_than_book_brier · forecast=0b819e2d23a9503ec1d8
+    [⏳ PENDING] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · 2027-01-01 21:00 SAST · Full-game moneyline: Winthrop Eagles (home) · p=76.9% · @1.448 DraftKings (observed 2027-01-01T10:48:41Z) · EV=+11.4% · blockers: worse_than_book_brier · forecast=dfaa1dc974980470e7cf
+    [⏳ PENDING] Longwood Lancers vs Charleston Southern Buccaneers · 2027-01-02 00:00 SAST · Full-game moneyline: Longwood Lancers (home) · p=68.5% · @1.588 DraftKings (observed 2027-01-01T10:48:41Z) · EV=+8.8% · blockers: worse_than_book_brier · forecast=f83f56e36ed4b752f196
+    [⏳ PENDING] Radford Highlanders vs Presbyterian Blue Hose · 2027-01-01 23:00 SAST · Full-game moneyline: Radford Highlanders (home) · p=61.6% · @1.763 DraftKings (observed 2027-01-01T10:48:41Z) · EV=+8.6% · blockers: worse_than_book_brier · forecast=046afcf61c07eca8dbda
+    [⏳ PENDING] Sacred Heart Pioneers vs Niagara Purple Eagles · 2027-01-01 21:00 SAST · Full-game moneyline: Sacred Heart Pioneers (home) · p=69.2% · @1.508 DraftKings (observed 2027-01-01T10:48:41Z) · EV=+4.3% · blockers: worse_than_book_brier · forecast=c0d186841d73f86c7b89
