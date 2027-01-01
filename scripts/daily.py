@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 import sys
 import time
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
