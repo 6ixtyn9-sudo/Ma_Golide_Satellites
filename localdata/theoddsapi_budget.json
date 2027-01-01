@@ -7,7 +7,36 @@
   "provider": "theoddsapi",
   "provider_monthly_allowance": 500,
   "quota_month": "2027-01",
-  "reservations": [],
+  "reservations": [
+    {
+      "budget_date": "2027-01-01",
+      "issued_utc": "2027-01-01T10:46:55Z",
+      "league": "NBA",
+      "markets": [
+        "h2h",
+        "totals",
+        "spreads"
+      ],
+      "maximum_credits": 3,
+      "permit_id": "1fcc9089145814c8ee41",
+      "run_id": "53127428880_1",
+      "target_date": "2027-01-01"
+    },
+    {
+      "budget_date": "2027-01-01",
+      "issued_utc": "2027-01-01T10:46:55Z",
+      "league": "NCAA_M",
+      "markets": [
+        "h2h",
+        "totals",
+        "spreads"
+      ],
+      "maximum_credits": 3,
+      "permit_id": "5977afcc4a63898a99c9",
+      "run_id": "53127428880_1",
+      "target_date": "2027-01-01"
+    }
+  ],
   "routine_full_game_cost": 3,
   "schema_version": "magolide.theoddsapi_budget"
 }
