@@ -1,6 +1,6 @@
 Ma Golide Picks — NBA_G_LEAGUE 2026-12-31
 ========================================================================
-Generated at: 2027-01-01 00:47 SAST
+Generated at: 2027-01-01 02:47 SAST
 History: 283 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 1 · teams with 8+ finished games: 31/31
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
@@ -11,13 +11,12 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [provider:history_model/team_history_empirical] San Diego Clippers vs Austin Spurs · KO 2027-01-01 04:00 SAST
-      MONEYLINE full_game -> HOME · p=53.4% (raw 54.0%) @2.020 average
-      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=179 · reasons=none · prediction=history_model
+      MONEYLINE full_game -> HOME · p=53.2% (raw 54.0%) @2.020 average
+      bucket=ELIGIBLE_CLEAN · price_evidence=AGGREGATE_CONSENSUS_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:47:28Z
+      calibration=calibrated n=181 · reasons=none · prediction=history_model
       venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=1 · recency ROI +162.0% / adjusted +162.0%
+      PAPER SINGLE · NBA_G_LEAGUE moneyline full_game · p 0.50-<0.60 · odds 2.00+ · n=1 · recency ROI +162.0% / adjusted +60.8%
       collapsed_observations=2 · books_quoted=1: average · surfaces=provider:history_model, team_history_empirical
-      archived_revisions=6 · latest_evidence_utc=2026-12-31T22:46:59Z
 
 CAUTION PICKS
 ========================================================================
@@ -30,14 +29,14 @@ PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
 WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [team_history_empirical/team_history_empirical] San Diego Clippers vs Austin Spurs · KO 2027-01-01 04:00 SAST
-      MONEYLINE H1 -> AWAY · p=54.2% (raw 57.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=113 · reasons=no_exact_bookmaker_market · prediction=history
+      MONEYLINE H1 -> AWAY · p=54.6% (raw 57.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:47:28Z
+      calibration=calibrated n=114 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] San Diego Clippers vs Austin Spurs · KO 2027-01-01 04:00 SAST
-      HIGHEST QUARTER full_game -> Q3 · p=29.2% (raw 38.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=108 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      HIGHEST QUARTER full_game -> Q3 · p=27.8% (raw 37.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:47:28Z
+      calibration=calibrated n=110 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=47.0h (b2b=false) · away_rest=47.0h (b2b=false) · diff=+0.0h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
@@ -120,7 +119,7 @@ SETTLED PICKS — ARCHIVE ONLY
 Active summary: ELIGIBLE_CLEAN=1 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=2 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 1
 Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=11
-Logical picks shown: 14 · superseded observations: 7 · book/model rows collapsed: 5
-Total archived pick evidence rows: 26
+Logical picks shown: 14 · superseded observations: 0 · book/model rows collapsed: 5
+Total archived pick evidence rows: 19
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
