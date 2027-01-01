@@ -507,14 +507,14 @@ re-renders happen on future runs.
 during the audit (kept out of the repo per the rules): per-date decision funnels from
 `auto_tickets_state.json`, merged lifecycle archives for freeze timing and ROI, and
 `card_grades()` for settlement. The patch contains only code + tests; this report is not part
-of the patch, and neither file is committed.*
+of the patch; this report ships in `docs/` and is not part of the patch.*
 
 ---
 
 ## 11. Appendix — `lane-ticket-timing.patch` (verbatim)
 
-The full unified diff below is identical to the standalone `lane-ticket-timing.patch`
-at repo root (`git diff` of the three modified files; 278 lines, 3 files, +231/−0).
+The full unified diff below is the verbatim `git diff` of the audited working tree
+(278 lines, 3 files, +231/−0).
 It applies cleanly on a pristine tree (`git stash` → `git apply --check
 lane-ticket-timing.patch` → `git stash pop`, verified) and contains only code +
 tests changes — this report is not inside the patch.
