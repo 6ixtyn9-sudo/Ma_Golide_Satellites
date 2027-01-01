@@ -5961,6 +5961,73 @@ def _render_segment_book_brier_section(
     return lines
 
 
+def _no_bet_decision_filter_line(no_bet_decision: Dict[str, Any]) -> Optional[str]:
+    """The frozen decision's own candidate counts, for its immutable card.
+
+    A no-bet card is re-rendered on every later run from an empty *current*
+    funnel, so the generic scan text described the regrade scan, not the
+    decision: through December 2026 every NCAA_M no-bet card read "no current
+    forecasts were generated" while its own frozen decision recorded 8-129
+    priced candidate picks at the noon cutoff on 28 of 30 dates (16 passed the
+    hard gates on 2026-12-05 and were refused by the ROI-band gate). The card
+    contradicted the decision it reported, and that contradiction read as a
+    timing bug. The frozen ``paper_pick_filter`` is the decision-time
+    evidence, so when its counters exist the card states them verbatim;
+    decisions older than the compact filter keep the previous text.
+    """
+
+    decision_filter = no_bet_decision.get("paper_pick_filter")
+    if not isinstance(decision_filter, dict):
+        return None
+    counts = {
+        name: decision_filter.get(name)
+        for name in (
+            "candidate_pool_pick_count",
+            "candidate_with_point_in_time_price_count",
+            "candidate_pick_count",
+            "qualifying_pick_count",
+        )
+    }
+    if not any(
+        isinstance(value, int) and not isinstance(value, bool)
+        for value in counts.values()
+    ):
+        return None
+    pool = counts["candidate_pool_pick_count"]
+    priced = counts["candidate_with_point_in_time_price_count"]
+    picks = counts["candidate_pick_count"]
+    qualifying = counts["qualifying_pick_count"]
+    status = str(decision_filter.get("status") or "").strip()
+    status_text = f" (filter status: {status})" if status else ""
+    priced_text = ""
+    if isinstance(priced, int) and not isinstance(priced, bool):
+        priced_text = f" ({priced} with point-in-time prices)"
+    if not isinstance(pool, int) or isinstance(pool, bool) or pool <= 0:
+        return (
+            "NO PAPER BET — the decision-time scan held no candidate picks for "
+            "the paper filter (candidate pool 0)" + status_text + "."
+        )
+    if not isinstance(picks, int) or isinstance(picks, bool) or picks <= 0:
+        return (
+            f"NO PAPER BET — {pool} candidate picks{priced_text} entered the "
+            "paper filter at the decision cutoff; none passed its gates"
+            + status_text
+            + "."
+        )
+    if not isinstance(qualifying, int) or isinstance(qualifying, bool) or qualifying <= 0:
+        return (
+            f"NO PAPER BET — {picks} of {pool} candidate picks{priced_text} "
+            "passed the paper filter's gates at the decision cutoff; none "
+            "qualified for a ticket" + status_text + "."
+        )
+    return (
+        f"NO PAPER BET — {qualifying} of {pool} candidate picks{priced_text} "
+        "qualified at the decision cutoff, but no ticket was placed"
+        + status_text
+        + "."
+    )
+
+
 def _render_empty_ticket_scan(
     *,
     league: League,
@@ -5995,6 +6062,24 @@ def _render_empty_ticket_scan(
             qualifying_pick_count = int(raw_qualifying_count)
     candidate_label = "candidate pick" if candidate_pick_count == 1 else "candidate picks"
 
+    # A no-bet card is re-rendered on every later run with an empty *current*
+    # funnel; only the frozen decision holds the decision-time evidence. When
+    # the current funnel still carries its own counts (the same-run render),
+    # it is richer than the frozen summary and keeps precedence.
+    current_filter = candidate_funnel.get("paper_pick_filter")
+    current_filter_has_counts = isinstance(current_filter, dict) and any(
+        isinstance(current_filter.get(name), int) and not isinstance(current_filter.get(name), bool)
+        for name in (
+            "candidate_pick_count",
+            "qualifying_pick_count",
+            "candidate_pool_pick_count",
+        )
+    )
+    decision_time_line = (
+        _no_bet_decision_filter_line(no_bet_decision)
+        if no_bet_decision is not None and not current_filter_has_counts
+        else None
+    )
     if historical_archive:
         scan_status = (
             "HISTORICAL SCAN ARCHIVE — preserved pick/shadow evidence regraded from "
@@ -6004,6 +6089,11 @@ def _render_empty_ticket_scan(
         scan_status = (
             "NO PAPER BET — the earlier ticket publication was withdrawn for model-integrity failure."
         )
+    elif decision_time_line is not None:
+        # The re-rendered no-bet card's status line must describe the decision
+        # it reports, not the empty regrade scan. See
+        # _no_bet_decision_filter_line for the measured failure.
+        scan_status = decision_time_line
     elif paper_single_count == 1:
         scan_status = (
             "NO PAPER BET — one ROI-qualified selection was present, but its preserved "

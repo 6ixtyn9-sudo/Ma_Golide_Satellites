@@ -1678,6 +1678,138 @@ def test_empty_ticket_card_names_the_gate_that_stopped_the_acca():
     assert "no multi-leg acca was produced" in both_games
 
 
+def _no_bet_card(no_bet_decision, *, league=League.NCAA_M):
+    return _render_empty_ticket_scan(
+        league=league,
+        target_date=DATE,
+        generated_utc=AS_OF,
+        performance={
+            "paper_bank_units": 100.0,
+            "paper_free_units": 100.0,
+            "paper_committed_units": 0.0,
+        },
+        timezone_name="UTC",
+        # A no-bet card is re-rendered on every later run with an empty current
+        # funnel; only the frozen decision holds the decision-time evidence.
+        candidate_funnel={},
+        no_bet_decision=no_bet_decision,
+    )
+
+
+def test_no_bet_card_states_the_frozen_decision_funnel_not_the_regrade_scan():
+    """The no-bet status line must describe the decision, not the regrade scan.
+
+    Measured on NCAA_M 2026-12-05: the frozen no-bet recorded 125 candidate
+    picks at the 10:00Z cutoff (16 passed the hard gates, none qualified --
+    filter status no_positive_historical_roi_band), yet the re-rendered card
+    printed the empty-funnel text "no current forecasts were generated", which
+    contradicted the decision it reported and read as a timing bug.
+    """
+
+    text = _no_bet_card(
+        {
+            "schema_version": "magolide.no_bet_decision",
+            "status": "frozen_no_bet",
+            "frozen_at": AS_OF,
+            "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+            "paper_pick_filter": {
+                "candidate_pool_pick_count": 125,
+                "candidate_with_point_in_time_price_count": 125,
+                "candidate_pick_count": 16,
+                "qualifying_pick_count": 0,
+                "status": "no_positive_historical_roi_band",
+            },
+        }
+    )
+    assert (
+        "NO PAPER BET — 16 of 125 candidate picks (125 with point-in-time prices) "
+        "passed the paper filter's gates at the decision cutoff; none "
+        "qualified for a ticket (filter status: no_positive_historical_roi_band)."
+    ) in text
+    assert "no current forecasts were generated" not in text
+
+
+def test_no_bet_card_states_empty_pool_when_the_decision_saw_no_candidates():
+    """A decision that genuinely held no candidates says so, with the filter status.
+
+    Measured on NCAA_M 2026-12-27: the noon scan's market report existed but
+    its candidate pool was 0 (US books posted no overnight lines the day after
+    Christmas), filter status no_eligible_candidate_picks.
+    """
+
+    text = _no_bet_card(
+        {
+            "schema_version": "magolide.no_bet_decision",
+            "status": "frozen_no_bet",
+            "frozen_at": AS_OF,
+            "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+            "paper_pick_filter": {
+                "candidate_pool_pick_count": 0,
+                "candidate_with_point_in_time_price_count": 0,
+                "candidate_pick_count": 0,
+                "qualifying_pick_count": 0,
+                "status": "no_eligible_candidate_picks",
+            },
+        }
+    )
+    assert (
+        "NO PAPER BET — the decision-time scan held no candidate picks for the "
+        "paper filter (candidate pool 0) (filter status: no_eligible_candidate_picks)."
+    ) in text
+    assert "no current forecasts were generated" not in text
+
+
+def test_no_bet_card_keeps_legacy_text_without_frozen_filter_counts():
+    """Decisions older than the compact filter keep the previous generic text."""
+
+    text = _no_bet_card(
+        {
+            "schema_version": "magolide.no_bet_decision",
+            "status": "frozen_no_bet",
+            "frozen_at": AS_OF,
+            "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+            "paper_pick_filter": {"status": "applied"},
+        }
+    )
+    assert "NO PAPER BET — no current forecasts were generated." in text
+
+    text = _no_bet_card(
+        {
+            "schema_version": "magolide.no_bet_decision",
+            "status": "frozen_no_bet",
+            "frozen_at": AS_OF,
+            "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+        }
+    )
+    assert "NO PAPER BET — no current forecasts were generated." in text
+
+
+def test_no_bet_card_counts_candidates_that_passed_no_gates():
+    """Pool > 0 with zero hard-gate survivors names the gate status, not 'no forecasts'."""
+
+    text = _no_bet_card(
+        {
+            "schema_version": "magolide.no_bet_decision",
+            "status": "frozen_no_bet",
+            "frozen_at": AS_OF,
+            "reason": "no_qualifying_pre_tip_ticket_at_decision_cutoff",
+            "paper_pick_filter": {
+                "candidate_pool_pick_count": 58,
+                "candidate_with_point_in_time_price_count": 58,
+                "candidate_pick_count": 0,
+                "qualifying_pick_count": 0,
+                "status": "no_book_beating_segment_candidates",
+            },
+        }
+    )
+    assert (
+        "NO PAPER BET — 58 candidate picks (58 with point-in-time prices) entered "
+        "the paper filter at the decision cutoff; none passed its gates "
+        "(filter status: no_book_beating_segment_candidates)."
+    ) in text
+    assert "no current forecasts were generated" not in text
+
+
 def test_pick_buckets_render_latest_logical_rows_and_audit_excludes_same_day(tmp_path):
     rows = [
         forecast(1),
