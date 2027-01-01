@@ -3,7 +3,7 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2026-12-31
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2027-01-01 02:55 SAST
+Latest scan: 2027-01-01 03:58 SAST
 
 This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
 No-bet decision: 2026-12-31 12:56 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
@@ -11,18 +11,18 @@ Paper only. No real-money stakes or automatic promotion.
 
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
-  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1596 · model=0.2499 vs book=0.2498 · delta=+0.0002 · se=0.0012 · beats_book=no
-  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1570 · model=0.2498 vs book=0.2494 · delta=+0.0004 · se=0.0018 · beats_book=no
-  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1507 · model=0.1720 vs book=0.1663 · delta=+0.0057 · se=0.0018 · beats_book=no
-  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1493 · model=0.1675 vs book=0.1655 · delta=+0.0020 · se=0.0012 · beats_book=no
+  - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1606 · model=0.2500 vs book=0.2498 · delta=+0.0002 · se=0.0012 · beats_book=no
+  - NCAA_M:spread:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1580 · model=0.2497 vs book=0.2494 · delta=+0.0003 · se=0.0018 · beats_book=no
+  - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1517 · model=0.1726 vs book=0.1668 · delta=+0.0058 · se=0.0018 · beats_book=no
+  - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1503 · model=0.1681 vs book=0.1660 · delta=+0.0021 · se=0.0012 · beats_book=no
 
 PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (65 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 10 picks (6 ✅ WIN, 3 ❌ LOSS, 1 ⏳ PENDING; 133 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 10 picks (6 ✅ WIN, 4 ❌ LOSS; 133 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Kennesaw State Owls vs Western Kentucky Hilltoppers · 2027-01-01 01:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=60.7% · @2.030 DraftKings (observed 2026-12-31T21:48:42Z) · EV=+23.2% · blockers: implausible_claimed_edge · forecast=1f04d4fa4517960edb0c
+    [❌ LOSS] Kennesaw State Owls vs Western Kentucky Hilltoppers · 2027-01-01 01:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=60.7% · @2.030 DraftKings (observed 2026-12-31T21:48:42Z) · EV=+23.2% · blockers: implausible_claimed_edge · forecast=1f04d4fa4517960edb0c
     [✅ WIN] James Madison Dukes vs Arkansas State Red Wolves · 2026-12-31 21:00 SAST · Full-game moneyline: James Madison Dukes (home) · p=72.2% · @1.690 DraftKings (observed 2026-12-31T17:48:41Z) · EV=+22.0% · blockers: implausible_claimed_edge · forecast=752c5dd507cad2c1849d
     [❌ LOSS] Bellarmine Knights vs North Alabama Lions · 2026-12-31 21:00 SAST · Full-game moneyline: Bellarmine Knights (home) · p=75.4% · @1.503 DraftKings (observed 2026-12-31T17:48:41Z) · EV=+13.2% · blockers: worse_than_book_brier · forecast=c51afdf412eb7c1682e0
     [✅ WIN] Weber State Wildcats vs Northern Arizona Lumberjacks · 2026-12-31 23:00 SAST · Full-game moneyline: Northern Arizona Lumberjacks (away) · p=74.4% · @1.505 DraftKings (observed 2026-12-31T19:48:35Z) · EV=+11.9% · blockers: roi_band_negative_weighted_roi · forecast=19efdbd685c27f9f94bc

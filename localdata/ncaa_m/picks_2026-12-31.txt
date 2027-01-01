@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_M 2026-12-31
 ========================================================================
-Generated at: 2027-01-01 02:55 SAST
-History: 18650 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 5 · teams with 8+ finished games: 372/786
+Generated at: 2027-01-01 03:58 SAST
+History: 18653 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 2 · teams with 8+ finished games: 372/786
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -16,6 +16,74 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=1903 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
+      SPREAD full_game -9.5 -> AWAY · p=57.0% (raw 58.0%) @1.877 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
+      calibration=calibrated n=1523 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
+      SPREAD full_game -8.5 -> AWAY · p=55.9% (raw 56.5%) @1.840 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
+      calibration=calibrated n=1507 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+
+CAUTION PICKS
+========================================================================
+  (none)
+
+PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
+========================================================================
+  (none)
+
+WATCHLIST — NO MATCHED ODDS
+========================================================================
+  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
+      MONEYLINE H1 -> AWAY · p=85.3% (raw 91.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
+      calibration=calibrated n=1910 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+
+WATCHLIST — INSUFFICIENT CONTEXT
+========================================================================
+  (none)
+
+SKIPPED — INELIGIBLE
+========================================================================
+  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
+      TOTAL full_game 140.5 -> OVER · p=48.0% (raw 50.5%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
+      calibration=calibrated n=1513 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
+      TOTAL full_game 139.5 -> OVER · p=47.6% (raw 50.5%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
+      calibration=calibrated n=1527 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+
+IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
+========================================================================
+  [provider:espn/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
+      MONEYLINE full_game -> HOME · p=97.6% (raw 97.5%) @n/a DraftKings
+      bucket=WATCHLIST_NO_ODDS · price_evidence=MATCHED_BUT_SELECTED_PRICE_MISSING · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1888 · reasons=missing_selected_decimal_price · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
+      MONEYLINE H1 -> HOME · p=89.4% (raw 94.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1897 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
+      MONEYLINE H1 -> HOME · p=87.9% (raw 93.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1897 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=222.0h (b2b=false) · diff=+19.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
+      MONEYLINE full_game -> AWAY · p=82.1% (raw 82.1%) @1.210 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1888 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
       MONEYLINE full_game -> HOME · p=78.8% (raw 81.1%) @1.204 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
@@ -28,16 +96,11 @@ ELIGIBLE CLEAN PICKS
       calibration=calibrated n=1898 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=292.0h (b2b=false) · diff=-219.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
-      SPREAD full_game -9.5 -> AWAY · p=57.0% (raw 58.0%) @1.877 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
-      calibration=calibrated n=1523 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
-      SPREAD full_game -8.5 -> AWAY · p=55.9% (raw 56.5%) @1.840 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
-      calibration=calibrated n=1507 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Southern Indiana Screaming Eagles vs Tennessee State Tigers · KO 2027-01-01 03:30 SAST
+      MONEYLINE H1 -> HOME · p=61.1% (raw 69.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:58:57Z
+      calibration=calibrated n=1905 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=292.0h (b2b=false) · diff=-219.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Idaho Vandals vs Utah Tech Trailblazers · KO 2027-01-01 03:00 SAST
       TOTAL full_game 155.5 -> OVER · p=54.1% (raw 57.0%) @1.909 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
@@ -48,6 +111,16 @@ ELIGIBLE CLEAN PICKS
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:58:57Z
       calibration=calibrated n=1519 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=292.0h (b2b=false) · diff=-219.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
+      TOTAL full_game 143.5 -> OVER · p=53.7% (raw 56.5%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1516 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
+      TOTAL full_game 144.5 -> OVER · p=53.6% (raw 56.5%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1519 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
       TOTAL full_game 146.5 -> OVER · p=52.7% (raw 55.5%) @1.917 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
@@ -68,202 +141,36 @@ ELIGIBLE CLEAN PICKS
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:58:57Z
       calibration=calibrated n=1518 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=292.0h (b2b=false) · diff=-219.5h · any_b2b=false
-
-CAUTION PICKS
-========================================================================
-  (none)
-
-PRIOR-HEAVY — THIN TEAM EVIDENCE (PAPER ONLY)
-========================================================================
-  (none)
-
-WATCHLIST — NO MATCHED ODDS
-========================================================================
-  [provider:espn/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
-      MONEYLINE full_game -> HOME · p=97.6% (raw 97.5%) @n/a DraftKings
-      bucket=WATCHLIST_NO_ODDS · price_evidence=MATCHED_BUT_SELECTED_PRICE_MISSING · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1888 · reasons=missing_selected_decimal_price · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
-      MONEYLINE H1 -> HOME · p=89.4% (raw 94.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1897 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
-      MONEYLINE H1 -> HOME · p=87.9% (raw 93.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1897 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=222.0h (b2b=false) · diff=+19.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
-      MONEYLINE H1 -> AWAY · p=85.3% (raw 91.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
-      calibration=calibrated n=1910 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Southern Indiana Screaming Eagles vs Tennessee State Tigers · KO 2027-01-01 03:30 SAST
-      MONEYLINE H1 -> HOME · p=61.1% (raw 69.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:58:57Z
-      calibration=calibrated n=1905 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=72.5h (b2b=false) · away_rest=292.0h (b2b=false) · diff=-219.5h · any_b2b=false
-
-WATCHLIST — INSUFFICIENT CONTEXT
-========================================================================
-  (none)
-
-SKIPPED — INELIGIBLE
-========================================================================
-  [team_history_empirical/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
-      SPREAD full_game -9.5 -> HOME · p=49.9% (raw 57.5%) @1.917 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1510 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=222.0h (b2b=false) · diff=+19.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
-      TOTAL full_game 140.5 -> OVER · p=48.0% (raw 50.5%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
-      calibration=calibrated n=1513 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
-      TOTAL full_game 165.5 -> OVER · p=47.9% (raw 50.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1519 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] California Baptist Lancers vs UC Santa Barbara Gauchos · KO 2027-01-01 04:00 SAST
-      TOTAL full_game 139.5 -> OVER · p=47.6% (raw 50.5%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T00:55:25Z
-      calibration=calibrated n=1527 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=243.0h (b2b=false) · away_rest=218.0h (b2b=false) · diff=+25.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
-      TOTAL full_game 167.5 -> UNDER · p=46.5% (raw 50.5%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
-
-IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
-========================================================================
-  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      MONEYLINE H1 -> HOME · p=86.7% (raw 92.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
-  [provider:espn/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
-      MONEYLINE full_game -> AWAY · p=82.1% (raw 82.1%) @1.210 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1888 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      MONEYLINE H1 -> HOME · p=66.1% (raw 74.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-  [provider:espn/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      MONEYLINE full_game -> HOME · p=60.7% (raw 65.7%) @2.030 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1882 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [provider:espn/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      MONEYLINE full_game -> HOME · p=60.0% (raw 65.1%) @1.441 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1882 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [provider:espn/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
-      MONEYLINE full_game -> AWAY · p=59.5% (raw 61.6%) @1.671 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1882 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      SPREAD full_game +2.5 -> HOME · p=55.0% (raw 63.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1507 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      SPREAD full_game +1.5 -> HOME · p=55.0% (raw 63.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1507 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
-      TOTAL full_game 143.5 -> OVER · p=53.7% (raw 56.5%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1516 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 151.5 -> OVER · p=53.7% (raw 56.5%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 150.5 -> OVER · p=53.7% (raw 56.5%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
-      TOTAL full_game 144.5 -> OVER · p=53.6% (raw 56.5%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
-      calibration=calibrated n=1519 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
-      MONEYLINE H1 -> HOME · p=52.9% (raw 60.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 157.5 -> OVER · p=50.3% (raw 53.0%) @1.926 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
       MONEYLINE H1 -> AWAY · p=50.2% (raw 55.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
       calibration=calibrated n=1897 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 159.5 -> OVER · p=49.4% (raw 52.0%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 158.5 -> OVER · p=49.4% (raw 52.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 143.5 -> OVER · p=49.4% (raw 52.0%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 142.5 -> OVER · p=49.4% (raw 52.0%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      SPREAD full_game -5.5 -> HOME · p=49.1% (raw 56.5%) @1.926 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
-      TOTAL full_game 144.5 -> OVER · p=48.0% (raw 50.5%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Wichita State Shockers vs North Texas Mean Green · KO 2027-01-01 03:00 SAST
+      SPREAD full_game -9.5 -> HOME · p=49.9% (raw 57.5%) @1.917 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1510 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=222.0h (b2b=false) · diff=+19.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
+      TOTAL full_game 165.5 -> OVER · p=47.9% (raw 50.5%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1519 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
       SPREAD full_game +10.5 -> HOME · p=47.3% (raw 54.5%) @1.840 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
       calibration=calibrated n=1510 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Gonzaga Bulldogs vs Cornell Big Red · KO 2027-01-01 03:00 SAST
+      TOTAL full_game 167.5 -> UNDER · p=46.5% (raw 50.5%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=291.0h (b2b=false) · away_rest=70.0h (b2b=false) · diff=+221.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Butler Bulldogs vs UConn Huskies · KO 2027-01-01 02:00 SAST
       SPREAD full_game +8.5 -> HOME · p=45.1% (raw 52.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T23:00:12Z
       calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=193.0h (b2b=false) · away_rest=196.0h (b2b=false) · diff=-3.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
-      SPREAD full_game +2.5 -> HOME · p=44.3% (raw 51.0%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2026-12-31T21:59:27Z
-      calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -366,6 +273,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1882 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=240.0h (b2b=false) · diff=-1.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      MONEYLINE H1 -> HOME · p=86.7% (raw 92.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Old Dominion Monarchs vs UL Monroe Warhawks · KO 2026-12-31 21:00 SAST
       MONEYLINE H1 -> HOME · p=85.4% (raw 91.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-31T17:59:30Z
@@ -583,6 +495,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
       calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=236.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=+20.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      MONEYLINE H1 -> HOME · p=66.1% (raw 74.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
   [provider:espn/team_history_empirical] Eastern Washington Eagles vs Southern Utah Thunderbirds · KO 2027-01-01 00:00 SAST
       MONEYLINE full_game -> HOME · p=64.4% (raw 68.9%) @1.422 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.422/2.940 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
@@ -594,11 +511,29 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED · frozen_at=2026-12-31T17:59:30Z
       calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=235.0h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+169.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      MONEYLINE full_game -> HOME · p=60.7% (raw 65.7%) @2.030 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=2.030/1.806 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1882 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] Weber State Wildcats vs Northern Arizona Lumberjacks · KO 2026-12-31 23:00 SAST
       MONEYLINE H1 -> HOME · p=60.3% (raw 68.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
       calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=307.0h (b2b=false) · away_rest=68.0h (b2b=false) · diff=+239.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      MONEYLINE full_game -> HOME · p=60.0% (raw 65.1%) @1.441 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.424/2.920 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1882 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [provider:espn/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
+      MONEYLINE full_game -> AWAY · p=59.5% (raw 61.6%) @1.671 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.671/2.240 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1882 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
   [team_history_empirical/team_history_empirical] App State Mountaineers vs Troy Trojans · KO 2026-12-31 20:00 SAST
       SPREAD full_game -7.5 -> HOME · p=59.2% (raw 67.5%) @1.847 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:-8.5 · lifecycle=SETTLED · frozen_at=2026-12-31T16:00:28Z
@@ -677,6 +612,16 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:-6.5 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
       calibration=calibrated n=1507 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=218.0h (b2b=false) · away_rest=213.5h (b2b=false) · diff=+4.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      SPREAD full_game +2.5 -> HOME · p=55.0% (raw 63.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:+1.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1507 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      SPREAD full_game +1.5 -> HOME · p=55.0% (raw 63.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.901/1.917 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1507 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] UNC Wilmington Seahawks vs Campbell Fighting Camels · KO 2026-12-31 21:00 SAST
       SPREAD full_game -7.5 -> HOME · p=55.0% (raw 63.0%) @1.962 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:-6.5 · lifecycle=SETTLED · frozen_at=2026-12-31T17:59:30Z
@@ -828,6 +773,16 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:149.5 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
       calibration=calibrated n=1516 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=211.0h (b2b=false) · away_rest=212.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 151.5 -> OVER · p=53.7% (raw 56.5%) @1.935 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.935/1.885 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 150.5 -> OVER · p=53.7% (raw 56.5%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:151.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Georgia Southern Eagles vs Louisiana Ragin' Cajuns · KO 2026-12-31 22:00 SAST
       TOTAL full_game 138.5 -> OVER · p=53.7% (raw 56.5%) @1.877 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=1.917/1.901 · lifecycle=SETTLED · frozen_at=2026-12-31T18:55:41Z
@@ -913,6 +868,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:139.5 · lifecycle=SETTLED · frozen_at=2026-12-31T17:59:30Z
       calibration=calibrated n=1516 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.0h (b2b=false) · away_rest=66.0h (b2b=false) · diff=+3.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
+      MONEYLINE H1 -> HOME · p=52.9% (raw 60.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1894 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Abilene Christian Wildcats vs North Florida Ospreys · KO 2026-12-31 23:00 SAST
       TOTAL full_game 163.5 -> OVER · p=52.7% (raw 55.5%) @1.935 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=line-moved:162.5 · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
@@ -1043,6 +1003,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:147.5 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
       calibration=calibrated n=1516 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=212.5h (b2b=false) · away_rest=191.0h (b2b=false) · diff=+21.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 157.5 -> OVER · p=50.3% (raw 53.0%) @1.926 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=❌ LOSS · close=1.926/1.893 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Montana State Bobcats vs Portland State Vikings · KO 2026-12-31 23:00 SAST
       TOTAL full_game 149.5 -> OVER · p=50.3% (raw 53.0%) @1.877 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · close=line-moved:152.5 · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
@@ -1084,6 +1049,26 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:147.5 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
       calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=212.5h (b2b=false) · away_rest=191.0h (b2b=false) · diff=+21.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 159.5 -> OVER · p=49.4% (raw 52.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · close=line-moved:157.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Kennesaw State Owls vs Western Kentucky Hilltoppers · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 158.5 -> OVER · p=49.4% (raw 52.0%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · close=line-moved:157.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=239.0h (b2b=false) · away_rest=70.5h (b2b=false) · diff=+168.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 143.5 -> OVER · p=49.4% (raw 52.0%) @1.893 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=1.935/1.885 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 142.5 -> OVER · p=49.4% (raw 52.0%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:143.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Montana State Bobcats vs Portland State Vikings · KO 2026-12-31 23:00 SAST
       TOTAL full_game 150.5 -> OVER · p=49.4% (raw 52.0%) @1.901 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:152.5 · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
@@ -1154,6 +1139,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · close=line-moved:-9.5 · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
       calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=189.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+120.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      SPREAD full_game -5.5 -> HOME · p=49.1% (raw 56.5%) @1.926 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=1.926/1.893 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] UC Riverside Highlanders vs Cal Poly Mustangs · KO 2027-01-01 00:00 SAST
       SPREAD full_game -1.5 -> HOME · p=49.1% (raw 56.5%) @1.917 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=❌ LOSS · close=1.917/1.901 · lifecycle=SETTLED · frozen_at=2026-12-31T20:59:04Z
@@ -1181,6 +1171,11 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1882 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=217.5h (b2b=false) · away_rest=220.5h (b2b=false) · diff=-3.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+  [team_history_empirical/team_history_empirical] Montana Grizzlies vs Northern Colorado Bears · KO 2027-01-01 01:00 SAST
+      TOTAL full_game 144.5 -> OVER · p=48.0% (raw 50.5%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:143.5 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1516 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=237.0h (b2b=false) · away_rest=266.0h (b2b=false) · diff=-29.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Montana State Bobcats vs Portland State Vikings · KO 2026-12-31 23:00 SAST
       TOTAL full_game 152.5 -> OVER · p=48.0% (raw 50.5%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=1.917/1.901 · lifecycle=SETTLED · frozen_at=2026-12-31T19:59:12Z
@@ -1292,6 +1287,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:-5.5 · lifecycle=SETTLED · frozen_at=2026-12-31T18:55:41Z
       calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=235.0h (b2b=false) · away_rest=236.0h (b2b=false) · diff=-1.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Florida Atlantic Owls vs Charlotte 49ers · KO 2027-01-01 01:00 SAST
+      SPREAD full_game +2.5 -> HOME · p=44.3% (raw 51.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=1.935/1.885 · lifecycle=SETTLED · frozen_at=2026-12-31T21:59:27Z
+      calibration=calibrated n=1507 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=77.0h (b2b=false) · away_rest=216.0h (b2b=false) · diff=-139.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Georgia Southern Eagles vs Louisiana Ragin' Cajuns · KO 2026-12-31 22:00 SAST
       SPREAD full_game -1.5 -> HOME · p=44.3% (raw 51.0%) @1.962 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:+1.5 · lifecycle=SETTLED · frozen_at=2026-12-31T18:55:41Z
@@ -1338,9 +1338,9 @@ SETTLED PICKS — ARCHIVE ONLY
       calibration=calibrated n=1882 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=307.0h (b2b=false) · away_rest=68.0h (b2b=false) · diff=+239.0h · any_b2b=false
 
-Active summary: ELIGIBLE_CLEAN=11 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=5 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=5
+Active summary: ELIGIBLE_CLEAN=3 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=1 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=2
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=24 SETTLED=207
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=21 SETTLED=225
 Logical picks shown: 252 · superseded observations: 0 · book/model rows collapsed: 42
 Total archived pick evidence rows: 294
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
