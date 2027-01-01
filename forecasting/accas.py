@@ -66,6 +66,20 @@ PAPER_MIN_COMBINED_ODDS: Optional[float] = None
 PAPER_MAX_COMBINED_ODDS = 5.00
 PAPER_MIN_LEG_ODDS = 1.30
 PAPER_MIN_LEG_PROBABILITY = 0.60
+#: Pre-registered p-floor experiment (issue #331). NCAA_W totals legs below
+#: the global 0.60 floor returned +24.9% on n=113 graded legs in the
+#: Dec/Jan lane-timing census (CI +8.1..+41.7pp) -- nominally significant,
+#: not conclusive after multiplicity across the cells examined. This is a
+#: paper-only relaxation to the lowest calibration band floor (0.50) for
+#: that one cell; every other gate (positive-ROI band, segment Brier, EV > 0,
+#: odds >= 1.30, claimed-edge cap) still applies unchanged.
+#: Kill criteria: revert if the cell's graded n reaches 200 with an ROI
+#: confidence interval including <= 0, or its CLV lower bound falls below
+#: +1.0pp. Overrides may only lower the floor for their cell, never below
+#: the 0.50 band floor, and are echoed into the frozen paper_pick_filter.
+PAPER_MIN_LEG_PROBABILITY_OVERRIDES: Dict[Tuple[str, str], float] = {
+    ("NCAA_W", "total"): 0.50,
+}
 BOOK_BRIER_NON_INFERIOR_SE_CAP = 0.01
 EDGE_FLAG_THRESHOLD = 0.10
 MAX_CLAIMED_EDGE = 0.15
@@ -601,6 +615,7 @@ def filter_paper_candidate_picks(
     roi_history_eligible_only: bool = False,
     min_candidate_odds: float | None = None,
     min_candidate_probability: float | None = None,
+    min_candidate_probability_overrides: Dict[Tuple[str, str], float] | None = None,
     exclude_away_back_to_back: bool = False,
     max_claimed_edge: float | None = None,
     edge_flag_threshold: float | None = None,
@@ -723,6 +738,21 @@ def filter_paper_candidate_picks(
         or not 0.0 < float(min_candidate_probability) <= 1.0
     ):
         raise ValueError("min_candidate_probability must be in (0, 1]")
+    normalized_overrides: Dict[Tuple[str, str], float] = {}
+    if min_candidate_probability_overrides:
+        for (ov_league, ov_market), ov_floor in min_candidate_probability_overrides.items():
+            if (
+                isinstance(ov_floor, bool)
+                or not isinstance(ov_floor, (int, float))
+                or not math.isfinite(float(ov_floor))
+                or not 0.50 <= float(ov_floor) <= 1.0
+            ):
+                raise ValueError(
+                    "min_candidate_probability_overrides floors must be in [0.50, 1]"
+                )
+            normalized_overrides[
+                (str(ov_league).strip().upper(), str(ov_market).strip().lower())
+            ] = float(ov_floor)
     if not isinstance(exclude_away_back_to_back, bool):
         raise ValueError("exclude_away_back_to_back must be a boolean")
     if maximum_segment_brier_score is not None and (
@@ -824,12 +854,25 @@ def filter_paper_candidate_picks(
         candidates = scoped_candidates
     positive_ev_count = len(candidates)
     excluded_below_min_probability = 0
+    admitted_by_probability_override = 0
     if min_candidate_probability is not None:
         min_prob = float(min_candidate_probability)
         prob_eligible = []
         for row in candidates:
-            if float(row.calibrated_probability) >= min_prob:
+            floor = normalized_overrides.get(
+                (
+                    str(getattr(row.league, "value", row.league)).strip().upper(),
+                    str(getattr(row.market, "value", row.market)).strip().lower(),
+                ),
+                min_prob,
+            )
+            # An override may only relax its own cell's floor, never tighten
+            # the global one or dip below the lowest calibration band.
+            floor = max(0.50, min(floor, min_prob))
+            if float(row.calibrated_probability) >= floor:
                 prob_eligible.append(row)
+                if floor < min_prob and float(row.calibrated_probability) < min_prob:
+                    admitted_by_probability_override += 1
             else:
                 excluded_below_min_probability += 1
                 _mark_blocked(row, "below_min_leg_probability")
@@ -1281,6 +1324,11 @@ def filter_paper_candidate_picks(
             else None
         ),
         "excluded_below_min_probability_count": excluded_below_min_probability,
+        "min_candidate_probability_overrides": {
+            f"{ov_league}|{ov_market}": ov_floor
+            for (ov_league, ov_market), ov_floor in sorted(normalized_overrides.items())
+        },
+        "admitted_by_probability_override_count": admitted_by_probability_override,
         "min_candidate_odds": (
             float(min_candidate_odds) if min_candidate_odds is not None else None
         ),

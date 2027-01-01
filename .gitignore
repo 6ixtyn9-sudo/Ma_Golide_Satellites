@@ -45,6 +45,13 @@ localdata/*/pick_freeze_*.json
 # One count-only ABA history summary is durable evidence. It never contains
 # raw source pages, per-game evidence, prices, or ticket state.
 !localdata/aba_league/history_receipts.json
+# Each lane's latest named-book provider standing (enabled/status/counts per
+# provider, no prices or payloads) is durable evidence. Without it a paid
+# provider that never fires -- credential absent, permit rejected, identity
+# unmatched -- is invisible in Git: the full run report is cache-only and
+# pruned. Issue #330: theoddsapi priced 0 of 4,772 frozen legs while permits
+# were issued, and no committed file could say why.
+!localdata/*/book_provider_state.json
 # Each lane's count-only history standing against the first-forecast floor is
 # the evidence behind the picks header's `History:` line and the cross-league
 # card's HISTORY footer. Same class as the ABA receipts: no raw source pages,

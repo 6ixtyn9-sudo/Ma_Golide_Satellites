@@ -99,6 +99,10 @@ ALLOWED_NAMES = tuple(
         # Each lane's history standing against the first-forecast floor, read by
         # the cross-league card's HISTORY line after all lanes have published.
         r"history_status\.json",
+        # Each lane's latest named-book provider standing (status + counts only,
+        # no prices/payloads) so a provider that never fires is visible in Git
+        # instead of only in a pruned cache report (issue #330).
+        r"book_provider_state\.json",
     )
 )
 IMMUTABLE_NAMES = re.compile(

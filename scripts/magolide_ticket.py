@@ -9,10 +9,17 @@ Pool
 
 Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
   A model's *claimed* edge over the market is not evidence until it has come
-  true, and in the eligible pool it carries no information: across 321 graded
-  legs the realised residual regresses on the claimed edge with slope 0.33
-  (SE 0.62), and inside every NCAA_M cell bigger claims did worse. So the
-  claimed edge is NOT used to pick legs. What is estimable is each cell's
+  true, and in the eligible pool it carries no reliable information: on the
+  full Dec/Jan graded pool (~4,500 legs) the realised residual regresses on
+  the claimed edge with a league-split slope -- NCAA_M -0.56 +/- 0.38 (inside
+  its cells bigger claims did worse; MODEL-style picks -17.3%, INVERTED-style
+  +2.7%) against +0.29 +/- 0.33 pooled over the other leagues (MODEL-style
+  +15.4% but not significant). The global INVERTED card's +26.9% against
+  MODEL's -12.3% is therefore an NCAA_M phenomenon, not a licence to flip
+  the ranking everywhere (issue #332). The card prints each league's slope
+  from its own prior legs (``claimed_edge_slopes``); no selection reads it
+  until a league's slope interval excludes 0 at n >= 200. So the claimed
+  edge is NOT used to pick legs for EDGE. What is estimable is each cell's
   (league x market) *class edge*: the residual its legs realise over the
   market on average. From the graded legs of EARLIER dates only,
 
@@ -40,10 +47,17 @@ Selection (dynamic: learned from outcomes, walk-forward, nothing hard-coded)
               has lost least (favourite-longshot bias);
     INVERTED  MODEL's mirror: its least confident calls (the most negative
               claimed edge), the parallel ledger for the finding that the
-              claimed edge carries no information -- ranking by it selects
-              the model's most overconfident legs. It picks last, from the
-              games the other cards left, so its record is the conservative
-              read of the same hypothesis.
+              claimed edge carries no reliable information -- and in NCAA_M
+              ranks backwards. It picks last, from the games the other cards
+              left, so its record is the conservative read of the same
+              hypothesis. Its global lead over MODEL is NCAA_M-concentrated
+              (issue #332); do not read it as a global flip signal.
+
+  Cold-start admission (issue #333, from 2027-01-01): a league whose
+  walk-forward prior holds fewer than 100 graded legs enters no card at
+  all -- at that sample size no cell read means anything, yet CBA's cold
+  start placed 13 tickets at -19.2%. Held-off lanes are named on the card
+  with their counts.
 
   The cards can place a ticket whenever qualifying timely legs exist;
   EDGE never bets without evidence, and the controller counts EDGE legs only,
@@ -120,6 +134,21 @@ _MIN_CELL_LEGS = 10
 #: ships later than 12-16, move it to the first date whose card is composed
 #: after the merge -- never to a date whose card is already committed.
 LEDGER_START = "2026-12-16"
+#: Cold-start admission (issue #333, adopted 2027-01-01): from this date a
+#: league's legs may not enter any ticket card until the lane has at least
+#: ``COLD_START_MIN_PRIOR_LEGS`` graded legs in the walk-forward prior
+#: (pool + ledger, earlier dates only). Below 100 legs a cell's class-edge
+#: standard error exceeds ~5pp even at p=0.5, so no read the card prints
+#: about that lane means anything -- yet CBA's cold-start window placed 13
+#: tickets at -19.2% before its own bands closed. Held-off leagues are
+#: named on the card with their counts, never silently dropped. Dates
+#: before the start keep the admission they were composed under, byte for
+#: byte (the LEDGER_START discipline).
+COLD_START_START_DATE = "2027-01-01"
+COLD_START_MIN_PRIOR_LEGS = 100
+#: Claimed-edge slopes (issue #332) are printed per league once the prior
+#: holds at least this many graded legs for that league.
+EDGE_SLOPE_MIN_LEGS = 100
 #: The ledger file, under ``TICKET_DIR``: one JSON object per line, the exact
 #: fields ``cell_stats`` consumes plus the identity tuple. Written on every
 #: ``--write``; never pruned by this module.
@@ -282,6 +311,52 @@ def adjusted_value(leg: dict, stat: Optional[CellStat]) -> Tuple[float, float]:
         return leg["p_market"], leg["p_market"] * leg["price"] - 1.0
     p_adj = min(0.99, max(0.01, leg["p_market"] + stat.class_edge_pp / 100.0))
     return p_adj, p_adj * leg["price"] - 1.0
+
+
+def claimed_edge_slopes(prior_legs: List[dict]) -> Dict[str, Dict[str, float]]:
+    """Per-league OLS slope of realised residual on claimed edge (issue #332).
+
+    Residual is ``grade - p_market`` and claimed edge is ``p - p_market``,
+    both in probability units. A slope near 0 says the model's claimed edge
+    carries no information; a significantly negative slope says ranking by
+    it selects the model's most overconfident legs (the MODEL card's known
+    failure mode in NCAA_M, slope -0.56 +/- 0.38 on the Dec/Jan census,
+    against +0.29 +/- 0.33 pooled over the other leagues -- so the global
+    INVERTED result is an NCAA_M phenomenon, not a licence to flip the
+    ranking everywhere). Returned per league with its standard error for
+    leagues holding at least ``EDGE_SLOPE_MIN_LEGS`` graded prior legs.
+    Diagnostic only: no card selection reads this until a league's slope
+    confidence interval excludes 0 at n >= 200 (pre-registered bar).
+    """
+
+    by_league: Dict[str, List[dict]] = defaultdict(list)
+    for leg in prior_legs:
+        if leg.get("grade") is None or leg.get("p_market") is None or leg.get("edge") is None:
+            continue
+        by_league[str(leg["league"])].append(leg)
+    out: Dict[str, Dict[str, float]] = {}
+    for league in sorted(by_league):
+        legs = by_league[league]
+        n = len(legs)
+        if n < EDGE_SLOPE_MIN_LEGS:
+            continue
+        xs = [float(leg["edge"]) / 100.0 for leg in legs]
+        ys = [float(leg["grade"]) - float(leg["p_market"]) for leg in legs]
+        mean_x = sum(xs) / n
+        mean_y = sum(ys) / n
+        sxx = sum((x - mean_x) ** 2 for x in xs)
+        if sxx <= 0.0:
+            continue
+        sxy = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys))
+        slope = sxy / sxx
+        intercept = mean_y - slope * mean_x
+        resid_ss = sum((y - (intercept + slope * x)) ** 2 for x, y in zip(xs, ys))
+        if n > 2:
+            se = math.sqrt((resid_ss / (n - 2)) / sxx)
+        else:
+            se = float("inf")
+        out[league] = {"slope": slope, "se": se, "n": float(n)}
+    return out
 
 
 def load_pool(
@@ -642,13 +717,34 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule, ledger_legs: Optional[
                         prior_keys.add(key)
         stats = cell_stats(prior, rule.edge_prior_sd)
         a = controller_multiplier(leg_profits, rule)
+        # Cold-start admission (issue #333): from COLD_START_START_DATE a
+        # league needs COLD_START_MIN_PRIOR_LEGS graded prior legs before
+        # its legs may enter any card. Held-off leagues are recorded on the
+        # date record so the card names them instead of dropping them.
+        prior_counts: Dict[str, int] = defaultdict(int)
+        for prior_leg in prior:
+            prior_counts[str(prior_leg["league"])] += 1
+        admitted_leagues = (
+            {
+                league
+                for league, count in prior_counts.items()
+                if count >= COLD_START_MIN_PRIOR_LEGS
+            }
+            if date >= COLD_START_START_DATE
+            else None
+        )
+        cold_start_held = {
+            str(leg["league"]): prior_counts.get(str(leg["league"]), 0)
+            for leg in pool[date]
+            if admitted_leagues is not None and str(leg["league"]) not in admitted_leagues
+        }
         used_games: set = set()
         inverted_used: set = set()
         cards: Dict[str, dict] = {spec.key: {"tickets": []} for spec in CARDS}
         freezes: Dict[str, dict] = {}
         for freeze, _field in rule.grid_for(date):
             at = rule.freeze_at(freeze, date)
-            open_at = [leg for leg in pool[date] if leg["game"] not in used_games and _frozen_before_and_tipping_after(leg, at)]
+            open_at = [leg for leg in pool[date] if leg["game"] not in used_games and _frozen_before_and_tipping_after(leg, at) and (admitted_leagues is None or str(leg["league"]) in admitted_leagues)]
             freezes[freeze] = {"utc": _freeze_label(getattr(rule, _field)), "legs": len(open_at)}
             for spec in CARDS:
                 candidates = open_at
@@ -675,7 +771,9 @@ def walk_forward(pool: Dict[str, List[dict]], rule: Rule, ledger_legs: Optional[
         positive = sum(1 for leg in pool[date] if leg["ev"] > 0.0)
         record.append({"date": date, "a": a, "cards": cards, "freezes": freezes, "positive": positive,
                        "pool": len(pool[date]), "stats": stats, "threshold": a * rule.min_ev,
-                       "ledger_prior": date >= LEDGER_START and ledger_legs is not None})
+                       "ledger_prior": date >= LEDGER_START and ledger_legs is not None,
+                       "cold_start": cold_start_held,
+                       "edge_slopes": claimed_edge_slopes(prior)})
         for leg in pool[date]:
             if leg["grade"] is None:
                 continue
@@ -1265,6 +1363,28 @@ def render(
         out.append("CLOSEST TO PROVING AN EDGE")
         out.extend(_closest_lines(today["stats"],
                                   ledger_start=LEDGER_START if today.get("ledger_prior") else None))
+        out.append("")
+    slopes = today.get("edge_slopes") or {}
+    if slopes:
+        out.append("CLAIMED-EDGE SLOPES (prior graded legs, per league; ~0 = claimed edge carries no information)")
+        for league in sorted(slopes):
+            read = slopes[league]
+            slope, se, n = read["slope"], read["se"], int(read["n"])
+            if slope + 1.96 * se < 0:
+                verdict = "MODEL's confidence ranking is toxic here (issue #332)"
+            elif slope - 1.96 * se > 0:
+                verdict = "confidence ranking carries signal here"
+            else:
+                verdict = "no conclusive signal either way"
+            out.append(f"  {league}: slope {slope:+.2f} ± {se:.2f} (n={n}) · {verdict}")
+        out.append("")
+    cold_start = today.get("cold_start") or {}
+    if cold_start:
+        held = " · ".join(
+            f"{league} ({count}/{COLD_START_MIN_PRIOR_LEGS} graded prior legs)"
+            for league, count in sorted(cold_start.items())
+        )
+        out.append(f"COLD START lanes held off the cards until mature (issue #333): {held}")
         out.append("")
     closing = _closing_lines(pool) if pool else []
     if closing:

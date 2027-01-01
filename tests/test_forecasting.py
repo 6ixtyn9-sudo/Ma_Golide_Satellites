@@ -3298,3 +3298,62 @@ def test_cba_is_the_only_lane_that_raises_the_shared_acca_cap():
     # No other lane moves.
     for league in (League.NBA, League.NCAA_M, League.EUROLEAGUE, League.ABA_LEAGUE):
         assert _resolve_acca_legs(league, PAPER_MAX_ACCA_LEGS) == PAPER_MAX_ACCA_LEGS
+
+
+def test_p_floor_override_relaxes_only_its_own_cell():
+    """Issue #331: the NCAA_W totals p-floor experiment.
+
+    The override admits that cell's legs between the override floor and the
+    global 0.60 floor; it does not leak to other markets or leagues, does not
+    dip below the 0.50 band floor, and is echoed into the filter report so a
+    frozen decision can say which legs the experiment admitted.
+    """
+    import pytest
+
+    as_of = "2026-02-11T12:00:00Z"
+
+    def _row(game_id, league, market, probability):
+        row = _roi_forecast(
+            game_id,
+            probability,
+            1.90,
+            None,
+            market=market,
+            scheduled_utc="2026-02-11T20:00:00Z",
+        )
+        row.league = league
+        return row
+
+    candidates = [
+        _row("w-total-55", "NCAA_W", "total", 0.55),
+        _row("w-total-45", "NCAA_W", "total", 0.45),
+        _row("w-total-65", "NCAA_W", "total", 0.65),
+        _row("w-ml-55", "NCAA_W", "moneyline", 0.55),
+        _row("nba-total-55", "NBA", "total", 0.55),
+    ]
+    overrides = {("NCAA_W", "total"): 0.50}
+    filtered, quality = filter_paper_candidate_picks(
+        candidates,
+        as_of_utc=as_of,
+        min_candidate_probability=0.60,
+        min_candidate_probability_overrides=overrides,
+    )
+    assert {row.game_id for row in filtered} == {"w-total-55", "w-total-65"}
+    assert quality["admitted_by_probability_override_count"] == 1
+    assert quality["min_candidate_probability_overrides"] == {"NCAA_W|total": 0.50}
+
+    # Without the override the 0.55 leg is excluded by the global floor.
+    filtered, quality = filter_paper_candidate_picks(
+        list(candidates), as_of_utc=as_of, min_candidate_probability=0.60
+    )
+    assert {row.game_id for row in filtered} == {"w-total-65"}
+    assert quality["admitted_by_probability_override_count"] == 0
+
+    # An override may never go below the lowest calibration band.
+    with pytest.raises(ValueError, match="overrides floors"):
+        filter_paper_candidate_picks(
+            list(candidates),
+            as_of_utc=as_of,
+            min_candidate_probability=0.60,
+            min_candidate_probability_overrides={("NCAA_W", "total"): 0.40},
+        )

@@ -1391,3 +1391,15 @@ def test_a_refusing_403_fails_once_while_a_503_is_retried(monkeypatch):
     games = gate._espn_schedule(nba, "2026-11-18")
     assert [game.game_id for game in games] == ["after-throttle"]
     assert len(throttled) == 3  # 503 x2 then success, at the ladder limit
+
+
+def test_decision_lead_is_the_deliberate_tip_minus_120_everywhere():
+    """Issue #334: the gate's wake cutoff and the operator's freeze cutoff
+    are two constants for one policy. They must agree, and the value is the
+    deliberate tip-120 bound -- late-posting lanes keep it (their measured
+    pools are negative); changing it is a policy decision, not drift."""
+    from forecasting.operator import TICKET_DECISION_LEAD_TIME
+    from ingestion.adaptive_gate import DECISION_LEAD_MINUTES
+
+    assert DECISION_LEAD_MINUTES == 120
+    assert TICKET_DECISION_LEAD_TIME == timedelta(minutes=DECISION_LEAD_MINUTES)

@@ -105,6 +105,90 @@ def _slate_window_line(market_report: Dict[str, Any] | None) -> str | None:
     )
 
 
+BOOK_PROVIDER_STATE_FILE = "book_provider_state.json"
+
+#: Provider-status keys kept in the committed sidecar. The full run report
+#: (cache-only, pruned) also carries receipts with source URLs/digests; the
+#: durable evidence needs the standing and the counts, not the payloads.
+_BOOK_PROVIDER_STATE_KEYS = (
+    "enabled",
+    "status",
+    "detail",
+    "error_type",
+    "snapshots_fetched",
+    "snapshots_mapped",
+    "identity_rejections",
+    "catchup_snapshots_stored",
+    "catchup_games_requested",
+)
+
+
+def _collect_book_provider_status(reports: Any) -> Dict[str, Any]:
+    """Merge ``book_provider_status`` dicts out of nested run reports.
+
+    Later reports win per provider. Offline-fixture replays synthesise a
+    "disabled" status for every provider; those describe the replay, not the
+    lane, so they never overwrite live evidence.
+    """
+
+    merged: Dict[str, Any] = {}
+
+    def _visit(node: Any) -> None:
+        if isinstance(node, dict):
+            status = node.get("book_provider_status")
+            if isinstance(status, dict):
+                for provider, entry in status.items():
+                    if not isinstance(entry, dict):
+                        continue
+                    if "offline fixture replay" in str(entry.get("detail") or ""):
+                        continue
+                    merged[str(provider)] = {
+                        key: entry[key]
+                        for key in _BOOK_PROVIDER_STATE_KEYS
+                        if key in entry
+                    }
+            for value in node.values():
+                _visit(value)
+        elif isinstance(node, (list, tuple)):
+            for value in node:
+                _visit(value)
+
+    _visit(reports)
+    return merged
+
+
+def _write_book_provider_state(
+    localdata: Path, *, league: str, reports: Any
+) -> Optional[str]:
+    """Persist the lane's named-book provider standing as committed evidence.
+
+    Issue #330: theoddsapi priced 0 of 4,772 frozen legs while budget permits
+    were being issued, and ``book_provider_status`` lived only in the pruned
+    cache report -- no committed file could say whether the provider was
+    disabled (no credential), permit-rejected, fetched-but-unmatched, or
+    simply empty. This count-only sidecar (same class as history_status.json)
+    makes that standing visible in Git after every run.
+    """
+
+    providers = _collect_book_provider_status(reports)
+    if not providers:
+        return None
+    payload = {
+        "schema_version": "magolide.book_provider_state",
+        "league": league,
+        "generated_utc": _utc_now(),
+        "providers": providers,
+    }
+    target = localdata / BOOK_PROVIDER_STATE_FILE
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str) + "\n"
+    )
+    os.replace(temporary, target)
+    return str(target)
+
+
 def _write_run_report(localdata: Path, run_id: str, report: dict) -> str:
     target = localdata / "reports" / f"daily_{_safe_run_id(run_id)}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -863,6 +947,13 @@ def run_daily(args: argparse.Namespace) -> Dict[str, Any]:
         else:
             stage_seconds["notification"] = 0.0
         summary["notification"] = notification
+        try:
+            summary["book_provider_state_path"] = _write_book_provider_state(
+                localdata, league=str(args.league), reports=reports
+            )
+        except Exception:
+            # Evidence sidecars must never break the run that produced them.
+            summary["book_provider_state_path"] = None
         write_started = time.perf_counter()
         summary["report_path"] = _write_run_report(localdata, run_id, summary)
         stage_seconds["summary_write"] = round(time.perf_counter() - write_started, 3)

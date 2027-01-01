@@ -4,8 +4,8 @@ import json
 import pytest
 
 from scripts.magolide_ticket import (
-    CARDS, Rule, adjusted_value, card_ledger, cell_stats, compose, controller_multiplier, lanes_short_of_history,
-    leg_profit, load_pool, performance_text, render, settle, settle_existing, walk_forward,
+    CARDS, Rule, adjusted_value, card_ledger, cell_stats, claimed_edge_slopes, compose, controller_multiplier,
+    lanes_short_of_history, leg_profit, load_pool, performance_text, render, settle, settle_existing, walk_forward,
 )
 
 SPEC = {card.key: card for card in CARDS}
@@ -823,3 +823,94 @@ def test_a_leg_frozen_in_the_gap_the_old_grid_left_reaches_a_card_once_the_grid_
     lines = render([day], Rule()).splitlines()
     assert "RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, " \
            "00:00 UTC next day and 02:00 UTC next day" in "\n".join(lines)
+
+
+def _slope_legs(league, n, true_slope, seed=7):
+    """Graded legs whose win probability moves with the claimed edge.
+
+    p_market is 0.50 throughout; the claimed edge sweeps -8pp..+18pp and the
+    realised win rate follows ``0.5 + true_slope * claimed`` (clipped), so
+    the OLS slope of (grade - p_market) on claimed recovers true_slope.
+    """
+    import random
+
+    rng = random.Random(seed)
+    legs = []
+    for i in range(n):
+        edge_pp = -12.0 + 24.0 * i / (n - 1)
+        win_p = min(0.95, max(0.05, 0.5 + true_slope * edge_pp / 100.0))
+        legs.append({
+            "league": league, "market": "m", "p_market": 0.5, "edge": edge_pp,
+            "game": f"{league}-g{i}", "grade": 1.0 if rng.random() < win_p else 0.0,
+        })
+    return legs
+
+
+def test_claimed_edge_slopes_separate_toxic_signal_and_thin_leagues():
+    """Issue #332: the slope read is per league, never pooled -- the global
+    INVERTED lead is an NCAA_M-shaped artifact, so the diagnostic must be
+    able to say 'toxic here, signal there' in the same breath."""
+    prior = (
+        _slope_legs("toxic_league", 800, -0.6)
+        + _slope_legs("signal_league", 800, 0.6, seed=11)
+        + _slope_legs("thin_league", 40, -0.6, seed=13)
+    )
+    slopes = claimed_edge_slopes(prior)
+    assert set(slopes) == {"toxic_league", "signal_league"}  # thin league: no read
+    toxic = slopes["toxic_league"]
+    assert toxic["slope"] < -0.3
+    assert toxic["slope"] + 1.96 * toxic["se"] < 0  # conclusively toxic
+    signal = slopes["signal_league"]
+    assert signal["slope"] > 0.3
+    assert signal["slope"] - 1.96 * signal["se"] > 0  # conclusively signal
+
+
+def _dated_pool(date, league, games, grade=1.0, edge=3.0, price=1.91):
+    return [{
+        "league": league, "market": "m", "game": f"{date}-{league}-g{i}", "date": date,
+        "p_market": 0.5, "edge": edge, "p": 0.5 + edge / 100.0, "price": price, "n": 100,
+        "home": "H", "away": "A", "selection": "home", "line": None, "book": "B",
+        "cutoff": f"{date}T21:00:00Z", "tip": f"{date}T23:30:00Z", "grade": grade,
+    } for i in range(games)]
+
+
+def test_cold_start_holds_immature_league_off_cards_from_2027():
+    """Issue #333: before 2027-01-01 a new lane's legs may place tickets
+    (the record is not rewritten); from 2027-01-01 a league under 100
+    graded prior legs is held off every card and named on the record,
+    while a mature league keeps its seat."""
+    pool = {
+        # Mature league builds its prior on 2026-12-30 (150 graded legs).
+        "2026-12-30": _dated_pool("2026-12-30", "mature_league", 150)
+        + _dated_pool("2026-12-30", "new_league", 12),
+        # 2026-12-31: cold-start rule not yet active -- new_league can seat.
+        "2026-12-31": _dated_pool("2026-12-31", "new_league", 2, grade=None),
+        # 2027-01-02: new_league prior is 12 graded legs (< 100) -> held off;
+        # mature_league prior is 150 -> admitted.
+        "2027-01-02": _dated_pool("2027-01-02", "new_league", 2, grade=None)
+        + _dated_pool("2027-01-02", "mature_league", 2, grade=None),
+    }
+    record = walk_forward(pool, Rule())
+    by_date = {row["date"]: row for row in record}
+    # Pre-adoption date: no hold, and the new league's legs did seat a ticket.
+    assert by_date["2026-12-31"]["cold_start"] == {}
+    seated = {
+        leg["league"]
+        for card in by_date["2026-12-31"]["cards"].values()
+        for ticket in card["tickets"]
+        for leg in ticket["legs"]
+    }
+    assert seated == {"new_league"}
+    # Post-adoption: new_league held and named; mature_league still seats.
+    held = by_date["2027-01-02"]["cold_start"]
+    assert held == {"new_league": 12}
+    seated = {
+        leg["league"]
+        for card in by_date["2027-01-02"]["cards"].values()
+        for ticket in card["tickets"]
+        for leg in ticket["legs"]
+    }
+    assert seated == {"mature_league"}
+    # The card names the hold instead of dropping the lane silently.
+    text = render(record, Rule())
+    assert "COLD START lanes held off the cards until mature (issue #333): new_league (12/100 graded prior legs)" in text
