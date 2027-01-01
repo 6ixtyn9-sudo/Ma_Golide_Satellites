@@ -139,6 +139,10 @@ STAKE_UNITS_PER_ACCA = 1.0
 # captured.  That is the trade the operator chose over missing a fixture
 # entirely; evidence rows record the cutoff that produced them, so the change
 # stays auditable after the fact.
+# Keep in step with ingestion.adaptive_gate.DECISION_LEAD_MINUTES; the
+# tip-120 bound is deliberate even for late-posting lanes whose boards have
+# no prices by then (issue #334: every measured pool there is negative, so
+# a later bound buys losing tickets, not evidence).
 TICKET_DECISION_LEAD_TIME = timedelta(minutes=120)
 TICKET_PUBLICATION_TIMEZONE = "Africa/Johannesburg"
 TICKET_DECISION_POLICY = "1200_sast_or_first_slate_tip_minus_120_minutes"
@@ -3368,6 +3372,8 @@ def _compact_paper_pick_filter(pick_filter: Any) -> Optional[Dict[str, Any]]:
         "roi_band_granularity",
         "roi_history_eligible_only",
         "min_candidate_probability",
+        "min_candidate_probability_overrides",
+        "admitted_by_probability_override_count",
         "excluded_below_min_probability_count",
         "min_candidate_odds",
         "excluded_below_min_odds_count",

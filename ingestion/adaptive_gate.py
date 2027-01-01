@@ -56,6 +56,15 @@ from ingestion.providers.fiba_euroleague_w_contract import (
 )
 
 SCHEMA_VERSION = "magolide.adaptive-gate"
+#: The tip-minus-120-minute safety cutoff is deliberate, including for the
+#: late-posting "orange" lanes (NBL/WCBA/WNBL/ABA/Israel), whose boards lose
+#: 43-58% of decision dates to prices not existing at tip-120 (issue #334,
+#: provider-side posting). A later bound (e.g. tip-90) was evaluated and
+#: rejected: every measured pool in those lanes is negative, so seating
+#: more of their legs would only buy more losing tickets. Pre-registered
+#: condition for revisiting: a lane shows positive settled-pick ROI over
+#: >= 100 graded legs, then trial tip-90 for that lane alone. Keep this in
+#: step with forecasting.operator.TICKET_DECISION_LEAD_TIME.
 DECISION_LEAD_MINUTES = 120
 # Freezes written under the previous one-hour lead remain readable evidence;
 # see the matching legacy tuple in forecasting.operator.
