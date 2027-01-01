@@ -2,7 +2,7 @@ MA GOLIDE AUTO TICKETS · 2027-01-01
 ===================================
 
 EDGE · only legs whose league/market has proven an edge over the market; otherwise no bet
-  midday · no bet — nothing proven yet
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — nothing proven yet
   us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
@@ -13,21 +13,19 @@ EDGE · only legs whose league/market has proven an edge over the market; otherw
   BANK    100.000u · every settled ticket on this card to this day
 
 MODEL · the model's most confident calls, one per game, up to 5 legs, combined odds ≤ 5.00
-  midday · 2 legs @ 2.130 · 1.000u · RESULT ✅ WON +1.130u
-  cba     Guangzhou vs Jiangsu Dragons                             MONEYLINE HOME      @1.500  average  · ✅ WIN
-  israel_premier_leagueIroni Hai Motors Ness Ziona vs Hapoel Maoz Daniel Holon  MONEYLINE HOME      @1.420  average  · ✅ WIN
-  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ⏳ pending
-  ncaa_w  Purdue Boilermakers vs Michigan Wolverines               SPREAD -20.5 AWAY   @1.909  DraftKings  · ⏳ PENDING
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
+  afternoon · 1 leg @ 1.909 · 1.000u · RESULT ✅ WON +0.909u
+  ncaa_w  Purdue Boilermakers vs Michigan Wolverines  SPREAD -20.5 AWAY   @1.909  DraftKings  · ✅ WIN
   us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
   evening · no bet — nothing frozen by 23:00 UTC was still to tip
   late · no bet — nothing frozen by 00:00 UTC next day was still to tip
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     2 tickets · 1 won, 0 lost, 1 open · net +1.130u
-  BANK    87.112u · every settled ticket on this card to this day
+  DAY     1 ticket · 1 won, 0 lost, 0 open · net +0.909u
+  BANK    86.891u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
-  midday · no bet — no favourite at 60%+ left
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no favourite at 60%+ left
   us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
@@ -38,7 +36,7 @@ BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 pe
   BANK    94.319u · every settled ticket on this card to this day
 
 INVERTED · MODEL's mirror: the model's least confident calls (largest negative claimed edge), one per game, up to 5 legs, combined odds ≤ 5.00; picks last from the games the other cards left
-  midday · no bet — no qualifying eligible pick left
+  midday · no bet — nothing frozen by 10:00 UTC was still to tip
   afternoon · no bet — no qualifying eligible pick left
   us_afternoon · no bet — nothing frozen by 18:00 UTC was still to tip
   us_evening · no bet — nothing frozen by 22:00 UTC was still to tip
@@ -54,9 +52,16 @@ CLOSEST TO PROVING AN EDGE
   ncaa_w / total         126 legs  109 games  hit 56.3% vs market 50.1% ±4.8   ~463 games to go
   ncaa_m / total         942 legs  512 games  hit 53.1% vs market 50.1% ±2.2   ~1,981 games to go
 
-CLOSING LINE  374 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 154 of 374
-              line moved toward us on 167 legs, against us on 181
+CLAIMED-EDGE SLOPES (prior graded legs, per league; ~0 = claimed edge carries no information)
+  nba: slope -0.31 ± 0.52 (n=490) · no conclusive signal either way
+  ncaa_m: slope -0.93 ± 0.38 (n=1745) · MODEL's confidence ranking is toxic here (issue #332)
+  ncaa_w: slope +0.91 ± 0.79 (n=319) · no conclusive signal either way
 
-TODAY    3 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
+COLD START lanes held off the cards until mature (issue #333): cba (24/100 graded prior legs) · israel_premier_league (4/100 graded prior legs)
+
+CLOSING LINE  374 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 154 of 374
+              line moved toward us on 167 legs, against us on 182
+
+TODAY    9 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
 HISTORY  lanes still short of a first forecast (reconciled finals on file / floor): eurocup 0/40 · japan_b_one 30/40

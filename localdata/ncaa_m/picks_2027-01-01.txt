@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_M 2027-01-01
 ========================================================================
-Generated at: 2027-01-01 17:58 SAST
-History: 18659 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 13 · teams with 8+ finished games: 372/786
+Generated at: 2027-01-01 21:37 SAST
+History: 18659 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 7 · teams with 8+ finished games: 372/786
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -11,138 +11,58 @@ Started and settled games are retained separately as archive status.
 ELIGIBLE CLEAN PICKS
 ========================================================================
   [provider:espn/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
-      MONEYLINE full_game -> HOME · p=89.1% (raw 90.0%) @1.053 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=89.1% (raw 90.0%) @1.062 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1929 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [provider:espn/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=86.7% (raw 88.0%) @1.108 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [provider:espn/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=76.9% (raw 79.9%) @1.391 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
   [provider:espn/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
-      MONEYLINE full_game -> AWAY · p=74.6% (raw 75.1%) @1.233 DraftKings
+      MONEYLINE full_game -> AWAY · p=74.6% (raw 75.1%) @1.222 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1929 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [provider:espn/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=69.2% (raw 73.5%) @1.448 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+      archived_revisions=12 · latest_evidence_utc=2027-01-01T19:27:17Z
   [provider:espn/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
-      MONEYLINE full_game -> HOME · p=68.5% (raw 72.9%) @1.568 DraftKings
+      MONEYLINE full_game -> HOME · p=68.5% (raw 72.9%) @1.505 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1929 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+      archived_revisions=12 · latest_evidence_utc=2027-01-01T19:27:17Z
   [provider:espn/team_history_empirical] Siena Saints vs Iona Gaels · KO 2027-01-01 22:00 SAST
-      MONEYLINE full_game -> HOME · p=67.3% (raw 71.9%) @1.267 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=67.3% (raw 71.9%) @1.283 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1929 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [provider:espn/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=62.6% (raw 67.9%) @1.562 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
   [provider:espn/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
-      MONEYLINE full_game -> HOME · p=61.6% (raw 67.0%) @1.826 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      MONEYLINE full_game -> HOME · p=61.6% (raw 67.0%) @1.833 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1929 · reasons=none · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [provider:espn/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> AWAY · p=58.0% (raw 60.2%) @1.559 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
-      TOTAL full_game 139.5 -> OVER · p=54.5% (raw 57.5%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      TOTAL full_game 139.5 -> OVER · p=54.5% (raw 57.5%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2027-01-01T14:48:03Z
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
       TOTAL full_game 138.5 -> OVER · p=54.5% (raw 57.5%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2027-01-01T10:48:41Z
   [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
       MONEYLINE full_game -> AWAY · p=54.1% (raw 52.5%) @1.833 DraftKings
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1925 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+      archived_revisions=12 · latest_evidence_utc=2027-01-01T19:27:16Z
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
       TOTAL full_game 140.5 -> OVER · p=53.5% (raw 56.5%) @1.943 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=none · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      SPREAD full_game +1.5 -> AWAY · p=53.0% (raw 53.5%) @1.826 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 153.5 -> OVER · p=53.0% (raw 56.0%) @1.870 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
-      archived_revisions=10 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [provider:espn/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> AWAY · p=52.4% (raw 55.1%) @1.909 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1929 · reasons=none · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
-  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 133.5 -> OVER · p=52.0% (raw 55.0%) @1.901 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
-      archived_revisions=10 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      SPREAD full_game +3.5 -> AWAY · p=51.8% (raw 52.0%) @1.917 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 154.5 -> OVER · p=51.5% (raw 54.5%) @1.935 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1555 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 134.5 -> OVER · p=51.0% (raw 54.0%) @1.893 DraftKings
-      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1555 · reasons=none · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
 
 CAUTION PICKS
 ========================================================================
@@ -156,14 +76,13 @@ WATCHLIST — NO MATCHED ODDS
 ========================================================================
   [provider:espn/team_history_empirical] Utah State Aggies vs Westminster (UT) Griffins · KO 2027-01-01 23:00 SAST
       MONEYLINE full_game -> HOME · p=99.0% (raw 100.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1929 · reasons=no_exact_bookmaker_market · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-2.0h · any_b2b=false
       collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
   [team_history_empirical/team_history_empirical] Utah State Aggies vs Westminster (UT) Griffins · KO 2027-01-01 23:00 SAST
       MONEYLINE H1 -> HOME · p=97.2% (raw 99.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-2.0h · any_b2b=false
       evidence_advisories=insufficient_team_specific_history
@@ -173,61 +92,31 @@ WATCHLIST — NO MATCHED ODDS
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=72.8% (raw 81.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
       MONEYLINE H1 -> HOME · p=71.7% (raw 80.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=68.7% (raw 77.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
       MONEYLINE H1 -> HOME · p=66.7% (raw 75.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Siena Saints vs Iona Gaels · KO 2027-01-01 22:00 SAST
       MONEYLINE H1 -> HOME · p=66.7% (raw 75.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=64.8% (raw 73.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
       MONEYLINE H1 -> HOME · p=59.3% (raw 67.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=51.5% (raw 58.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
       MONEYLINE H1 -> HOME · p=51.5% (raw 58.0%) @n/a no matched book
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> AWAY · p=50.9% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      MONEYLINE H1 -> HOME · p=49.9% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
 
 WATCHLIST — INSUFFICIENT CONTEXT
 ========================================================================
@@ -235,93 +124,40 @@ WATCHLIST — INSUFFICIENT CONTEXT
 
 SKIPPED — INELIGIBLE
 ========================================================================
-  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 130.5 -> OVER · p=50.0% (raw 53.0%) @1.901 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
-      archived_revisions=8 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 131.5 -> OVER · p=49.5% (raw 52.5%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 131.5 -> OVER · p=49.5% (raw 52.5%) @1.917 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
-      TOTAL full_game 138.5 -> OVER · p=49.5% (raw 52.5%) @1.862 DraftKings
+      TOTAL full_game 138.5 -> OVER · p=49.5% (raw 52.5%) @1.917 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 157.5 -> OVER · p=49.5% (raw 52.5%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
-      archived_revisions=6 · latest_evidence_utc=2027-01-01T13:47:48Z
-  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 156.5 -> OVER · p=49.5% (raw 52.5%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 132.5 -> OVER · p=49.0% (raw 52.0%) @1.943 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
-      archived_revisions=2 · latest_evidence_utc=2027-01-01T06:48:07Z
+      archived_revisions=4 · latest_evidence_utc=2027-01-01T19:27:16Z
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
       TOTAL full_game 139.5 -> OVER · p=49.0% (raw 52.0%) @1.926 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
       archived_revisions=7 · latest_evidence_utc=2027-01-01T12:48:17Z
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 142.5 -> OVER · p=49.0% (raw 52.0%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 143.5 -> OVER · p=48.5% (raw 51.5%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2027-01-01T15:47:56Z
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
       TOTAL full_game 140.5 -> OVER · p=48.0% (raw 51.0%) @1.952 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1555 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
+      TOTAL full_game 136.5 -> OVER · p=48.0% (raw 51.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
+      archived_revisions=10 · latest_evidence_utc=2027-01-01T19:27:16Z
+  [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
       TOTAL full_game 135.5 -> OVER · p=48.0% (raw 51.0%) @1.943 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
       archived_revisions=2 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
-      TOTAL full_game 136.5 -> OVER · p=48.0% (raw 51.0%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      archived_revisions=9 · latest_evidence_utc=2027-01-01T13:47:48Z
   [team_history_empirical/team_history_empirical] Siena Saints vs Iona Gaels · KO 2027-01-01 22:00 SAST
       TOTAL full_game 162.5 -> OVER · p=48.0% (raw 51.0%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
-      archived_revisions=8 · latest_evidence_utc=2027-01-01T12:48:17Z
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      TOTAL full_game 144.5 -> OVER · p=48.0% (raw 51.0%) @1.935 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2027-01-01T11:47:33Z
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
       SPREAD full_game -2.5 -> HOME · p=48.0% (raw 56.0%) @1.840 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -330,7 +166,7 @@ SKIPPED — INELIGIBLE
       archived_revisions=5 · latest_evidence_utc=2027-01-01T13:47:48Z
   [team_history_empirical/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
       TOTAL full_game 153.5 -> OVER · p=47.5% (raw 50.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1555 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
@@ -344,6 +180,12 @@ SKIPPED — INELIGIBLE
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
+      TOTAL full_game 162.5 -> UNDER · p=46.6% (raw 51.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
+      archived_revisions=2 · latest_evidence_utc=2027-01-01T19:27:16Z
+  [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
       TOTAL full_game 163.5 -> UNDER · p=46.6% (raw 51.0%) @1.935 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
@@ -355,33 +197,28 @@ SKIPPED — INELIGIBLE
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
       archived_revisions=5 · latest_evidence_utc=2027-01-01T14:48:03Z
-  [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
-      TOTAL full_game 162.5 -> UNDER · p=46.6% (raw 51.0%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
       TOTAL full_game 155.5 -> UNDER · p=46.6% (raw 51.0%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Siena Saints vs Iona Gaels · KO 2027-01-01 22:00 SAST
       TOTAL full_game 165.5 -> UNDER · p=46.6% (raw 51.0%) @1.885 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2027-01-01T15:47:56Z
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
-      SPREAD full_game -4.5 -> HOME · p=46.3% (raw 54.0%) @1.935 DraftKings
+      SPREAD full_game -4.5 -> HOME · p=46.3% (raw 54.0%) @1.877 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=96.0h (b2b=false) · diff=+0.0h · any_b2b=false
+      archived_revisions=2 · latest_evidence_utc=2027-01-01T19:27:16Z
   [team_history_empirical/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
       SPREAD full_game +1.5 -> HOME · p=45.9% (raw 53.5%) @1.893 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+      archived_revisions=12 · latest_evidence_utc=2027-01-01T19:27:16Z
   [team_history_empirical/team_history_empirical] Longwood Lancers vs Charleston Southern Buccaneers · KO 2027-01-02 00:00 SAST
       SPREAD full_game -5.5 -> HOME · p=45.9% (raw 53.5%) @1.901 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
@@ -390,94 +227,252 @@ SKIPPED — INELIGIBLE
       archived_revisions=4 · latest_evidence_utc=2027-01-01T08:48:11Z
   [team_history_empirical/team_history_empirical] Radford Highlanders vs Presbyterian Blue Hose · KO 2027-01-01 23:00 SAST
       SPREAD full_game -1.5 -> HOME · p=45.9% (raw 53.5%) @1.943 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=69.5h (b2b=false) · away_rest=93.0h (b2b=false) · diff=-23.5h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
-      SPREAD full_game -5.5 -> HOME · p=45.9% (raw 53.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
   [team_history_empirical/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
-      SPREAD full_game -15.5 -> HOME · p=44.3% (raw 51.5%) @1.862 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      SPREAD full_game -15.5 -> HOME · p=44.3% (raw 51.5%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
-      archived_revisions=3 · latest_evidence_utc=2027-01-01T14:48:03Z
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
       SPREAD full_game +9.5 -> HOME · p=44.3% (raw 51.5%) @1.862 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
-      archived_revisions=9 · latest_evidence_utc=2027-01-01T13:47:48Z
-  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      SPREAD full_game -4.5 -> HOME · p=43.8% (raw 51.0%) @1.870 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
-      archived_revisions=6 · latest_evidence_utc=2027-01-01T10:48:41Z
-  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
-      MONEYLINE full_game -> HOME · p=43.8% (raw 52.5%) @1.909 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1925 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
-      SPREAD full_game -11.5 -> HOME · p=43.7% (raw 51.0%) @1.862 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1546 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
-  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
-      SPREAD full_game +4.5 -> HOME · p=43.4% (raw 50.5%) @1.855 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
-      SPREAD full_game -12.5 -> HOME · p=43.4% (raw 50.5%) @1.877 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
-      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
-      archived_revisions=9 · latest_evidence_utc=2027-01-01T14:48:03Z
+      archived_revisions=10 · latest_evidence_utc=2027-01-01T19:27:16Z
   [team_history_empirical/team_history_empirical] Murray State Racers vs Drake Bulldogs · KO 2027-01-01 23:00 SAST
       SPREAD full_game -16.5 -> HOME · p=43.4% (raw 50.5%) @1.901 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=-1.0h · any_b2b=false
-      archived_revisions=7 · latest_evidence_utc=2027-01-01T15:47:56Z
   [team_history_empirical/team_history_empirical] Rider Broncs vs Fairfield Stags · KO 2027-01-02 02:00 SAST
       SPREAD full_game +8.5 -> HOME · p=43.4% (raw 50.5%) @1.943 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=72.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+0.0h · any_b2b=false
       archived_revisions=2 · latest_evidence_utc=2027-01-01T15:47:56Z
-  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
-      SPREAD full_game -5.5 -> HOME · p=43.4% (raw 50.5%) @1.893 DraftKings
-      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
+  [team_history_empirical/team_history_empirical] Siena Saints vs Iona Gaels · KO 2027-01-01 22:00 SAST
+      SPREAD full_game -7.5 -> HOME · p=43.4% (raw 50.5%) @1.901 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T19:37:31Z
       calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
-      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
+      venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
   [provider:espn/team_history_empirical] Belmont Bruins vs UIC Flames · KO 2027-01-02 00:00 SAST
       MONEYLINE full_game -> HOME · p=43.2% (raw 50.6%) @1.990 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=DRAFT
       calibration=calibrated n=1929 · reasons=below_calibrated_probability_floor · prediction=espn
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.0h (b2b=false) · diff=+1.0h · any_b2b=false
-      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+      archived_revisions=12 · latest_evidence_utc=2027-01-01T19:27:17Z
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  (none)
+  [provider:espn/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=86.7% (raw 88.0%) @1.108 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [provider:espn/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=76.9% (raw 79.9%) @1.391 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=72.8% (raw 81.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=69.2% (raw 73.5%) @1.448 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=68.7% (raw 77.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=64.8% (raw 73.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
+  [provider:espn/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=62.6% (raw 67.9%) @1.562 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [provider:espn/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> AWAY · p=58.0% (raw 60.2%) @1.559 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: DraftKings · surfaces=provider:espn, team_history_empirical
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      SPREAD full_game +1.5 -> AWAY · p=53.0% (raw 53.5%) @1.826 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 153.5 -> OVER · p=53.0% (raw 56.0%) @1.870 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+      archived_revisions=10 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [provider:espn/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> AWAY · p=52.4% (raw 55.1%) @1.909 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1929 · reasons=none · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:57Z
+  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 133.5 -> OVER · p=52.0% (raw 55.0%) @1.901 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
+      archived_revisions=10 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      SPREAD full_game +3.5 -> AWAY · p=51.8% (raw 52.0%) @1.917 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=51.5% (raw 58.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 154.5 -> OVER · p=51.5% (raw 54.5%) @1.935 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1555 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 134.5 -> OVER · p=51.0% (raw 54.0%) @1.893 DraftKings
+      bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1555 · reasons=none · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> AWAY · p=50.9% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 130.5 -> OVER · p=50.0% (raw 53.0%) @1.901 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+      archived_revisions=8 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      MONEYLINE H1 -> HOME · p=49.9% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1933 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 131.5 -> OVER · p=49.5% (raw 52.5%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 131.5 -> OVER · p=49.5% (raw 52.5%) @1.917 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 157.5 -> OVER · p=49.5% (raw 52.5%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
+      archived_revisions=6 · latest_evidence_utc=2027-01-01T13:47:48Z
+  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 156.5 -> OVER · p=49.5% (raw 52.5%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
+      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Quinnipiac Bobcats vs Saint Peter's Peacocks · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 132.5 -> OVER · p=49.0% (raw 52.0%) @1.943 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=241.0h (b2b=false) · diff=-174.0h · any_b2b=false
+      archived_revisions=2 · latest_evidence_utc=2027-01-01T06:48:07Z
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 142.5 -> OVER · p=49.0% (raw 52.0%) @1.885 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 143.5 -> OVER · p=48.5% (raw 51.5%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+      archived_revisions=3 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      TOTAL full_game 144.5 -> OVER · p=48.0% (raw 51.0%) @1.935 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1557 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+      archived_revisions=7 · latest_evidence_utc=2027-01-01T11:47:33Z
+  [team_history_empirical/team_history_empirical] Winthrop Eagles vs Gardner-Webb Runnin' Bulldogs · KO 2027-01-01 21:00 SAST
+      SPREAD full_game -5.5 -> HOME · p=45.9% (raw 53.5%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=95.0h (b2b=false) · away_rest=91.0h (b2b=false) · diff=+4.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      SPREAD full_game -4.5 -> HOME · p=43.8% (raw 51.0%) @1.870 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+      archived_revisions=6 · latest_evidence_utc=2027-01-01T10:48:41Z
+  [team_history_empirical/team_history_empirical] South Carolina Upstate Spartans vs UNC Asheville Bulldogs · KO 2027-01-01 21:00 SAST
+      MONEYLINE full_game -> HOME · p=43.8% (raw 52.5%) @1.909 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1925 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=96.0h (b2b=false) · away_rest=72.0h (b2b=false) · diff=+24.0h · any_b2b=false
+      archived_revisions=11 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
+      SPREAD full_game -11.5 -> HOME · p=43.7% (raw 51.0%) @1.862 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1546 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Manhattan Jaspers vs Merrimack Warriors · KO 2027-01-01 21:00 SAST
+      SPREAD full_game +4.5 -> HOME · p=43.4% (raw 50.5%) @1.855 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=289.0h (b2b=false) · away_rest=66.5h (b2b=false) · diff=+222.5h · any_b2b=false
+      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
+  [team_history_empirical/team_history_empirical] Marist Red Foxes vs Canisius Golden Griffins · KO 2027-01-01 21:00 SAST
+      SPREAD full_game -12.5 -> HOME · p=43.4% (raw 50.5%) @1.877 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=67.0h (b2b=false) · away_rest=234.0h (b2b=false) · diff=-167.0h · any_b2b=false
+      archived_revisions=9 · latest_evidence_utc=2027-01-01T14:48:03Z
+  [team_history_empirical/team_history_empirical] Sacred Heart Pioneers vs Niagara Purple Eagles · KO 2027-01-01 21:00 SAST
+      SPREAD full_game -5.5 -> HOME · p=43.4% (raw 50.5%) @1.893 DraftKings
+      bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=⏳ PENDING · lifecycle=UNFROZEN_AWAITING_RESULT
+      calibration=calibrated n=1548 · reasons=below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=241.0h (b2b=false) · away_rest=288.0h (b2b=false) · diff=-47.0h · any_b2b=false
+      archived_revisions=5 · latest_evidence_utc=2027-01-01T15:47:56Z
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
   (none)
 
-Active summary: ELIGIBLE_CLEAN=21 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=14 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=40
+Active summary: ELIGIBLE_CLEAN=9 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=8 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=25
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=0
-Logical picks shown: 75 · superseded observations: 439 · book/model rows collapsed: 11
-Total archived pick evidence rows: 525
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=34 SETTLED=0
+Logical picks shown: 76 · superseded observations: 346 · book/model rows collapsed: 11
+Total archived pick evidence rows: 433
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
 Bet only what you can afford to lose.
