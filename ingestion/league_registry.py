@@ -413,6 +413,15 @@ _SPECS: Tuple[LeagueSpec, ...] = (
     # hours before spreads/totals existed; 21:00 SAST (14:00 ET) waits for
     # pre-tip lines while still honoring first-tip minus 120 minutes for any
     # earlier matinee.
+    # Measured over December 2026 (29 dated decisions): the first tip was a
+    # 09:00-12:15 ET matinee on 28 of 29 dates, so the min() bound always chose
+    # the safety cutoff and the 21:00 hour itself fired only once (2026-11-30).
+    # The override is kept deliberately: on a slate without a matinee it still
+    # moves the decision into the line-availability window, and the matinee-date
+    # no-bets are gate-blocked rather than evidence-empty (25 of 29 decision
+    # scans held priced candidates). No change is justified by the realised
+    # record: the lane's frozen eligible pool was -0.8% (557 legs, 95% CI
+    # -7.8..+6.2), so a later decision time admits no pool with proven profit.
     LeagueSpec(
         League.NCAA_W,
         "NCAA women",
