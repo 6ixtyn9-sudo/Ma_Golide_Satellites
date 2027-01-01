@@ -27,12 +27,12 @@ MODEL · the model's most confident calls, one per game, up to 5 legs, combined 
   evening · 2 legs @ 3.614 · 1.000u · RESULT ✅ WON +2.614u
   ncaa_w  Virginia Cavaliers vs Duke Blue Devils                  TOTAL +135.5 OVER   @1.893  DraftKings  · ✅ WIN
   ncaa_w  Ole Miss Rebels vs Oklahoma Sooners                     TOTAL +150.5 OVER   @1.909  DraftKings  · ✅ WIN
-  late · 2 legs @ 3.962 · 1.000u · RESULT ⏳ pending
-  nba     Phoenix Suns vs New York Knicks                         SPREAD +1.5 AWAY    @1.962  DraftKings  · ⏳ PENDING
-  nba_g_leagueSan Diego Clippers vs Austin Spurs                      MONEYLINE HOME      @2.020  average  · ⏳ PENDING
+  late · 2 legs @ 3.962 · 1.000u · RESULT ❌ LOST -1.000u
+  nba     Phoenix Suns vs New York Knicks                         SPREAD +1.5 AWAY    @1.962  DraftKings  · ❌ LOSS
+  nba_g_leagueSan Diego Clippers vs Austin Spurs                      MONEYLINE HOME      @2.020  average  · ❌ LOSS
   overnight · no bet — nothing frozen by 02:00 UTC next day was still to tip
-  DAY     3 tickets · 2 won, 0 lost, 1 open · net +3.204u
-  BANK    86.982u · every settled ticket on this card to this day
+  DAY     3 tickets · 2 won, 1 lost, 0 open · net +2.204u
+  BANK    85.982u · every settled ticket on this card to this day
 
 BANKER · a market baseline, not a model: favourites at 60%+ market chance, 3 per ticket, expected to lose the vig
   midday · no bet — no favourite at 60%+ left
@@ -76,8 +76,8 @@ CLOSEST TO PROVING AN EDGE
   ncaa_m / total         873 legs  479 games  hit 54.0% vs market 50.1% ±2.3   ~1,024 games to go
   ncaa_w / total         118 legs  101 games  hit 54.2% vs market 50.1% ±5.0   ~1,192 games to go
 
-CLOSING LINE  370 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 152 of 370
-              line moved toward us on 166 legs, against us on 174
+CLOSING LINE  374 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 154 of 374
+              line moved toward us on 167 legs, against us on 181
 
 TODAY    185 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
