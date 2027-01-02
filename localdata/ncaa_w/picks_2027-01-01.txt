@@ -1,7 +1,7 @@
 Ma Golide Picks — NCAA_W 2027-01-01
 ========================================================================
-Generated at: 2027-01-02 02:56 SAST
-History: 17520 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 0 · teams with 8+ finished games: 366/694
+Generated at: 2027-01-02 03:57 SAST
+History: 17521 reconciled finals on file (first-forecast floor 40) · fixtures known ahead: 0 · teams with 8+ finished games: 366/694
 PAPER ONLY · eligibility labels are evidence states, not profit guarantees.
 Draft rows remain mutable until their fixture enters the 120-minute pre-tip window.
 Only FROZEN rows are immutable settlement evidence; all final grades use official results.
@@ -34,17 +34,7 @@ SKIPPED — INELIGIBLE
 
 IN PROGRESS / AWAITING OFFICIAL RESULT — ARCHIVE ONLY
 ========================================================================
-  [provider:espn/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
-      MONEYLINE full_game -> HOME · p=77.9% (raw 83.1%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T22:55:42Z
-      calibration=calibrated n=1829 · reasons=no_exact_bookmaker_market · prediction=espn
-      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
-      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
-  [team_history_empirical/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
-      MONEYLINE H1 -> HOME · p=44.8% (raw 56.0%) @n/a no matched book
-      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=⏳ PENDING · lifecycle=FROZEN · frozen_at=2027-01-01T22:55:42Z
-      calibration=calibrated n=1913 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
-      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
+  (none)
 
 SETTLED PICKS — ARCHIVE ONLY
 ========================================================================
@@ -106,6 +96,12 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
       calibration=calibrated n=1904 · reasons=no_exact_bookmaker_market · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=68.0h (b2b=false) · away_rest=67.5h (b2b=false) · diff=+0.5h · any_b2b=false
+  [provider:espn/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
+      MONEYLINE full_game -> HOME · p=77.9% (raw 83.1%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2027-01-01T22:55:42Z
+      calibration=calibrated n=1829 · reasons=no_exact_bookmaker_market · prediction=espn
+      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
+      collapsed_observations=2 · books_quoted=1: unattributed · surfaces=provider:espn, team_history_empirical
   [provider:espn/team_history_empirical] Princeton Tigers vs Oregon State Beavers · KO 2027-01-01 20:00 SAST
       MONEYLINE full_game -> HOME · p=76.4% (raw 81.8%) @1.310 FanDuel
       bucket=ELIGIBLE_CLEAN · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=True · grade=✅ WIN · lifecycle=SETTLED_UNFROZEN
@@ -320,6 +316,11 @@ SETTLED PICKS — ARCHIVE ONLY
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:141.5 · lifecycle=SETTLED · frozen_at=2027-01-01T19:36:30Z
       calibration=calibrated n=282 · reasons=below_calibrated_probability_floor · prediction=history
       venue/rest (evidence only) · neutral_site=false · home_rest=70.0h (b2b=false) · away_rest=69.5h (b2b=false) · diff=+0.5h · any_b2b=false
+  [team_history_empirical/team_history_empirical] Bradley Braves vs Valparaiso Beacons · KO 2027-01-02 02:00 SAST
+      MONEYLINE H1 -> HOME · p=44.8% (raw 56.0%) @n/a no matched book
+      bucket=WATCHLIST_NO_ODDS · price_evidence=UNMATCHED · acca_eligible=False · grade=❌ LOSS · lifecycle=SETTLED · frozen_at=2027-01-01T22:55:42Z
+      calibration=calibrated n=1913 · reasons=no_exact_bookmaker_market,below_calibrated_probability_floor · prediction=history
+      venue/rest (evidence only) · neutral_site=false · home_rest=48.0h (b2b=false) · away_rest=76.0h (b2b=false) · diff=-28.0h · any_b2b=false
   [team_history_empirical/team_history_empirical] Penn State Lady Lions vs Oregon Ducks · KO 2027-01-01 23:00 SAST
       SPREAD full_game -14.5 -> AWAY · p=43.3% (raw 53.5%) @1.909 DraftKings
       bucket=SKIPPED_INELIGIBLE · price_evidence=NAMED_BOOKMAKER_PRICE · acca_eligible=False · grade=✅ WIN · close=line-moved:-18.5 · lifecycle=SETTLED · frozen_at=2027-01-01T19:36:30Z
@@ -343,7 +344,7 @@ SETTLED PICKS — ARCHIVE ONLY
 
 Active summary: ELIGIBLE_CLEAN=0 CAUTION=0 PRIOR_HEAVY=0 WATCHLIST_NO_ODDS=0 WATCHLIST_INSUFFICIENT_CONTEXT=0 SKIPPED_INELIGIBLE=0
 ROI-qualified individual paper singles: 0
-Archive status: IN_PROGRESS_OR_AWAITING_RESULT=2 SETTLED=52
+Archive status: IN_PROGRESS_OR_AWAITING_RESULT=0 SETTLED=54
 Logical picks shown: 54 · superseded observations: 141 · book/model rows collapsed: 16
 Total archived pick evidence rows: 211
 Flat one-paper-unit tickets only. No real-money stakes or automatic promotion.
