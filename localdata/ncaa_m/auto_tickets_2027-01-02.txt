@@ -3,41 +3,12 @@ MA GOLIDE PAPER TICKETS — NCAA_M 2027-01-02
 NO PAPER BET — no ROI-qualified paper singles or multi-leg acca in this scan.
 
 CURRENT PAPER BANK (all dates): 100.000 units · free 100.000 / reserved 0.000
-Latest scan: 2027-01-02 11:59 SAST
+Latest scan: 2027-01-02 13:00 SAST
 
-Ticket decision pending — candidates and exact prices remain mutable until 2027-01-02 12:00 SAST (12:00 SAST publication: 2027-01-02 12:00 SAST; first tip: 2027-01-02 19:00 SAST).
-
-This scan card is not a frozen receipt; a later qualifying scan may publish tickets.
-Empty scans never cancel or resize earlier frozen positions.
+This date is closed by an immutable no-bet decision; later prices remain audit evidence only.
+No-bet decision: 2027-01-02 13:00 SAST · no_qualifying_pre_tip_ticket_at_decision_cutoff
 Paper only. No real-money stakes or automatic promotion.
 
-
-PRE-CUTOFF NAMED-PRICE DRAFT SLIPS — DRAFT ONLY / PRE-CUTOFF
-- DRAFT ONLY: no paper stake, ticket receipt, settlement grade, bank impact, ROI/P&L impact, or real-money instruction.
-- One exact, observed, current pre-tip quote from a named bookmaker per displayed game; no price is inferred or promoted.
-- Unresolved source permission and operational-validation labels remain audit metadata; a named-book quote may enter the paper lane only after the model, calibration, and ROI gates pass.
-- A strict receipt is created only at the decision cutoff and only from qualifying named-book candidates.
-- Current decision cutoff: 2027-01-02 12:00 SAST
-- Strict paper-lane status this scan: 0 multi-leg candidate(s) and 0 ROI-qualified single(s) passed the strict model/price funnel.
-  [DRAFT 2-LEG SLIP #1] @1.139 · no stake / no receipt
-    [NAMED-BOOK PRICE] Duke Blue Devils vs California Golden Bears · MONEYLINE full_game -> HOME · @1.053 DraftKings · p=97.1% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] VCU Rams vs Duquesne Dukes · MONEYLINE full_game -> HOME · @1.082 DraftKings · p=95.8% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-  [DRAFT 2-LEG SLIP #2] @1.116 · no stake / no receipt
-    [NAMED-BOOK PRICE] Florida A&M Rattlers vs Bethune-Cookman Wildcats · MONEYLINE full_game -> AWAY · @1.060 Fanduel · p=95.4% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] Syracuse Orange vs Georgia Tech Yellow Jackets · MONEYLINE full_game -> HOME · @1.053 DraftKings · p=93.9% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #3] @1.198 · no stake / no receipt
-    [NAMED-BOOK PRICE] Alabama A&M Bulldogs vs Arkansas-Pine Bluff Golden Lions · MONEYLINE full_game -> HOME · @1.128 DraftKings · p=93.3% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-    [NAMED-BOOK PRICE] UNLV Rebels vs North Dakota Fighting Hawks · MONEYLINE full_game -> HOME · @1.062 DraftKings · p=93.3% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-  [DRAFT 2-LEG SLIP #4] @1.150 · no stake / no receipt
-    [NAMED-BOOK PRICE] Baylor Bears vs Kansas State Wildcats · MONEYLINE full_game -> HOME · @1.076 DraftKings · p=92.7% (calibrated_probability) · bucket=ELIGIBLE_CLEAN · blockers: none
-    [NAMED-BOOK PRICE] American University Eagles vs Holy Cross Crusaders · MONEYLINE full_game -> HOME · @1.069 DraftKings · p=92.6% (calibrated_probability) · bucket=SKIPPED_INELIGIBLE · blockers: superseded_by_calibration_twin
-Every displayed price is preserved as observed evidence only; no price is inferred or promoted.
-
-DERIVED-SPREAD PAPER LANE — FUTURE-ONLY / PRE-TIP
-- A qualifying no-price moneyline side may be re-expressed only at an exact, frozen, named-book posted spread quote for that same game.
-- The source moneyline probability is not a spread-cover probability; this lane uses its own derived-spread cover-rate and ROI history gate.
-- Historical gate: 4W-4L-0P · cover 0.5 · ROI -0.040873 · status=insufficient_history
-- Current pre-tip derived single candidate(s): 0. They create a flat one-unit paper receipt only if still pre-tip at the immutable decision cutoff.
 
 ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:total:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1637 · model=0.2500 vs book=0.2498 · delta=+0.0002 · se=0.0012 · beats_book=no
@@ -45,31 +16,31 @@ ACTIVE SEGMENT BOOK BRIER (paired pre-tip quotes; min n=30):
   - NCAA_M:moneyline:full_game:provider:espn:provider_prediction-7fb3e30d878d · n=1543 · model=0.1727 vs book=0.1666 · delta=+0.0061 · se=0.0018 · beats_book=no
   - NCAA_M:moneyline:full_game:team_history_empirical:team_history_empirical-7f977b8ffc5a · n=1529 · model=0.1680 vs book=0.1658 · delta=+0.0022 · se=0.0011 · beats_book=no
 
-PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (178 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
+PRICED-INELIGIBLE AUDIT-ONLY SHADOW GROUPS — 0 QUALIFY (180 exact-priced ineligible audited; requires decimal odds ≥1.30 and p ≥70%)
 No candidate meets both shadow-display thresholds.
 These candidates remain ineligible; none is a paper position or ticket leg.
 
-ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 22 picks (22 ⏳ PENDING; 216 eligible-blocked audited)
+ELIGIBLE-BLOCKED +EV AUDIT-ONLY SHADOW (named book; EV >0%; decimal odds ≥1.30; p ≥60%) — 22 picks (22 ⏳ PENDING; 218 eligible-blocked audited)
 Audit only: acca_eligible=True +EV candidates blocked by paper-lane gates; no ticket ID, receipt, stake, or bank/ROI/calibration impact.
-    [⏳ PENDING] Arizona State Sun Devils vs BYU Cougars · 2027-01-03 05:00 SAST · Full-game moneyline: BYU Cougars (away) · p=68.3% · @1.826 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+24.8% · blockers: implausible_claimed_edge · forecast=27c9e0dd622430a891d4
-    [⏳ PENDING] Coppin State Eagles vs Delaware State Hornets · 2027-01-02 23:30 SAST · Full-game moneyline: Coppin State Eagles (home) · p=70.1% · @1.769 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+24.0% · blockers: implausible_claimed_edge · forecast=e906dfce4d4bccb6058b
-    [⏳ PENDING] UMass Lowell River Hawks vs New Hampshire Wildcats · 2027-01-02 19:00 SAST · Full-game moneyline: UMass Lowell River Hawks (home) · p=81.2% · @1.463 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+18.8% · blockers: implausible_claimed_edge · forecast=648222756e964dc8dbf2
-    [⏳ PENDING] App State Mountaineers vs South Alabama Jaguars · 2027-01-02 20:00 SAST · Full-game moneyline: App State Mountaineers (home) · p=82.7% · @1.405 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+16.2% · blockers: implausible_claimed_edge · forecast=55dcd9f29abd1f25a9d9
-    [⏳ PENDING] Hampton Pirates vs Drexel Dragons · 2027-01-02 21:00 SAST · Full-game moneyline: Drexel Dragons (away) · p=62.8% · @1.840 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+15.6% · blockers: implausible_claimed_edge · forecast=f1f7aa27da528e3048cd
-    [⏳ PENDING] Stonehill Skyhawks vs Wagner Seahawks · 2027-01-02 21:00 SAST · Full-game moneyline: Stonehill Skyhawks (home) · p=62.6% · @1.806 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+13.1% · blockers: worse_than_book_brier · forecast=faa3cace338e429abe52
-    [⏳ PENDING] Lafayette Leopards vs Colgate Raiders · 2027-01-02 20:00 SAST · Full-game moneyline: Colgate Raiders (away) · p=71.4% · @1.578 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+12.7% · blockers: worse_than_book_brier · forecast=72804823b17b01ffed8c
-    [⏳ PENDING] Maryland Terrapins vs UCLA Bruins · 2027-01-03 01:00 SAST · Full-game moneyline: UCLA Bruins (away) · p=76.0% · @1.437 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+9.2% · blockers: worse_than_book_brier · forecast=887d2eb22e8a3febf2a7
-    [⏳ PENDING] Kennesaw State Owls vs Middle Tennessee Blue Raiders · 2027-01-02 21:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=72.9% · @1.463 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+6.6% · blockers: worse_than_book_brier · forecast=d8a7278f6a26df92a2c7
-    [⏳ PENDING] San José State Spartans vs Hawai'i Rainbow Warriors · 2027-01-03 00:00 SAST · Full-game moneyline: San José State Spartans (home) · p=61.8% · @1.725 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+6.5% · blockers: worse_than_book_brier · forecast=f8577da19fc327165f85
-    [⏳ PENDING] Iowa Hawkeyes vs Ohio State Buckeyes · 2027-01-02 19:00 SAST · Full-game moneyline: Iowa Hawkeyes (home) · p=66.5% · @1.599 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+6.4% · blockers: worse_than_book_brier · forecast=d5e4fb71c4860cac037c
-    [⏳ PENDING] Lipscomb Bisons vs North Alabama Lions · 2027-01-03 00:00 SAST · Full-game moneyline: Lipscomb Bisons (home) · p=72.7% · @1.441 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+4.7% · blockers: worse_than_book_brier · forecast=6e82c4d48c982c7d52cd
-    [⏳ PENDING] Pittsburgh Panthers vs Miami Hurricanes · 2027-01-02 21:00 SAST · Full-game moneyline: Miami Hurricanes (away) · p=74.7% · @1.394 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+4.1% · blockers: worse_than_book_brier · forecast=7e7ef0615b97857fcc01
-    [⏳ PENDING] Hofstra Pride vs Stony Brook Seawolves · 2027-01-02 21:00 SAST · Full-game moneyline: Stony Brook Seawolves (away) · p=65.4% · @1.578 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+3.2% · blockers: worse_than_book_brier · forecast=989b4f20d2df0d4951b9
-    [⏳ PENDING] Cal State Fullerton Titans vs UC Irvine Anteaters · 2027-01-03 02:00 SAST · Full-game moneyline: UC Irvine Anteaters (away) · p=60.6% · @1.690 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+2.4% · blockers: worse_than_book_brier · forecast=cae103bcd62e2cf2d681
-    [⏳ PENDING] Northern Iowa Panthers vs Evansville Purple Aces · 2027-01-02 21:00 SAST · Full-game moneyline: Northern Iowa Panthers (home) · p=71.2% · @1.433 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+2.1% · blockers: worse_than_book_brier · forecast=b54b5e092a2377e55af6
-    [⏳ PENDING] Utah Valley Wolverines vs Cal State Northridge Matadors · 2027-01-02 23:00 SAST · Full-game moneyline: Utah Valley Wolverines (home) · p=61.3% · @1.662 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+2.0% · blockers: worse_than_book_brier · forecast=5b145f3034d5074bfa6e
-    [⏳ PENDING] Loyola Maryland Greyhounds vs Army Black Knights · 2027-01-03 00:00 SAST · Full-game moneyline: Army Black Knights (away) · p=60.2% · @1.694 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+1.9% · blockers: worse_than_book_brier · forecast=5c325b854d6e55b61ad7
-    [⏳ PENDING] Tarleton State Texans vs North Florida Ospreys · 2027-01-03 00:00 SAST · Full-game moneyline: Tarleton State Texans (home) · p=64.0% · @1.585 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+1.4% · blockers: worse_than_book_brier · forecast=dae7a527f41134a08742
-    [⏳ PENDING] La Salle Explorers vs Fordham Rams · 2027-01-02 23:00 SAST · Full-game moneyline: Fordham Rams (away) · p=66.2% · @1.524 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+0.9% · blockers: worse_than_book_brier · forecast=bbe12a40ef47027e7ce0
-    [⏳ PENDING] UC Riverside Highlanders vs UC Santa Barbara Gauchos · 2027-01-02 23:00 SAST · Full-game moneyline: UC Santa Barbara Gauchos (away) · p=76.0% · @1.321 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+0.3% · blockers: worse_than_book_brier · forecast=84cbc9e7fbec2d207a36
-    [⏳ PENDING] Central Michigan Chippewas vs Toledo Rockets · 2027-01-02 22:00 SAST · Full-game moneyline: Toledo Rockets (away) · p=63.3% · @1.581 DraftKings (observed 2027-01-02T09:48:07Z) · EV=+0.0% · blockers: worse_than_book_brier · forecast=cf3f8b02964240a8a3ea
+    [⏳ PENDING] Arizona State Sun Devils vs BYU Cougars · 2027-01-03 05:00 SAST · Full-game moneyline: BYU Cougars (away) · p=68.3% · @1.826 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+24.8% · blockers: implausible_claimed_edge · forecast=c5460540129fce61d588
+    [⏳ PENDING] Coppin State Eagles vs Delaware State Hornets · 2027-01-02 23:30 SAST · Full-game moneyline: Coppin State Eagles (home) · p=70.1% · @1.769 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+24.0% · blockers: implausible_claimed_edge · forecast=082b550e0636e0ba1932
+    [⏳ PENDING] UMass Lowell River Hawks vs New Hampshire Wildcats · 2027-01-02 19:00 SAST · Full-game moneyline: UMass Lowell River Hawks (home) · p=81.2% · @1.463 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+18.8% · blockers: implausible_claimed_edge · forecast=a9db82463332a6998df0
+    [⏳ PENDING] App State Mountaineers vs South Alabama Jaguars · 2027-01-02 20:00 SAST · Full-game moneyline: App State Mountaineers (home) · p=82.7% · @1.405 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+16.2% · blockers: implausible_claimed_edge · forecast=4fb05241348a6ee18891
+    [⏳ PENDING] Hampton Pirates vs Drexel Dragons · 2027-01-02 21:00 SAST · Full-game moneyline: Drexel Dragons (away) · p=62.8% · @1.840 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+15.6% · blockers: implausible_claimed_edge · forecast=52cd588556110a7dfbf2
+    [⏳ PENDING] Stonehill Skyhawks vs Wagner Seahawks · 2027-01-02 21:00 SAST · Full-game moneyline: Stonehill Skyhawks (home) · p=62.6% · @1.806 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+13.1% · blockers: worse_than_book_brier · forecast=d4ae0a891082b758b3a9
+    [⏳ PENDING] Lafayette Leopards vs Colgate Raiders · 2027-01-02 20:00 SAST · Full-game moneyline: Colgate Raiders (away) · p=71.4% · @1.578 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+12.7% · blockers: worse_than_book_brier · forecast=49ef4ad1f421ee68d680
+    [⏳ PENDING] Maryland Terrapins vs UCLA Bruins · 2027-01-03 01:00 SAST · Full-game moneyline: UCLA Bruins (away) · p=76.0% · @1.437 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+9.2% · blockers: worse_than_book_brier · forecast=4dec56be9ef85a981900
+    [⏳ PENDING] Kennesaw State Owls vs Middle Tennessee Blue Raiders · 2027-01-02 21:00 SAST · Full-game moneyline: Kennesaw State Owls (home) · p=72.9% · @1.463 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+6.6% · blockers: worse_than_book_brier · forecast=d4a46c3792fcf0855245
+    [⏳ PENDING] San José State Spartans vs Hawai'i Rainbow Warriors · 2027-01-03 00:00 SAST · Full-game moneyline: San José State Spartans (home) · p=61.8% · @1.725 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+6.5% · blockers: worse_than_book_brier · forecast=66a6fa46cf4b718e3860
+    [⏳ PENDING] Iowa Hawkeyes vs Ohio State Buckeyes · 2027-01-02 19:00 SAST · Full-game moneyline: Iowa Hawkeyes (home) · p=66.5% · @1.599 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+6.4% · blockers: worse_than_book_brier · forecast=686f87573ee49b7ffcab
+    [⏳ PENDING] Lipscomb Bisons vs North Alabama Lions · 2027-01-03 00:00 SAST · Full-game moneyline: Lipscomb Bisons (home) · p=72.7% · @1.441 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+4.7% · blockers: worse_than_book_brier · forecast=4ad9ba665eacd6ba9f9b
+    [⏳ PENDING] Pittsburgh Panthers vs Miami Hurricanes · 2027-01-02 21:00 SAST · Full-game moneyline: Miami Hurricanes (away) · p=74.7% · @1.394 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+4.1% · blockers: worse_than_book_brier · forecast=93910bf4d8558456ba97
+    [⏳ PENDING] Hofstra Pride vs Stony Brook Seawolves · 2027-01-02 21:00 SAST · Full-game moneyline: Stony Brook Seawolves (away) · p=65.4% · @1.578 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+3.2% · blockers: worse_than_book_brier · forecast=2cf48ac5c28bf32b0343
+    [⏳ PENDING] Cal State Fullerton Titans vs UC Irvine Anteaters · 2027-01-03 02:00 SAST · Full-game moneyline: UC Irvine Anteaters (away) · p=60.6% · @1.690 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+2.4% · blockers: worse_than_book_brier · forecast=2079490d944f0e7a2191
+    [⏳ PENDING] Northern Iowa Panthers vs Evansville Purple Aces · 2027-01-02 21:00 SAST · Full-game moneyline: Northern Iowa Panthers (home) · p=71.2% · @1.433 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+2.1% · blockers: worse_than_book_brier · forecast=eaf8482dea3acc480545
+    [⏳ PENDING] Utah Valley Wolverines vs Cal State Northridge Matadors · 2027-01-02 23:00 SAST · Full-game moneyline: Utah Valley Wolverines (home) · p=61.3% · @1.662 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+2.0% · blockers: worse_than_book_brier · forecast=6457b260220bd51bae11
+    [⏳ PENDING] Loyola Maryland Greyhounds vs Army Black Knights · 2027-01-03 00:00 SAST · Full-game moneyline: Army Black Knights (away) · p=60.2% · @1.694 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+1.9% · blockers: worse_than_book_brier · forecast=911d1819e46c1d9493df
+    [⏳ PENDING] Tarleton State Texans vs North Florida Ospreys · 2027-01-03 00:00 SAST · Full-game moneyline: Tarleton State Texans (home) · p=64.0% · @1.585 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+1.4% · blockers: worse_than_book_brier · forecast=d8c1797b1abd55a5872f
+    [⏳ PENDING] La Salle Explorers vs Fordham Rams · 2027-01-02 23:00 SAST · Full-game moneyline: Fordham Rams (away) · p=66.2% · @1.524 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+0.9% · blockers: worse_than_book_brier · forecast=6c9c0c8a24a1ed96575d
+    [⏳ PENDING] UC Riverside Highlanders vs UC Santa Barbara Gauchos · 2027-01-02 23:00 SAST · Full-game moneyline: UC Santa Barbara Gauchos (away) · p=76.0% · @1.321 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+0.3% · blockers: worse_than_book_brier · forecast=8b4df04e7f4ce0132930
+    [⏳ PENDING] Central Michigan Chippewas vs Toledo Rockets · 2027-01-02 22:00 SAST · Full-game moneyline: Toledo Rockets (away) · p=63.3% · @1.581 DraftKings (observed 2027-01-02T10:48:55Z) · EV=+0.0% · blockers: worse_than_book_brier · forecast=d357c6a1998488d7249e

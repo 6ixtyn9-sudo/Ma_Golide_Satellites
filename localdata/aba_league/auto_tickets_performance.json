@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 0,
-  "awaiting_game_legs_open": 0,
+  "awaiting_game_legs": 2,
+  "awaiting_game_legs_open": 2,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -151,6 +151,92 @@
       "staked_units": 1.0,
       "unresolved_result_legs": 0,
       "wins": 1
+    },
+    {
+      "awaiting_game_legs": 2,
+      "bank_units": 101.72000000000001,
+      "date": "2027-01-02",
+      "decision_id": "53286428801_aba_league_1_attempt_1",
+      "frozen_at": "2027-01-02T10:47:41Z",
+      "league": "ABA_LEAGUE",
+      "losses": 0,
+      "pending_accas": 1,
+      "pending_positions": 1,
+      "pending_singles": 0,
+      "pending_units": 1.0,
+      "positions": [
+        {
+          "awaiting_game_legs": 2,
+          "bookmakers": [
+            "average"
+          ],
+          "combined_decimal_odds": 3.7932,
+          "effective_decimal_odds": 3.7932,
+          "estimated_joint_win_probability": 0.32698838,
+          "grade_status": "pending",
+          "leg_count": 2,
+          "leg_outcomes": [
+            null,
+            null
+          ],
+          "legs": [
+            {
+              "away": "Spartak Office Shoes",
+              "book": "average",
+              "book_provider": "betexplorer",
+              "forecast_id": "913eeccf72443d27307a",
+              "game_id": "aba_liga:26:1:139",
+              "grade_status": "pending",
+              "home": "Zadar",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "913eeccf72443d27307a",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2027-01-02T15:00:00Z",
+              "selected_decimal_price": 1.74,
+              "selection": "home"
+            },
+            {
+              "away": "Slovan Bratislava",
+              "book": "average",
+              "book_provider": "betexplorer",
+              "forecast_id": "f0e0ef56d53525e9de63",
+              "game_id": "aba_liga:26:1:135",
+              "grade_status": "pending",
+              "home": "FMP MrBit",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "f0e0ef56d53525e9de63",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2027-01-02T19:00:00Z",
+              "selected_decimal_price": 2.18,
+              "selection": "home"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 1,
+          "push_legs": 0,
+          "ranking_status": "paper_only_strict_gates_passed",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "bfa2fd44e48dfa33377c",
+          "ticket_type": "acca",
+          "unresolved_legs": 2
+        }
+      ],
+      "profit_units": null,
+      "pushes": 0,
+      "receipt_path": "auto_tickets_2027-01-02_decision.json",
+      "result_unresolvable_legs": 0,
+      "returned_units": null,
+      "settled_accas": 0,
+      "settled_positions": 0,
+      "settled_singles": 0,
+      "staked_units": 0,
+      "unresolved_result_legs": 2,
+      "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
@@ -158,11 +244,11 @@
   "league": "ABA_LEAGUE",
   "losses": 0,
   "paper_bank_units": 101.72,
-  "paper_committed_units": 0,
-  "paper_free_units": 101.72,
+  "paper_committed_units": 1.0,
+  "paper_free_units": 100.72,
   "paper_only": true,
-  "pending_accas": 0,
-  "pending_positions": 0,
+  "pending_accas": 1,
+  "pending_positions": 1,
   "pending_singles": 0,
   "profit_units": 1.7200000000000002,
   "pushes": 0,
@@ -177,6 +263,6 @@
   "settled_singles": 2,
   "settled_stake_units": 2.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 0,
+  "unresolved_result_legs": 2,
   "wins": 2
 }
