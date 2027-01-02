@@ -1,6 +1,6 @@
 {
-  "awaiting_game_legs": 0,
-  "awaiting_game_legs_open": 0,
+  "awaiting_game_legs": 2,
+  "awaiting_game_legs_open": 2,
   "base_paper_units": 100.0,
   "drawdown_basis": "not_a_settlement_time_equity_curve",
   "history": [
@@ -1148,6 +1148,93 @@
       "staked_units": 1.0,
       "unresolved_result_legs": 0,
       "wins": 0
+    },
+    {
+      "awaiting_game_legs": 2,
+      "bank_units": 97.50592,
+      "date": "2027-01-02",
+      "decision_id": "53280191799_cba_1_attempt_1",
+      "frozen_at": "2027-01-02T09:48:30Z",
+      "league": "CBA",
+      "losses": 0,
+      "pending_accas": 1,
+      "pending_positions": 1,
+      "pending_singles": 0,
+      "pending_units": 1.0,
+      "positions": [
+        {
+          "awaiting_game_legs": 2,
+          "bookmakers": [
+            "average",
+            "bet365.us"
+          ],
+          "combined_decimal_odds": 3.922,
+          "effective_decimal_odds": 3.9219999999999997,
+          "estimated_joint_win_probability": 0.34432009,
+          "grade_status": "pending",
+          "leg_count": 2,
+          "leg_outcomes": [
+            null,
+            null
+          ],
+          "legs": [
+            {
+              "away": "Liaoning",
+              "book": "average",
+              "book_provider": "betexplorer",
+              "forecast_id": "5532365eb64018f3483e",
+              "game_id": "100110680",
+              "grade_status": "pending",
+              "home": "Fujian",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "5532365eb64018f3483e",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2027-01-02T11:35:00Z",
+              "selected_decimal_price": 2.65,
+              "selection": "home"
+            },
+            {
+              "away": "Nanjing Tongxi",
+              "book": "bet365.us",
+              "book_provider": "betexplorer_direct",
+              "forecast_id": "b5a5238b07c2be280c0e",
+              "game_id": "100110690",
+              "grade_status": "pending",
+              "home": "Jilin",
+              "market": "moneyline",
+              "period": "full_game",
+              "pick_id": "b5a5238b07c2be280c0e",
+              "result_resolution_status": "awaiting_game",
+              "scheduled_utc": "2027-01-02T11:35:00Z",
+              "selected_decimal_price": 1.48,
+              "selection": "home"
+            }
+          ],
+          "paper_only": true,
+          "provisional_leg_count": 0,
+          "provisional_sample_gate_bypassed": false,
+          "publication_index": 1,
+          "push_legs": 0,
+          "ranking_status": "paper_only_strict_gates_passed",
+          "result_unresolvable_legs": 0,
+          "stake_units": 1.0,
+          "ticket_id": "51819d3b38b9bee9dd04",
+          "ticket_type": "acca",
+          "unresolved_legs": 2
+        }
+      ],
+      "profit_units": null,
+      "pushes": 0,
+      "receipt_path": "auto_tickets_2027-01-02_decision.json",
+      "result_unresolvable_legs": 0,
+      "returned_units": null,
+      "settled_accas": 0,
+      "settled_positions": 0,
+      "settled_singles": 0,
+      "staked_units": 0,
+      "unresolved_result_legs": 2,
+      "wins": 0
     }
   ],
   "history_detail": "compact_settlement_summary; immutable auto_tickets_YYYY-MM-DD_decision.json receipts retain complete leg evidence",
@@ -1155,11 +1242,11 @@
   "league": "CBA",
   "losses": 7,
   "paper_bank_units": 97.50592,
-  "paper_committed_units": 0,
-  "paper_free_units": 97.50592,
+  "paper_committed_units": 1.0,
+  "paper_free_units": 96.50592,
   "paper_only": true,
-  "pending_accas": 0,
-  "pending_positions": 0,
+  "pending_accas": 1,
+  "pending_positions": 1,
   "pending_singles": 0,
   "profit_units": -2.4940799999999985,
   "pushes": 0,
@@ -1174,6 +1261,6 @@
   "settled_singles": 6,
   "settled_stake_units": 13.0,
   "stake_policy": "flat_one_paper_unit_per_position_no_refill_no_real_money",
-  "unresolved_result_legs": 0,
+  "unresolved_result_legs": 2,
   "wins": 6
 }
