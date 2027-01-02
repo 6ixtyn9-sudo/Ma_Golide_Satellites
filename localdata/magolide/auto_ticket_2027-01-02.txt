@@ -46,20 +46,20 @@ INVERTED · MODEL's mirror: the model's least confident calls (largest negative 
   BANK    113.262u · every settled ticket on this card to this day
 
 CLOSEST TO PROVING AN EDGE
-  evidence  2,706 legs / 1,821 games · cumulative since 2026-12-16 (cell ledger + current pool)
+  evidence  2,707 legs / 1,822 games · cumulative since 2026-12-16 (cell ledger + current pool)
   ncaa_w / moneyline      34 legs   33 games  hit 70.6% vs market 63.4% ±8.4   ~369 games to go
   ncaa_w / total         128 legs  110 games  hit 56.2% vs market 50.1% ±4.8   ~480 games to go
   ncaa_m / total         945 legs  513 games  hit 53.2% vs market 50.1% ±2.2   ~1,750 games to go
 
 CLAIMED-EDGE SLOPES (prior graded legs, per league; ~0 = claimed edge carries no information)
-  nba: slope -0.35 ± 0.51 (n=501) · no conclusive signal either way
+  nba: slope -0.32 ± 0.51 (n=502) · no conclusive signal either way
   ncaa_m: slope -0.90 ± 0.38 (n=1751) · MODEL's confidence ranking is toxic here (issue #332)
   ncaa_w: slope +0.74 ± 0.79 (n=322) · no conclusive signal either way
 
 COLD START lanes held off the cards until mature (issue #333): australia_wnbl_w (6/100 graded prior legs)
 
-CLOSING LINE  387 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 159 of 387
-              line moved toward us on 170 legs, against us on 184
+CLOSING LINE  379 settled legs with a close on our line · frozen price vs close +0.0 ±0.1 · beat it on 155 of 379
+              line moved toward us on 168 legs, against us on 183
 
 TODAY    1 eligible leg(s): odds ≥ 1.30, claimed value ≤ 15% · edge bar 2.0% (a = 1.00) · τ 4.0 pts is a stated prior (cells so far say ≈0.0)
 RULES    seven freezes a day, 10:00 UTC, 15:00 UTC, 18:00 UTC, 22:00 UTC, 23:00 UTC, 00:00 UTC next day and 02:00 UTC next day: each card places at most one paper ticket per freeze from legs frozen by then and still to tip; singles allowed, one game per ticket, cards picking in order EDGE → MODEL → BANKER → INVERTED · this file is re-composed at every tick; a placed ticket never changes, its result does · each card closes with its own day; the running bank is auto_ticket_performance.txt
